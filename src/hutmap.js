@@ -44,7 +44,8 @@ export function init(box) {
     ? new AustriaTiles(AUSTRIA_SHARP_URL, AUSTRIA_URL, austriaOptions)
     : L.tileLayer(AUSTRIA_URL, austriaOptions)
   austria.addTo(map)
-  L.control.zoom({ position: 'bottomright' }).addTo(map)
+  // A trail page has A2's + and − at the top right.
+  L.control.zoom({ position: data.trail ? 'topright' : 'bottomright' }).addTo(map)
 
   // A trail page (/en/hikes/<slug>/): its huts, numbered by stage, with no hut of its own.
   const all = data.trail ? [...data.trail] : [data.self, ...data.near]
@@ -82,9 +83,9 @@ export function init(box) {
         const p = pt(m)
         return [p.x - 13, p.y - 13, p.x + 13, p.y + 13]
       })
-      // Inside the map, clear of the zoom buttons and the credits along the foot.
+      // Inside the map, clear of the zoom buttons (top right) and the credits along the foot.
       const size = map.getSize()
-      taken.push([size.x - 52, size.y - 110, size.x, size.y])
+      taken.push([size.x - 56, 0, size.x, 92])
       const inside = (r) => r[0] >= 4 && r[1] >= 4 && r[2] <= size.x - 4 && r[3] <= size.y - 24
       // A pixel's touch is no clash.
       const clear = (r) => inside(r) && !taken.some((b) => r[0] < b[2] - 1 && r[2] > b[0] + 1 && r[1] < b[3] - 1 && r[3] > b[1] + 1)
@@ -112,7 +113,8 @@ export function init(box) {
         }
         const [direction, offset, box] = pick
         taken.push(box)
-        m.bindTooltip(escapeHtml(label), { permanent: true, direction, offset })
+        // As A2: the name as text with a white halo, no box.
+        m.bindTooltip(escapeHtml(label), { permanent: true, direction, offset, className: 'hp-traillabel' })
       }
     }
     map.on('zoomend', placeNames)

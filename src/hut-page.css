@@ -985,15 +985,16 @@ html.hp-locked { overflow: hidden; }
 .hp-trail-facts dt { font-size: 14px; color: var(--ink-soft); }
 .hp-trail-facts dd { margin: 2px 0 0; font-weight: 600; font-size: 18px; }
 
-/* The trail's photo, cut to a wide 3:2 so it sits beside the facts instead of
-   pushing the dates and the map down (the photos are often square). */
-.hp-trailphoto .hp-photo { aspect-ratio: 3 / 2; object-fit: cover; }
-/* The photo sets the frame's size; the washi tape sits on top of it. */
-.hp-trailcollage > img { position: relative; }
+/* The trail's photo as on the hut pages: the photo hut's collage piece, on
+   torn white paper and tilted a little, with washi tape over its corners. */
+.hp-trailphoto { max-width: 600px; }
 
-/* Start, End, People and Room type, in one row where there is room, as A2.
-   It needs JavaScript, so it only shows with it. Clearing the dates is in
-   the calendar. */
+/* From the date bar down, everything is A2 on the design canvas ("A2 with
+   stages"), value for value. */
+.hp-trailpage .hp-wrap { max-width: 1232px; }
+.hp-trailpage .hp-main { gap: 18px; }
+
+/* ---- the date bar: Start, End, People, Room type ---- */
 .hp-tripbar {
   display: none;
   padding: 12px 16px;
@@ -1001,77 +1002,94 @@ html.hp-locked { overflow: hidden; }
   border: 1px solid var(--hair);
   border-radius: 8px;
 }
-.hp-js .hp-tripbar { display: block; }
+.hp-js .hp-tripbar { display: flex; flex-direction: column; gap: 12px; }
 .hp-tripbar [hidden] { display: none !important; }
 .hp-tripbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
-.hp-tripdates { display: flex; gap: 10px; }
-/* As tall as A2's: two tight lines, about 46px, a little over the People buttons. */
-.hp-tripbar .hp-dfield { flex: none; width: 175px; min-height: 0; padding: 4px 10px; line-height: 1.3; background: #fff; }
-.hp-tripbar .hp-dfield .hp-dcap { font-size: 11.5px; }
-.hp-tripbar .hp-dfield .hp-dval { font-size: 15px; }
-.hp-people, .hp-rooms { display: flex; align-items: center; gap: 12px; }
-.hp-tripbar .hp-flabel { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: normal; text-transform: none; color: var(--ink); }
-.hp-offline { display: flex; align-items: center; gap: 10px; min-height: 40px; margin-top: 8px; font-size: 14px; cursor: pointer; }
-.hp-offline input { width: 18px; height: 18px; margin: 0; flex-shrink: 0; accent-color: var(--blue); }
-.hp-calfoot { display: flex; align-items: center; justify-content: center; gap: 4px 12px; margin-top: 10px; }
-.hp-calfoot .hp-calhint { margin: 0; }
+.hp-tripdates { display: flex; gap: 10px; flex: 0 1 360px; min-width: 0; }
+.hp-tripbar .hp-dfield {
+  flex: 1 1 140px;
+  min-width: 0;
+  min-height: 0;
+  padding: 6px 10px;
+  line-height: 1.3;
+  background: #fff;
+  border: 1px solid var(--hair);
+  border-radius: 6px;
+}
+.hp-tripbar .hp-dfield.is-active { border-color: var(--blue); box-shadow: 0 0 0 2px var(--powder-lt); }
+.hp-tripbar .hp-dfield .hp-dcap { margin: 0; font-size: 11.5px; }
+.hp-tripbar .hp-dfield .hp-dval { font-size: 15px; font-weight: 600; color: var(--ink); }
+.hp-people { display: inline-flex; align-items: center; gap: 10px; }
+.hp-rooms { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.hp-tripbar .hp-flabel { margin: 0 2px 0 0; font-size: 14px; font-weight: 600; letter-spacing: normal; text-transform: none; color: var(--ink); }
+.hp-rooms .hp-pills { display: contents; }
+.hp-tripbar .hp-pill { min-height: 34px; padding: 5px 11.5px; border: 1px solid var(--hair); background: #fff; font-size: 13.6px; line-height: 1.2; }
+.hp-tripbar .hp-pill[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+@media (pointer: coarse) { .hp-tripbar .hp-pill { min-height: 44px; } }
 .hp-stepper {
   display: inline-flex;
   align-items: center;
-  background: var(--card);
+  background: #fff;
   border: 1px solid var(--line-control);
-  border-radius: 6px;
+  border-radius: 4px;
 }
 .hp-stepper button {
   width: 40px;
-  height: 40px;
+  height: 38px;
   border: 0;
   background: transparent;
   color: var(--ink);
   font: inherit;
-  font-size: 18px;
+  font-size: 19px;
   line-height: 1;
   cursor: pointer;
 }
 .hp-stepper button:disabled { color: var(--hair); cursor: default; }
-.hp-stepper { background: #fff; }
-@media (pointer: coarse) { .hp-stepper button { width: 44px; height: 44px; } }
-.hp-stepper output { min-width: 36px; text-align: center; font-weight: 600; }
-.hp-tripbar .hp-pick { margin: 12px 0 0; }
-.hp-pday.is-in { background: var(--powder-lt); }
+@media (pointer: coarse) { .hp-stepper button { width: 44px; height: 42px; } }
+.hp-stepper output { min-width: 44px; text-align: center; font-size: 14.5px; font-weight: 600; }
+.hp-offline { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; font-size: 14px; cursor: pointer; }
+.hp-offline input { width: 18px; height: 18px; margin: 0; flex-shrink: 0; accent-color: var(--blue); }
+
+/* The calendar, as A2's: white, two months, the range's ends rounded. */
+.hp-tripbar .hp-pick { order: 0; flex: none; margin: 0; padding: 12px 12px 10px; background: #fff; border-color: var(--hair); }
+.hp-tripbar .hp-calstep { border-color: var(--hair); }
+.hp-tripbar .hp-caldow span { font-size: 10.5px; }
+.hp-tripbar .hp-pday { min-height: 34px; font-size: 13.5px; }
+.hp-tripbar .hp-pday:disabled { color: #C5BAA9; }
+.hp-tripbar .hp-pday.is-edge.is-first:not(.is-last) { border-radius: 6px 0 0 6px; }
+.hp-tripbar .hp-pday.is-edge.is-last:not(.is-first) { border-radius: 0 6px 6px 0; }
+.hp-calfoot { display: flex; align-items: center; justify-content: center; gap: 4px 12px; margin-top: 10px; }
+.hp-calfoot .hp-calhint { margin: 0; }
+
 /* On a phone, as A2's phone page: Start and End side by side, People with its
-   buttons on one line, then the room types on one line, their label read out
-   but not shown. A narrow phone scrolls the room types sideways. */
+   buttons on one line, then the room types on one line (Dorm, Shared,
+   Private), their label read out but not shown. */
 @media (max-width: 720px) {
   .hp-tripbar { padding: 12px; }
+  .hp-js .hp-tripbar { gap: 10px; }
   .hp-tripbar-row { flex-direction: column; align-items: stretch; gap: 10px; }
-  .hp-tripdates { width: 100%; }
-  .hp-tripbar .hp-dfield { flex: 1 1 0; width: auto; min-width: 0; min-height: 44px; }
-  .hp-tripbar .hp-dfield .hp-dval { font-size: 14.5px; }
-  .hp-people { justify-content: space-between; }
+  .hp-tripdates { flex: none; width: 100%; }
+  .hp-tripbar .hp-dfield { min-height: 44px; }
+  .hp-people { display: flex; justify-content: space-between; }
   .hp-rooms > .hp-flabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .hp-rooms .hp-pills { flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px; }
-  .hp-rooms .hp-pills::-webkit-scrollbar { display: none; }
-  .hp-rooms .hp-pill { flex: none; padding-left: 12px; padding-right: 12px; }
-  .hp-offline { margin-top: 2px; min-height: 44px; }
+  .hp-rooms { flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px; }
+  .hp-rooms::-webkit-scrollbar { display: none; }
+  .hp-tripbar .hp-pill { flex: none; }
+  .hp-offline { display: flex; min-height: 44px; }
 }
 
-/* The map on the left, staying in view while the nights scroll past on the right. */
+/* ---- the map on the left, staying in view; the trip on the right ---- */
 .hp-trailgrid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(340px, 420px);
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 440px);
   gap: 24px;
   align-items: start;
 }
-.hp-trailmap { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 8px; }
-.hp-trailmap .hp-mapbox { flex: none; min-height: 0; height: clamp(320px, calc(100vh - 380px), 560px); }
+.hp-trailmap { position: sticky; top: 0; display: flex; flex-direction: column; gap: 8px; }
+.hp-trailmap .hp-mapbox { flex: none; min-height: 0; height: 600px; background: #E9E6DA; border: 1px solid var(--hair); border-radius: 8px; }
 /* Expanded: the whole screen, above the list (the sticky column is its own layer). */
 .hp-map-open .hp-trailmap { z-index: 2000; }
-.hp-trailmap .hp-mapbox.is-open { height: auto; }
-@media (max-width: 720px) {
-  .hp-trip { padding: 12px; }
-  .hp-stop > summary { gap: 10px; }
-}
+.hp-trailmap .hp-mapbox.is-open { height: auto; border: 0; border-radius: 0; }
 @media (max-width: 860px) {
   .hp-trailgrid { grid-template-columns: minmax(0, 1fr); }
   .hp-trailmap { position: static; }
@@ -1079,36 +1097,69 @@ html.hp-locked { overflow: hidden; }
   .hp-trailmap .hp-mapbox.is-open { height: auto; }
 }
 
-/* The nights, as A2's "Your trip": a numbered line down the left, each night's
-   stage, then a card for its hut that opens in place. */
+/* ---- Your trip ---- */
 .hp-trip {
   padding: 16px;
   background: var(--card);
   border: 1px solid var(--hair);
   border-radius: 8px;
   box-shadow: 0 1px 2px rgba(58, 42, 32, 0.07), 0 3px 10px rgba(58, 42, 32, 0.06);
+  gap: 10px;
 }
-.hp-trip-note, .hp-trip-asof { margin: 0; font-size: 13px; color: var(--ink-soft); }
 .hp-trip-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+.hp-trip-head .hp-h2 { font-size: 19px; }
 .hp-trip-sum { font-size: 14px; color: var(--ink-soft); }
+.hp-trip-note, .hp-trip-asof { margin: 0; font-size: 12.5px; color: var(--ink-soft); }
+.hp-trip [hidden] { display: none !important; }
 .hp-nights { list-style: none; margin: 0; padding: 0; }
-.hp-night { position: relative; padding: 12px 0 12px 36px; display: flex; flex-direction: column; gap: 8px; }
+.hp-night { position: relative; padding: 12px 0; display: flex; flex-direction: column; gap: 8px; }
 .hp-night::before { content: ""; position: absolute; left: 36px; right: 0; top: 0; height: 1px; background: var(--hair); }
 /* The line joining the nights: from the first number down to the last. */
 .hp-night::after { content: ""; position: absolute; left: 11px; top: 0; bottom: 0; width: 2.5px; background: var(--blue); }
 .hp-night:first-child::after, .hp-night.is-first::after { top: 24px; }
 .hp-night:last-child::after, .hp-night.is-last::after { bottom: auto; height: 24px; }
 .hp-night.is-first.is-last::after { display: none; }
-.hp-trip [hidden] { display: none !important; }
+.hp-num {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 12px;
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 1.5px solid var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 21px;
+  text-align: center;
+}
+/* A night that doesn't work for the group: "!" in burgundy, and its free spots too (A2). */
+.hp-night.is-short .hp-num { background: var(--burgundy); border-color: var(--burgundy); }
+.hp-night.is-short .hp-stop-free { color: var(--burgundy); font-weight: 700; }
+.hp-night-text { margin-left: 36px; display: flex; flex-direction: column; gap: 1px; }
+.hp-js .hp-night-text { padding-right: 30px; }
+.hp-stage-n { margin: 0; font-size: 12.5px; color: var(--ink-soft); line-height: 1.3; }
+.hp-stage-name {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  font-variation-settings: normal;
+}
+.hp-stage-facts { margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.4; }
 
-/* Take a night out. Needs JavaScript, like putting it back. */
+/* Take a night out: A2's ×. Needs JavaScript, like putting it back. */
 .hp-night-x {
   display: none;
   position: absolute;
   top: 8px;
-  right: 0;
-  width: 28px;
-  height: 28px;
+  right: -4px;
+  width: 26px;
+  height: 26px;
   align-items: center;
   justify-content: center;
   padding: 0;
@@ -1116,13 +1167,50 @@ html.hp-locked { overflow: hidden; }
   border-radius: 50%;
   background: transparent;
   color: var(--ink-soft);
+  font: inherit;
+  font-size: 17px;
+  line-height: 1;
   cursor: pointer;
 }
 .hp-js .hp-night-x { display: inline-flex; }
-.hp-night-x:hover { color: var(--ink); background: rgba(58, 42, 32, 0.07); }
-.hp-js .hp-night-text { padding-right: 32px; }
+.hp-night-x:hover { color: var(--ink); background: #EFE9DD; }
+@media (pointer: coarse) { .hp-night-x { width: 44px; height: 44px; top: 0; right: -13px; } }
+
+/* The hut's card, opening in place. */
+.hp-stop {
+  margin-left: 36px;
+  background: #fff;
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color var(--dur) var(--ease);
+}
+.hp-stop:hover { border-color: var(--line-control); }
+.hp-stop > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 10px; cursor: pointer; }
+.hp-stop > summary::-webkit-details-marker { display: none; }
+.hp-stop .hf-thumb { width: 72px; height: 54px; border-radius: 4px; }
+.hp-stop .hf-card-title { flex: 1 1 auto; gap: 2px; }
+.hp-stop .hp-card-name { font-size: 15px; line-height: 1.3; }
+.hp-stop .hf-card-meta { font-size: 13px; line-height: 1.35; }
+.hp-stop-free { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 1.35; }
+.hp-stop-free:empty { display: none; }
+.hp-stop-chev { width: 16px; height: 16px; flex-shrink: 0; color: var(--ink-soft); transition: transform var(--dur) var(--ease); }
+.hp-stop[open] .hp-stop-chev { transform: rotate(180deg); }
+.hp-stop-more {
+  margin: 0 10px;
+  padding: 10px 0 12px;
+  border-top: 1px solid var(--hair);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.hp-stop-more .hp-more { font-size: 13.5px; }
+
 /* A night taken out: the row it joins says so, with a button to put each hut back (A2). */
 .hp-gap {
+  margin-left: 36px;
   padding: 10px 12px;
   background: #fff;
   border: 2px solid var(--rust);
@@ -1130,16 +1218,19 @@ html.hp-locked { overflow: hidden; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 8px 12px;
 }
 .hp-gap p { margin: 0; flex: 1 1 100%; font-size: 13.5px; font-weight: 600; line-height: 1.4; }
 .hp .hp-gap .hp-btn-line { min-height: 40px; padding: 0 14px; font-size: 14px; white-space: normal; text-align: left; background: transparent; cursor: pointer; font-family: inherit; }
 @media (pointer: coarse) { .hp .hp-gap .hp-btn-line { min-height: 44px; } }
+
+/* + Add night, Review and book */
 .hp-addnight {
-  margin: 8px 0 0 36px;
-  padding: 10px 14px;
-  border: 1.5px dashed var(--line-control);
-  border-radius: 8px;
+  align-self: flex-start;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px dashed var(--line-control);
+  border-radius: 4px;
   background: transparent;
   color: var(--ink);
   font: inherit;
@@ -1148,108 +1239,39 @@ html.hp-locked { overflow: hidden; }
   text-align: left;
   cursor: pointer;
 }
+@media (pointer: coarse) { .hp-addnight { min-height: 44px; } }
 .hp-addnight:hover { border-color: var(--ink); }
-.hp .hp-bookall { display: flex; justify-content: center; width: 100%; margin-top: 14px; text-align: center; white-space: normal; }
-.hp-num {
-  position: absolute;
-  z-index: 1;
-  left: 0;
-  top: 12px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--ink);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 24px;
-  text-align: center;
-}
-.hp-night-text { display: flex; flex-direction: column; gap: 1px; }
-.hp-stage-n { margin: 0; font-size: 13px; color: var(--ink-soft); line-height: 1.3; }
-.hp-stage-name {
-  margin: 0;
-  font-family: var(--font-ui);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.3;
-  font-variation-settings: normal;
-}
-.hp-stage-facts { margin: 0; font-size: 14px; color: var(--ink-soft); }
-
-.hp-stop {
-  background: #fff;
-  border: 1px solid var(--hair);
-  border-radius: 8px;
-  transition: border-color var(--dur) var(--ease);
-}
-.hp-stop:hover { border-color: var(--line-control); }
-.hp-stop > summary { list-style: none; padding: 10px; cursor: pointer; align-items: center; }
-.hp-stop > summary::-webkit-details-marker { display: none; }
-.hp-stop[open] .hp-stop-chev { transform: rotate(180deg); }
-.hp-stop-chev { transition: transform var(--dur) var(--ease); }
-.hp-stop .hp-card-name { font-size: 15px; }
-.hp-stop .hf-card-meta { font-size: 13px; }
-.hp-stop-free { font-size: 13.5px; line-height: 1.4; }
-.hp-stop-free:empty { display: none; }
-.hp-stop-free svg { vertical-align: -1px; margin-right: 2px; }
-/* A smaller photo than a hut card's, so the name and figures keep their lines on a phone. */
-.hp-stop .hf-thumb { width: 72px; height: 54px; }
-.hp-stop-more {
-  margin: 0 10px;
-  padding: 10px 0 12px;
-  border-top: 1px solid var(--hair);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 14px;
-}
-.hp-stop-way { display: flex; flex-direction: column; gap: 2px; }
-.hp-stop-way b { font-weight: 600; }
+.hp .hp-bookall { align-self: flex-start; justify-content: center; text-align: center; white-space: normal; }
 
 .hp-trail-src, .hp-trail-source { color: var(--ink-soft); }
-.hp-trail-source { margin: 0; font-size: 14px; }
+.hp-trail-source { margin: 0; font-size: 12.5px; }
 .hp .hp-trail-src a, .hp .hp-trail-source a { color: inherit; }
 
 /* ---- the elevation profile (trail pages) ---------------------------------- */
 
-/* A2's "Rough elevation profile": a slot per day, the night's number and the
-   hut's short name where the day ends, a day's high point above it, the date
-   and walking time underneath (src/profile.js). Too narrow on a phone for
-   eight days side by side, so there it scrolls sideways, as in A2. */
+/* A2's "Rough elevation profile" (src/profile.js lays it out in px): a day
+   at least 132px wide, the night's number and the hut's short name where the
+   day ends, a day's high point above it, "date · time" under it. Wider than
+   the box, it scrolls sideways, as in A2. */
 .hp-profile-box {
-  padding: 12px 14px 10px;
+  padding: 10px 16px 12px;
   background: var(--card);
   border: 1px solid var(--hair);
   border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
-.hp-h3 { margin: 0; font-family: var(--font-ui); font-size: 15px; font-weight: 600; font-variation-settings: normal; }
-.hp-pf { overflow-x: auto; touch-action: pan-x pan-y; margin: 0 -14px; padding: 0 14px; }
-.hp-pf-in { min-width: 600px; padding: 30px 26px 0 52px; }
-.hp-pf-plot { position: relative; height: 150px; }
-.hp-pf-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.hp-pf-area { fill: var(--powder-lt); }
-.hp-pf-line { fill: none; stroke: var(--blue); stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
-.hp-pf-grid { stroke: var(--hair); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.hp-pf-day-edge { stroke: var(--hair); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
-.hp-pf-y {
-  position: absolute;
-  left: -52px;
-  width: 44px;
-  transform: translateY(-50%);
-  text-align: right;
-  font-size: 11.5px;
-  color: var(--ink-soft);
-  white-space: nowrap;
-}
-.hp-pf-peak {
-  position: absolute;
-  transform: translate(-50%, -100%);
-  margin-top: -5px;
-  font-size: 11.5px;
-  color: var(--ink-soft);
-  white-space: nowrap;
-}
+.hp-h3 { margin: 0; font-family: var(--font-ui); font-size: 16px; font-weight: 600; line-height: 1.3; font-variation-settings: normal; }
+.hp-pf { overflow-x: auto; touch-action: pan-x pan-y; }
+.hp-pf-in { width: 100%; }
+.hp-pf-draw { position: relative; height: 200px; }
+.hp-pf-svg { position: absolute; left: 0; top: 0; pointer-events: none; }
+.hp-pf-area { fill: var(--powder-lt); stroke: none; }
+.hp-pf-line { fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.hp-pf-grid { fill: none; stroke: var(--hair); stroke-width: 1; }
+.hp-pf-y { position: absolute; left: 50px; transform: translate(-100%, -50%); font-size: 11px; color: var(--ink-soft); white-space: nowrap; }
+.hp-pf-peak { position: absolute; transform: translate(-50%, calc(-100% - 5px)); font-size: 11px; color: var(--ink-soft); white-space: nowrap; }
 .hp-pf-hut { position: absolute; width: 0; height: 0; }
 .hp-pf-num, .hp-pf-dot {
   position: absolute;
@@ -1264,30 +1286,21 @@ html.hp-locked { overflow: hidden; }
   color: #fff;
   font-size: 10.5px;
   font-weight: 700;
-  line-height: 16px;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .hp-pf-dot { left: -6px; top: -6px; width: 12px; height: 12px; background: #fff; border-color: var(--ink); }
-/* A long name ("Neue Regensburger") takes two lines rather than reach the next hut's. */
-.hp-pf-name {
-  position: absolute;
-  left: 0;
-  top: 13px;
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: 84px;
-  font-size: 11.5px;
-  font-weight: 600;
-  line-height: 1.2;
-  text-align: center;
-}
-/* The last hut's name goes above its pin, clear of the name before it. */
-.hp-pf-hut.is-last .hp-pf-name { top: auto; bottom: 13px; transform: translateX(-100%); left: 8px; text-align: right; }
-.hp-pf-cross { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--ink-soft); pointer-events: none; }
+.hp-pf-name { position: absolute; left: 0; top: 13px; transform: translateX(-50%); white-space: nowrap; font-size: 11.5px; font-weight: 600; line-height: 1.2; }
+.hp-pf-hut.is-last .hp-pf-name { transform: translateX(-85%); }
+.hp-pf-day { position: absolute; top: 172px; transform: translateX(-50%); white-space: nowrap; font-size: 12px; line-height: 1.3; text-align: center; }
+.hp-pf-day b { font-weight: 700; }
+.hp-pf-day span { color: var(--ink-soft); }
+.hp-pf-cross { position: absolute; top: 24px; height: 126px; width: 1px; background: var(--ink-soft); pointer-events: none; }
 .hp-pf-tip {
   position: absolute;
-  top: -8px;
-  transform: translate(-50%, -100%);
+  top: 0;
+  transform: translateX(-50%);
   padding: 3px 7px;
   border-radius: 4px;
   background: var(--ink);
@@ -1297,21 +1310,6 @@ html.hp-locked { overflow: hidden; }
   pointer-events: none;
   z-index: 1;
 }
-.hp-pf-days { position: relative; height: 46px; margin-top: 10px; }
-.hp-pf-day {
-  position: absolute;
-  top: 0;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-size: 11.5px;
-  line-height: 1.3;
-  color: var(--ink-soft);
-  text-align: center;
-  white-space: nowrap;
-}
-.hp-pf-day b { color: var(--ink); font-weight: 600; }
 .hp-profile-box .hp-trail-source { font-size: 12px; }
 
 /* ---- the booking page (/en/plan/book/) ------------------------------------ */

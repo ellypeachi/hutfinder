@@ -193,10 +193,40 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   border-radius: 50%;
   background: var(--ink, #3A2A20);
-  box-shadow: 0 0 0 2px var(--map-ring, #FFFFFF);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(58, 42, 32, 0.4);
   color: #FFFFFF;
   font: 700 12px/1 Figtree, system-ui, -apple-system, sans-serif;
   cursor: pointer;
+}
+
+/* As A2: the hut's name as text with a white halo, no box or arrow. */
+.leaflet-container .leaflet-tooltip.hp-traillabel {
+  background: none;
+  border: 0;
+  padding: 0 2px;
+  font: 600 12.5px/1.2 Figtree, system-ui, sans-serif;
+  color: var(--ink, #3A2A20);
+  text-shadow: 0 0 2px #FFFFFF, 0 0 3px #FFFFFF, 0 0 5px #FFFFFF, 0 0 6px #FFFFFF;
+}
+.leaflet-container .leaflet-tooltip.hp-traillabel::before { display: none; }
+
+/* A2's + and −: 34px, a control border, on the card colour. */
+.hp-trailmap .leaflet-control-zoom { border: 1px solid var(--line-control, #8C7C68) !important; border-radius: 4px !important; overflow: hidden; }
+.hp-trailmap .leaflet-container .leaflet-control-zoom a,
+.hp-trailmap .leaflet-container .leaflet-control-zoom a:link {
+  width: 34px !important;
+  height: 34px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  font: 400 18px/34px Figtree, system-ui, sans-serif !important;
+}
+.hp-trailmap .leaflet-container .leaflet-control-zoom a:first-child { border-bottom: 1px solid var(--hair, #E0D8CA) !important; }
+.hp-trailmap .leaflet-top.leaflet-right .leaflet-control { margin: 14px 14px 0 0; }
+@media (pointer: coarse) {
+  .hp-trailmap .leaflet-container .leaflet-control-zoom a,
+  .hp-trailmap .leaflet-container .leaflet-control-zoom a:link { width: 44px !important; height: 44px !important; line-height: 44px !important; }
 }

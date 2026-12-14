@@ -1,52 +1,64 @@
-/* The trail page's rough elevation profile, day by day as A2 on the design
-   canvas: one slot per night, holding the walk that ends at that night's
-   hut. Slots are close to equal, a little wider for longer walks, so every
-   day keeps room for its date and time. The hut's number and short name sit
-   where the day ends, a day's high point is marked when it climbs well above
-   both ends, and the date (or stage) and walking time sit under each slot. A
-   day that isn't on the trail's line (the way up from the valley) has no
-   curve.
+/* The trail page's "Rough elevation profile", drawn as A2 on the design
+   canvas: day by day, each day at least 132px wide so its date and walking
+   time stay readable, longer days sharing what's left. The night's number
+   and the hut's short name sit where the day ends, a day's high point is
+   marked when it climbs well above both ends, and "date · time" sits under
+   each day. A day that isn't on the trail's line (the way up from the
+   valley) has no curve. Wider than its box, it scrolls sideways, as in A2.
 
    Shared by scripts/build_hut_pages.mjs, which draws it with stage numbers
-   so the page has it without JavaScript, and src/trailpage.js, which draws it
-   again with the dates and the nights taken out. Heights are EU-DEM every
-   100 m along the OpenStreetMap route (data/trail_geo.json), lightly smoothed:
-   rough, as the title says. The curve is an SVG stretched to the box; every
-   word and number is HTML on top, so nothing stretches. Pure: no DOM. */
+   for a 776px box so the page has it without JavaScript, and
+   src/trailpage.js, which draws it again for the real box with the dates
+   and the nights taken out. Heights are EU-DEM every 100 m along the
+   OpenStreetMap route (data/trail_geo.json), smoothed over 500 m: rough, as
+   the title says. Pure: no DOM. */
 
-const W = 1000
-const H = 200
+const PX0 = 56 // left of the plot: the height labels end at 50
+const PR = 28 // right of the plot
+const PY0 = 24 // top of the plot
+const PY1 = 150 // foot of the plot
+const HT = 200 // the whole drawing
+const MINW = 132
 
 // "Neue Regensburger Hütte" → "Neue Regensburger", "Sulzenauhütte" → "Sulzenau".
 export const shortName = (name) => name.replace(/[- ]?[Hh]ütte$/, '')
 
 const escHTML = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
-const pc = (v, of) => `${+((v / of) * 100).toFixed(2)}%`
 const px = (v) => +v.toFixed(1)
 
-/* Where each day's slot starts and ends, as fractions of the width: 80% shared
-   equally, 20% by distance, so the shortest day still has room for its date. */
-export function slots(days) {
-  const lens = days.map((d) => (d.from == null ? 0 : Math.max(0, d.to - d.from)))
-  const total = lens.reduce((a, b) => a + b, 0) || 1
-  const n = days.length
-  const out = []
-  let acc = 0
-  for (const l of lens) {
-    const w = 0.8 / n + (0.2 * l) / total
-    out.push([acc, acc + w])
-    acc += w
+/* Where each day starts and ends, in px, and the drawing's width. As A2: a
+   day shorter than MINW gets MINW, the rest share the space by distance. */
+export function layout(days, boxW = 776) {
+  const lens = days.map((d) => (d.from == null ? 1.2 : Math.max(0.1, (d.to - d.from) / 1000)))
+  const avail = Math.max(boxW - PX0 - PR, days.length * MINW)
+  const fixed = new Set()
+  let kf = 0
+  for (let it = 0; it < 4; it++) {
+    let fixedW = 0
+    let freeKm = 0
+    lens.forEach((k, q) => (fixed.has(q) ? (fixedW += MINW) : (freeKm += k)))
+    kf = freeKm > 0 ? (avail - fixedW) / freeKm : 0
+    lens.forEach((k, q) => {
+      if (!fixed.has(q) && k * kf < MINW) fixed.add(q)
+    })
   }
-  return out.map(([a, b]) => [a / acc, b / acc])
+  const xs = []
+  let x = PX0
+  lens.forEach((k, q) => {
+    const w = fixed.has(q) ? MINW : k * kf
+    xs.push([x, x + w])
+    x += w
+  })
+  return { W: Math.ceil(x + PR), xs }
 }
 
 /* geo: { heights, step }.
-   days: [{ from, to, n, name, day, time, start }]: metres along the line
+   days: [{ from, to, n, name, label, note, start }]: metres along the line
    (from null: not on the line), the night's number, the hut's short name,
-   the label's two lines, and on the first day the place it starts from
-   (marked with a ring).
-   fmt: { m(v) → "2,500 m", notShown }. */
-export function profileHTML(geo, days, fmt) {
+   the line under the day ("Mon 12 Jul · 2:00 h") and a quieter one under
+   it, and on the first day whether it starts at the line's start (a ring).
+   fmt: { m(v) → "2,500 m" }. */
+export function profileHTML(geo, days, fmt, boxW) {
   const hs = geo.heights
   const step = geo.step
   // Over five samples (500 m): the DEM's metre-by-metre wiggle isn't the walk.
@@ -56,89 +68,77 @@ export function profileHTML(geo, days, fmt) {
     for (let j = Math.max(0, i - 2); j <= Math.min(hs.length - 1, i + 2); j++, c++) sum += hs[j]
     return sum / c
   })
-  const hAt = (arr, m) => {
-    const f = Math.min(arr.length - 1, Math.max(0, m / step))
-    const i = Math.min(arr.length - 2, Math.floor(f))
-    return arr[i] + (arr[i + 1] - arr[i]) * (f - i)
+  const hAt = (m) => {
+    const f = Math.min(sm.length - 1, Math.max(0, m / step))
+    const i = Math.min(sm.length - 2, Math.floor(f))
+    return sm[i] + (sm[i + 1] - sm[i]) * (f - i)
   }
-  const sl = slots(days)
+  const { W, xs } = layout(days, boxW)
 
   const segs = days.map((d, k) => {
-    const [a, b] = sl[k].map((f) => f * W)
-    const end = hAt(sm, d.to)
+    const [a, b] = xs[k]
+    const end = hAt(d.to)
     if (d.from == null) return { a, b, pts: null, end }
-    const N = 60
+    const N = Math.max(24, Math.round((b - a) / 3))
     const pts = []
-    for (let j = 0; j <= N; j++) pts.push([a + ((b - a) * j) / N, hAt(sm, d.from + ((d.to - d.from) * j) / N)])
-    // The day's highest sample, unsmoothed, for its label.
+    for (let j = 0; j <= N; j++) pts.push([a + ((b - a) * j) / N, hAt(d.from + ((d.to - d.from) * j) / N)])
+    // Marked at the smoothed curve's top, labelled with the highest sample there.
     let top = -Infinity
     for (let m = d.from; m <= d.to; m += step) top = Math.max(top, hs[Math.min(hs.length - 1, Math.round(m / step))])
-    const start = pts[0][1]
-    // Drawn at the smoothed curve's top, labelled with the highest sample there.
     let pk = pts[0]
     for (const q of pts) if (q[1] > pk[1]) pk = q
-    const peak = top - Math.max(start, end) >= 150 ? { x: pk[0], y: pk[1], h: top } : null
-    return { a, b, pts, end, start, peak }
+    const start = pts[0][1]
+    return { a, b, pts, end, start, peak: top - Math.max(start, end) >= 150 ? { x: pk[0], y: pk[1], h: top } : null }
   })
 
   const all = segs.flatMap((s) => (s.pts ? s.pts.map((p) => p[1]) : [s.end]))
-  // Room under the lowest hut for its name, as A2 (1,500 to 3,000 m on the Stubaier).
   const lo = Math.floor((Math.min(...all) - 300) / 500) * 500
-  const hi = Math.ceil((Math.max(...all) + 50) / 500) * 500
-  const y = (h) => H - ((h - lo) / (hi - lo)) * H
+  const hi = Math.max(lo + 1000, Math.ceil((Math.max(...all) + 50) / 500) * 500)
+  const y = (h) => PY1 - ((h - lo) / (hi - lo)) * (PY1 - PY0)
   const ticks = []
   for (let v = lo; v <= hi; v += 500) ticks.push(v)
 
-  const run = (pts) => pts.map((p) => `${px(p[0])} ${px(y(p[1]))}`).join('L')
-  const line = segs.map((s) => (s.pts ? `M${run(s.pts)}` : '')).join('')
-  const area = segs.map((s) => (s.pts ? `M${px(s.a)} ${H}L${run(s.pts)}L${px(s.b)} ${H}Z` : '')).join('')
-
-  // A day's high point, kept inside its slot so neighbours' labels don't meet.
-  const peak = (s) => {
-    const x = Math.min(s.b - 34, Math.max(s.a + 34, s.peak.x))
-    return `<span class="hp-pf-peak" style="left:${pc(x, W)};top:${pc(y(s.peak.y), H)}">▲ ${escHTML(fmt.m(Math.round(s.peak.h / 10) * 10))}</span>`
-  }
-  const pin = (x, h, num, name, cls) =>
-    `<span class="hp-pf-hut${cls}" style="left:${pc(x, W)};top:${pc(y(h), H)}">` +
+  const run = (pts) => pts.map((p) => `${px(p[0])},${px(y(p[1]))}`).join(' ')
+  const last = days.length - 1
+  const right = xs[last][1]
+  const mark = (x, h, num, name, cls) =>
+    `<span class="hp-pf-hut${cls}" style="left:${px(x)}px;top:${px(y(h))}px">` +
     (num ? `<span class="hp-pf-num">${escHTML(num)}</span>` : '<span class="hp-pf-dot"></span>') +
     (name ? `<span class="hp-pf-name">${escHTML(name)}</span>` : '') +
     `</span>`
-  const last = days.length - 1
 
   return (
-    `<div class="hp-pf-plot">` +
-    `<svg class="hp-pf-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" focusable="false">` +
-    ticks.map((v) => `<line x1="0" x2="${W}" y1="${px(y(v))}" y2="${px(y(v))}" class="hp-pf-grid"/>`).join('') +
-    segs.slice(1).map((s) => `<line x1="${px(s.a)}" x2="${px(s.a)}" y1="0" y2="${H}" class="hp-pf-day-edge"/>`).join('') +
-    `<path d="${area}" class="hp-pf-area"/><path d="${line}" class="hp-pf-line"/></svg>` +
-    ticks.map((v) => `<span class="hp-pf-y" style="top:${pc(y(v), H)}">${escHTML(fmt.m(v))}</span>`).join('') +
-    segs.map((s) => (s.peak ? peak(s) : '')).join('') +
-    // Where the first day starts (Kreuzjoch): a ring, unnamed, as there's no room beside the first hut's name.
-    (days[0] && days[0].start && segs[0].pts ? pin(0, segs[0].start, '', '', ' is-first') : '') +
-    days.map((d, k) => pin(segs[k].b, segs[k].end, d.n, d.name, k === last ? ' is-last' : '')).join('') +
-    `<span class="hp-pf-cross" hidden></span><span class="hp-pf-tip" hidden></span>` +
-    `</div>` +
-    `<div class="hp-pf-days">` +
+    `<div class="hp-pf-draw" style="width:${W}px">` +
+    `<svg class="hp-pf-svg" width="${W}" height="${HT}" viewBox="0 0 ${W} ${HT}" focusable="false">` +
+    ticks.map((v) => `<polyline points="${PX0},${px(y(v))} ${px(right)},${px(y(v))}" class="hp-pf-grid"/>`).join('') +
+    segs.map((s) => (s.pts ? `<polygon points="${run(s.pts)} ${px(s.b)},${PY1} ${px(s.a)},${PY1}" class="hp-pf-area"/>` : '')).join('') +
+    segs.map((s) => (s.pts ? `<polyline points="${run(s.pts)}" class="hp-pf-line"/>` : '')).join('') +
+    `</svg>` +
+    ticks.map((v) => `<span class="hp-pf-y" style="top:${px(y(v))}px">${escHTML(fmt.m(v))}</span>`).join('') +
+    segs.map((s) => (s.peak ? `<span class="hp-pf-peak" style="left:${px(s.peak.x)}px;top:${px(y(s.peak.y))}px">▲ ${escHTML(fmt.m(Math.round(s.peak.h / 10) * 10))}</span>` : '')).join('') +
+    (days[0] && days[0].start && segs[0].pts ? mark(segs[0].a, segs[0].start, '', '', ' is-first') : '') +
+    days.map((d, k) => mark(segs[k].b, segs[k].end, d.n, d.name, k === last ? ' is-last' : '')).join('') +
     days
       .map(
         (d, k) =>
-          `<span class="hp-pf-day" style="left:${pc(((sl[k][0] + sl[k][1]) / 2) * W, W)};width:${pc((sl[k][1] - sl[k][0]) * W, W)}">` +
-          `<b>${escHTML(d.day)}</b>${d.time ? `<span>${escHTML(d.time)}</span>` : ''}${d.from == null ? `<span>${escHTML(fmt.notShown)}</span>` : ''}</span>`,
+          `<span class="hp-pf-day" style="left:${px((xs[k][0] + xs[k][1]) / 2)}px"><b>${escHTML(d.label)}</b>` +
+          (d.note ? `<br><span>${escHTML(d.note)}</span>` : '') +
+          `</span>`,
       )
       .join('') +
+    `<span class="hp-pf-cross" hidden></span><span class="hp-pf-tip" hidden></span>` +
     `</div>`
   )
 }
 
-/* The point under the pointer, from a fraction of the plot's width: metres
-   along the line and the height there, or null on a day with no curve. */
-export function profileAt(geo, days, f) {
-  const sl = slots(days)
-  const k = Math.max(0, sl.findIndex(([, b]) => f <= b))
+/* The point under the pointer, from its x in the drawing: metres along the
+   line and the height there, or null where there's no curve. */
+export function profileAt(geo, days, boxW, x) {
+  const { xs } = layout(days, boxW)
+  const k = xs.findIndex(([a, b]) => x >= a && x <= b)
   const d = days[k]
   if (!d || d.from == null) return null
-  const g = Math.min(1, Math.max(0, (f - sl[k][0]) / (sl[k][1] - sl[k][0])))
-  const m = d.from + (d.to - d.from) * g
+  const m = d.from + ((d.to - d.from) * (x - xs[k][0])) / (xs[k][1] - xs[k][0])
   const hs = geo.heights
   const q = Math.min(hs.length - 1.001, m / geo.step)
   const i = Math.floor(q)
