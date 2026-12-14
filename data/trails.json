@@ -1,0 +1,212 @@
+{
+ "_note": [
+  "The named hut-to-hut trails, checked by hand. Each trail page (/en/hikes/<slug>/) is built from this by scripts/build_hut_pages.mjs.",
+  "A slug never changes once the page is out. Huts are ids from public/huts.json, in walking order. Stages run from the first place to the last; a stage ends at the hut of that night.",
+  "Unknown stays out: leave a field away rather than guess it. Every number names its source."
+ ],
+ "trails": [
+  {
+   "slug": "stubaier-hoehenweg",
+   "name": "Stubaier Höhenweg",
+   "name_en": "Stubai High Trail",
+   "spellings": [
+    "Stubaier Hohenweg",
+    "Stubaier Hoehenweg",
+    "Stubai Hohenweg"
+   ],
+   "region": "Tirol",
+   "range": {
+    "en": "Stubai Alps",
+    "de": "Stubaier Alpen"
+   },
+   "start": {
+    "en": "the Kreuzjoch lift above Fulpmes",
+    "de": "der Bergstation Kreuzjoch oberhalb von Fulpmes"
+   },
+   "end": {
+    "en": "Neustift",
+    "de": "Neustift"
+   },
+   "photo_hut": "w168890140",
+   "huts": [
+    "w84674198",
+    "w84547654",
+    "w168890140",
+    "w103209591",
+    "w117966153",
+    "w172609525",
+    "w477497580",
+    "w27028455"
+   ],
+   "stages": [
+    {
+     "km": 3.8,
+     "time": "2:00",
+     "up": 338,
+     "down": 207,
+     "from_place": "Kreuzjoch",
+     "to_hut": "w84674198"
+    },
+    {
+     "km": 15.33,
+     "time": "6:45",
+     "up": 866,
+     "down": 959,
+     "from_hut": "w84674198",
+     "to_hut": "w84547654"
+    },
+    {
+     "km": 8.69,
+     "time": "4:35",
+     "up": 708,
+     "down": 570,
+     "from_hut": "w84547654",
+     "to_hut": "w168890140"
+    },
+    {
+     "km": 12.92,
+     "time": "7:10",
+     "up": 1048,
+     "down": 1023,
+     "from_hut": "w168890140",
+     "to_hut": "w103209591"
+    },
+    {
+     "km": 4.54,
+     "time": "3:05",
+     "up": 431,
+     "down": 547,
+     "from_hut": "w103209591",
+     "to_hut": "w117966153"
+    },
+    {
+     "km": 4.71,
+     "time": "3:05",
+     "up": 505,
+     "down": 415,
+     "from_hut": "w117966153",
+     "to_hut": "w172609525"
+    },
+    {
+     "km": 5.85,
+     "time": "4:00",
+     "up": 659,
+     "down": 527,
+     "from_hut": "w172609525",
+     "to_hut": "w477497580"
+    },
+    {
+     "km": 10.19,
+     "time": "6:15",
+     "up": 923,
+     "down": 970,
+     "from_hut": "w477497580",
+     "to_hut": "w27028455"
+    },
+    {
+     "km": 11.78,
+     "time": "4:35",
+     "up": 40,
+     "down": 1418,
+     "from_hut": "w27028455",
+     "to_place": "Neustift"
+    }
+   ],
+   "stages_source": {
+    "name": "deine-berge.de",
+    "url": "https://www.deine-berge.de/Mehrtagestouren/6987/Stubaier-Hoehenweg.html",
+    "checked": "2026-12-14",
+    "note": "Distances, times and heights calculated from the route line."
+   },
+   "ways_up": [
+    {
+     "hut": "w84547654",
+     "from": {
+      "en": "Seduck",
+      "de": "Seduck"
+     },
+     "km": 7.3,
+     "time": "2:50",
+     "source": "Bergwelten",
+     "url": "https://www.bergwelten.com/t/w/30071",
+     "note": {
+      "en": "The road up to the Oberissalm is closed to private cars after a rockfall, so the walk starts in Seduck.",
+      "de": "Die Straße zur Oberissalm ist nach einem Felssturz für private Autos gesperrt, deshalb startest du in Seduck."
+     },
+     "note_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/h/franz-senn-huette",
+      "as_of": "2025"
+     }
+    },
+    {
+     "hut": "w168890140",
+     "from": {
+      "en": "Falbeson",
+      "de": "Falbeson"
+     },
+     "km": 4.1,
+     "time": "2:30",
+     "source": "Bergwelten",
+     "url": "https://www.bergwelten.com/t/w/3727"
+    },
+    {
+     "hut": "w103209591",
+     "from": {
+      "en": "the Stubai Glacier valley station (Mutterberg)",
+      "de": "der Talstation der Stubaier Gletscherbahn (Mutterberg)"
+     },
+     "km": 2.8,
+     "time": "1:30",
+     "source": "Bergwelten",
+     "url": "https://www.bergwelten.com/t/w/26264"
+    },
+    {
+     "hut": "w117966153",
+     "from": {
+      "en": "the Grawa Alm (bus stop Sulzenauhütte)",
+      "de": "der Grawa-Alm (Haltestelle Sulzenauhütte)"
+     },
+     "km": 5.2,
+     "time": "2:07",
+     "source": "Bergwelten",
+     "url": "https://www.bergwelten.com/t/w/28247"
+    },
+    {
+     "hut": "w172609525",
+     "from": {
+      "en": "Ranalt",
+      "de": "Ranalt"
+     },
+     "km": 5.3,
+     "time": "3:00",
+     "source": "Bergwelten",
+     "url": "https://www.bergwelten.com/t/w/27795"
+    },
+    {
+     "hut": "w477497580",
+     "from": {
+      "en": "Gschnitz (Gasthaus Feuerstein)",
+      "de": "Gschnitz (Gasthaus Feuerstein)"
+     },
+     "km": 7.4,
+     "time": "4:00",
+     "source": "Bergwelten",
+     "url": "https://www.bergwelten.com/t/w/3991"
+    },
+    {
+     "hut": "w27028455",
+     "from": {
+      "en": "Gschnitz",
+      "de": "Gschnitz"
+     },
+     "km": 7.0,
+     "time": "4:00",
+     "source": "tirol.at",
+     "url": "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/klassischer-zustieg-zur-innsbrucker-huette-2370-m"
+    }
+   ],
+   "ways_up_checked": "2026-12-14"
+  }
+ ]
+}

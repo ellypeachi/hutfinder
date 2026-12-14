@@ -963,3 +963,42 @@ html.hp-locked { overflow: hidden; }
 .hp-months .hp-day-closed .hp-num { font-weight: 600; }
 .hp-months .hp-v { display: flex; align-items: center; gap: 4px; line-height: 1.1; }
 .hp-months .hp-v b { font-weight: 400; }
+
+/* ---- trail pages (/en/hikes/<slug>/) -------------------------------------- */
+
+/* Distance, time, ascent, descent: four plain figures, no tiles. */
+.hp-trail-facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; }
+.hp-trail-facts dt { font-size: 13px; color: var(--ink-soft); }
+.hp-trail-facts dd { margin: 2px 0 0; font-weight: 600; }
+
+/* Each stage: the walk on the left, the night's hut on the right; stacked on a phone. */
+.hp-stages { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.hp-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+  gap: 12px 32px;
+  align-items: start;
+  padding: 18px 0;
+  border-top: 1px solid var(--hair);
+}
+.hp-stage:last-child { border-bottom: 1px solid var(--hair); }
+.hp-stage-n { margin: 0 0 2px; font-size: 13px; color: var(--ink-soft); }
+.hp-stage-name {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  font-variation-settings: normal;
+}
+.hp-stage-facts { margin: 4px 0 0; color: var(--ink-soft); }
+@media (max-width: 720px) {
+  .hp-stage { grid-template-columns: minmax(0, 1fr); }
+}
+
+.hp-trail-intro { margin: 0; }
+.hp-ways { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; max-width: 720px; }
+.hp-way-hut { font-weight: 600; }
+.hp-trail-src, .hp-trail-source { color: var(--ink-soft); }
+.hp-trail-source { margin: 0; font-size: 14px; max-width: 720px; }
+.hp .hp-trail-src a, .hp .hp-trail-source a { color: inherit; }

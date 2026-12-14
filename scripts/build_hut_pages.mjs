@@ -1232,6 +1232,215 @@ function weekendPage(L, assets) {
   }, assets)
 }
 
+// ---------------------------------------------------------------- trail pages
+
+/* One page per named hut-to-hut trail (/en/hikes/stubaier-hoehenweg/), from
+   data/trails.json: the stages, each night's hut with its next free beds, and
+   the ways up from the valley, every figure with its source. Static, like the
+   hut pages, so search engines and AI crawlers read all of it without running
+   JavaScript. Addresses are English in every language. */
+const TRAILS = exists('data/trails.json') ? readJSON('data/trails.json').trails : []
+const hutById = new Map(huts.map((h) => [h.id, h]))
+const trailPath = (lang, t) => `/${lang}/hikes/${t.slug}/`
+const trailUrl = (lang, t) => SITE + trailPath(lang, t)
+const minutesOf = (hm) => {
+  const [h, m] = hm.split(':').map(Number)
+  return h * 60 + m
+}
+const hmOf = (min) => `${Math.floor(min / 60)}:${String(min % 60).padStart(2, '0')}`
+
+/* The build stops on a trail that doesn't add up, so a slip in the data never
+   reaches the site: an unknown hut, a stage that ends at the wrong hut, a slug
+   used twice or one that isn't a plain address. */
+{
+  const seen = new Set()
+  for (const t of TRAILS) {
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(t.slug)) throw new Error(`data/trails.json: "${t.slug}" is not a plain address`)
+    if (seen.has(t.slug)) throw new Error(`data/trails.json: the slug "${t.slug}" is used twice`)
+    seen.add(t.slug)
+    for (const id of t.huts) if (!hutById.has(id)) throw new Error(`data/trails.json (${t.slug}): no hut ${id} in public/huts.json`)
+    if (t.stages.length !== t.huts.length + 1) throw new Error(`data/trails.json (${t.slug}): ${t.huts.length} huts need ${t.huts.length + 1} stages`)
+    t.stages.forEach((s, i) => {
+      const to = i < t.huts.length ? t.huts[i] : undefined
+      if (s.to_hut !== to) throw new Error(`data/trails.json (${t.slug}): stage ${i + 1} should end at ${to || 'the end place'}`)
+      if (i > 0 && s.from_hut !== t.huts[i - 1]) throw new Error(`data/trails.json (${t.slug}): stage ${i + 1} should start at ${t.huts[i - 1]}`)
+    })
+    for (const w of t.ways_up || []) if (!t.huts.includes(w.hut)) throw new Error(`data/trails.json (${t.slug}): a way up to ${w.hut}, which isn't on the trail`)
+  }
+  // /hikes/ is the trails' own folder: no region page may take that address.
+  if (REGIONS.some((r) => regionSlug(r) === 'hikes')) throw new Error('A region page would take /hikes/, the trail pages\' folder')
+}
+
+function trailData(t) {
+  const list = t.huts.map((id) => hutById.get(id))
+  const km = t.stages.reduce((a, s) => a + s.km, 0)
+  const min = t.stages.reduce((a, s) => a + minutesOf(s.time), 0)
+  const up = t.stages.reduce((a, s) => a + s.up, 0)
+  const down = t.stages.reduce((a, s) => a + s.down, 0)
+  const high = list.filter((h) => isNum(h.elevation)).sort((a, b) => b.elevation - a.elevation)[0]
+  const book = list.filter(isBookable).length
+  return { list, km, min, up, down, high, book }
+}
+
+function trailPage(L, t, assets) {
+  const other = PAGE_LANGS.find((c) => c !== L.lang)
+  const d = trailData(t)
+  const url = trailUrl(L.lang, t)
+  const n = d.list.length
+  const km1 = (v) => L.nf(v, { maximumFractionDigits: 1, minimumFractionDigits: 1 })
+  const m = (v) => L.t('page.trail.metres', { n: L.nf(v) }).replace(' ', '\u00a0')
+  const stages = L.t('page.trail.stages', { count: t.stages.length, n: L.nf(t.stages.length) })
+  const nights = L.t('page.trail.nights', { count: n, n: L.nf(n) })
+  const region = regionName(L, t.region)
+  const title = L.t('page.trail.title', { name: t.name, alt: t.name_en })
+  const desc = L.t('page.trail.meta', { name: t.name, alt: t.name_en, stages, km: km1(d.km), nights })
+  const meta = [L.lang === 'en' ? t.name_en : null, L.t('page.trail.kind'), `${t.range[L.lang]}, ${region}`].filter(Boolean).join(' · ')
+  const summary = [
+    L.t('page.trail.route', { range: t.range[L.lang], start: t.start[L.lang], end: t.end[L.lang] }),
+    d.book === n ? L.t('page.trail.bookAll', { n: L.nf(n) }) : d.book ? L.t('page.trail.bookSome', { k: L.nf(d.book), n: L.nf(n) }) : L.t('page.trail.bookNone'),
+  ].join(' ')
+
+  const ph = photos[t.photo_hut]
+  const photoHut = hutById.get(t.photo_hut)
+  const fig = ph && ph.full
+    ? `<figure class="hp-figure"><img class="hp-photo" src="/${esc(ph.full)}" alt="${esc(L.t('page.trail.photoOf', { hut: photoHut.name, name: t.name }))}" fetchpriority="high"/>${credit(L, ph, false)}</figure>`
+    : ''
+
+  const tags = [
+    { label: stages },
+    { label: nights },
+    ...(d.high ? [{ label: L.t('page.trail.highest', { elev: elevText(L, d.high) }) }] : []),
+    ...(d.book === n ? [{ label: L.t('page.trail.allBookable', { n: L.nf(n) }) }] : []),
+  ]
+  const facts =
+    `<dl class="hp-trail-facts">` +
+    [
+      ['page.trail.distance', L.t('page.trail.km', { n: km1(d.km) })],
+      ['page.trail.walking', L.t('page.trail.hours', { t: hmOf(d.min) })],
+      ['page.trail.ascent', m(d.up)],
+      ['page.trail.descent', m(d.down)],
+    ].map(([k, v]) => `<div><dt>${esc(L.t(k))}</dt><dd>${esc(v)}</dd></div>`).join('') +
+    `</dl>`
+
+  const crumbs =
+    `<nav class="hp-crumbs" aria-label="${esc(L.t('page.crumbs'))}"><ol>` +
+    `<li><a href="${homePath(L.lang)}">${esc(L.t('page.huts'))}</a></li>` +
+    (hasRegionPage(t.region) ? `<li><a href="${regionPath(L.lang, t.region)}">${esc(region)}</a></li>` : '') +
+    `<li aria-current="page">${esc(t.name)}</li></ol></nav>`
+
+  const top =
+    `<div class="hp-facts"><div><h1 class="hp-name">${esc(t.name)}</h1><p class="hp-meta">${esc(meta)}</p></div>` +
+    `<div><p class="hp-summary">${esc(summary)}</p></div>` +
+    tagList(tags) + facts + `</div>`
+
+  // A place at either end, or a hut: the hut's name.
+  const placeName = (s, end) => (end === 'from' ? (s.from_hut ? hutById.get(s.from_hut).name : s.from_place) : s.to_hut ? hutById.get(s.to_hut).name : s.to_place)
+  const stageList = t.stages
+    .map((s, i) => {
+      const hut = s.to_hut ? hutById.get(s.to_hut) : null
+      const label = [L.t('page.trail.stage', { n: L.nf(i + 1) }), hut ? L.t('page.trail.night', { n: L.nf(i + 1) }) : null].filter(Boolean).join(' · ')
+      const stageFacts = L.t('page.trail.stageFacts', { km: km1(s.km), t: s.time, up: L.nf(s.up), down: L.nf(s.down) })
+      return (
+        `<li class="hp-stage"><div class="hp-stage-text"><p class="hp-stage-n">${esc(label)}</p>` +
+        `<h3 class="hp-stage-name">${esc(L.t('page.trail.fromTo', { from: placeName(s, 'from'), to: placeName(s, 'to') }))}</h3>` +
+        `<p class="hp-stage-facts">${esc(stageFacts)}</p></div>` +
+        (hut ? card(L, hut, null) : '') +
+        `</li>`
+      )
+    })
+    .join('')
+  const src = (name, href) => `<a href="${esc(href)}">${esc(name)}</a>`
+  const stagesSection =
+    `<section class="hp-section" aria-labelledby="stages-h"><h2 class="hp-h2" id="stages-h">${esc(L.t('page.trail.stagesHeading', { n: L.nf(t.stages.length) }))}</h2>` +
+    `<ol class="hp-stages">${stageList}</ol>` +
+    `<p class="hp-trail-source">${esc(L.t('page.trail.stagesSource', { src: '\u0000', date: L.date(t.stages_source.checked, { day: 'numeric', month: 'long', year: 'numeric' }) })).replace('\u0000', src(t.stages_source.name, t.stages_source.url))}</p>` +
+    `</section>`
+
+  const ways = (t.ways_up || []).map((w) => {
+    const h = hutById.get(w.hut)
+    const name = builtIds.has(h.id) ? `<a href="${pagePath(L.lang, h)}">${esc(h.name)}</a>` : esc(h.name)
+    const line = L.t('page.trail.wayUp', { km: km1(w.km), t: w.time, from: w.from[L.lang] })
+    // A heads-up on the way up (a closed road), with its own source and how old it is.
+    const ns = w.note_source
+    const note = w.note
+      ? `<br>${esc(w.note[L.lang])} <span class="hp-trail-src">(${src(ns.name, ns.url)}${ns.as_of ? `, ${esc(L.t('page.trail.asOf', { year: ns.as_of }))}` : ''})</span>`
+      : ''
+    return `<li><span class="hp-way-hut">${name}</span>: ${esc(line)} <span class="hp-trail-src">(${src(w.source, w.url)})</span>${note}</li>`
+  })
+  const waysSection = ways.length
+    ? `<section class="hp-section" aria-labelledby="ways-h"><h2 class="hp-h2" id="ways-h">${esc(L.t('page.trail.waysHeading'))}</h2>` +
+      `<p class="hp-trail-intro">${esc(L.t('page.trail.waysIntro', { start: t.start[L.lang] }))}</p><ul class="hp-ways">${ways.join('')}</ul>` +
+      `<p class="hp-trail-source">${esc(L.t('page.trail.waysChecked', { date: L.date(t.ways_up_checked, { day: 'numeric', month: 'long', year: 'numeric' }) }))}</p></section>`
+    : ''
+
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'TouristTrip',
+        '@id': `${url}#trail`,
+        name: t.name,
+        alternateName: [t.name_en, ...t.spellings],
+        url,
+        description: desc,
+        inLanguage: L.lang,
+        touristType: L.t('page.trail.kind'),
+        ...(ph && ph.full ? { image: `${SITE}/${ph.full}` } : {}),
+        itinerary: {
+          '@type': 'ItemList',
+          numberOfItems: n,
+          itemListElement: d.list.map((h, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            item: { '@type': 'LodgingBusiness', name: h.name, ...(builtIds.has(h.id) ? { '@id': `${pageUrl(L.lang, h)}#hut`, url: pageUrl(L.lang, h) } : {}) },
+          })),
+        },
+        isPartOf: { '@id': `${SITE}/#website` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Hüttenfinder', item: SITE + homePath(L.lang) },
+          ...(hasRegionPage(t.region) ? [{ '@type': 'ListItem', position: 2, name: region, item: regionUrl(L.lang, t.region) }] : []),
+          { '@type': 'ListItem', position: hasRegionPage(t.region) ? 3 : 2, name: t.name },
+        ],
+      },
+    ],
+  }
+  const head = [
+    '<meta charset="utf-8">',
+    "<script>document.documentElement.classList.add('hp-js')</script>",
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    `<title>${esc(title)}</title>`,
+    `<meta name="description" content="${esc(desc)}">`,
+    '<meta name="theme-color" content="#3A2A20">',
+    '<link rel="icon" type="image/svg+xml" href="/favicon.svg">',
+    `<link rel="canonical" href="${url}">`,
+    ...PAGE_LANGS.map((c) => `<link rel="alternate" hreflang="${c}" href="${trailUrl(c, t)}">`),
+    `<link rel="alternate" hreflang="x-default" href="${trailUrl(DEFAULT_LANG, t)}">`,
+    '<meta property="og:type" content="website">',
+    '<meta property="og:site_name" content="Hüttenfinder">',
+    `<meta property="og:title" content="${esc(title)}">`,
+    `<meta property="og:description" content="${esc(desc)}">`,
+    `<meta property="og:url" content="${url}">`,
+    `<meta property="og:locale" content="${OG_LOCALES[L.lang]}">`,
+    ph && ph.full ? `<meta property="og:image" content="${SITE}/${esc(ph.full)}">` : `<meta property="og:image" content="${SITE}/og-image.png">`,
+    `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`,
+    ...assets,
+  ].join('\n')
+
+  return (
+    `<!doctype html>\n<html lang="${L.lang}">\n<head>\n${head}\n</head>\n<body>\n<div class="hp">` +
+    siteHeader(L, other, trailPath(other, t)) +
+    `<main class="hp-wrap hp-main"><div>${crumbs}<div class="hp-top${fig ? '' : ' hp-top-solo'}">${top}${fig}</div></div>` +
+    stagesSection +
+    waysSection +
+    `</main>` +
+    siteFooter(L, t.name, 'page.footer.wrongPage') +
+    `</div>\n</body>\n</html>\n`
+  )
+}
+
 // ---------------------------------------------------------------- page frame
 
 // The header and footer every page shares: hut pages and region pages.
@@ -1401,7 +1610,7 @@ function sitemap() {
       .join('\n')
     for (const c of PAGE_LANGS) urls.push(`  <url>\n    <loc>${pageUrl(c, h)}</loc>\n${alts}\n  </url>`)
   }
-  for (const where of [...REGIONS.map((r) => (c) => regionPath(c, r)), dogsPath, privPath, weekendPath]) {
+  for (const where of [...REGIONS.map((r) => (c) => regionPath(c, r)), dogsPath, privPath, weekendPath, ...TRAILS.map((t) => (c) => trailPath(c, t))]) {
     const alts = [...PAGE_LANGS.map((c) => [c, SITE + where(c)]), ['x-default', SITE + where(DEFAULT_LANG)]]
       .map(([c, u]) => `    <xhtml:link rel="alternate" hreflang="${c}" href="${u}"/>`)
       .join('\n')
@@ -1454,7 +1663,7 @@ if (CHECK) {
       fs.writeFileSync(path.join(dir, 'index.html'), page(i18n(c), h, assets))
     }
   }
-  const lists = [...REGIONS.map((r) => [(c) => regionPath(c, r), (L) => regionPage(L, r, assets)]), [dogsPath, (L) => dogsPage(L, assets)], [privPath, (L) => privPage(L, assets)], [weekendPath, (L) => weekendPage(L, assets)]]
+  const lists = [...REGIONS.map((r) => [(c) => regionPath(c, r), (L) => regionPage(L, r, assets)]), [dogsPath, (L) => dogsPage(L, assets)], [privPath, (L) => privPage(L, assets)], [weekendPath, (L) => weekendPage(L, assets)], ...TRAILS.map((t) => [(c) => trailPath(c, t), (L) => trailPage(L, t, assets)])]
   for (const [where, make] of lists) {
     for (const c of PAGE_LANGS) {
       const dir = path.join(DIST, where(c))
@@ -1464,5 +1673,5 @@ if (CHECK) {
   }
   fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap())
   fs.rmSync(path.join(DIST, 'hut-template'), { recursive: true, force: true })
-  console.log(`Wrote ${pages} hut pages (${built.length} huts × ${PAGE_LANGS.length} languages), ${REGIONS.length * PAGE_LANGS.length} region pages, 3 list pages (dogs, private rooms, this weekend) in ${PAGE_LANGS.length} languages, the homepage in ${HOME_LANGS.length} and sitemap.xml.`)
+  console.log(`Wrote ${pages} hut pages (${built.length} huts × ${PAGE_LANGS.length} languages), ${REGIONS.length * PAGE_LANGS.length} region pages, 3 list pages (dogs, private rooms, this weekend) and ${TRAILS.length} trail page${TRAILS.length === 1 ? '' : 's'} in ${PAGE_LANGS.length} languages, the homepage in ${HOME_LANGS.length} and sitemap.xml.`)
 }
