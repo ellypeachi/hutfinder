@@ -53,8 +53,8 @@ export function init(box) {
   if (data.trail) {
     // The trail itself, from OpenStreetMap's route (data/trail_geo.json), under the pins:
     // as A2, a solid blue line on a white edge, so it stands off the map's own paths.
-    if (data.line) {
-      const pts = decodeLine(data.line)
+    const pts = data.line ? decodeLine(data.line) : []
+    if (pts.length) {
       const line = { interactive: false, lineJoin: 'round', lineCap: 'round' }
       L.polyline(pts, { ...line, color: '#fff', weight: 9, opacity: 1 }).addTo(map)
       L.polyline(pts, { ...line, color: pin, weight: 4.5, opacity: 1 }).addTo(map)
@@ -65,9 +65,97 @@ export function init(box) {
         icon: L.divIcon({ className: 'hp-trailpin', html: String(h.n), iconSize: [24, 24] }),
         keyboard: false,
       }).addTo(map)
-      if (h.url) m.on('click', () => (location.href = h.url))
       return { h, m }
     })
+
+    /* As A2, a hut's card on the map: hover a pin (tap on a phone) for its photo, the
+       night and date, height and club, and the walk there; a click keeps it open, with
+       the hut page. The night, date and walk come from the planner (src/trailpage.js),
+       which also marks the nights that don't work, the huts taken out, and the
+       walks on past a full hut it suggests, as a dotted line. */
+    const tip = document.createElement('div')
+    tip.className = 'hp-maptip'
+    tip.hidden = true
+    map.getContainer().appendChild(tip)
+    L.DomEvent.disableClickPropagation(tip)
+    let tipAt = -1
+    let pinned = false
+    const place = () => {
+      if (tipAt < 0) return
+      const p = map.latLngToContainerPoint(pins[tipAt].m.getLatLng())
+      const size = map.getSize()
+      const w = tip.offsetWidth
+      const h = tip.offsetHeight
+      const x = Math.min(size.x - w - 8, Math.max(8, p.x - w / 2))
+      const y = p.y - h - 18 >= 8 ? p.y - h - 18 : p.y + 18
+      tip.style.left = `${x}px`
+      tip.style.top = `${y}px`
+    }
+    const showTip = (i, keep) => {
+      const h = data.trail[i]
+      const nt = (window.hpTrip && window.hpTrip.nights[i]) || {}
+      tip.innerHTML =
+        (h.img ? `<img src="${escapeHtml(h.img)}" alt="" width="72" height="54">` : '') +
+        `<div>${nt.label ? `<p class="hp-maptip-k">${escapeHtml(nt.label)}</p>` : ''}<p class="hp-maptip-n">${escapeHtml(h.name)}</p>` +
+        (h.meta ? `<p class="hp-maptip-m">${escapeHtml(h.meta)}</p>` : '') +
+        (nt.walk ? `<p>${escapeHtml(nt.walk)}</p>` : '') +
+        (keep && h.url ? `<a href="${escapeHtml(h.url)}">${escapeHtml(data.hutPage)}&nbsp;›</a>` : '') +
+        `</div>`
+      tip.hidden = false
+      tipAt = i
+      pinned = !!keep
+      place()
+    }
+    const hideTip = () => {
+      tip.hidden = true
+      tipAt = -1
+      pinned = false
+    }
+    pins.forEach(({ m }, i) => {
+      m.on('mouseover', () => !pinned && showTip(i))
+      m.on('mouseout', () => !pinned && hideTip())
+      m.on('click', () => (pinned && tipAt === i ? hideTip() : showTip(i, true)))
+    })
+    map.on('click', hideTip)
+    map.on('move zoom', place)
+
+    // The planner's marks: nights that don't work, huts taken out, walks on past suggested.
+    const nearest = (h) => {
+      let best = 0
+      let bd = Infinity
+      pts.forEach(([la, ln], k) => {
+        const dd = (la - h.lat) ** 2 + ((ln - h.lng) * Math.cos((la * Math.PI) / 180)) ** 2
+        if (dd < bd) {
+          bd = dd
+          best = k
+        }
+      })
+      return best
+    }
+    const onLine = data.trail.map((h) => (pts.length ? nearest(h) : -1))
+    const alts = L.layerGroup().addTo(map)
+    const mark = () => {
+      const s = window.hpTrip
+      if (!s) return
+      pins.forEach(({ m }, i) => {
+        const el = m.getElement()
+        const nt = s.nights[i] || {}
+        if (!el) return
+        el.classList.toggle('is-bad', !!nt.bad)
+        el.classList.toggle('is-out', !!nt.out)
+        el.textContent = nt.bad ? '!' : String(data.trail[i].n)
+      })
+      alts.clearLayers()
+      for (const [a, b] of s.alts || []) {
+        if (onLine[a] < 0 || onLine[b] < 0) continue
+        const seg = pts.slice(Math.min(onLine[a], onLine[b]), Math.max(onLine[a], onLine[b]) + 1)
+        L.polyline(seg, { interactive: false, color: '#fff', weight: 8, opacity: 0.95, lineCap: 'round', lineJoin: 'round' }).addTo(alts)
+        L.polyline(seg, { interactive: false, color: '#A5560E', weight: 4, dashArray: '1 8', lineCap: 'round', lineJoin: 'round' }).addTo(alts)
+      }
+      if (tipAt >= 0) showTip(tipAt, pinned)
+    }
+    document.addEventListener('hp-trip', mark)
+    mark()
     /* Huts a short walk apart sit close on the map: each name goes on the
        first side of its pin (right, left, below, above) where it covers no
        other pin or name, worked out again at every zoom. Where the full name

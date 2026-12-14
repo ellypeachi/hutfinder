@@ -414,6 +414,8 @@ export const de = {
   "page.trail.inShared": "{n} im Mehrbettzimmer",
   "page.trail.inPriv": "{n} im Privatzimmer",
   "page.trail.leftOut": "{huts} ausgelassen: Die Tour beginnt hier",
+  "page.trail.mapWalk": "{t} h ab {from} · {km} km",
+  "page.trail.mapOut": "Nicht in deiner Tour",
   "page.trail.grade.blue": "Leicht",
   "page.trail.grade.red": "Mittelschwierig",
   "page.trail.grade.black": "Schwierig",
