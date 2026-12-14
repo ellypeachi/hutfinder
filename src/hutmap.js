@@ -56,7 +56,7 @@ export function init(box) {
     if (data.line) {
       const pts = decodeLine(data.line)
       const line = { interactive: false, lineJoin: 'round', lineCap: 'round' }
-      L.polyline(pts, { ...line, color: '#fff', weight: 8, opacity: 0.9 }).addTo(map)
+      L.polyline(pts, { ...line, color: '#fff', weight: 9, opacity: 1 }).addTo(map)
       L.polyline(pts, { ...line, color: pin, weight: 4.5, opacity: 1 }).addTo(map)
       all.push(...pts.filter((_, i) => i % 20 === 0).map(([lat, lng]) => ({ lat, lng })))
     }
