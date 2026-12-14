@@ -1426,7 +1426,9 @@ function trailPage(L, t, assets) {
   const region = regionName(L, t.region)
   const title = L.t('page.trail.title', { name: t.name, alt: t.name_en })
   const desc = L.t('page.trail.meta', { name: t.name, alt: t.name_en, stages, km: km1(d.km), nights })
-  const meta = [L.lang === 'en' ? t.name_en : null, L.t('page.trail.kind'), `${t.range[L.lang]}, ${region}`, `${stages}, ${nights}`].filter(Boolean).join(' · ')
+  // Under the name: where and how many stages ("Stubai Alps, Tyrol · 9 stages"). The English
+  // name and the kind of hike stay in the title and the structured data.
+  const meta = [`${t.range[L.lang]}, ${region}`, stages].join(' · ')
   const summary = [
     L.t('page.trail.route', { range: t.range[L.lang], start: t.start[L.lang], end: t.end[L.lang] }),
     d.book === n ? L.t('page.trail.bookAll', { n: L.nf(n) }) : d.book ? L.t('page.trail.bookSome', { k: L.nf(d.book), n: L.nf(n) }) : L.t('page.trail.bookNone'),

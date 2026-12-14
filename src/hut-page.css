@@ -986,8 +986,15 @@ html.hp-locked { overflow: hidden; }
 .hp-trail-facts dd { margin: 2px 0 0; font-weight: 600; font-size: 18px; }
 
 /* The trail's photo as on the hut pages: the photo hut's collage piece, on
-   torn white paper and tilted a little, with washi tape over its corners. */
-.hp-trailphoto { max-width: 600px; }
+   torn white paper and tilted a little, with washi tape over its corners.
+   On desktop no taller than the text beside it; on a phone under the name. */
+.hp-trailpage .hp-trailphoto { flex: 0 1 440px; max-width: 440px; }
+@media (max-width: 720px) {
+  .hp-trailpage .hp-trailphoto { flex: 1 1 100%; max-width: none; }
+  .hp-trailpage .hp-top > .hp-facts { display: contents; }
+  .hp-trailpage .hp-top > .hp-facts > * { flex: 1 1 100%; min-width: 0; }
+  .hp-trailpage .hp-top > .hp-facts > :first-child { order: -2; }
+}
 
 /* From the date bar down, everything is A2 on the design canvas ("A2 with
    stages"), value for value. */
