@@ -1,10 +1,12 @@
 /* The trail page's "Rough elevation profile", drawn as A2 on the design
-   canvas: day by day, each day at least 132px wide so its date and walking
-   time stay readable, longer days sharing what's left. The night's number
-   and the hut's short name sit where the day ends, a day's high point is
-   marked when it climbs well above both ends, and "date · time" sits under
-   each day. A day that isn't on the trail's line (the way up from the
-   valley) has no curve. Wider than its box, it scrolls sideways, as in A2.
+   canvas: day by day, 17px a kilometre and at least 132px a day, so the
+   climbs aren't squeezed and each day's date and walking time stay
+   readable. The night's number and the hut's short name sit where the day
+   ends; the passes the day crosses are named with their height ("▲ Peiljoch
+   2,672 m", data/trails.json), and a day without one gets its high point
+   when it climbs well above both ends. "date · time" sits under each day.
+   A day that isn't on the trail's line (the way up from the valley) has no
+   curve. Wider than its box, it scrolls sideways, as in A2.
 
    Shared by scripts/build_hut_pages.mjs, which draws it with stage numbers
    for a 776px box so the page has it without JavaScript, and
@@ -19,6 +21,7 @@ const PY0 = 24 // top of the plot
 const PY1 = 150 // foot of the plot
 const HT = 200 // the whole drawing
 const MINW = 132
+const PXKM = 17
 
 // "Neue Regensburger Hütte" → "Neue Regensburger", "Sulzenauhütte" → "Sulzenau".
 export const shortName = (name) => name.replace(/[- ]?[Hh]ütte$/, '')
@@ -26,33 +29,22 @@ export const shortName = (name) => name.replace(/[- ]?[Hh]ütte$/, '')
 const escHTML = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 const px = (v) => +v.toFixed(1)
 
-/* Where each day starts and ends, in px, and the drawing's width. As A2: a
-   day shorter than MINW gets MINW, the rest share the space by distance. */
+/* Where each day starts and ends, in px, and the drawing's width: PXKM a
+   kilometre, at least MINW a day, stretched to fill a wider box. */
 export function layout(days, boxW = 776) {
-  const lens = days.map((d) => (d.from == null ? 1.2 : Math.max(0.1, (d.to - d.from) / 1000)))
-  const avail = Math.max(boxW - PX0 - PR, days.length * MINW)
-  const fixed = new Set()
-  let kf = 0
-  for (let it = 0; it < 4; it++) {
-    let fixedW = 0
-    let freeKm = 0
-    lens.forEach((k, q) => (fixed.has(q) ? (fixedW += MINW) : (freeKm += k)))
-    kf = freeKm > 0 ? (avail - fixedW) / freeKm : 0
-    lens.forEach((k, q) => {
-      if (!fixed.has(q) && k * kf < MINW) fixed.add(q)
-    })
-  }
+  const ws = days.map((d) => Math.max(MINW, d.from == null ? 0 : ((d.to - d.from) / 1000) * PXKM))
+  const total = ws.reduce((a, b) => a + b, 0)
+  const f = Math.max(1, (boxW - PX0 - PR) / total)
   const xs = []
   let x = PX0
-  lens.forEach((k, q) => {
-    const w = fixed.has(q) ? MINW : k * kf
-    xs.push([x, x + w])
-    x += w
-  })
+  for (const w of ws) {
+    xs.push([x, x + w * f])
+    x += w * f
+  }
   return { W: Math.ceil(x + PR), xs }
 }
 
-/* geo: { heights, step }.
+/* geo: { heights, step, passes: [{ name, h, at }] }.
    days: [{ from, to, n, name, label, note, start }]: metres along the line
    (from null: not on the line), the night's number, the hut's short name,
    the line under the day ("Mon 12 Jul · 2:00 h") and a quieter one under
@@ -61,11 +53,11 @@ export function layout(days, boxW = 776) {
 export function profileHTML(geo, days, fmt, boxW) {
   const hs = geo.heights
   const step = geo.step
-  // Over five samples (500 m): the DEM's metre-by-metre wiggle isn't the walk.
+  // Over seven samples (700 m): the DEM's metre-by-metre wiggle isn't the walk.
   const sm = hs.map((_, i) => {
     let sum = 0
     let c = 0
-    for (let j = Math.max(0, i - 2); j <= Math.min(hs.length - 1, i + 2); j++, c++) sum += hs[j]
+    for (let j = Math.max(0, i - 3); j <= Math.min(hs.length - 1, i + 3); j++, c++) sum += hs[j]
     return sum / c
   })
   const hAt = (m) => {
@@ -78,7 +70,7 @@ export function profileHTML(geo, days, fmt, boxW) {
   const segs = days.map((d, k) => {
     const [a, b] = xs[k]
     const end = hAt(d.to)
-    if (d.from == null) return { a, b, pts: null, end }
+    if (d.from == null) return { a, b, pts: null, end, peaks: [] }
     const N = Math.max(24, Math.round((b - a) / 3))
     const pts = []
     for (let j = 0; j <= N; j++) pts.push([a + ((b - a) * j) / N, hAt(d.from + ((d.to - d.from) * j) / N)])
@@ -88,8 +80,22 @@ export function profileHTML(geo, days, fmt, boxW) {
     let pk = pts[0]
     for (const q of pts) if (q[1] > pk[1]) pk = q
     const start = pts[0][1]
-    return { a, b, pts, end, start, peak: top - Math.max(start, end) >= 150 ? { x: pk[0], y: pk[1], h: top } : null }
+    const xAt = (m) => a + ((b - a) * (m - d.from)) / (d.to - d.from)
+    // The named passes on this day, or else its high point.
+    const named = (geo.passes || []).filter((ps) => ps.at > d.from && ps.at < d.to).map((ps) => ({ x: xAt(ps.at), y: hAt(ps.at), h: ps.h, name: ps.name }))
+    const peaks = named.length ? named : top - Math.max(start, end) >= 150 ? [{ x: pk[0], y: pk[1], h: Math.round(top / 10) * 10 }] : []
+    return { a, b, pts, end, start, peaks }
   })
+  // A label that would touch the one before it goes a line higher; with no room there either, it's left out.
+  const labels = []
+  const ends = [-Infinity, -Infinity]
+  for (const l of segs.flatMap((s) => s.peaks).sort((p, q) => p.x - q.x)) {
+    const half = ((l.name ? l.name.length + 9 : 9) * 6 + 4) / 2
+    const row = l.x - half > ends[0] + 6 ? 0 : l.x - half > ends[1] + 6 ? 1 : -1
+    if (row < 0) continue
+    ends[row] = l.x + half
+    labels.push({ ...l, row })
+  }
 
   const all = segs.flatMap((s) => (s.pts ? s.pts.map((p) => p[1]) : [s.end]))
   const lo = Math.floor((Math.min(...all) - 300) / 500) * 500
@@ -115,7 +121,7 @@ export function profileHTML(geo, days, fmt, boxW) {
     segs.map((s) => (s.pts ? `<polyline points="${run(s.pts)}" class="hp-pf-line"/>` : '')).join('') +
     `</svg>` +
     ticks.map((v) => `<span class="hp-pf-y" style="top:${px(y(v))}px">${escHTML(fmt.m(v))}</span>`).join('') +
-    segs.map((s) => (s.peak ? `<span class="hp-pf-peak" style="left:${px(s.peak.x)}px;top:${px(y(s.peak.y))}px">▲ ${escHTML(fmt.m(Math.round(s.peak.h / 10) * 10))}</span>` : '')).join('') +
+    labels.map((l) => `<span class="hp-pf-peak" style="left:${px(l.x)}px;top:${px(y(l.y) - l.row * 15)}px">▲ ${l.name ? `${escHTML(l.name)} ` : ''}${escHTML(fmt.m(l.h))}</span>`).join('') +
     (days[0] && days[0].start && segs[0].pts ? mark(segs[0].a, segs[0].start, '', '', ' is-first') : '') +
     days.map((d, k) => mark(segs[k].b, segs[k].end, d.n, d.name, k === last ? ' is-last' : '')).join('') +
     days

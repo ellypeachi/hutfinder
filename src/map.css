@@ -203,14 +203,15 @@
   cursor: pointer;
 }
 
-/* As A2: the hut's name as text with a white halo, no box or arrow. */
+/* The hut's name on a small white label, so it reads over the map's own place names; no arrow. */
 .leaflet-container .leaflet-tooltip.hp-traillabel {
-  background: none;
+  background: rgba(255, 255, 255, 0.94);
   border: 0;
-  padding: 0 2px;
+  border-radius: 4px;
+  padding: 2px 6px;
+  box-shadow: 0 1px 3px rgba(58, 42, 32, 0.3);
   font: 600 12.5px/1.2 Figtree, system-ui, sans-serif;
   color: var(--ink, #3A2A20);
-  text-shadow: 0 0 2px #FFFFFF, 0 0 3px #FFFFFF, 0 0 5px #FFFFFF, 0 0 6px #FFFFFF;
 }
 .leaflet-container .leaflet-tooltip.hp-traillabel::before { display: none; }
 

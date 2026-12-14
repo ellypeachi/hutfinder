@@ -47,7 +47,8 @@
      "up": 338,
      "down": 207,
      "from_place": "Kreuzjoch",
-     "to_hut": "w84674198"
+     "to_hut": "w84674198",
+     "grade": "red"
     },
     {
      "km": 15.33,
@@ -55,7 +56,8 @@
      "up": 866,
      "down": 959,
      "from_hut": "w84674198",
-     "to_hut": "w84547654"
+     "to_hut": "w84547654",
+     "grade": "black"
     },
     {
      "km": 8.69,
@@ -63,7 +65,8 @@
      "up": 708,
      "down": 570,
      "from_hut": "w84547654",
-     "to_hut": "w168890140"
+     "to_hut": "w168890140",
+     "grade": "black"
     },
     {
      "km": 12.92,
@@ -71,7 +74,8 @@
      "up": 1048,
      "down": 1023,
      "from_hut": "w168890140",
-     "to_hut": "w103209591"
+     "to_hut": "w103209591",
+     "grade": "black"
     },
     {
      "km": 4.54,
@@ -79,7 +83,8 @@
      "up": 431,
      "down": 547,
      "from_hut": "w103209591",
-     "to_hut": "w117966153"
+     "to_hut": "w117966153",
+     "grade": "black"
     },
     {
      "km": 4.71,
@@ -87,7 +92,8 @@
      "up": 505,
      "down": 415,
      "from_hut": "w117966153",
-     "to_hut": "w172609525"
+     "to_hut": "w172609525",
+     "grade": "black"
     },
     {
      "km": 5.85,
@@ -95,7 +101,8 @@
      "up": 659,
      "down": 527,
      "from_hut": "w172609525",
-     "to_hut": "w477497580"
+     "to_hut": "w477497580",
+     "grade": "black"
     },
     {
      "km": 10.19,
@@ -103,7 +110,8 @@
      "up": 923,
      "down": 970,
      "from_hut": "w477497580",
-     "to_hut": "w27028455"
+     "to_hut": "w27028455",
+     "grade": "black"
     },
     {
      "km": 11.78,
@@ -111,7 +119,8 @@
      "up": 40,
      "down": 1418,
      "from_hut": "w27028455",
-     "to_place": "Neustift"
+     "to_place": "Neustift",
+     "grade": "red"
     }
    ],
    "stages_source": {
@@ -208,7 +217,72 @@
      "url": "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/klassischer-zustieg-zur-innsbrucker-huette-2370-m"
     }
    ],
-   "ways_up_checked": "2026-12-14"
+   "ways_up_checked": "2026-12-14",
+   "grades_source": {
+    "name": "tirol.at",
+    "url": "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/stubaier-hoehenweg-etappe-3",
+    "checked": "2026-12-14",
+    "note": "Austria's trail colours: blue easy, red intermediate (tirol.at: mittelschwierig), black difficult (schwierig). tirol.at's pages for the Zustieg Kreuzjoch–Starkenburger Hütte and the Abstieg to Neustift say mittelschwierig; its Etappen 1–7 (our stages 2–8) say schwierig, on black mountain trails.",
+    "pages": [
+     "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/stubaier-hoehenweg-aufstieg",
+     "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/stubaier-hoehenweg-etappe-1-starkenburger-huette-franz-senn-huette",
+     "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/stubaier-hoehenweg-etappe-2",
+     "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/stubaier-hoehenweg-etappe-3",
+     "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/stubaier-hoehenweg-etappe-4",
+     "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/stubaier-hoehenweg-etappe-5",
+     "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/stubaier-hoehenweg-etappe-6",
+     "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/stubaier-hoehenweg-etappe-7",
+     "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/stubaier-hoehenweg-abstieg"
+    ]
+   },
+   "passes": [
+    {
+     "name": "Seejöchl",
+     "lat": 47.1449457,
+     "lng": 11.2676256,
+     "m": 2518,
+     "src": "tirol.at, stage 1 page (OpenStreetMap: 2,518 m)"
+    },
+    {
+     "name": "Schrimmennieder",
+     "lat": 47.0714076,
+     "lng": 11.2048446,
+     "m": 2714,
+     "src": "OpenStreetMap"
+    },
+    {
+     "name": "Grawagrubennieder",
+     "lat": 47.03621,
+     "lng": 11.1667,
+     "m": 2881,
+     "src": "almenrausch.at; not named in OpenStreetMap, so placed at the line's highest point on that stage, which tirol.at and Bergwelten call the highest point of the trail"
+    },
+    {
+     "name": "Peiljoch",
+     "lat": 46.9922748,
+     "lng": 11.154114,
+     "m": 2672,
+     "src": "OpenStreetMap"
+    },
+    {
+     "name": "Niederl",
+     "lat": 46.9939469,
+     "lng": 11.2089134,
+     "m": 2680,
+     "src": "OpenStreetMap and almenrausch.at (tirol.at gives the stage's highest point as 2,629 m)"
+    },
+    {
+     "name": "Simmingjöchl",
+     "lat": 46.9890207,
+     "lng": 11.2445264,
+     "m": 2754,
+     "src": "tirol.at, Bergwelten (OpenStreetMap: 2,764 m)"
+    }
+   ],
+   "passes_source": {
+    "checked": "2026-12-14",
+    "note": "Positions from OpenStreetMap (Nominatim), each within 25 m of the route line; heights as each entry says."
+   }
   }
  ]
 }
