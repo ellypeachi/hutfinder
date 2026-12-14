@@ -1759,13 +1759,12 @@ function bookPage(L, assets) {
 
 // The header and footer every page shares: hut pages and region pages. The trail
 // and booking pages pass `hike` (where Plan a hike goes) and get A2's menu: All huts,
-// Plan a hike, FAQ, language. Hut and region pages get it once trail pages are public.
+// Plan a hike, language. Hut and region pages get it once trail pages are public.
 function siteHeader(L, other, otherPath, hike = null) {
   const O = i18n(other)
   const huts = hike
     ? `<a class="hf-tap-min" href="${homePath(L.lang)}"><span class="hp-u hp-long">${esc(L.t('page.nav.allHuts'))}</span><span class="hp-u hp-short">${esc(L.t('page.allHutsShort'))}</span></a>` +
-      `<a class="hf-tap-min hp-navnow" href="${hike}" aria-current="page"><span class="hp-u">${esc(L.t('page.nav.planHike'))}</span></a>` +
-      `<a class="hf-tap-min hp-long" href="/faq/"><span class="hp-u">${esc(L.t('footer.faq'))}</span></a>`
+      `<a class="hf-tap-min hp-navnow" href="${hike}" aria-current="page"><span class="hp-u">${esc(L.t('page.nav.planHike'))}</span></a>`
     : `<a class="hf-tap-min" href="${homePath(L.lang)}"><span class="hp-u hp-long">${esc(L.t('page.allHuts'))}</span><span class="hp-u hp-short">${esc(L.t('page.allHutsShort'))}</span></a>`
   return (
     `<header class="hp-head"><div class="hp-wrap">` +
