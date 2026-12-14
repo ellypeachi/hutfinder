@@ -2,11 +2,13 @@
  "_note": [
   "The named hut-to-hut trails, checked by hand. Each trail page (/en/hikes/<slug>/) is built from this by scripts/build_hut_pages.mjs.",
   "A slug never changes once the page is out. Huts are ids from public/huts.json, in walking order. Stages run from the first place to the last; a stage ends at the hut of that night.",
-  "Unknown stays out: leave a field away rather than guess it. Every number names its source."
+  "Unknown stays out: leave a field away rather than guess it. Every number names its source.",
+  "\"indexed\": true puts a trail page in the sitemap and lets search engines index it; until then it is live at its address but noindex and unlinked."
  ],
  "trails": [
   {
    "slug": "stubaier-hoehenweg",
+   "indexed": false,
    "name": "Stubaier Höhenweg",
    "name_en": "Stubai High Trail",
    "spellings": [

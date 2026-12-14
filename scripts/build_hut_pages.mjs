@@ -1458,6 +1458,8 @@ function trailPage(L, t, assets) {
     `<meta name="description" content="${esc(desc)}">`,
     '<meta name="theme-color" content="#3A2A20">',
     '<link rel="icon" type="image/svg+xml" href="/favicon.svg">',
+    // Live but not yet for search engines, until data/trails.json marks it indexed.
+    ...(t.indexed ? [] : ['<meta name="robots" content="noindex, follow">']),
     `<link rel="canonical" href="${url}">`,
     ...PAGE_LANGS.map((c) => `<link rel="alternate" hreflang="${c}" href="${trailUrl(c, t)}">`),
     `<link rel="alternate" hreflang="x-default" href="${trailUrl(DEFAULT_LANG, t)}">`,
@@ -1653,7 +1655,7 @@ function sitemap() {
       .join('\n')
     for (const c of PAGE_LANGS) urls.push(`  <url>\n    <loc>${pageUrl(c, h)}</loc>\n${alts}\n  </url>`)
   }
-  for (const where of [...REGIONS.map((r) => (c) => regionPath(c, r)), dogsPath, privPath, weekendPath, ...TRAILS.map((t) => (c) => trailPath(c, t))]) {
+  for (const where of [...REGIONS.map((r) => (c) => regionPath(c, r)), dogsPath, privPath, weekendPath, ...TRAILS.filter((t) => t.indexed).map((t) => (c) => trailPath(c, t))]) {
     const alts = [...PAGE_LANGS.map((c) => [c, SITE + where(c)]), ['x-default', SITE + where(DEFAULT_LANG)]]
       .map(([c, u]) => `    <xhtml:link rel="alternate" hreflang="${c}" href="${u}"/>`)
       .join('\n')
