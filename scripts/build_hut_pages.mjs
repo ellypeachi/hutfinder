@@ -1282,6 +1282,163 @@ function trailData(t) {
   return { list, km, min, up, down, high, book }
 }
 
+/* A trail's line on the map and its elevation profile, from
+   data/trail_geo.json (OpenStreetMap's route and EU-DEM heights, fetched once
+   by hand). Both stop at the last night's hut, where the list of nights stops. */
+const TRAIL_GEO = exists('data/trail_geo.json') ? readJSON('data/trail_geo.json') : {}
+function decodeLine(s) {
+  const pts = []
+  let i = 0
+  let la = 0
+  let lo = 0
+  while (i < s.length) {
+    for (let k = 0; k < 2; k++) {
+      let sh = 0
+      let r = 0
+      let b
+      do {
+        b = s.charCodeAt(i++) - 63
+        r |= (b & 0x1f) << sh
+        sh += 5
+      } while (b >= 0x20)
+      const v = r & 1 ? ~(r >> 1) : r >> 1
+      if (k === 0) la += v
+      else lo += v
+    }
+    pts.push([la / 1e5, lo / 1e5])
+  }
+  return pts
+}
+function encodeLine(pts) {
+  let out = ''
+  let pla = 0
+  let plo = 0
+  const one = (v) => {
+    v = v < 0 ? ~(v << 1) : v << 1
+    let s = ''
+    while (v >= 0x20) {
+      s += String.fromCharCode((0x20 | (v & 0x1f)) + 63)
+      v >>= 5
+    }
+    return s + String.fromCharCode(v + 63)
+  }
+  for (const [la, lo] of pts) {
+    const a = Math.round(la * 1e5)
+    const b = Math.round(lo * 1e5)
+    out += one(a - pla) + one(b - plo)
+    pla = a
+    plo = b
+  }
+  return out
+}
+const metresBetween = (a, b) => {
+  const r = Math.PI / 180
+  const s = Math.sin(((b[0] - a[0]) * r) / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(((b[1] - a[1]) * r) / 2) ** 2
+  return 2 * 6371008.8 * Math.asin(Math.sqrt(s))
+}
+// The line up to the last hut, and where along it each hut is. The build stops
+// if a hut is more than 150 m from the line or the huts are out of order on it.
+function trailGeo(t) {
+  const g = TRAIL_GEO[t.slug]
+  if (!g) return null
+  const pts = decodeLine(g.line)
+  const cum = [0]
+  for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + metresBetween(pts[i - 1], pts[i]))
+  const at = t.huts.map((id) => {
+    const h = hutById.get(id)
+    let best = 0
+    let bd = Infinity
+    pts.forEach((p, i) => {
+      const dd = metresBetween(p, [h.lat, h.lng])
+      if (dd < bd) {
+        bd = dd
+        best = i
+      }
+    })
+    if (bd > 150) throw new Error(`data/trail_geo.json (${t.slug}): ${h.name} is ${Math.round(bd)} m from the line`)
+    return { i: best, m: cum[best] }
+  })
+  at.forEach((a, k) => {
+    if (k && a.m <= at[k - 1].m) throw new Error(`data/trail_geo.json (${t.slug}): ${hutById.get(t.huts[k]).name} comes before the hut before it on the line`)
+  })
+  const end = at[at.length - 1].i
+  const length = cum[end]
+  const heights = g.heights.slice(0, Math.floor(length / g.heights_step_m) + 1)
+  return { line: encodeLine(pts.slice(0, end + 1)), at: at.map((a) => a.m), length, heights, step: g.heights_step_m, src: g }
+}
+for (const t of TRAILS) t.geo = trailGeo(t)
+
+/* The elevation profile, drawn at build time so it is there without
+   JavaScript. The curve is an SVG stretched to the box; the numbers, axis
+   labels and the highest point are HTML on top, so they never stretch. One
+   series, so no legend; src/trailpage.js adds the hover read-out. */
+function profileHTML(L, t, geo, list) {
+  const hs = geo.heights
+  const W = 1000
+  const H = 200
+  const span = geo.length
+  const lo0 = Math.min(...hs)
+  const hi0 = Math.max(...hs)
+  const tick = hi0 - lo0 > 1200 ? 500 : 250
+  const lo = Math.floor((lo0 - 60) / tick) * tick
+  const hi = Math.ceil((hi0 + 60) / tick) * tick
+  const xm = (m) => (m / span) * W
+  const yh = (h) => H - ((h - lo) / (hi - lo)) * H
+  const px = (v) => +v.toFixed(1)
+  const xy = hs.map((h, i) => [px(xm(Math.min(i * geo.step, span))), px(yh(h))])
+  const line = `M${xy.map((p) => p.join(' ')).join('L')}`
+  const area = `${line}L${xy[xy.length - 1][0]} ${H}L0 ${H}Z`
+  const ticks = []
+  for (let v = lo + tick; v < hi; v += tick) ticks.push(v)
+  const heightAt = (m) => {
+    const f = m / geo.step
+    const i = Math.min(hs.length - 2, Math.floor(f))
+    return hs[i] + (hs[i + 1] - hs[i]) * (f - i)
+  }
+  const top = (h) => pct((yh(h) / H) * 100)
+  const left = (m) => pct((m / span) * 100)
+  const maxI = hs.indexOf(hi0)
+  const maxM = maxI * geo.step
+  // Which stage the highest point is on: after the last hut before it.
+  const after = geo.at.filter((m) => m < maxM).length
+  const between = after === 0 ? null : after >= list.length ? null : [list[after - 1].name, list[after].name]
+  const m = (v) => L.t('page.trail.metres', { n: L.nf(Math.round(v)) })
+  const kmTicks = []
+  for (let k = 10; k * 1000 < span - 2500; k += 10) kmTicks.push(k)
+  const aria = L.t('page.trail.profileAria', {
+    from: m(hs[0]),
+    to: m(hs[hs.length - 1]),
+    hut: list[list.length - 1].name,
+    high: m(hi0),
+    where: between ? L.t('page.trail.between', { a: between[0], b: between[1] }) : '',
+  })
+  const data = { step: geo.step, length: Math.round(span), heights: hs, at: geo.at.map(Math.round) }
+  const src = geo.src
+  return (
+    `<section class="hp-profile-box" aria-labelledby="profile-h"><h2 class="hp-h3" id="profile-h">${esc(L.t('page.trail.profileHeading'))}</h2>` +
+    `<div class="hp-profile" role="img" aria-label="${esc(aria)}" data-profile>` +
+    `<svg class="hp-profile-plot" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true" focusable="false">` +
+    ticks.map((v) => `<line x1="0" x2="${W}" y1="${px(yh(v))}" y2="${px(yh(v))}" class="hp-profile-grid"/>`).join('') +
+    geo.at.map((a) => `<line x1="${px(xm(a))}" x2="${px(xm(a))}" y1="${px(yh(heightAt(a)))}" y2="${H}" class="hp-profile-stage"/>`).join('') +
+    `<path d="${area}" class="hp-profile-area"/><path d="${line}" class="hp-profile-line"/></svg>` +
+    ticks.map((v) => `<span class="hp-profile-y" style="top:${top(v)}" aria-hidden="true">${esc(m(v))}</span>`).join('') +
+    `<span class="hp-profile-max" style="left:${left(maxM)};top:${top(hi0)}" aria-hidden="true">${esc(m(hi0))}</span>` +
+    geo.at.map((a, k) => `<span class="hp-profile-pin" style="left:${left(a)};top:${top(heightAt(a))}" aria-hidden="true">${L.nf(k + 1)}</span>`).join('') +
+    `<span class="hp-profile-cross" aria-hidden="true" hidden></span><span class="hp-profile-tip" aria-hidden="true" hidden></span>` +
+    `<script type="application/json">${JSON.stringify(data)}</script></div>` +
+    `<div class="hp-profile-x" aria-hidden="true"><span style="left:0">0 km</span>${kmTicks.map((k) => `<span style="left:${left(k * 1000)}">${L.nf(k)} km</span>`).join('')}</div>` +
+    `<p class="hp-trail-source">${esc(L.t('page.trail.profileSource'))} <a href="${esc(src.line_source.url)}">${esc(src.line_source.credit)}</a> · ${esc(L.t('page.trail.heightsFrom'))} <a href="${esc(src.heights_source.url)}">${esc(src.heights_source.credit)}</a></p>` +
+    `</section>`
+  )
+}
+
+// Washi tape on the trail's photo, as on the hut pages' collages: two strips
+// over its top corners, in a frame 1000 wide and 667 high (the 3:2 photo).
+const TRAIL_TAPES = [
+  { kind: 'clear-blue', x: -28, y: -22, w: 200, h: 50, rot: -27 },
+  { kind: 'terracotta-stripes', x: 838, y: -14, w: 186, h: 48, rot: 24 },
+]
+
 function trailPage(L, t, assets) {
   const other = PAGE_LANGS.find((c) => c !== L.lang)
   const d = trailData(t)
@@ -1303,7 +1460,9 @@ function trailPage(L, t, assets) {
   const ph = photos[t.photo_hut]
   const photoHut = hutById.get(t.photo_hut)
   const fig = ph && ph.full
-    ? `<figure class="hp-figure hp-trailphoto"><img class="hp-photo" src="/${esc(ph.full)}" alt="${esc(L.t('page.trail.photoOf', { hut: photoHut.name, name: t.name }))}" fetchpriority="high"/>${credit(L, ph, false)}</figure>`
+    ? `<figure class="hp-figure hp-trailphoto"><div class="hp-collage hp-trailcollage"><img class="hp-photo" src="/${esc(ph.full)}" alt="${esc(L.t('page.trail.photoOf', { hut: photoHut.name, name: t.name }))}" fetchpriority="high"/>` +
+      TRAIL_TAPES.map((tp) => tape(tp, 667)).join('') +
+      `</div>${credit(L, ph, false)}</figure>`
     : ''
 
   const tags = [
@@ -1335,8 +1494,10 @@ function trailPage(L, t, assets) {
   const placeName = (s, end) => (end === 'from' ? (s.from_hut ? hutById.get(s.from_hut).name : s.from_place) : s.to_hut ? hutById.get(s.to_hut).name : s.to_place)
   const src = (name, href) => `<a href="${esc(href)}">${esc(name)}</a>`
   const wayOf = new Map((t.ways_up || []).map((w) => [w.hut, w]))
+  const xIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>`
   // As A2's "Your trip", one row a night: the stage that ends at the hut, then the hut's card,
-  // which opens to the way up from the valley and the hut page. The planner adds the dates.
+  // which opens to the way up from the valley and the hut page. src/trailpage.js adds the
+  // dates, takes nights out and joins the stages either side.
   const rows = t.stages
     .filter((s) => s.to_hut)
     .map((s, i) => {
@@ -1347,19 +1508,19 @@ function trailPage(L, t, assets) {
       const nf = isBookable(h) ? nextFree(h) : null
       const free = nf ? `${gauge(nf.free, 11)} ${esc(nextFreeText(L, nf))}` : isBookable(h) && recOf(h) ? esc(L.t('avail.none')) : ''
       const w = wayOf.get(h.id)
-      const ns = w && w.note_source
       const way = w
         ? `<div class="hp-stop-way"><b>${esc(L.t('page.trail.wayHeading'))}</b>` +
-          `<span>${esc(L.t('page.trail.wayUp', { km: km1(w.km), t: w.time, from: w.from[L.lang] }))} <span class="hp-trail-src">(${src(w.source, w.url)})</span></span>` +
-          (w.note ? `<span class="hp-trail-src">${esc(w.note[L.lang])} (${src(ns.name, ns.url)}${ns.as_of ? `, ${esc(L.t('page.trail.asOf', { year: ns.as_of }))}` : ''})</span>` : '') +
+          `<span>${esc(L.t('page.trail.wayUp', { km: km1(w.km), t: w.time, from: w.from[L.lang] }))}</span>` +
+          (w.note ? `<span class="hp-trail-src">${esc(w.note[L.lang])}</span>` : '') +
           `</div>`
         : ''
       const page = builtIds.has(h.id) ? `<a class="hp-more" href="${pagePath(L.lang, h)}"><span class="hp-u">${esc(L.t('page.trail.hutPage'))}</span>&nbsp;›</a>` : ''
       return (
-        `<li class="hp-night" data-night${h.hr_hut_id != null && isBookable(h) ? ` data-hr="${esc(h.hr_hut_id)}"` : ''}><span class="hp-num" aria-hidden="true">${L.nf(i + 1)}</span>` +
+        `<li class="hp-night" data-night data-i="${i}"${h.hr_hut_id != null && isBookable(h) ? ` data-hr="${esc(h.hr_hut_id)}"` : ''}><span class="hp-num" aria-hidden="true">${L.nf(i + 1)}</span>` +
+        `<button type="button" class="hp-night-x hf-tap" data-out aria-label="${esc(L.t('page.trail.takeOut', { n: L.nf(i + 1), hut: h.name }))}">${xIcon}</button>` +
         `<div class="hp-night-text"><p class="hp-stage-n">${esc(L.t('page.trail.stage', { n: L.nf(i + 1) }))}</p>` +
         `<h3 class="hp-stage-name">${esc(L.t('page.trail.fromTo', { from: placeName(s, 'from'), to: placeName(s, 'to') }))}</h3>` +
-        `<p class="hp-stage-facts">${esc(stageFacts)}</p></div>` +
+        `<p class="hp-stage-facts">${esc(stageFacts)}</p><p class="hp-stage-note" data-note hidden></p></div>` +
         `<details class="hp-stop"><summary class="hf-card-head">` +
         (ph && ph.card ? `<img class="hf-thumb" src="/${esc(ph.card)}" width="96" height="72" alt="" loading="lazy" decoding="async"/>` : '') +
         `<span class="hf-card-title"><span class="hp-card-name">${esc(h.name)}</span>` +
@@ -1370,51 +1531,90 @@ function trailPage(L, t, assets) {
       )
     })
     .join('')
+  const waySources = [...new Map((t.ways_up || []).flatMap((w) => [[w.source, w.url], ...(w.note_source ? [[w.note_source.name, w.note_source.url]] : [])])).entries()]
+  const checked = (iso) => L.date(iso, { day: 'numeric', month: 'long', year: 'numeric' })
   const stagesSection =
     `<section class="hp-section hp-trip" aria-labelledby="stages-h"><div class="hp-trip-head"><h2 class="hp-h2" id="stages-h">${esc(L.t('page.trail.stagesHeading'))}</h2>` +
     `<span class="hp-trip-sum" data-tripsum>${esc(nights)}</span></div>` +
     `<p class="hp-trip-note" data-tripnote hidden></p>` +
+    `<p class="hp-trip-undo" data-undo hidden></p>` +
     `<ol class="hp-nights">${rows}</ol>` +
+    `<button type="button" class="hp-addnight" data-addnight hidden></button>` +
+    `<a class="hp-btn hp-bookall" data-bookall hidden></a>` +
     `<p class="hp-trip-asof" data-asof hidden></p>` +
-    `<p class="hp-trail-source">${esc(L.t('page.trail.stagesSource', { src: '\u0000', date: L.date(t.stages_source.checked, { day: 'numeric', month: 'long', year: 'numeric' }) })).replace('\u0000', src(t.stages_source.name, t.stages_source.url))}` +
-    (t.ways_up && t.ways_up.length ? ` ${esc(L.t('page.trail.waysChecked', { date: L.date(t.ways_up_checked, { day: 'numeric', month: 'long', year: 'numeric' }) }))}` : '') +
+    `<p class="hp-trail-source">${esc(L.t('page.trail.stagesSource', { src: '\u0000', date: checked(t.stages_source.checked) })).replace('\u0000', src(t.stages_source.name, t.stages_source.url))}` +
+    (waySources.length
+      ? ` ${esc(L.t('page.trail.waysSource', { src: '\u0000', date: checked(t.ways_up_checked) })).replace('\u0000', waySources.map(([nm, u]) => src(nm, u)).join(', '))}`
+      : '') +
     `</p></section>`
 
-  // The first night and how many you are: each night then shows its hut's free spots
-  // that night (src/trailpage.js). Needs JavaScript, so it only shows with it.
-  const TRAIL_CLIENT = ['page.trail.start', 'page.trail.pickStart', 'page.trail.spots', 'page.trail.only', 'page.trail.winterSpots',
-    'page.trail.closed', 'page.trail.notYet', 'page.trail.notOnline', 'page.trail.notYetNote', 'page.trail.checked', 'page.trail.sum',
-    'date.add', 'date.prevMonth', 'date.nextMonth', 'date.dayAria', 'date.nights', 'avail.full']
+  // The trail for the script: each night's hut, its stage, its way up, so taking a
+  // night out can join the stages either side.
+  const trip = {
+    slug: t.slug,
+    book: bookPath(L.lang),
+    start: t.stages[0].from_place || null,
+    nights: d.list.map((h, i) => {
+      const w = wayOf.get(h.id)
+      return {
+        name: h.name,
+        hr: isBookable(h) && h.hr_hut_id != null ? String(h.hr_hut_id) : null,
+        way: w ? { km: km1(w.km), t: w.time, from: w.from[L.lang] } : null,
+        stage: { km: t.stages[i].km, t: t.stages[i].time, up: t.stages[i].up, down: t.stages[i].down },
+      }
+    }),
+  }
+  // The first and last night, the group and the room types: each night then shows its
+  // hut's free spots that night (src/trailpage.js). Needs JavaScript, so it only shows with it.
+  const TRAIL_CLIENT = ['page.trail.start', 'page.trail.end', 'page.trail.pickStart', 'page.trail.pickEnd', 'page.trail.spots', 'page.trail.only',
+    'page.trail.winterSpots', 'page.trail.noneInRooms', 'page.trail.closed', 'page.trail.notYet', 'page.trail.notOnline', 'page.trail.notYetNote',
+    'page.trail.checked', 'page.trail.sum', 'page.trail.stage', 'page.trail.stagesN', 'page.trail.fromTo', 'page.trail.upFrom', 'page.trail.startAt',
+    'page.trail.stageFacts', 'page.trail.wayFacts', 'page.trail.pastHuts', 'page.trail.long', 'page.trail.tookOut', 'page.trail.tookOutN', 'page.trail.putBack',
+    'page.trail.putBackN', 'page.trail.addNight', 'page.trail.bookN', 'page.trail.maxNights', 'page.trail.kmPoint', 'page.trail.metres', 'page.trail.takeOut', 'page.trail.nights',
+    'date.add', 'date.prevMonth', 'date.nextMonth', 'date.dayAria', 'date.nights', 'avail.full', 'page.trail.and']
   const tripConfig = {
     locale: L.locale,
     numLocale: NUMBER_LOCALES[L.lang] || L.locale,
     avail: '/availability.json',
     people: 2,
     maxPeople: 12,
+    trip,
     strings: Object.fromEntries(TRAIL_CLIENT.map((k) => [k, DICTS[L.lang][k] ?? en[k]])),
   }
+  const roomPill = (v, label, on) => `<button type="button" class="hf-tap hf-pill hp-pill" data-room="${v}" aria-pressed="${on}">${esc(label)}</button>`
   const tripBar =
     `<section class="hp-tripbar" aria-label="${esc(L.t('page.trail.barAria'))}" data-trail>` +
     `<div class="hp-tripbar-row">` +
+    `<div class="hp-tripdates">` +
     `<button type="button" class="hp-dfield hf-tap-min" data-start aria-expanded="false" aria-haspopup="dialog"><span class="hp-dcap">${esc(L.t('page.trail.start'))}</span><span class="hp-dval">${esc(L.t('date.add'))}</span></button>` +
-    `<div class="hp-people"><span class="hp-dcap" id="people-l">${esc(L.t('page.trail.people'))}</span>` +
+    `<button type="button" class="hp-dfield hf-tap-min" data-end aria-expanded="false" aria-haspopup="dialog"><span class="hp-dcap">${esc(L.t('page.trail.end'))}</span><span class="hp-dval">${esc(L.t('date.add'))}</span></button>` +
+    `</div>` +
+    `<div class="hp-people"><span class="hp-flabel" id="people-l">${esc(L.t('page.trail.people'))}</span>` +
     `<div class="hp-stepper" role="group" aria-labelledby="people-l"><button type="button" data-people="-1" aria-label="${esc(L.t('page.trail.peopleLess'))}">−</button>` +
     `<output aria-live="polite">${L.nf(tripConfig.people)}</output>` +
     `<button type="button" data-people="1" aria-label="${esc(L.t('page.trail.peopleMore'))}">+</button></div></div>` +
+    `<div class="hp-rooms"><span class="hp-flabel" id="rooms-l">${esc(L.t('filter.roomType'))}</span>` +
+    `<div class="hp-pills" role="group" aria-labelledby="rooms-l">` +
+    roomPill('', L.t('pill.any'), true) + roomPill('0', L.t('bucket.dorm'), false) + roomPill('1', L.t('bucket.shared'), false) + roomPill('2', L.t('bucket.priv'), false) +
+    `</div></div>` +
     `<button type="button" class="hp-dclear" data-dclear hidden>${esc(L.t('date.clear'))}</button></div>` +
     `<div class="hp-pick" role="dialog" aria-label="${esc(L.t('page.trail.pickStart'))}" data-cal hidden></div>` +
     `<script type="application/json">${JSON.stringify(tripConfig).replace(/</g, '\\u003c')}</script></section>`
 
-  // The huts in walking order on the hut pages' map (src/hutmap.js), numbered as the nights.
+  // The huts in walking order on the hut pages' map (src/hutmap.js), numbered by stage,
+  // with the trail's line where data/trail_geo.json has it.
   const mapData = {
     trail: d.list.map((h, i) => ({ n: i + 1, name: h.name, lat: h.lat, lng: h.lng, url: builtIds.has(h.id) ? pagePath(L.lang, h) : null })),
+    ...(t.geo ? { line: t.geo.line } : {}),
   }
   const mapCol =
     `<div class="hp-trailmap"><div class="hp-mapbox" id="trail-map" data-map role="region" aria-label="${esc(L.t('page.trail.mapAria', { name: t.name }))}">` +
     `<div class="hp-map"></div>` +
     `<button type="button" class="hp-map-close" hidden>${icon('close', 16, 2)}${esc(L.t('page.closeMap'))}</button>` +
     `<script type="application/json">${JSON.stringify(mapData).replace(/</g, '\\u003c')}</script></div>` +
-    `<div class="hp-map-foot"><span>${esc(L.t('page.trail.mapNote'))}</span><button type="button" class="hf-tap-min" data-expand aria-controls="trail-map" hidden>${icon('expand', 14, 2)}<span class="hp-u">${esc(L.t('page.expandMap'))}</span></button></div></div>`
+    `<div class="hp-map-foot"><span>${esc(L.t('page.trail.mapNote'))}</span><button type="button" class="hf-tap-min" data-expand aria-controls="trail-map" hidden>${icon('expand', 14, 2)}<span class="hp-u">${esc(L.t('page.expandMap'))}</span></button></div>` +
+    (t.geo ? profileHTML(L, t, t.geo, d.list) : '') +
+    `</div>`
 
   const ld = {
     '@context': 'https://schema.org',
@@ -1482,6 +1682,84 @@ function trailPage(L, t, assets) {
     `<div class="hp-trailgrid">${mapCol}${stagesSection}</div>` +
     `</main>` +
     siteFooter(L, t.name, 'page.footer.wrongPage') +
+    `</div>\n</body>\n</html>\n`
+  )
+}
+
+/* The booking page (/en/plan/book/): the nights picked on a trail page, one
+   to book at a time on hut-reservation.org. The trip comes in the address
+   (#t=<trail>&start=…&people=…), so nothing is stored anywhere; ticking a
+   night as booked only changes that address. Built once per language, the
+   same for every trail; src/bookpage.js fills it in. Not for search engines. */
+const bookPath = (lang) => `/${lang}/plan/book/`
+function bookPage(L, assets) {
+  const other = PAGE_LANGS.find((c) => c !== L.lang)
+  const trails = Object.fromEntries(
+    TRAILS.map((t) => {
+      const wayOf = new Map((t.ways_up || []).map((w) => [w.hut, w]))
+      return [
+        t.slug,
+        {
+          name: t.name,
+          path: trailPath(L.lang, t),
+          nights: t.huts.map((id, i) => {
+            const h = hutById.get(id)
+            const ph = photos[h.id]
+            return {
+              name: h.name,
+              hr: isBookable(h) && h.hr_hut_id != null ? String(h.hr_hut_id) : null,
+              url: isBookable(h) ? h.hr_booking_url : null,
+              page: builtIds.has(h.id) ? pagePath(L.lang, h) : null,
+              photo: ph && ph.card ? `/${ph.card}` : null,
+              phone: h.phone || null,
+              website: h.website || null,
+              stage: { km: t.stages[i].km, t: t.stages[i].time },
+              way: wayOf.get(h.id) ? { km: wayOf.get(h.id).km, from: wayOf.get(h.id).from[L.lang] } : null,
+            }
+          }),
+          last: { to: t.stages[t.stages.length - 1].to_place || null, km: t.stages[t.stages.length - 1].km, t: t.stages[t.stages.length - 1].time },
+        },
+      ]
+    }),
+  )
+  const BOOK_CLIENT = Object.keys(en).filter((k) => k.startsWith('page.book.')).concat(['page.trail.spots', 'page.trail.only', 'page.trail.winterSpots',
+    'page.trail.noneInRooms', 'page.trail.closed', 'page.trail.notYet', 'page.trail.notOnline', 'avail.full', 'date.nights', 'bucket.dorm', 'bucket.shared',
+    'bucket.priv', 'page.trail.and', 'page.trail.checked'])
+  const cfg = {
+    locale: L.locale,
+    numLocale: NUMBER_LOCALES[L.lang] || L.locale,
+    avail: '/availability.json',
+    trails,
+    strings: Object.fromEntries(BOOK_CLIENT.map((k) => [k, DICTS[L.lang][k] ?? en[k]])),
+  }
+  const head = [
+    '<meta charset="utf-8">',
+    "<script>document.documentElement.classList.add('hp-js')</script>",
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    `<title>${esc(L.t('page.book.title'))} · Hüttenfinder</title>`,
+    '<meta name="robots" content="noindex, follow">',
+    '<meta name="theme-color" content="#3A2A20">',
+    '<link rel="icon" type="image/svg+xml" href="/favicon.svg">',
+    ...assets,
+  ].join('\n')
+  const tips = ['page.book.tip1', 'page.book.tip2', 'page.book.tip3'].map((k) => `<li>${esc(L.t(k))}</li>`).join('')
+  return (
+    `<!doctype html>\n<html lang="${L.lang}">\n<head>\n${head}\n</head>\n<body>\n<div class="hp">` +
+    siteHeader(L, other, bookPath(other)) +
+    `<main class="hp-wrap hp-main hp-bookpage" data-book>` +
+    `<nav class="hp-crumbs" aria-label="${esc(L.t('page.crumbs'))}"><ol><li><a href="${homePath(L.lang)}">${esc(L.t('page.huts'))}</a></li>` +
+    `<li data-book-crumb hidden></li><li aria-current="page">${esc(L.t('page.book.title'))}</li></ol></nav>` +
+    `<div class="hp-book-head"><h1 class="hp-name" data-book-h1>${esc(L.t('page.book.title'))}</h1><p class="hp-meta" data-book-meta></p>` +
+    `<button type="button" class="hp-btn-line hf-tap-min" data-copy hidden>${esc(L.t('page.book.copy'))}</button></div>` +
+    `<p class="hp-book-empty" data-book-empty>${esc(L.t('page.book.empty'))}</p>` +
+    `<section class="hp-section hp-trip hp-booklist" aria-labelledby="book-h" data-book-list hidden><div class="hp-trip-head"><h2 class="hp-h2" id="book-h">${esc(L.t('page.book.heading'))}</h2>` +
+    `<span class="hp-trip-sum" data-book-progress aria-live="polite"></span></div><ol class="hp-nights" data-book-nights></ol>` +
+    `<p class="hp-book-out" data-book-out hidden></p></section>` +
+    `<section class="hp-section hp-book-tips" aria-labelledby="tips-h"><h2 class="hp-h3" id="tips-h">${esc(L.t('page.book.tipsHeading'))}</h2><ul>${tips}</ul>` +
+    `<p class="hp-trail-source" data-book-asof>${esc(L.t('page.book.saved'))}</p></section>` +
+    `<script type="application/json">${JSON.stringify(cfg).replace(/</g, '\\u003c')}</script>` +
+    `</main>` +
+    siteFooter(L, L.t('page.book.title'), 'page.footer.wrongPage') +
     `</div>\n</body>\n</html>\n`
   )
 }
@@ -1708,7 +1986,7 @@ if (CHECK) {
       fs.writeFileSync(path.join(dir, 'index.html'), page(i18n(c), h, assets))
     }
   }
-  const lists = [...REGIONS.map((r) => [(c) => regionPath(c, r), (L) => regionPage(L, r, assets)]), [dogsPath, (L) => dogsPage(L, assets)], [privPath, (L) => privPage(L, assets)], [weekendPath, (L) => weekendPage(L, assets)], ...TRAILS.map((t) => [(c) => trailPath(c, t), (L) => trailPage(L, t, assets)])]
+  const lists = [...REGIONS.map((r) => [(c) => regionPath(c, r), (L) => regionPage(L, r, assets)]), [dogsPath, (L) => dogsPage(L, assets)], [privPath, (L) => privPage(L, assets)], [weekendPath, (L) => weekendPage(L, assets)], ...TRAILS.map((t) => [(c) => trailPath(c, t), (L) => trailPage(L, t, assets)]), ...(TRAILS.length ? [[bookPath, (L) => bookPage(L, assets)]] : [])]
   for (const [where, make] of lists) {
     for (const c of PAGE_LANGS) {
       const dir = path.join(DIST, where(c))
@@ -1718,5 +1996,5 @@ if (CHECK) {
   }
   fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap())
   fs.rmSync(path.join(DIST, 'hut-template'), { recursive: true, force: true })
-  console.log(`Wrote ${pages} hut pages (${built.length} huts × ${PAGE_LANGS.length} languages), ${REGIONS.length * PAGE_LANGS.length} region pages, 3 list pages (dogs, private rooms, this weekend) and ${TRAILS.length} trail page${TRAILS.length === 1 ? '' : 's'} in ${PAGE_LANGS.length} languages, the homepage in ${HOME_LANGS.length} and sitemap.xml.`)
+  console.log(`Wrote ${pages} hut pages (${built.length} huts × ${PAGE_LANGS.length} languages), ${REGIONS.length * PAGE_LANGS.length} region pages, 3 list pages (dogs, private rooms, this weekend), ${TRAILS.length} trail page${TRAILS.length === 1 ? '' : 's'} and the booking page in ${PAGE_LANGS.length} languages, the homepage in ${HOME_LANGS.length} and sitemap.xml.`)
 }

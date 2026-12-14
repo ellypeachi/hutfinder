@@ -81,6 +81,10 @@ if (filters) import('./regionpage.js').then((m) => m.init(filters))
 const trail = document.querySelector('[data-trail]')
 if (trail) import('./trailpage.js').then((m) => m.init(trail))
 
+// The booking page (/en/plan/book/): the nights picked on a trail page.
+const book = document.querySelector('[data-book]')
+if (book) import('./bookpage.js').then((m) => m.init(book))
+
 /* The map. Leaflet and the tiles load only once the map is near the screen,
    so a visitor who reads the top of the page and books loads neither. */
 const box = document.querySelector('[data-map]')
