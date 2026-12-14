@@ -46,10 +46,16 @@ export function init(box) {
   austria.addTo(map)
   L.control.zoom({ position: 'bottomright' }).addTo(map)
 
-  // A trail page (/en/hikes/<slug>/): its huts, numbered by night, with no hut of its own.
-  const all = data.trail || [data.self, ...data.near]
+  // A trail page (/en/hikes/<slug>/): its huts, numbered by stage, with no hut of its own.
+  const all = data.trail ? [...data.trail] : [data.self, ...data.near]
   let placeNames = null
   if (data.trail) {
+    // The trail itself, from OpenStreetMap's route (data/trail_geo.json), under the pins.
+    if (data.line) {
+      const pts = decodeLine(data.line)
+      L.polyline(pts, { color: pin, weight: 4, opacity: 0.85, interactive: false, lineJoin: 'round' }).addTo(map)
+      all.push(...pts.filter((_, i) => i % 20 === 0).map(([lat, lng]) => ({ lat, lng })))
+    }
     const pins = data.trail.map((h) => {
       const m = L.marker([h.lat, h.lng], {
         icon: L.divIcon({ className: 'hp-trailpin', html: String(h.n), iconSize: [24, 24] }),
@@ -220,4 +226,29 @@ export function init(box) {
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+}
+
+// An encoded polyline (precision 5) as [lat, lng] points.
+function decodeLine(s) {
+  const pts = []
+  let i = 0
+  let la = 0
+  let lo = 0
+  while (i < s.length) {
+    for (let k = 0; k < 2; k++) {
+      let sh = 0
+      let r = 0
+      let b
+      do {
+        b = s.charCodeAt(i++) - 63
+        r |= (b & 0x1f) << sh
+        sh += 5
+      } while (b >= 0x20)
+      const v = r & 1 ? ~(r >> 1) : r >> 1
+      if (k === 0) la += v
+      else lo += v
+    }
+    pts.push([la / 1e5, lo / 1e5])
+  }
+  return pts
 }
