@@ -7,8 +7,8 @@
    A night can be taken out (×): the walks either side become one day
    ("Stages 5–6"). As in A2, the row says so: "Two stages in one day, past
    …" with Undo, or, when that's more than about 8 hours, "No trail from … in
-   a day" with "Add … in between". Taking out the first night starts a day
-   later, so the other nights keep their dates. A night that's full, short or
+   a day" with "Add … in between". The start date stays when a night comes
+   out; the nights after it move up a day. A night that's full, short or
    closed for the group gets A2's box: "Start <day> instead" when a start
    within 10 days has spots every night, and "Skip <hut>, walk on to <next>"
    when that walk fits in a day and the next hut has spots.
@@ -392,23 +392,13 @@ export function init(root) {
       draw()
     })
   }
-  // Take night i out. The first one starts the trip a day later, so the other nights keep their dates (A2).
+  // Take night i out, or put night j back. The start date stays; the nights after it move up.
   const takeOut = (i) => {
-    const k = kept()
-    if (k.length < 2) return
-    if (st.start && k[0] === i) st.start = toISO(addDays(parseISO(st.start), 1))
+    if (kept().length < 2) return
     st.out.add(i)
     fixEnd()
   }
-  // Put night j back. One before the first night starts the trip a day earlier, from today at the soonest.
-  const putBack = (j) => {
-    const k = kept()
-    if (st.start && j < k[0]) {
-      const s0 = addDays(parseISO(st.start), -1)
-      if (s0 >= today) st.start = toISO(s0)
-    }
-    st.out.delete(j)
-  }
+  const putBack = (j) => st.out.delete(j)
   document.addEventListener('click', (e) => {
     const x = e.target.closest('[data-out]')
     if (x) {
