@@ -50,10 +50,13 @@ export function init(box) {
   const all = data.trail ? [...data.trail] : [data.self, ...data.near]
   let placeNames = null
   if (data.trail) {
-    // The trail itself, from OpenStreetMap's route (data/trail_geo.json), under the pins.
+    // The trail itself, from OpenStreetMap's route (data/trail_geo.json), under the pins:
+    // as A2, a solid blue line on a white edge, so it stands off the map's own paths.
     if (data.line) {
       const pts = decodeLine(data.line)
-      L.polyline(pts, { color: pin, weight: 4, opacity: 0.85, interactive: false, lineJoin: 'round' }).addTo(map)
+      const line = { interactive: false, lineJoin: 'round', lineCap: 'round' }
+      L.polyline(pts, { ...line, color: '#fff', weight: 8, opacity: 0.9 }).addTo(map)
+      L.polyline(pts, { ...line, color: pin, weight: 4.5, opacity: 1 }).addTo(map)
       all.push(...pts.filter((_, i) => i % 20 === 0).map(([lat, lng]) => ({ lat, lng })))
     }
     const pins = data.trail.map((h) => {
@@ -167,6 +170,8 @@ export function init(box) {
   let inerted = []
   const setOpen = (open) => {
     box.classList.toggle('is-open', open)
+    // Lifts the map's column above the page while open (a trail page's map column is sticky).
+    document.documentElement.classList.toggle('hp-map-open', open)
     close.hidden = !open
     if (open) {
       inerted = []
@@ -189,6 +194,7 @@ export function init(box) {
     }
     map.invalidateSize()
     fit()
+    if (placeNames) placeNames()
   }
   close.addEventListener('click', () => {
     setOpen(false)

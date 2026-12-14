@@ -3,7 +3,9 @@
    types, and each night of the trail shows its hut's free spots that night,
    from availability.json. A night can be taken out: the walks either side
    become one day ("Stages 5–6"), and taking out the first nights starts the
-   trip with the next hut's way up from the valley. "Review and book" hands
+   trip with the next hut's way up from the valley. The row where that
+   happens says so, with a button to put each hut back. The elevation
+   profile (src/profile.js) follows the nights. "Review and book" hands
    the nights to the booking page (src/bookpage.js).
 
    Without a date the page keeps what it was built with: each hut's next free
@@ -13,6 +15,7 @@
    Loaded by src/hutpage.js. */
 import { gauge } from './gauge.js'
 import { bedsOn, isWinterNight, totalOf } from './avail.js'
+import { profileHTML, profileAt } from './profile.js'
 
 const pad = (n) => String(n).padStart(2, '0')
 const toISO = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
@@ -65,7 +68,6 @@ export function init(root) {
   for (const r of (q.get('rooms') || '').split(',')) if (['0', '1', '2'].includes(r)) st.rooms.add(r)
   for (const o of (q.get('out') || '').split(',')) if (/^\d+$/.test(o) && Number(o) < N) st.out.add(Number(o))
   if (st.out.size >= N) st.out.clear()
-  let lastOut = null
 
   const kept = () => trip.nights.map((_, i) => i).filter((i) => !st.out.has(i))
   const params = () => {
@@ -84,7 +86,6 @@ export function init(root) {
   const fStartVal = fStart.querySelector('.hp-dval')
   const fEndVal = fEnd.querySelector('.hp-dval')
   const emptyVal = fStartVal.textContent
-  const clear = root.querySelector('[data-dclear]')
   const out = root.querySelector('output')
   const less = root.querySelector('[data-people="-1"]')
   const more = root.querySelector('[data-people="1"]')
@@ -93,7 +94,7 @@ export function init(root) {
   const sum = document.querySelector('[data-tripsum]')
   const sumEmpty = sum.textContent
   const note = document.querySelector('[data-tripnote]')
-  const undo = document.querySelector('[data-undo]')
+  const offline = root.querySelector('[data-offline]')
   const asof = document.querySelector('[data-asof]')
   const addNight = document.querySelector('[data-addnight]')
   const bookAll = document.querySelector('[data-bookall]')
@@ -106,7 +107,7 @@ export function init(root) {
       label,
       name: el.querySelector('.hp-stage-name'),
       facts: el.querySelector('.hp-stage-facts'),
-      note: el.querySelector('[data-note]'),
+      gap: el.querySelector('[data-gap]'),
       free: el.querySelector('[data-free]'),
       freeHTML: el.querySelector('[data-free]').innerHTML,
     }
@@ -148,25 +149,25 @@ export function init(root) {
     const name = nt[i].name
     if (p < 0 && i === 0) {
       const s = nt[0].stage
-      return { stage: t('page.trail.stage', { n: nf(1) }), route: t('page.trail.fromTo', { from: trip.start, to: name }), facts: t('page.trail.stageFacts', { km: km1(s.km), t: s.t, up: nf(s.up), down: nf(s.down) }), note: '' }
+      return { stage: t('page.trail.stage', { n: nf(1) }), route: t('page.trail.fromTo', { from: trip.start, to: name }), facts: t('page.trail.stageFacts', { km: km1(s.km), t: s.t, up: nf(s.up), down: nf(s.down) }), time: s.t, long: false }
     }
     if (p < 0) {
       const w = nt[i].way
       return w
-        ? { stage: '', route: t('page.trail.upFrom', { from: w.from, hut: name }), facts: t('page.trail.wayFacts', { km: w.km, t: w.t }), note: '' }
-        : { stage: '', route: t('page.trail.startAt', { hut: name }), facts: '', note: '' }
+        ? { stage: '', route: t('page.trail.upFrom', { from: w.from, hut: name }), facts: t('page.trail.wayFacts', { km: w.km, t: w.t }), time: w.t, long: false }
+        : { stage: '', route: t('page.trail.startAt', { hut: name }), facts: '', time: '', long: false }
     }
     const legs = nt.slice(p + 1, i + 1).map((x) => x.stage)
     const kmSum = legs.reduce((a, s) => a + s.km, 0)
     const min = legs.reduce((a, s) => a + minutesOf(s.t), 0)
     const up = legs.reduce((a, s) => a + s.up, 0)
     const down = legs.reduce((a, s) => a + s.down, 0)
-    const past = nt.slice(p + 1, i).map((x) => x.name)
     return {
       stage: i - p === 1 ? t('page.trail.stage', { n: nf(i + 1) }) : t('page.trail.stagesN', { a: nf(p + 2), b: nf(i + 1) }),
       route: t('page.trail.fromTo', { from: nt[p].name, to: name }),
       facts: t('page.trail.stageFacts', { km: km1(kmSum), t: hmOf(min), up: nf(up), down: nf(down) }),
-      note: past.length ? [t('page.trail.pastHuts', { huts: joinNames(past) }), min > 480 ? t('page.trail.long') : ''].filter(Boolean).join(' · ') : '',
+      time: hmOf(min),
+      long: i - p > 1 && min > 480,
     }
   }
 
@@ -185,7 +186,7 @@ export function init(root) {
     fEnd.classList.toggle('is-set', !!start)
     fStartVal.textContent = start ? day(start) : emptyVal
     fEndVal.textContent = start ? day(addDays(start, k.length)) : emptyVal
-    clear.hidden = !start
+    if (offline) offline.checked = !trip.nights.some((x, i) => !x.hr && st.out.has(i))
 
     // The nights
     rows.forEach((r, i) => {
@@ -202,8 +203,16 @@ export function init(root) {
       r.name.textContent = w.route
       r.facts.textContent = w.facts
       r.facts.hidden = !w.facts
-      r.note.textContent = w.note
-      r.note.hidden = !w.note
+      // The huts this day passes without a night, each with a way back in.
+      const skipped = []
+      for (let j = (pos ? k[pos - 1] : -1) + 1; j < i; j++) skipped.push(j)
+      const names = joinNames(skipped.map((j) => trip.nights[j].name))
+      const gapHTML = skipped.length
+        ? `<p>${[pos ? t('page.trail.pastHuts', { huts: names }) : t('page.trail.leftOut', { huts: names }), w.long ? t('page.trail.long') : ''].filter(Boolean).map(escHTML).join('<br>')}</p>` +
+          skipped.map((j) => `<button type="button" class="hp-btn-line" data-putback="${j}">${escHTML(t('page.trail.putBackHut', { hut: trip.nights[j].name }))}</button>`).join('')
+        : ''
+      r.gap.hidden = !skipped.length
+      if (r.gap.innerHTML !== gapHTML) r.gap.innerHTML = gapHTML
       r.x.hidden = k.length < 2
       r.x.setAttribute('aria-label', t('page.trail.takeOut', { n: nf(pos + 1), hut: trip.nights[i].name }))
       if (!date) {
@@ -219,13 +228,6 @@ export function init(root) {
       r.free.innerHTML = nightHTML(hr ? rec : null, iso, last)
     })
 
-    // Taken out, and how to put it back
-    undo.hidden = !st.out.size
-    if (st.out.size) {
-      const one = st.out.size === 1
-      const name = trip.nights[one ? [...st.out][0] : lastOut ?? 0].name
-      undo.innerHTML = `${escHTML(one ? t('page.trail.tookOut', { hut: name }) : t('page.trail.tookOutN', { n: nf(st.out.size) }))} <button type="button" class="hp-linkbtn" data-putback>${escHTML(t(one ? 'page.trail.putBack' : 'page.trail.putBackN'))}</button>`
-    }
     // The next hut along the trail, after the last night, if it was taken out
     const after = k[k.length - 1] + 1
     addNight.hidden = after >= N
@@ -251,6 +253,8 @@ export function init(root) {
     asof.hidden = !time || Number.isNaN(+time)
     if (!asof.hidden) asof.textContent = t('page.trail.checked', { time: new Intl.DateTimeFormat(cfg.locale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(time) })
 
+    drawProfile(k, start)
+
     // Keep the trip in the address, so a link or a reload opens it again.
     const qs = params().toString()
     history.replaceState(null, '', location.pathname + (qs ? `?${qs}` : '') + location.hash)
@@ -264,6 +268,13 @@ export function init(root) {
       draw()
     })
   }
+  // Unticked: the nights at huts that aren't bookable online come out (only on a trail that has one).
+  offline?.addEventListener('change', () => {
+    const off = trip.nights.map((x, i) => (x.hr ? -1 : i)).filter((i) => i >= 0)
+    for (const i of off) offline.checked ? st.out.delete(i) : st.out.add(i)
+    if (st.out.size >= N) for (const i of off) st.out.delete(i)
+    draw()
+  })
   for (const b of roomPills) {
     b.addEventListener('click', () => {
       const v = b.dataset.room
@@ -281,17 +292,18 @@ export function init(root) {
       const i = Number(row.dataset.i)
       if (kept().length < 2) return
       st.out.add(i)
-      lastOut = i
       draw()
-      // Focus goes to the next night still in the trip, or the note to put it back.
-      const next = rows.find((r, j) => j > i && !r.el.hidden) || rows.slice().reverse().find((r) => !r.el.hidden)
-      ;(next && next.x && !next.x.hidden ? next.x : undo.querySelector('button'))?.focus({ preventScroll: true })
+      // Focus goes to the button that puts it back: in the next night's row, or Add night at the end.
+      const next = rows.find((r, j) => j > i && !r.el.hidden)
+      ;(next ? next.gap.querySelector(`[data-putback="${i}"]`) : addNight.hidden ? null : addNight)?.focus({ preventScroll: true })
       return
     }
-    if (e.target.closest('[data-putback]')) {
-      st.out.clear()
-      lastOut = null
+    const back = e.target.closest('[data-putback]')
+    if (back) {
+      const j = Number(back.dataset.putback)
+      st.out.delete(j)
       draw()
+      rows[j].x.focus({ preventScroll: true })
       return
     }
     if (e.target.closest('[data-addnight]')) {
@@ -342,7 +354,10 @@ export function init(root) {
     calEl.innerHTML =
       `<div class="hp-calnav"><button type="button" class="hp-calstep hf-tap" data-step="-1" aria-label="${escAttr(t('date.prevMonth'))}"${cal.cursor <= firstOfMonth(today) ? ' disabled' : ''}>‹</button>` +
       `<button type="button" class="hp-calstep hf-tap" data-step="1" aria-label="${escAttr(t('date.nextMonth'))}">›</button></div>` +
-      `<div class="hp-calmonths">${firsts.map(grid).join('')}</div><p class="hp-calhint" role="status">${escHTML(hint)}</p>`
+      `<div class="hp-calmonths">${firsts.map(grid).join('')}</div>` +
+      `<div class="hp-calfoot"><p class="hp-calhint" role="status">${escHTML(hint)}</p>` +
+      (st.start ? `<button type="button" class="hp-linkbtn hf-tap-min" data-calclear>${escHTML(t('date.clear'))}</button>` : '') +
+      `</div>`
   }
   const fieldOf = (mode) => (mode === 'end' ? fEnd : fStart)
   function openCal(mode) {
@@ -371,13 +386,14 @@ export function init(root) {
   }
   fStart.addEventListener('click', () => openCal('start'))
   fEnd.addEventListener('click', () => openCal('end'))
-  clear.addEventListener('click', () => {
-    st.start = ''
-    closeCal()
-    draw()
-    fStart.focus({ preventScroll: true })
-  })
   calEl.addEventListener('click', (e) => {
+    if (e.target.closest('[data-calclear]')) {
+      st.start = ''
+      closeCal()
+      draw()
+      fStart.focus({ preventScroll: true })
+      return
+    }
     const step = e.target.closest('[data-step]')
     if (step && !step.disabled) {
       const n = Number(step.dataset.step)
@@ -416,31 +432,48 @@ export function init(root) {
 
   // ---------------------------------------------------------------- the elevation profile
 
-  // A read-out under the pointer: how far along and how high.
+  /* Drawn again, day by day, whenever the nights or their dates change, with
+     a read-out under the pointer: how far along and how high. */
   const prof = document.querySelector('[data-profile]')
+  const pdata = prof ? JSON.parse(prof.querySelector('script[type="application/json"]').textContent) : null
+  const pIn = prof && prof.querySelector('.hp-pf-in')
+  let pDays = []
+  function drawProfile(k, start) {
+    if (!prof) return
+    pDays = k.map((i, pos) => {
+      const p = pos ? k[pos - 1] : -1
+      const w = walkTo(p, i)
+      return {
+        from: p >= 0 ? pdata.at[p] : i === 0 ? 0 : null,
+        to: pdata.at[i],
+        n: nf(pos + 1),
+        name: trip.nights[i].short,
+        day: start ? day(addDays(start, pos)) : w.stage,
+        time: w.time ? t('page.trail.hours', { t: w.time }) : '',
+        start: p < 0 && i === 0 ? trip.start || '' : '',
+      }
+    })
+    const html = profileHTML(pdata, pDays, { m: (v) => t('page.trail.metres', { n: nf(v) }), notShown: t('page.trail.profileNotShown') })
+    if (pIn.innerHTML !== html) pIn.innerHTML = html
+  }
   if (prof) {
-    const data = JSON.parse(prof.querySelector('script[type="application/json"]').textContent)
-    const cross = prof.querySelector('.hp-profile-cross')
-    const tip = prof.querySelector('.hp-profile-tip')
-    const hs = data.heights
     const move = (e) => {
-      const r = prof.getBoundingClientRect()
-      const f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width))
-      const m = f * data.length
-      const g = Math.min(hs.length - 1.001, m / data.step)
-      const i = Math.floor(g)
-      const h = hs[i] + (hs[i + 1] - hs[i]) * (g - i)
-      cross.hidden = false
-      tip.hidden = false
+      const plot = prof.querySelector('.hp-pf-plot')
+      const cross = plot.querySelector('.hp-pf-cross')
+      const tip = plot.querySelector('.hp-pf-tip')
+      const r = plot.getBoundingClientRect()
+      const f = (e.clientX - r.left) / r.width
+      const at = f >= 0 && f <= 1 ? profileAt(pdata, pDays, f) : null
+      cross.hidden = tip.hidden = !at
+      if (!at) return
       cross.style.left = `${f * 100}%`
-      tip.style.left = `${Math.min(88, Math.max(12, f * 100))}%`
-      tip.textContent = t('page.trail.kmPoint', { km: km1(m / 1000), m: t('page.trail.metres', { n: nf(Math.round(h)) }) })
+      tip.style.left = `${Math.min(90, Math.max(10, f * 100))}%`
+      tip.textContent = t('page.trail.kmPoint', { km: km1(at.m / 1000), m: t('page.trail.metres', { n: nf(Math.round(at.h)) }) })
     }
     prof.addEventListener('pointermove', move)
     prof.addEventListener('pointerdown', move)
     prof.addEventListener('pointerleave', () => {
-      cross.hidden = true
-      tip.hidden = true
+      for (const el of prof.querySelectorAll('.hp-pf-cross, .hp-pf-tip')) el.hidden = true
     })
   }
 
