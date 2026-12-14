@@ -989,6 +989,7 @@ html.hp-locked { overflow: hidden; }
    torn white paper and tilted a little, with washi tape over its corners.
    On desktop no taller than the text beside it; on a phone under the name. */
 .hp-trailpage .hp-trailphoto { flex: 0 1 440px; max-width: 440px; }
+.hp-trailpage .hp-trailphoto .hp-credit { font-size: 11px; }
 @media (max-width: 720px) {
   .hp-trailpage .hp-trailphoto { flex: 1 1 100%; max-width: none; }
   .hp-trailpage .hp-top > .hp-facts { display: contents; }
@@ -1012,6 +1013,8 @@ html.hp-locked { overflow: hidden; }
 .hp-js .hp-tripbar { display: flex; flex-direction: column; gap: 12px; }
 .hp-tripbar [hidden] { display: none !important; }
 .hp-tripbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+/* Clear: at the end of the row, once anything is set. */
+.hp-tripbar .hp-barclear { margin-left: auto; padding: 0 4px; font-size: 14px; }
 .hp-tripdates { display: flex; gap: 10px; flex: 0 1 360px; min-width: 0; }
 .hp-tripbar .hp-dfield {
   flex: 1 1 140px;
@@ -1116,7 +1119,9 @@ html.hp-locked { overflow: hidden; }
 .hp-trip-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
 .hp-trip-head .hp-h2 { font-size: 19px; }
 .hp-trip-sum { font-size: 14px; color: var(--ink-soft); }
-.hp-trip-note, .hp-trip-asof { margin: 0; font-size: 12.5px; color: var(--ink-soft); }
+.hp-trip-note { margin: 0; font-size: 12.5px; color: var(--ink-soft); }
+/* When the beds were checked and where the figures come from: small, at the foot. */
+.hp-trip-asof { margin: 4px 0 0; font-size: 11.5px; color: var(--ink-soft); }
 .hp-trip [hidden] { display: none !important; }
 .hp-nights { list-style: none; margin: 0; padding: 0; }
 .hp-night { position: relative; padding: 12px 0; display: flex; flex-direction: column; gap: 8px; }
@@ -1143,9 +1148,18 @@ html.hp-locked { overflow: hidden; }
   line-height: 21px;
   text-align: center;
 }
+/* A night after the end date: a grey number and "after your end date" in rust (A2). */
+.hp-night.is-past .hp-num { background: var(--line-control); border-color: var(--line-control); }
+.hp-night.is-past .hp-stage-n { color: var(--rust); }
 /* A night that doesn't work for the group: "!" in burgundy, and its free spots too (A2). */
 .hp-night.is-short .hp-num { background: var(--burgundy); border-color: var(--burgundy); }
 .hp-night.is-short .hp-stop-free { color: var(--burgundy); font-weight: 700; }
+/* A stage's difficulty in Austria's trail colours: the dot carries the colour, the word the meaning. */
+.hp-grade { white-space: nowrap; }
+.hp-grade i { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 50%; vertical-align: 0; }
+.hp-grade.is-blue i { background: var(--blue); }
+.hp-grade.is-red i { background: #C62828; }
+.hp-grade.is-black i { background: #1C1714; }
 .hp-night-text { margin-left: 36px; display: flex; flex-direction: column; gap: 1px; }
 .hp-js .hp-night-text { padding-right: 30px; }
 .hp-stage-n { margin: 0; font-size: 12.5px; color: var(--ink-soft); line-height: 1.3; }
@@ -1213,7 +1227,8 @@ html.hp-locked { overflow: hidden; }
   font-size: 13.5px;
   line-height: 1.45;
 }
-.hp-stop-more .hp-more { font-size: 13.5px; }
+.hp-stop-links a { font-weight: 600; text-decoration: none; }
+.hp-stop-links a:hover { text-decoration: underline; }
 
 /* A night taken out: the row it joins says so, with a button to put each hut back (A2). */
 .hp-gap {
@@ -1227,9 +1242,52 @@ html.hp-locked { overflow: hidden; }
   align-items: center;
   gap: 8px 12px;
 }
-.hp-gap p { margin: 0; flex: 1 1 100%; font-size: 13.5px; font-weight: 600; line-height: 1.4; }
-.hp .hp-gap .hp-btn-line { min-height: 40px; padding: 0 14px; font-size: 14px; white-space: normal; text-align: left; background: transparent; cursor: pointer; font-family: inherit; }
-@media (pointer: coarse) { .hp .hp-gap .hp-btn-line { min-height: 44px; } }
+.hp-gap p, .hp-fix p { margin: 0; flex: 1 1 100%; font-size: 13.5px; font-weight: 600; line-height: 1.4; }
+/* A night that doesn't work for the group: what's wrong, then A2's ways out. */
+.hp-fix {
+  margin-left: 36px;
+  padding: 10px 12px;
+  background: #fff;
+  border: 2px solid var(--burgundy);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hp .hp-gap .hp-btn-line, .hp .hp-fix .hp-btn-line {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 4px;
+  font-size: 14px;
+  white-space: normal;
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+@media (pointer: coarse) { .hp .hp-gap .hp-btn-line, .hp .hp-fix .hp-btn-line { min-height: 44px; } }
+/* A2's blue suggestion: full width, a second line under it. */
+.hp-gap-go, .hp .hp-fix .hp-fix-skip {
+  flex: 1 1 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 44px;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+.hp-gap-go { border: 1px solid var(--blue); background: var(--blue); color: #fff; }
+.hp-gap-go:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
+.hp-sub { font-size: 12px; font-weight: 500; }
+.hp-gap-go .hp-sub { color: #fff; }
+.hp-fix-skip .hp-sub { color: var(--ink-soft); }
 
 /* + Add night, Review and book */
 .hp-addnight {
@@ -1251,7 +1309,7 @@ html.hp-locked { overflow: hidden; }
 .hp .hp-bookall { align-self: flex-start; justify-content: center; text-align: center; white-space: normal; }
 
 .hp-trail-src, .hp-trail-source { color: var(--ink-soft); }
-.hp-trail-source { margin: 0; font-size: 12.5px; }
+.hp-trail-source { margin: 0; font-size: 11.5px; line-height: 1.45; }
 .hp .hp-trail-src a, .hp .hp-trail-source a { color: inherit; }
 
 /* ---- the elevation profile (trail pages) ---------------------------------- */
