@@ -1594,6 +1594,7 @@ function trailPage(L, t, assets) {
     'page.trail.takeOut', 'page.trail.nights', 'page.trail.afterEnd', 'page.trail.noTrail', 'page.trail.addBetween', 'page.trail.twoStages', 'page.trail.nStages',
     'page.trail.undoPut', 'page.trail.fixClosed', 'page.trail.fixFull', 'page.trail.fixRooms', 'page.trail.fixShort', 'page.trail.startInstead',
     'page.trail.sameHuts', 'page.trail.sameHutsTight', 'page.trail.skipTo', 'page.trail.skipSub', 'page.trail.grade.blue', 'page.trail.grade.red', 'page.trail.grade.black',
+    'page.trail.mapWalk', 'page.trail.mapOut',
     'date.add', 'date.prevMonth', 'date.nextMonth', 'date.dayAria', 'date.nights', 'avail.full', 'page.trail.and']
   const tripConfig = {
     locale: L.locale,
@@ -1638,7 +1639,18 @@ function trailPage(L, t, assets) {
   // The huts in walking order on the hut pages' map (src/hutmap.js), numbered by stage,
   // with the trail's line where data/trail_geo.json has it.
   const mapData = {
-    trail: d.list.map((h, i) => ({ n: i + 1, name: h.name, lat: h.lat, lng: h.lng, url: builtIds.has(h.id) ? pagePath(L.lang, h) : null })),
+    // Each hut with what its card on the map shows (A2): photo, height and club. The night,
+    // its date and the walk there come from the planner (src/trailpage.js), as they change.
+    trail: d.list.map((h, i) => ({
+      n: i + 1,
+      name: h.name,
+      lat: h.lat,
+      lng: h.lng,
+      url: builtIds.has(h.id) ? pagePath(L.lang, h) : null,
+      meta: [elevText(L, h), h.club ? CLUB_LABEL[h.club] || h.club : null].filter(Boolean).join(' · '),
+      img: photos[h.id] && photos[h.id].card ? `/${photos[h.id].card}` : null,
+    })),
+    hutPage: L.t('page.trail.hutPage'),
     ...(t.geo ? { line: t.geo.line } : {}),
   }
   const mapCol =

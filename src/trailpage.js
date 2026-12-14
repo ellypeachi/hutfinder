@@ -188,12 +188,12 @@ export function init(root) {
     const name = nt[i].name
     if (p < 0 && i === 0) {
       const s = nt[0].stage
-      return { stage: t('page.trail.stage', { n: nf(1) }), route: t('page.trail.fromTo', { from: trip.start, to: name }), facts: t('page.trail.stageFacts', { km: km1(s.km), t: s.t, up: nf(s.up), down: nf(s.down) }), time: s.t, min: minutesOf(s.t), g: s.g }
+      return { stage: t('page.trail.stage', { n: nf(1) }), route: t('page.trail.fromTo', { from: trip.start, to: name }), facts: t('page.trail.stageFacts', { km: km1(s.km), t: s.t, up: nf(s.up), down: nf(s.down) }), time: s.t, min: minutesOf(s.t), g: s.g, from: trip.start, km: km1(s.km) }
     }
     if (p < 0) {
       const w = nt[i].way
       return w
-        ? { stage: '', route: t('page.trail.upFrom', { from: w.from, hut: name }), facts: t('page.trail.wayFacts', { km: w.km, t: w.t }), time: w.t, min: 0, g: null }
+        ? { stage: '', route: t('page.trail.upFrom', { from: w.from, hut: name }), facts: t('page.trail.wayFacts', { km: w.km, t: w.t }), time: w.t, min: 0, g: null, from: w.from, km: w.km }
         : { stage: '', route: t('page.trail.startAt', { hut: name }), facts: '', time: '', min: 0, g: null }
     }
     const legs = nt.slice(p + 1, i + 1).map((x) => x.stage)
@@ -207,6 +207,8 @@ export function init(root) {
       facts: t('page.trail.stageFacts', { km: km1(kmSum), t: hmOf(min), up: nf(up), down: nf(down) }),
       time: hmOf(min),
       min,
+      from: nt[p].name,
+      km: km1(kmSum),
       // The hardest of the stages walked.
       g: legs.reduce((g, s) => (GRADES.indexOf(s.g) > GRADES.indexOf(g) ? s.g : g), null),
     }
@@ -243,6 +245,10 @@ export function init(root) {
       }
     }
 
+    // What the map shows on its pins and cards (src/hutmap.js).
+    const mapNights = trip.nights.map(() => ({ out: true, label: t('page.trail.mapOut'), walk: '' }))
+    const mapAlts = []
+
     // The nights
     rows.forEach((r, i) => {
       const pos = k.indexOf(i)
@@ -255,6 +261,7 @@ export function init(root) {
       const date = start ? addDays(start, pos) : null
       const past = !!start && pos >= inN
       r.el.classList.toggle('is-past', past)
+      mapNights[i] = { label: [date ? day(date) : '', w.stage].filter(Boolean).join(' · '), walk: w.time ? t('page.trail.mapWalk', { t: w.time, from: w.from, km: w.km }) : '' }
       r.num.textContent = nf(pos + 1)
       r.label.textContent = [date ? day(date) : '', w.stage, past ? t('page.trail.afterEnd') : ''].filter(Boolean).join(' · ')
       r.label.hidden = !r.label.textContent
@@ -316,6 +323,7 @@ export function init(root) {
           const on = walkTo(p, nx)
           const vn = nightAt(nx, date)
           if (on.min <= 480 && !vn.bad && vn.n != null) {
+            mapAlts.push([p, nx])
             fixHTML +=
               `<button type="button" class="hp-btn-line hp-fix-skip" data-skip="${i}"><span>${escHTML(t('page.trail.skipTo', { hut: trip.nights[i].short, next: trip.nights[nx].short }))}</span>` +
               `<span class="hp-sub">${escHTML(t('page.trail.skipSub', { t: on.time, from: trip.nights[p].short, spots: t('page.trail.spots', { count: vn.n, n: nf(vn.n) }), day: day(date) }))}</span></button>`
@@ -323,7 +331,10 @@ export function init(root) {
         }
       }
       mark(v, fixHTML)
+      mapNights[i].bad = !!v.bad
     })
+    window.hpTrip = { nights: mapNights, alts: mapAlts }
+    document.dispatchEvent(new CustomEvent('hp-trip'))
 
     // The next hut along the trail, after the last night, if it was taken out
     const after = k[k.length - 1] + 1

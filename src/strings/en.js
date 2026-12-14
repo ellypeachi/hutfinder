@@ -418,6 +418,8 @@ export const en = {
   "page.trail.inShared": "{n} in shared rooms",
   "page.trail.inPriv": "{n} in private rooms",
   "page.trail.leftOut": "{huts} left out: the trip starts here",
+  "page.trail.mapWalk": "{t} h from {from} · {km} km",
+  "page.trail.mapOut": "Not in your trip",
   "page.trail.grade.blue": "Easy",
   "page.trail.grade.red": "Intermediate",
   "page.trail.grade.black": "Difficult",
