@@ -1294,7 +1294,7 @@ function trailPage(L, t, assets) {
   const region = regionName(L, t.region)
   const title = L.t('page.trail.title', { name: t.name, alt: t.name_en })
   const desc = L.t('page.trail.meta', { name: t.name, alt: t.name_en, stages, km: km1(d.km), nights })
-  const meta = [L.lang === 'en' ? t.name_en : null, L.t('page.trail.kind'), `${t.range[L.lang]}, ${region}`].filter(Boolean).join(' · ')
+  const meta = [L.lang === 'en' ? t.name_en : null, L.t('page.trail.kind'), `${t.range[L.lang]}, ${region}`, `${stages}, ${nights}`].filter(Boolean).join(' · ')
   const summary = [
     L.t('page.trail.route', { range: t.range[L.lang], start: t.start[L.lang], end: t.end[L.lang] }),
     d.book === n ? L.t('page.trail.bookAll', { n: L.nf(n) }) : d.book ? L.t('page.trail.bookSome', { k: L.nf(d.book), n: L.nf(n) }) : L.t('page.trail.bookNone'),
@@ -1307,18 +1307,16 @@ function trailPage(L, t, assets) {
     : ''
 
   const tags = [
-    { label: stages },
-    { label: nights },
-    ...(d.high ? [{ label: L.t('page.trail.highest', { elev: elevText(L, d.high) }) }] : []),
     ...(d.book === n ? [{ label: L.t('page.trail.allBookable', { n: L.nf(n) }) }] : []),
+    ...(d.high ? [{ label: L.t('page.trail.highest', { elev: elevText(L, d.high) }) }] : []),
   ]
   const facts =
     `<dl class="hp-trail-facts">` +
     [
       ['page.trail.distance', L.t('page.trail.km', { n: km1(d.km) })],
       ['page.trail.walking', L.t('page.trail.hours', { t: hmOf(d.min) })],
-      ['page.trail.ascent', m(d.up)],
-      ['page.trail.descent', m(d.down)],
+      ['page.trail.ascent', `↑ ${m(d.up)}`],
+      ['page.trail.descent', `↓ ${m(d.down)}`],
     ].map(([k, v]) => `<div><dt>${esc(L.t(k))}</dt><dd>${esc(v)}</dd></div>`).join('') +
     `</dl>`
 
@@ -1335,43 +1333,50 @@ function trailPage(L, t, assets) {
 
   // A place at either end, or a hut: the hut's name.
   const placeName = (s, end) => (end === 'from' ? (s.from_hut ? hutById.get(s.from_hut).name : s.from_place) : s.to_hut ? hutById.get(s.to_hut).name : s.to_place)
-  const stageList = t.stages
+  const src = (name, href) => `<a href="${esc(href)}">${esc(name)}</a>`
+  const wayOf = new Map((t.ways_up || []).map((w) => [w.hut, w]))
+  // As A2's "Your trip", one row a night: the stage that ends at the hut, then the hut's card,
+  // which opens to the way up from the valley and the hut page. The planner adds the dates.
+  const rows = t.stages
+    .filter((s) => s.to_hut)
     .map((s, i) => {
-      const hut = s.to_hut ? hutById.get(s.to_hut) : null
-      const label = [L.t('page.trail.stage', { n: L.nf(i + 1) }), hut ? L.t('page.trail.night', { n: L.nf(i + 1) }) : null].filter(Boolean).join(' · ')
+      const h = hutById.get(s.to_hut)
+      const ph = photos[h.id]
       const stageFacts = L.t('page.trail.stageFacts', { km: km1(s.km), t: s.time, up: L.nf(s.up), down: L.nf(s.down) })
+      const hutMeta = [elevText(L, h), h.club ? CLUB_LABEL[h.club] || h.club : null, bedsOf(h) ? L.t('tag.beds', { count: bedsOf(h), n: L.nf(bedsOf(h)) }) : null].filter(Boolean).join(' · ')
+      const nf = isBookable(h) ? nextFree(h) : null
+      const free = nf ? `${gauge(nf.free, 11)} ${esc(nextFreeText(L, nf))}` : isBookable(h) && recOf(h) ? esc(L.t('avail.none')) : ''
+      const w = wayOf.get(h.id)
+      const ns = w && w.note_source
+      const way = w
+        ? `<div class="hp-stop-way"><b>${esc(L.t('page.trail.wayHeading'))}</b>` +
+          `<span>${esc(L.t('page.trail.wayUp', { km: km1(w.km), t: w.time, from: w.from[L.lang] }))} <span class="hp-trail-src">(${src(w.source, w.url)})</span></span>` +
+          (w.note ? `<span class="hp-trail-src">${esc(w.note[L.lang])} (${src(ns.name, ns.url)}${ns.as_of ? `, ${esc(L.t('page.trail.asOf', { year: ns.as_of }))}` : ''})</span>` : '') +
+          `</div>`
+        : ''
+      const page = builtIds.has(h.id) ? `<a class="hp-more" href="${pagePath(L.lang, h)}"><span class="hp-u">${esc(L.t('page.trail.hutPage'))}</span>&nbsp;›</a>` : ''
       return (
-        `<li class="hp-stage"><div class="hp-stage-text"><p class="hp-stage-n">${esc(label)}</p>` +
+        `<li class="hp-night"><span class="hp-num" aria-hidden="true">${L.nf(i + 1)}</span>` +
+        `<div class="hp-night-text"><p class="hp-stage-n">${esc(L.t('page.trail.stage', { n: L.nf(i + 1) }))}</p>` +
         `<h3 class="hp-stage-name">${esc(L.t('page.trail.fromTo', { from: placeName(s, 'from'), to: placeName(s, 'to') }))}</h3>` +
         `<p class="hp-stage-facts">${esc(stageFacts)}</p></div>` +
-        (hut ? card(L, hut, null) : '') +
-        `</li>`
+        `<details class="hp-stop"><summary class="hf-card-head">` +
+        (ph && ph.card ? `<img class="hf-thumb" src="/${esc(ph.card)}" width="96" height="72" alt="" loading="lazy" decoding="async"/>` : '') +
+        `<span class="hf-card-title"><span class="hp-card-name">${esc(h.name)}</span>` +
+        (hutMeta ? `<span class="hf-card-meta">${esc(hutMeta)}</span>` : '') +
+        (free ? `<span class="hp-stop-free">${free}</span>` : '') +
+        `</span><svg class="hf-chevron hp-stop-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>` +
+        `<div class="hp-stop-more">${way}${page}</div></details></li>`
       )
     })
     .join('')
-  const src = (name, href) => `<a href="${esc(href)}">${esc(name)}</a>`
   const stagesSection =
-    `<section class="hp-section" aria-labelledby="stages-h"><h2 class="hp-h2" id="stages-h">${esc(L.t('page.trail.stagesHeading', { n: L.nf(t.stages.length) }))}</h2>` +
-    `<ol class="hp-stages">${stageList}</ol>` +
-    `<p class="hp-trail-source">${esc(L.t('page.trail.stagesSource', { src: '\u0000', date: L.date(t.stages_source.checked, { day: 'numeric', month: 'long', year: 'numeric' }) })).replace('\u0000', src(t.stages_source.name, t.stages_source.url))}</p>` +
-    `</section>`
-
-  const ways = (t.ways_up || []).map((w) => {
-    const h = hutById.get(w.hut)
-    const name = builtIds.has(h.id) ? `<a href="${pagePath(L.lang, h)}">${esc(h.name)}</a>` : esc(h.name)
-    const line = L.t('page.trail.wayUp', { km: km1(w.km), t: w.time, from: w.from[L.lang] })
-    // A heads-up on the way up (a closed road), with its own source and how old it is.
-    const ns = w.note_source
-    const note = w.note
-      ? `<br>${esc(w.note[L.lang])} <span class="hp-trail-src">(${src(ns.name, ns.url)}${ns.as_of ? `, ${esc(L.t('page.trail.asOf', { year: ns.as_of }))}` : ''})</span>`
-      : ''
-    return `<li><span class="hp-way-hut">${name}</span>: ${esc(line)} <span class="hp-trail-src">(${src(w.source, w.url)})</span>${note}</li>`
-  })
-  const waysSection = ways.length
-    ? `<section class="hp-section" aria-labelledby="ways-h"><h2 class="hp-h2" id="ways-h">${esc(L.t('page.trail.waysHeading'))}</h2>` +
-      `<p class="hp-trail-intro">${esc(L.t('page.trail.waysIntro', { start: t.start[L.lang] }))}</p><ul class="hp-ways">${ways.join('')}</ul>` +
-      `<p class="hp-trail-source">${esc(L.t('page.trail.waysChecked', { date: L.date(t.ways_up_checked, { day: 'numeric', month: 'long', year: 'numeric' }) }))}</p></section>`
-    : ''
+    `<section class="hp-section hp-trip" aria-labelledby="stages-h"><div class="hp-trip-head"><h2 class="hp-h2" id="stages-h">${esc(L.t('page.trail.stagesHeading'))}</h2>` +
+    `<span class="hp-trip-sum">${esc(nights)}</span></div>` +
+    `<ol class="hp-nights">${rows}</ol>` +
+    `<p class="hp-trail-source">${esc(L.t('page.trail.stagesSource', { src: '\u0000', date: L.date(t.stages_source.checked, { day: 'numeric', month: 'long', year: 'numeric' }) })).replace('\u0000', src(t.stages_source.name, t.stages_source.url))}` +
+    (t.ways_up && t.ways_up.length ? ` ${esc(L.t('page.trail.waysChecked', { date: L.date(t.ways_up_checked, { day: 'numeric', month: 'long', year: 'numeric' }) }))}` : '') +
+    `</p></section>`
 
   const ld = {
     '@context': 'https://schema.org',
@@ -1434,7 +1439,6 @@ function trailPage(L, t, assets) {
     siteHeader(L, other, trailPath(other, t)) +
     `<main class="hp-wrap hp-main"><div>${crumbs}<div class="hp-top${fig ? '' : ' hp-top-solo'}">${top}${fig}</div></div>` +
     stagesSection +
-    waysSection +
     `</main>` +
     siteFooter(L, t.name, 'page.footer.wrongPage') +
     `</div>\n</body>\n</html>\n`

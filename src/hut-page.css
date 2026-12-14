@@ -966,39 +966,85 @@ html.hp-locked { overflow: hidden; }
 
 /* ---- trail pages (/en/hikes/<slug>/) -------------------------------------- */
 
-/* Distance, time, ascent, descent: four plain figures, no tiles. */
-.hp-trail-facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; }
-.hp-trail-facts dt { font-size: 13px; color: var(--ink-soft); }
-.hp-trail-facts dd { margin: 2px 0 0; font-weight: 600; }
-
-/* Each stage: the walk on the left, the night's hut on the right; stacked on a phone. */
-.hp-stages { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.hp-stage {
+/* Distance, walking time, ascent, descent: two by two, plain figures, no tiles. */
+.hp-trail-facts {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
-  gap: 12px 32px;
-  align-items: start;
-  padding: 18px 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  margin: 0;
+  padding-top: 14px;
   border-top: 1px solid var(--hair);
+  max-width: 440px;
 }
-.hp-stage:last-child { border-bottom: 1px solid var(--hair); }
-.hp-stage-n { margin: 0 0 2px; font-size: 13px; color: var(--ink-soft); }
+.hp-trail-facts dt { font-size: 14px; color: var(--ink-soft); }
+.hp-trail-facts dd { margin: 2px 0 0; font-weight: 600; font-size: 18px; }
+
+/* The nights, as A2's "Your trip": a numbered line down the left, each night's
+   stage, then a card for its hut that opens in place. */
+.hp-trip { max-width: 640px; }
+.hp-trip-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+.hp-trip-sum { font-size: 14px; color: var(--ink-soft); }
+.hp-nights { list-style: none; margin: 0; padding: 0; }
+.hp-night { position: relative; padding: 12px 0 12px 36px; display: flex; flex-direction: column; gap: 8px; }
+.hp-night::before { content: ""; position: absolute; left: 36px; right: 0; top: 0; height: 1px; background: var(--hair); }
+/* The line joining the nights: from the first number down to the last. */
+.hp-night::after { content: ""; position: absolute; left: 11px; top: 0; bottom: 0; width: 2.5px; background: var(--blue); }
+.hp-night:first-child::after { top: 24px; }
+.hp-night:last-child::after { bottom: auto; height: 24px; }
+.hp-num {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+}
+.hp-night-text { display: flex; flex-direction: column; gap: 1px; }
+.hp-stage-n { margin: 0; font-size: 13px; color: var(--ink-soft); line-height: 1.3; }
 .hp-stage-name {
   margin: 0;
   font-family: var(--font-ui);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.3;
   font-variation-settings: normal;
 }
-.hp-stage-facts { margin: 4px 0 0; color: var(--ink-soft); }
-@media (max-width: 720px) {
-  .hp-stage { grid-template-columns: minmax(0, 1fr); }
-}
+.hp-stage-facts { margin: 0; font-size: 14px; color: var(--ink-soft); }
 
-.hp-trail-intro { margin: 0; }
-.hp-ways { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; max-width: 720px; }
-.hp-way-hut { font-weight: 600; }
+.hp-stop {
+  background: var(--card);
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  transition: border-color var(--dur) var(--ease);
+}
+.hp-stop:hover { border-color: var(--line-control); }
+.hp-stop > summary { list-style: none; padding: 10px; cursor: pointer; align-items: center; }
+.hp-stop > summary::-webkit-details-marker { display: none; }
+.hp-stop[open] .hp-stop-chev { transform: rotate(180deg); }
+.hp-stop-chev { transition: transform var(--dur) var(--ease); }
+.hp-stop-free { font-size: 14px; line-height: 1.4; }
+.hp-stop-free svg { vertical-align: -1px; margin-right: 2px; }
+/* A smaller photo than a hut card's, so the name and figures keep their lines on a phone. */
+.hp-stop .hf-thumb { width: 72px; height: 54px; }
+.hp-stop-more {
+  margin: 0 10px;
+  padding: 10px 0 12px;
+  border-top: 1px solid var(--hair);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+.hp-stop-way { display: flex; flex-direction: column; gap: 2px; }
+.hp-stop-way b { font-weight: 600; }
+
 .hp-trail-src, .hp-trail-source { color: var(--ink-soft); }
-.hp-trail-source { margin: 0; font-size: 14px; max-width: 720px; }
+.hp-trail-source { margin: 0; font-size: 14px; }
 .hp .hp-trail-src a, .hp .hp-trail-source a { color: inherit; }
