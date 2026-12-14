@@ -46,8 +46,69 @@ export function init(box) {
   austria.addTo(map)
   L.control.zoom({ position: 'bottomright' }).addTo(map)
 
-  const all = [data.self, ...data.near]
-  for (const h of data.near) {
+  // A trail page (/en/hikes/<slug>/): its huts, numbered by night, with no hut of its own.
+  const all = data.trail || [data.self, ...data.near]
+  let placeNames = null
+  if (data.trail) {
+    const pins = data.trail.map((h) => {
+      const m = L.marker([h.lat, h.lng], {
+        icon: L.divIcon({ className: 'hp-trailpin', html: String(h.n), iconSize: [24, 24] }),
+        keyboard: false,
+      }).addTo(map)
+      if (h.url) m.on('click', () => (location.href = h.url))
+      return { h, m }
+    })
+    /* Huts a short walk apart sit close on the map: each name goes on the
+       first side of its pin (right, left, below, above) where it covers no
+       other pin or name, worked out again at every zoom. Where the full name
+       fits nowhere, it goes without "Hütte" (Sulzenau, Nürnberger); where that
+       fits nowhere either, the pin keeps its number and shows the name on
+       hover or tap, as the list beside the map has it by the same number. */
+    const ctx = document.createElement('canvas').getContext('2d')
+    ctx.font = '12px Figtree, system-ui, sans-serif'
+    const shortName = (name) => name.replace(/[- ]?[Hh]ütte$/, '')
+    placeNames = () => {
+      const pt = (m) => map.latLngToContainerPoint(m.getLatLng())
+      const taken = pins.map(({ m }) => {
+        const p = pt(m)
+        return [p.x - 13, p.y - 13, p.x + 13, p.y + 13]
+      })
+      // Inside the map, clear of the zoom buttons and the credits along the foot.
+      const size = map.getSize()
+      taken.push([size.x - 52, size.y - 110, size.x, size.y])
+      const inside = (r) => r[0] >= 4 && r[1] >= 4 && r[2] <= size.x - 4 && r[3] <= size.y - 24
+      // A pixel's touch is no clash.
+      const clear = (r) => inside(r) && !taken.some((b) => r[0] < b[2] - 1 && r[2] > b[0] + 1 && r[1] < b[3] - 1 && r[3] > b[1] + 1)
+      const sides = (p, w) => {
+        const hh = 24
+        return [
+          ['right', [12, 0], [p.x + 14, p.y - hh / 2, p.x + 14 + w, p.y + hh / 2]],
+          ['left', [-12, 0], [p.x - 14 - w, p.y - hh / 2, p.x - 14, p.y + hh / 2]],
+          ['bottom', [0, 12], [p.x - w / 2, p.y + 14, p.x + w / 2, p.y + 14 + hh]],
+          ['top', [0, -12], [p.x - w / 2, p.y - 14 - hh, p.x + w / 2, p.y - 14]],
+        ]
+      }
+      for (const { h, m } of pins) {
+        const p = pt(m)
+        let label = h.name
+        let pick = sides(p, ctx.measureText(label).width + 16).find((sd) => clear(sd[2]))
+        if (!pick && shortName(h.name) !== h.name) {
+          label = shortName(h.name)
+          pick = sides(p, ctx.measureText(label).width + 16).find((sd) => clear(sd[2]))
+        }
+        m.unbindTooltip()
+        if (!pick) {
+          m.bindTooltip(escapeHtml(h.name), { direction: 'top', offset: [0, -12] })
+          continue
+        }
+        const [direction, offset, box] = pick
+        taken.push(box)
+        m.bindTooltip(escapeHtml(label), { permanent: true, direction, offset })
+      }
+    }
+    map.on('zoomend', placeNames)
+  }
+  for (const h of data.trail ? [] : data.near) {
     const m = L.circleMarker([h.lat, h.lng], {
       radius: h.bookable ? 6 : 5,
       color: '#fff',
@@ -59,31 +120,38 @@ export function init(box) {
       .addTo(map)
     if (h.url) m.on('click', () => (location.href = h.url))
   }
-  L.circleMarker([data.self.lat, data.self.lng], {
-    radius: 22,
-    stroke: false,
-    fillColor: pin,
-    fillOpacity: 0.25,
-    interactive: false,
-  }).addTo(map)
-  L.circleMarker([data.self.lat, data.self.lng], {
-    radius: 8,
-    color: '#fff',
-    weight: 2,
-    fillColor: pin,
-    fillOpacity: 1,
-  })
-    .bindTooltip(`<b style="color:${ink}">${escapeHtml(data.self.name)}</b>`, {
-      permanent: true,
-      direction: 'right',
-      offset: [10, 0],
+  if (data.self) {
+    L.circleMarker([data.self.lat, data.self.lng], {
+      radius: 22,
+      stroke: false,
+      fillColor: pin,
+      fillOpacity: 0.25,
+      interactive: false,
+    }).addTo(map)
+    L.circleMarker([data.self.lat, data.self.lng], {
+      radius: 8,
+      color: '#fff',
+      weight: 2,
+      fillColor: pin,
+      fillOpacity: 1,
     })
-    .addTo(map)
+      .bindTooltip(`<b style="color:${ink}">${escapeHtml(data.self.name)}</b>`, {
+        permanent: true,
+        direction: 'right',
+        offset: [10, 0],
+      })
+      .addTo(map)
+  }
 
   // Room on the right for the names, which sit to the right of their pins.
+  // A trail's names go on any side, so it gets the same room all round.
   const fit = () =>
-    map.fitBounds(L.latLngBounds(all.map((h) => [h.lat, h.lng])), { paddingTopLeft: [40, 56], paddingBottomRight: [150, 40], maxZoom: 13 })
+    map.fitBounds(
+      L.latLngBounds(all.map((h) => [h.lat, h.lng])),
+      data.trail ? { padding: [48, 48], maxZoom: 13 } : { paddingTopLeft: [40, 56], paddingBottomRight: [150, 40], maxZoom: 13 },
+    )
   fit()
+  if (placeNames) placeNames()
 
   /* Expand: the same map, full screen. Everything else on the page goes
      inert while it is open, Escape closes it, and focus returns to the

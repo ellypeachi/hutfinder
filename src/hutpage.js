@@ -77,6 +77,10 @@ for (const info of document.querySelectorAll('.hp-info')) {
 const filters = document.querySelector('[data-filters]')
 if (filters) import('./regionpage.js').then((m) => m.init(filters))
 
+// A trail page's dates and people (/en/hikes/<slug>/).
+const trail = document.querySelector('[data-trail]')
+if (trail) import('./trailpage.js').then((m) => m.init(trail))
+
 /* The map. Leaflet and the tiles load only once the map is near the screen,
    so a visitor who reads the top of the page and books loads neither. */
 const box = document.querySelector('[data-map]')

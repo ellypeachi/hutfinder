@@ -1356,7 +1356,7 @@ function trailPage(L, t, assets) {
         : ''
       const page = builtIds.has(h.id) ? `<a class="hp-more" href="${pagePath(L.lang, h)}"><span class="hp-u">${esc(L.t('page.trail.hutPage'))}</span>&nbsp;›</a>` : ''
       return (
-        `<li class="hp-night"><span class="hp-num" aria-hidden="true">${L.nf(i + 1)}</span>` +
+        `<li class="hp-night" data-night${h.hr_hut_id != null && isBookable(h) ? ` data-hr="${esc(h.hr_hut_id)}"` : ''}><span class="hp-num" aria-hidden="true">${L.nf(i + 1)}</span>` +
         `<div class="hp-night-text"><p class="hp-stage-n">${esc(L.t('page.trail.stage', { n: L.nf(i + 1) }))}</p>` +
         `<h3 class="hp-stage-name">${esc(L.t('page.trail.fromTo', { from: placeName(s, 'from'), to: placeName(s, 'to') }))}</h3>` +
         `<p class="hp-stage-facts">${esc(stageFacts)}</p></div>` +
@@ -1364,7 +1364,7 @@ function trailPage(L, t, assets) {
         (ph && ph.card ? `<img class="hf-thumb" src="/${esc(ph.card)}" width="96" height="72" alt="" loading="lazy" decoding="async"/>` : '') +
         `<span class="hf-card-title"><span class="hp-card-name">${esc(h.name)}</span>` +
         (hutMeta ? `<span class="hf-card-meta">${esc(hutMeta)}</span>` : '') +
-        (free ? `<span class="hp-stop-free">${free}</span>` : '') +
+        `<span class="hp-stop-free" data-free>${free}</span>` +
         `</span><svg class="hf-chevron hp-stop-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>` +
         `<div class="hp-stop-more">${way}${page}</div></details></li>`
       )
@@ -1372,11 +1372,49 @@ function trailPage(L, t, assets) {
     .join('')
   const stagesSection =
     `<section class="hp-section hp-trip" aria-labelledby="stages-h"><div class="hp-trip-head"><h2 class="hp-h2" id="stages-h">${esc(L.t('page.trail.stagesHeading'))}</h2>` +
-    `<span class="hp-trip-sum">${esc(nights)}</span></div>` +
+    `<span class="hp-trip-sum" data-tripsum>${esc(nights)}</span></div>` +
+    `<p class="hp-trip-note" data-tripnote hidden></p>` +
     `<ol class="hp-nights">${rows}</ol>` +
+    `<p class="hp-trip-asof" data-asof hidden></p>` +
     `<p class="hp-trail-source">${esc(L.t('page.trail.stagesSource', { src: '\u0000', date: L.date(t.stages_source.checked, { day: 'numeric', month: 'long', year: 'numeric' }) })).replace('\u0000', src(t.stages_source.name, t.stages_source.url))}` +
     (t.ways_up && t.ways_up.length ? ` ${esc(L.t('page.trail.waysChecked', { date: L.date(t.ways_up_checked, { day: 'numeric', month: 'long', year: 'numeric' }) }))}` : '') +
     `</p></section>`
+
+  // The first night and how many you are: each night then shows its hut's free spots
+  // that night (src/trailpage.js). Needs JavaScript, so it only shows with it.
+  const TRAIL_CLIENT = ['page.trail.start', 'page.trail.pickStart', 'page.trail.spots', 'page.trail.only', 'page.trail.winterSpots',
+    'page.trail.closed', 'page.trail.notYet', 'page.trail.notOnline', 'page.trail.notYetNote', 'page.trail.checked', 'page.trail.sum',
+    'date.add', 'date.prevMonth', 'date.nextMonth', 'date.dayAria', 'date.nights', 'avail.full']
+  const tripConfig = {
+    locale: L.locale,
+    numLocale: NUMBER_LOCALES[L.lang] || L.locale,
+    avail: '/availability.json',
+    people: 2,
+    maxPeople: 12,
+    strings: Object.fromEntries(TRAIL_CLIENT.map((k) => [k, DICTS[L.lang][k] ?? en[k]])),
+  }
+  const tripBar =
+    `<section class="hp-tripbar" aria-label="${esc(L.t('page.trail.barAria'))}" data-trail>` +
+    `<div class="hp-tripbar-row">` +
+    `<button type="button" class="hp-dfield hf-tap-min" data-start aria-expanded="false" aria-haspopup="dialog"><span class="hp-dcap">${esc(L.t('page.trail.start'))}</span><span class="hp-dval">${esc(L.t('date.add'))}</span></button>` +
+    `<div class="hp-people"><span class="hp-dcap" id="people-l">${esc(L.t('page.trail.people'))}</span>` +
+    `<div class="hp-stepper" role="group" aria-labelledby="people-l"><button type="button" data-people="-1" aria-label="${esc(L.t('page.trail.peopleLess'))}">−</button>` +
+    `<output aria-live="polite">${L.nf(tripConfig.people)}</output>` +
+    `<button type="button" data-people="1" aria-label="${esc(L.t('page.trail.peopleMore'))}">+</button></div></div>` +
+    `<button type="button" class="hp-dclear" data-dclear hidden>${esc(L.t('date.clear'))}</button></div>` +
+    `<div class="hp-pick" role="dialog" aria-label="${esc(L.t('page.trail.pickStart'))}" data-cal hidden></div>` +
+    `<script type="application/json">${JSON.stringify(tripConfig).replace(/</g, '\\u003c')}</script></section>`
+
+  // The huts in walking order on the hut pages' map (src/hutmap.js), numbered as the nights.
+  const mapData = {
+    trail: d.list.map((h, i) => ({ n: i + 1, name: h.name, lat: h.lat, lng: h.lng, url: builtIds.has(h.id) ? pagePath(L.lang, h) : null })),
+  }
+  const mapCol =
+    `<div class="hp-trailmap"><div class="hp-mapbox" id="trail-map" data-map role="region" aria-label="${esc(L.t('page.trail.mapAria', { name: t.name }))}">` +
+    `<div class="hp-map"></div>` +
+    `<button type="button" class="hp-map-close" hidden>${icon('close', 16, 2)}${esc(L.t('page.closeMap'))}</button>` +
+    `<script type="application/json">${JSON.stringify(mapData).replace(/</g, '\\u003c')}</script></div>` +
+    `<div class="hp-map-foot"><span>${esc(L.t('page.trail.mapNote'))}</span><button type="button" class="hf-tap-min" data-expand aria-controls="trail-map" hidden>${icon('expand', 14, 2)}<span class="hp-u">${esc(L.t('page.expandMap'))}</span></button></div></div>`
 
   const ld = {
     '@context': 'https://schema.org',
@@ -1438,7 +1476,8 @@ function trailPage(L, t, assets) {
     `<!doctype html>\n<html lang="${L.lang}">\n<head>\n${head}\n</head>\n<body>\n<div class="hp">` +
     siteHeader(L, other, trailPath(other, t)) +
     `<main class="hp-wrap hp-main"><div>${crumbs}<div class="hp-top${fig ? '' : ' hp-top-solo'}">${top}${fig}</div></div>` +
-    stagesSection +
+    tripBar +
+    `<div class="hp-trailgrid">${mapCol}${stagesSection}</div>` +
     `</main>` +
     siteFooter(L, t.name, 'page.footer.wrongPage') +
     `</div>\n</body>\n</html>\n`

@@ -184,3 +184,19 @@
 @media (prefers-reduced-motion: reduce) {
   .leaflet-container .leaflet-control-zoom a { transition: none; }
 }
+
+/* --------------------------------------------------------------------------
+   Trail pages: the huts numbered by night, as in the list beside the map.
+   -------------------------------------------------------------------------- */
+
+.hp-trailpin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--ink, #3A2A20);
+  box-shadow: 0 0 0 2px var(--map-ring, #FFFFFF);
+  color: #FFFFFF;
+  font: 700 12px/1 Figtree, system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+}

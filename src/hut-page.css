@@ -979,9 +979,70 @@ html.hp-locked { overflow: hidden; }
 .hp-trail-facts dt { font-size: 14px; color: var(--ink-soft); }
 .hp-trail-facts dd { margin: 2px 0 0; font-weight: 600; font-size: 18px; }
 
+/* The first night and the group. It needs JavaScript, so it only shows with it. */
+.hp-tripbar {
+  display: none;
+  padding: 12px 16px;
+  background: var(--card);
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+}
+.hp-js .hp-tripbar { display: block; }
+.hp-tripbar [hidden] { display: none !important; }
+.hp-tripbar-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 24px; }
+.hp-tripbar .hp-dfield { flex: 0 1 220px; min-height: 48px; }
+.hp-people { display: flex; flex-direction: column; }
+.hp-stepper {
+  display: inline-flex;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--line-control);
+  border-radius: 6px;
+}
+.hp-stepper button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.hp-stepper button:disabled { color: var(--hair); cursor: default; }
+.hp-stepper output { min-width: 28px; text-align: center; font-weight: 600; }
+.hp-tripbar .hp-pick { margin: 12px 0 0; }
+
+/* The map on the left, staying in view while the nights scroll past on the right. */
+.hp-trailgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 420px);
+  gap: 24px;
+  align-items: start;
+}
+.hp-trailmap { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.hp-trailmap .hp-mapbox { flex: none; min-height: 0; height: min(640px, calc(100vh - 72px)); }
+@media (max-width: 720px) {
+  .hp-trip { padding: 12px; }
+  .hp-stop > summary { gap: 10px; }
+}
+@media (max-width: 860px) {
+  .hp-trailgrid { grid-template-columns: minmax(0, 1fr); }
+  .hp-trailmap { position: static; }
+  .hp-trailmap .hp-mapbox { height: 380px; }
+}
+
 /* The nights, as A2's "Your trip": a numbered line down the left, each night's
    stage, then a card for its hut that opens in place. */
-.hp-trip { max-width: 640px; }
+.hp-trip {
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(58, 42, 32, 0.07), 0 3px 10px rgba(58, 42, 32, 0.06);
+}
+.hp-trip-note, .hp-trip-asof { margin: 0; font-size: 13px; color: var(--ink-soft); }
 .hp-trip-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
 .hp-trip-sum { font-size: 14px; color: var(--ink-soft); }
 .hp-nights { list-style: none; margin: 0; padding: 0; }
@@ -1019,7 +1080,7 @@ html.hp-locked { overflow: hidden; }
 .hp-stage-facts { margin: 0; font-size: 14px; color: var(--ink-soft); }
 
 .hp-stop {
-  background: var(--card);
+  background: #fff;
   border: 1px solid var(--hair);
   border-radius: 8px;
   transition: border-color var(--dur) var(--ease);
@@ -1029,7 +1090,10 @@ html.hp-locked { overflow: hidden; }
 .hp-stop > summary::-webkit-details-marker { display: none; }
 .hp-stop[open] .hp-stop-chev { transform: rotate(180deg); }
 .hp-stop-chev { transition: transform var(--dur) var(--ease); }
-.hp-stop-free { font-size: 14px; line-height: 1.4; }
+.hp-stop .hp-card-name { font-size: 15px; }
+.hp-stop .hf-card-meta { font-size: 13px; }
+.hp-stop-free { font-size: 13.5px; line-height: 1.4; }
+.hp-stop-free:empty { display: none; }
 .hp-stop-free svg { vertical-align: -1px; margin-right: 2px; }
 /* A smaller photo than a hut card's, so the name and figures keep their lines on a phone. */
 .hp-stop .hf-thumb { width: 72px; height: 54px; }
