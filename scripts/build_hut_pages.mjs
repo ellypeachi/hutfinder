@@ -1303,7 +1303,7 @@ function trailPage(L, t, assets) {
   const ph = photos[t.photo_hut]
   const photoHut = hutById.get(t.photo_hut)
   const fig = ph && ph.full
-    ? `<figure class="hp-figure"><img class="hp-photo" src="/${esc(ph.full)}" alt="${esc(L.t('page.trail.photoOf', { hut: photoHut.name, name: t.name }))}" fetchpriority="high"/>${credit(L, ph, false)}</figure>`
+    ? `<figure class="hp-figure hp-trailphoto"><img class="hp-photo" src="/${esc(ph.full)}" alt="${esc(L.t('page.trail.photoOf', { hut: photoHut.name, name: t.name }))}" fetchpriority="high"/>${credit(L, ph, false)}</figure>`
     : ''
 
   const tags = [

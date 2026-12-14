@@ -979,6 +979,10 @@ html.hp-locked { overflow: hidden; }
 .hp-trail-facts dt { font-size: 14px; color: var(--ink-soft); }
 .hp-trail-facts dd { margin: 2px 0 0; font-weight: 600; font-size: 18px; }
 
+/* The trail's photo, cut to a wide 3:2 so it sits beside the facts instead of
+   pushing the dates and the map down (the photos are often square). */
+.hp-trailphoto .hp-photo { aspect-ratio: 3 / 2; object-fit: cover; }
+
 /* The first night and the group. It needs JavaScript, so it only shows with it. */
 .hp-tripbar {
   display: none;
