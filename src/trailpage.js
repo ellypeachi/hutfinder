@@ -110,6 +110,8 @@ export function init(root) {
       gap: el.querySelector('[data-gap]'),
       free: el.querySelector('[data-free]'),
       freeHTML: el.querySelector('[data-free]').innerHTML,
+      parts: el.querySelector('[data-parts]'),
+      high: el.querySelector('[data-high]'),
     }
   })
 
@@ -128,19 +130,30 @@ export function init(root) {
     return toISO(addDays(parseISO(avail.generated.slice(0, 10)), avail.window_days - 1))
   }
 
-  // One night's free spots for the group and the room types, with the app's gauge.
-  // A winter-room night counts as free beds, never as a room type.
-  const nightHTML = (rec, iso, last) => {
-    if (!rec) return escHTML(t('page.trail.notOnline'))
-    if (!last || iso > last) return escHTML(t('page.trail.notYet'))
+  /* One night's free spots for the group and the room types, with the app's gauge;
+     `bad` when the night is known not to work for the group (A2 marks it "!", in
+     burgundy), and the free spots by room type for the opened card. Unknown is
+     never bad. A winter-room night counts as free beds, never as a room type. */
+  const night = (rec, iso, last) => {
+    if (!rec) return { html: escHTML(t('page.trail.notOnline')) }
+    if (!last || iso > last) return { html: escHTML(t('page.trail.notYet')) }
     const a = bedsOn(rec, iso)
-    if (!a) return escHTML(t('page.trail.closed'))
+    if (!a) return { html: escHTML(t('page.trail.closed')), bad: true }
     const all = totalOf(a)
     const n = st.rooms.size ? [...st.rooms].reduce((s, r) => s + a[Number(r)], 0) : all
-    if (all <= 0) return `${gauge(0, 11)} ${escHTML(t('avail.full'))}`
-    if (n <= 0) return `${gauge(0, 11)} ${escHTML(t('page.trail.noneInRooms'))}`
-    const key = n < st.people ? 'page.trail.only' : isWinterNight(rec, iso) ? 'page.trail.winterSpots' : 'page.trail.spots'
-    return `${gauge(n, 11)} ${escHTML(t(key, { count: n, n: nf(n) }))}`
+    if (all <= 0) return { html: `${gauge(0, 11)} ${escHTML(t('avail.full'))}`, bad: true }
+    if (n <= 0) return { html: `${gauge(0, 11)} ${escHTML(t('page.trail.noneInRooms'))}`, bad: true }
+    const winter = isWinterNight(rec, iso)
+    const key = n < st.people ? 'page.trail.only' : winter ? 'page.trail.winterSpots' : 'page.trail.spots'
+    const parts = winter ? '' : ['page.trail.inDorms', 'page.trail.inShared', 'page.trail.inPriv'].map((k, q) => (a[q] > 0 ? t(k, { n: nf(a[q]) }) : '')).filter(Boolean).join(' · ')
+    return { html: `${gauge(n, 11)} ${escHTML(t(key, { count: n, n: nf(n) }))}`, bad: n < st.people, parts }
+  }
+  // The highest point between two places on the trail's line, from the profile's heights.
+  const highBetween = (a, b) => {
+    if (!pdata) return null
+    const part = pdata.heights.slice(Math.floor(a / pdata.step), Math.ceil(b / pdata.step) + 1)
+    const top = Math.max(...part)
+    return top - Math.max(part[0], part[part.length - 1]) >= 50 ? Math.round(top / 10) * 10 : null
   }
 
   // The walk that ends at night i when the night before it is p (-1: the trip starts here).
@@ -195,9 +208,14 @@ export function init(root) {
       r.el.classList.toggle('is-first', pos === 0)
       r.el.classList.toggle('is-last', pos === k.length - 1)
       if (pos < 0) return
-      const w = walkTo(pos ? k[pos - 1] : -1, i)
+      const p = pos ? k[pos - 1] : -1
+      const w = walkTo(p, i)
       const date = start ? addDays(start, pos) : null
       r.num.textContent = nf(pos + 1)
+      // The day's highest point: on the line from the night before, none for a way up from the valley.
+      const high = !pdata || (p < 0 && i > 0) ? null : highBetween(p >= 0 ? pdata.at[p] : 0, pdata.at[i])
+      r.high.hidden = !high
+      r.high.textContent = high ? t('page.trail.highPoint', { m: t('page.trail.metres', { n: nf(high) }) }) : ''
       r.label.textContent = [date ? day(date) : '', w.stage].filter(Boolean).join(' · ')
       r.label.hidden = !r.label.textContent
       r.name.textContent = w.route
@@ -215,8 +233,15 @@ export function init(root) {
       if (r.gap.innerHTML !== gapHTML) r.gap.innerHTML = gapHTML
       r.x.hidden = k.length < 2
       r.x.setAttribute('aria-label', t('page.trail.takeOut', { n: nf(pos + 1), hut: trip.nights[i].name }))
+      const mark = (v) => {
+        r.el.classList.toggle('is-short', !!v.bad)
+        r.num.textContent = v.bad ? '!' : nf(pos + 1)
+        r.parts.hidden = !v.parts
+        r.parts.textContent = v.parts || ''
+      }
       if (!date) {
         if (r.free.innerHTML !== r.freeHTML) r.free.innerHTML = r.freeHTML
+        mark({})
         return
       }
       // Until the free beds are in, the next free date stays.
@@ -225,7 +250,9 @@ export function init(root) {
       const hr = trip.nights[i].hr
       const rec = hr && avail.huts ? avail.huts[hr] || null : null
       if (rec && (!last || iso > last) && !unpublished) unpublished = date
-      r.free.innerHTML = nightHTML(hr ? rec : null, iso, last)
+      const v = night(hr ? rec : null, iso, last)
+      r.free.innerHTML = v.html
+      mark(v)
     })
 
     // The next hut along the trail, after the last night, if it was taken out
@@ -336,10 +363,12 @@ export function init(root) {
         const d = new Date(first.getFullYear(), first.getMonth(), n)
         const iso = toISO(d)
         const off = cal.mode === 'end' ? d <= start || d > lastEnd : d < today
-        const edge = (start && +d === +start) || (end && +d === +end)
+        const isStart = start && +d === +start
+        const isEnd = end && +d === +end
+        const edge = isStart || isEnd
         const inside = start && end && d > start && d < end
         cells +=
-          `<button type="button" class="hp-pday hf-tap${+d === +today ? ' is-today' : ''}${edge ? ' is-edge' : ''}${inside ? ' is-in' : ''}" data-iso="${iso}"` +
+          `<button type="button" class="hp-pday hf-tap${+d === +today ? ' is-today' : ''}${edge ? ' is-edge' : ''}${isStart ? ' is-first' : ''}${isEnd ? ' is-last' : ''}${inside ? ' is-in' : ''}" data-iso="${iso}"` +
           ` aria-pressed="${!!edge}" aria-label="${escAttr(t('date.dayAria', { mode: t(cal.mode === 'end' ? 'page.trail.end' : 'page.trail.start'), day: n, month: monthName(d), year: d.getFullYear() }))}"${off ? ' disabled' : ''}>${n}</button>`
       }
       return (
@@ -406,7 +435,17 @@ export function init(root) {
     const d = e.target.closest('.hp-pday')
     if (!d || d.disabled) return
     if (cal.mode === 'start') {
+      // As A2: the same number of nights from the new start, and on to the end date.
       st.start = d.dataset.iso
+      draw()
+      fieldOf('start').setAttribute('aria-expanded', 'false')
+      fieldOf('start').classList.remove('is-active')
+      cal.mode = 'end'
+      fEnd.setAttribute('aria-expanded', 'true')
+      fEnd.classList.add('is-active')
+      buildCal()
+      calEl.querySelector('.hp-pday.is-last')?.focus({ preventScroll: true })
+      return
     } else {
       // The end decides how many nights: fewer take nights off the end, more add the next ones back.
       const want = daysBetween(parseISO(st.start), parseISO(d.dataset.iso))
@@ -438,36 +477,50 @@ export function init(root) {
   const pdata = prof ? JSON.parse(prof.querySelector('script[type="application/json"]').textContent) : null
   const pIn = prof && prof.querySelector('.hp-pf-in')
   let pDays = []
+  let pBox = 776
+  let pLast = null
   function drawProfile(k, start) {
     if (!prof) return
+    pBox = pIn.clientWidth || pBox
     pDays = k.map((i, pos) => {
       const p = pos ? k[pos - 1] : -1
       const w = walkTo(p, i)
+      const onLine = p >= 0 || i === 0
       return {
         from: p >= 0 ? pdata.at[p] : i === 0 ? 0 : null,
         to: pdata.at[i],
         n: nf(pos + 1),
         name: trip.nights[i].short,
-        day: start ? day(addDays(start, pos)) : w.stage,
-        time: w.time ? t('page.trail.hours', { t: w.time }) : '',
-        start: p < 0 && i === 0 ? trip.start || '' : '',
+        label: [start ? day(addDays(start, pos)) : w.stage, w.time ? t('page.trail.hours', { t: w.time }) : ''].filter(Boolean).join(' · '),
+        note: onLine ? '' : t('page.trail.profileNotShown'),
+        start: p < 0 && i === 0,
       }
     })
-    const html = profileHTML(pdata, pDays, { m: (v) => t('page.trail.metres', { n: nf(v) }), notShown: t('page.trail.profileNotShown') })
-    if (pIn.innerHTML !== html) pIn.innerHTML = html
+    const html = profileHTML(pdata, pDays, { m: (v) => t('page.trail.metres', { n: nf(v) }) }, pBox)
+    if (html !== pLast) pIn.innerHTML = pLast = html
+  }
+  // A different width lays the days out again.
+  if (prof && 'ResizeObserver' in window) {
+    let w0 = 0
+    new ResizeObserver(() => {
+      const w = pIn.clientWidth
+      if (w && Math.abs(w - w0) > 1) {
+        w0 = w
+        drawProfile(kept(), st.start ? parseISO(st.start) : null)
+      }
+    }).observe(pIn)
   }
   if (prof) {
     const move = (e) => {
-      const plot = prof.querySelector('.hp-pf-plot')
-      const cross = plot.querySelector('.hp-pf-cross')
-      const tip = plot.querySelector('.hp-pf-tip')
-      const r = plot.getBoundingClientRect()
-      const f = (e.clientX - r.left) / r.width
-      const at = f >= 0 && f <= 1 ? profileAt(pdata, pDays, f) : null
+      const pic = prof.querySelector('.hp-pf-draw')
+      const cross = pic.querySelector('.hp-pf-cross')
+      const tip = pic.querySelector('.hp-pf-tip')
+      const x = e.clientX - pic.getBoundingClientRect().left
+      const at = profileAt(pdata, pDays, pBox, x)
       cross.hidden = tip.hidden = !at
       if (!at) return
-      cross.style.left = `${f * 100}%`
-      tip.style.left = `${Math.min(90, Math.max(10, f * 100))}%`
+      cross.style.left = `${x}px`
+      tip.style.left = `${Math.min(pic.offsetWidth - 70, Math.max(70, x))}px`
       tip.textContent = t('page.trail.kmPoint', { km: km1(at.m / 1000), m: t('page.trail.metres', { n: nf(Math.round(at.h)) }) })
     }
     prof.addEventListener('pointermove', move)

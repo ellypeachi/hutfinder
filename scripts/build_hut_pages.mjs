@@ -722,6 +722,15 @@ function credit(L, ph, isCollage, two) {
   return `<figcaption class="hp-credit">${s}</figcaption>`
 }
 
+// A collage's sparkles, on its main piece.
+function sparks(c) {
+  const sp = c.sparkles
+  return sp
+    ? `<svg class="hp-spark" aria-hidden="true" focusable="false" viewBox="18 -3 134 114" style="left:${pct(sp.cluster[0] / 10)};top:${pct((sp.cluster[1] / c.main_h) * 100)};width:11.6%">${SPARK_CLUSTER}</svg>` +
+        `<svg class="hp-spark" aria-hidden="true" focusable="false" viewBox="92 23 59 87" style="left:${pct(sp.single[0] / 10)};top:${pct((sp.single[1] / c.main_h) * 100)};width:4.8%">${SPARK_SINGLE}</svg>`
+    : ''
+}
+
 function figure(L, h) {
   const ph = photos[h.id]
   if (!ph || !ph.full) return ''
@@ -730,11 +739,7 @@ function figure(L, h) {
     return `<figure class="hp-figure"><img class="hp-photo" src="/${esc(ph.full)}" alt="${esc(h.name)}" fetchpriority="high"/>${credit(L, ph, false)}</figure>`
   }
   const fh = c.frame_h
-  const sp = c.sparkles
-  const sparkHTML = sp
-    ? `<svg class="hp-spark" aria-hidden="true" focusable="false" viewBox="18 -3 134 114" style="left:${pct(sp.cluster[0] / 10)};top:${pct((sp.cluster[1] / c.main_h) * 100)};width:11.6%">${SPARK_CLUSTER}</svg>` +
-      `<svg class="hp-spark" aria-hidden="true" focusable="false" viewBox="92 23 59 87" style="left:${pct(sp.single[0] / 10)};top:${pct((sp.single[1] / c.main_h) * 100)};width:4.8%">${SPARK_SINGLE}</svg>`
-    : ''
+  const sparkHTML = sparks(c)
   const el = isNum(h.elevation) ? elevText(L, h) : null
   const labels = [el, regionName(L, regionOf(h))].filter(Boolean)
   const s = c.second
@@ -1394,28 +1399,20 @@ function profileHTML(L, t, geo, list) {
     to: geo.at[i],
     n: L.nf(i + 1),
     name: shortName(h.name),
-    day: L.t('page.trail.stage', { n: L.nf(i + 1) }),
-    time: L.t('page.trail.hours', { t: t.stages[i].time }),
-    start: i === 0 && t.stages[0].from_place ? t.stages[0].from_place : '',
+    label: `${L.t('page.trail.stage', { n: L.nf(i + 1) })} · ${L.t('page.trail.hours', { t: t.stages[i].time })}`,
+    start: i === 0 && !!t.stages[0].from_place,
   }))
   const data = { step: geo.step, heights: hs, at: geo.at.map(Math.round) }
   const src = geo.src
   return (
     `<section class="hp-profile-box" aria-labelledby="profile-h"><h2 class="hp-h3" id="profile-h">${esc(L.t('page.trail.profileHeading'))}</h2>` +
     `<div class="hp-pf" role="img" aria-label="${esc(aria)}" data-profile><div class="hp-pf-in" aria-hidden="true">` +
-    profilePlot(geo, days, { m, notShown: L.t('page.trail.profileNotShown') }) +
+    profilePlot(geo, days, { m }) +
     `</div><script type="application/json">${JSON.stringify(data)}</script></div>` +
     `<p class="hp-trail-source">${esc(L.t('page.trail.profileSource'))} <a href="${esc(src.line_source.url)}">${esc(src.line_source.credit)}</a> · ${esc(L.t('page.trail.heightsFrom'))} <a href="${esc(src.heights_source.url)}">${esc(src.heights_source.credit)}</a></p>` +
     `</section>`
   )
 }
-
-// Washi tape on the trail's photo, as on the hut pages' collages: two strips
-// over its top corners, in a frame 1000 wide and 667 high (the 3:2 photo).
-const TRAIL_TAPES = [
-  { kind: 'clear-blue', x: -28, y: -22, w: 200, h: 50, rot: -27 },
-  { kind: 'terracotta-stripes', x: 838, y: -14, w: 186, h: 48, rot: 24 },
-]
 
 function trailPage(L, t, assets) {
   const other = PAGE_LANGS.find((c) => c !== L.lang)
@@ -1437,11 +1434,19 @@ function trailPage(L, t, assets) {
 
   const ph = photos[t.photo_hut]
   const photoHut = hutById.get(t.photo_hut)
-  const fig = ph && ph.full
-    ? `<figure class="hp-figure hp-trailphoto"><div class="hp-collage hp-trailcollage"><img class="hp-photo" src="/${esc(ph.full)}" alt="${esc(L.t('page.trail.photoOf', { hut: photoHut.name, name: t.name }))}" fetchpriority="high"/>` +
-      TRAIL_TAPES.map((tp) => tape(tp, 667)).join('') +
-      `</div>${credit(L, ph, false)}</figure>`
-    : ''
+  // The photo as on the hut pages: the photo hut's collage piece (the photo on torn white
+  // paper, tilted a little, with its sparkles) and the washi tape over its top corners.
+  // Without a collage, the plain photo.
+  const c = collages[t.photo_hut]
+  const photoAlt = esc(L.t('page.trail.photoOf', { hut: photoHut.name, name: t.name }))
+  const fig = !(ph && ph.full)
+    ? ''
+    : c
+      ? `<figure class="hp-figure hp-trailphoto"><div class="hp-collage" style="aspect-ratio:1000/${c.main_h}">` +
+        `<div class="hp-piece"><img src="/${esc(c.main.src)}" width="${c.main.w}" height="${c.main.h}" alt="${photoAlt}" fetchpriority="high"/>${sparks(c)}</div>` +
+        c.tapes.filter((tp) => tp.y < c.main_h / 4).map((tp) => tape(tp, c.main_h)).join('') +
+        `</div>${credit(L, ph, true)}</figure>`
+      : `<figure class="hp-figure hp-trailphoto"><img class="hp-photo" src="/${esc(ph.full)}" alt="${photoAlt}" fetchpriority="high"/>${credit(L, ph, false)}</figure>`
 
   const tags = [
     ...(d.book === n ? [{ label: L.t('page.trail.allBookable', { n: L.nf(n) }) }] : []),
@@ -1472,10 +1477,18 @@ function trailPage(L, t, assets) {
   const placeName = (s, end) => (end === 'from' ? (s.from_hut ? hutById.get(s.from_hut).name : s.from_place) : s.to_hut ? hutById.get(s.to_hut).name : s.to_place)
   const src = (name, href) => `<a href="${esc(href)}">${esc(name)}</a>`
   const wayOf = new Map((t.ways_up || []).map((w) => [w.hut, w]))
-  const xIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>`
+  // The highest point between two places on the line (metres along it), from the trail's heights.
+  const highBetween = (a, b) => {
+    const g = t.geo
+    if (!g) return null
+    const part = g.heights.slice(Math.floor(a / g.step), Math.ceil(b / g.step) + 1)
+    const top = Math.max(...part)
+    return top - Math.max(part[0], part[part.length - 1]) >= 50 ? Math.round(top / 10) * 10 : null
+  }
   // As A2's "Your trip", one row a night: the stage that ends at the hut, then the hut's card,
-  // which opens to the way up from the valley and the hut page. src/trailpage.js adds the
-  // dates, takes nights out and joins the stages either side.
+  // which opens to that night's free spots by room type (with a date), the highest point on
+  // the way and the hut page. src/trailpage.js adds the dates, takes nights out and joins the
+  // stages either side.
   const rows = t.stages
     .filter((s) => s.to_hut)
     .map((s, i) => {
@@ -1485,28 +1498,23 @@ function trailPage(L, t, assets) {
       const hutMeta = [elevText(L, h), h.club ? CLUB_LABEL[h.club] || h.club : null, bedsOf(h) ? L.t('tag.beds', { count: bedsOf(h), n: L.nf(bedsOf(h)) }) : null].filter(Boolean).join(' · ')
       const nf = isBookable(h) ? nextFree(h) : null
       const free = nf ? `${gauge(nf.free, 11)} ${esc(nextFreeText(L, nf))}` : isBookable(h) && recOf(h) ? esc(L.t('avail.none')) : ''
-      const w = wayOf.get(h.id)
-      const way = w
-        ? `<div class="hp-stop-way"><b>${esc(L.t('page.trail.wayHeading'))}</b>` +
-          `<span>${esc(L.t('page.trail.wayUp', { km: km1(w.km), t: w.time, from: w.from[L.lang] }))}</span>` +
-          (w.note ? `<span class="hp-trail-src">${esc(w.note[L.lang])}</span>` : '') +
-          `</div>`
-        : ''
-      const page = builtIds.has(h.id) ? `<a class="hp-more" href="${pagePath(L.lang, h)}"><span class="hp-u">${esc(L.t('page.trail.hutPage'))}</span>&nbsp;›</a>` : ''
+      const high = t.geo ? highBetween(i ? t.geo.at[i - 1] : 0, t.geo.at[i]) : null
+      const page = builtIds.has(h.id) ? `<a class="hp-more" href="${pagePath(L.lang, h)}">${esc(L.t('page.trail.hutPage'))}&nbsp;›</a>` : ''
       return (
         `<li class="hp-night" data-night data-i="${i}"${h.hr_hut_id != null && isBookable(h) ? ` data-hr="${esc(h.hr_hut_id)}"` : ''}><span class="hp-num" aria-hidden="true">${L.nf(i + 1)}</span>` +
-        `<button type="button" class="hp-night-x hf-tap" data-out aria-label="${esc(L.t('page.trail.takeOut', { n: L.nf(i + 1), hut: h.name }))}">${xIcon}</button>` +
         `<div class="hp-night-text"><p class="hp-stage-n">${esc(L.t('page.trail.stage', { n: L.nf(i + 1) }))}</p>` +
         `<h3 class="hp-stage-name">${esc(L.t('page.trail.fromTo', { from: placeName(s, 'from'), to: placeName(s, 'to') }))}</h3>` +
         `<p class="hp-stage-facts">${esc(stageFacts)}</p></div>` +
-        `<div class="hp-gap" data-gap role="status" hidden></div>` +
         `<details class="hp-stop"><summary class="hf-card-head">` +
         (ph && ph.card ? `<img class="hf-thumb" src="/${esc(ph.card)}" width="96" height="72" alt="" loading="lazy" decoding="async"/>` : '') +
         `<span class="hf-card-title"><span class="hp-card-name">${esc(h.name)}</span>` +
         (hutMeta ? `<span class="hf-card-meta">${esc(hutMeta)}</span>` : '') +
         `<span class="hp-stop-free" data-free>${free}</span>` +
         `</span><svg class="hf-chevron hp-stop-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>` +
-        `<div class="hp-stop-more">${way}${page}</div></details></li>`
+        `<div class="hp-stop-more"><span data-parts hidden></span>` +
+        `<span data-high${high ? '' : ' hidden'}>${high ? esc(L.t('page.trail.highPoint', { m: m(high) })) : ''}</span>${page}</div></details>` +
+        `<button type="button" class="hp-night-x" data-out aria-label="${esc(L.t('page.trail.takeOut', { n: L.nf(i + 1), hut: h.name }))}"><span aria-hidden="true">×</span></button>` +
+        `<div class="hp-gap" data-gap role="status" hidden></div></li>`
       )
     })
     .join('')
@@ -1549,7 +1557,7 @@ function trailPage(L, t, assets) {
     'page.trail.winterSpots', 'page.trail.noneInRooms', 'page.trail.closed', 'page.trail.notYet', 'page.trail.notOnline', 'page.trail.notYetNote',
     'page.trail.checked', 'page.trail.sum', 'page.trail.stage', 'page.trail.stagesN', 'page.trail.fromTo', 'page.trail.upFrom', 'page.trail.startAt',
     'page.trail.stageFacts', 'page.trail.wayFacts', 'page.trail.pastHuts', 'page.trail.long', 'page.trail.leftOut', 'page.trail.putBackHut',
-    'page.trail.addNight', 'page.trail.hours', 'page.trail.profileNotShown', 'date.clear', 'page.trail.bookN', 'page.trail.maxNights', 'page.trail.kmPoint', 'page.trail.metres', 'page.trail.takeOut', 'page.trail.nights',
+    'page.trail.addNight', 'page.trail.hours', 'page.trail.profileNotShown', 'date.clear', 'page.trail.highPoint', 'page.trail.inDorms', 'page.trail.inShared', 'page.trail.inPriv', 'page.trail.bookN', 'page.trail.maxNights', 'page.trail.kmPoint', 'page.trail.metres', 'page.trail.takeOut', 'page.trail.nights',
     'date.add', 'date.prevMonth', 'date.nextMonth', 'date.dayAria', 'date.nights', 'avail.full', 'page.trail.and']
   const tripConfig = {
     locale: L.locale,
@@ -1664,7 +1672,7 @@ function trailPage(L, t, assets) {
   ].join('\n')
 
   return (
-    `<!doctype html>\n<html lang="${L.lang}">\n<head>\n${head}\n</head>\n<body>\n<div class="hp">` +
+    `<!doctype html>\n<html lang="${L.lang}">\n<head>\n${head}\n</head>\n<body>\n<div class="hp hp-trailpage">` +
     siteHeader(L, other, trailPath(other, t), trailPath(L.lang, t)) +
     `<main class="hp-wrap hp-main"><div>${crumbs}<div class="hp-top${fig ? '' : ' hp-top-solo'}">${top}${fig}</div></div>` +
     tripBar +
