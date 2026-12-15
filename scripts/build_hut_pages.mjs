@@ -205,6 +205,7 @@ const ICON = {
   prev: '<path d="M15 6l-6 6 6 6"/>',
   expand: '<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
 }
 const icon = (name, size = 15, sw = 1.9) =>
   `<svg class="hp-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON[name]}</svg>`
@@ -1486,10 +1487,10 @@ function trailPage(L, t, assets) {
     ].map(([k, v]) => `<div><dt>${esc(L.t(k))}</dt><dd>${esc(v)}</dd></div>`).join('') +
     `</dl>`
 
+  // Plan a hike › the trail: trails have their own folder, under the page of trails.
   const crumbs =
     `<nav class="hp-crumbs" aria-label="${esc(L.t('page.crumbs'))}"><ol>` +
-    `<li><a href="${homePath(L.lang)}">${esc(L.t('page.huts'))}</a></li>` +
-    (hasRegionPage(t.region) ? `<li><a href="${regionPath(L.lang, t.region)}">${esc(region)}</a></li>` : '') +
+    `<li><a href="${hikesPath(L.lang)}">${esc(L.t('page.nav.planHike'))}</a></li>` +
     `<li aria-current="page">${esc(t.name)}</li></ol></nav>`
 
   const top =
@@ -1734,8 +1735,8 @@ function trailPage(L, t, assets) {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Hüttenfinder', item: SITE + homePath(L.lang) },
-          ...(hasRegionPage(t.region) ? [{ '@type': 'ListItem', position: 2, name: region, item: regionUrl(L.lang, t.region) }] : []),
-          { '@type': 'ListItem', position: hasRegionPage(t.region) ? 3 : 2, name: t.name },
+          { '@type': 'ListItem', position: 2, name: L.t('page.nav.planHike'), item: SITE + hikesPath(L.lang) },
+          { '@type': 'ListItem', position: 3, name: t.name },
         ],
       },
     ],
@@ -1776,14 +1777,182 @@ function trailPage(L, t, assets) {
   )
 }
 
+/* Plan a hike (/en/hikes/), as A1 on the design canvas: the popular trails, filtered by
+   first night (± a day or two), people, nights, region and room type. Every trail's card
+   is in the page, so it reads without JavaScript; src/hikespage.js then shows the ones
+   with beds for the group every night (a night is only "no" when it's known to be full
+   or closed: unknown isn't no), cuts longer trails to the nights picked, and picks
+   which show first. With no region picked that's one trail each from Salzburg, Tyrol,
+   Upper Austria and Styria; with one, its top trails (`rank` in data/trails.json). */
+const HIKE_REGIONS = ['Salzburg', 'Tirol', 'Oberösterreich', 'Steiermark', 'Kärnten', 'Vorarlberg', 'Niederösterreich']
+function hikesPage(L, assets) {
+  const other = PAGE_LANGS.find((c) => c !== L.lang)
+  const url = SITE + hikesPath(L.lang)
+  const regions = HIKE_REGIONS.filter((r) => TRAILS.some((t) => t.region === r))
+  const trails = TRAILS.map((t) => {
+    const d = trailData(t)
+    const wayOf = new Map((t.ways_up || []).map((w) => [w.hut, w]))
+    return {
+      slug: t.slug,
+      path: trailPath(L.lang, t),
+      name: t.name,
+      region: t.region,
+      rank: t.rank || 99,
+      huts: d.list.map((h, i) => {
+        const w = wayOf.get(h.id)
+        return {
+          name: h.name,
+          hr: isBookable(h) && h.hr_hut_id != null ? String(h.hr_hut_id) : null,
+          m: isNum(h.elevation) ? Math.round(h.elevation) : null,
+          km: t.stages[i].km,
+          from: i ? d.list[i - 1].name : t.stages[0].from_place,
+          way: w ? { from: w.from[L.lang], km: w.km != null ? w.km : null, t: w.time || null } : null,
+        }
+      }),
+    }
+  })
+  const CLIENT = Object.keys(en).filter((k) => k.startsWith('page.hikes.')).concat(['page.trail.highest', 'date.add', 'date.dayAria', 'date.prevMonth', 'date.nextMonth', 'page.trail.and'])
+  const cfg = {
+    locale: L.locale,
+    numLocale: NUMBER_LOCALES[L.lang] || L.locale,
+    avail: '/availability.json',
+    people: 2,
+    maxPeople: 12,
+    regions,
+    first: ['Salzburg', 'Tirol', 'Oberösterreich', 'Steiermark'],
+    trails,
+    strings: Object.fromEntries(CLIENT.map((k) => [k, DICTS[L.lang][k] ?? en[k]])),
+  }
+  const pill = (attr, v, label, on, n = '') =>
+    `<button type="button" class="hf-tap hf-pill hp-pill" ${attr}="${esc(v)}" aria-pressed="${on}">${esc(label)}<span class="hp-pill-n">${n}</span></button>`
+  const stepper = (id, label, key, val, less, more) =>
+    `<div class="hp-hikef"><span class="hp-flabel" id="${id}-l">${esc(label)}</span>` +
+    `<div class="hp-stepper" role="group" aria-labelledby="${id}-l"><button type="button" data-${key}="-1" aria-label="${esc(less)}">−</button>` +
+    `<output aria-live="polite" data-${key}-out>${esc(val)}</output><button type="button" data-${key}="1" aria-label="${esc(more)}">+</button></div></div>`
+  const filters =
+    `<section class="hp-hikefilters" aria-label="${esc(L.t('page.hikes.filters'))}" data-hikes>` +
+    `<div class="hp-hikef-row">` +
+    `<div class="hp-hikef"><span class="hp-flabel" id="first-l">${esc(L.t('page.hikes.firstNight'))}</span>` +
+    `<button type="button" class="hp-firstfield hf-tap-min" data-first aria-labelledby="first-l first-v" aria-expanded="false" aria-haspopup="dialog">` +
+    `${icon('calendar', 16, 1.8)}<span class="hp-dval" id="first-v">${esc(L.t('date.add'))}</span></button></div>` +
+    stepper('people', L.t('page.trail.people'), 'people', L.nf(2), L.t('page.trail.peopleLess'), L.t('page.trail.peopleMore')) +
+    stepper('nights', L.t('page.hikes.nights'), 'nights', L.t('pill.any'), L.t('page.hikes.nightsLess'), L.t('page.hikes.nightsMore')) +
+    `</div>` +
+    `<div class="hp-pick hp-firstpick" role="dialog" aria-label="${esc(L.t('page.hikes.firstNight'))}" data-cal hidden></div>` +
+    (regions.length
+      ? `<div class="hp-hikef"><span class="hp-flabel" id="region-l">${esc(L.t('page.hikes.region'))}</span><div class="hp-pills" role="group" aria-labelledby="region-l">` +
+        pill('data-region', '', L.t('page.hikes.all'), true) +
+        regions.map((r) => pill('data-region', r, regionName(L, r), false, L.nf(TRAILS.filter((t) => t.region === r).length))).join('') +
+        `</div></div>`
+      : '') +
+    `<div class="hp-hikef"><span class="hp-flabel" id="rooms-l">${esc(L.t('filter.roomType'))}</span><div class="hp-pills" role="group" aria-labelledby="rooms-l">` +
+    pill('data-room', '', L.t('pill.any'), true) + pill('data-room', '0', L.t('bucket.dorm'), false) + pill('data-room', '1', L.t('bucket.shared'), false) + pill('data-room', '2', L.t('bucket.priv'), false) +
+    `</div></div>` +
+    `<script type="application/json">${JSON.stringify(cfg).replace(/</g, '\\u003c')}</script></section>`
+
+  // One card a trail, as A1: its photo with the nights on it, name, where and how many
+  // stages, the highest night, then (with nights picked) the huts of the stretch, a note,
+  // and See the trail. The whole card opens the trail.
+  const cards = TRAILS.map((t) => {
+    const d = trailData(t)
+    const ph = photos[t.photo_hut]
+    const n = t.huts.length
+    const meta = [`${t.range[L.lang]}, ${regionName(L, t.region)}`, L.t('page.trail.stages', { count: t.stages.length, n: L.nf(t.stages.length) })].join(' · ')
+    return (
+      `<article class="hp-hike" data-hike="${esc(t.slug)}">` +
+      `<div class="hp-hike-img">` +
+      (ph && ph.full ? `<img src="/${esc(ph.full)}" alt="${esc(L.t('page.trail.photoOf', { hut: hutById.get(t.photo_hut).name, name: t.name }))}" loading="lazy" decoding="async">` : '') +
+      `<span class="hp-hike-tag" data-tag>${esc(L.t('page.hikes.nightsTag', { count: n, n: L.nf(n) }))}</span></div>` +
+      `<div class="hp-hike-body"><div><h3 class="hp-hike-name">${esc(t.name)}</h3><p class="hp-hike-meta">${esc(meta)}</p></div>` +
+      (d.high ? `<span class="hp-hike-chip" data-high>${esc(L.t('page.trail.highest', { elev: elevText(L, d.high) }))}</span>` : '') +
+      `<ol class="hp-hike-stops" data-stops hidden></ol>` +
+      `<p class="hp-hike-note" data-note hidden></p>` +
+      `<a class="hp-btn hp-hike-go" href="${trailPath(L.lang, t)}" data-go aria-label="${esc(L.t('page.hikes.seeAria', { name: t.name }))}">${esc(L.t('page.hikes.see'))}<span aria-hidden="true">→</span></a>` +
+      `</div></article>`
+    )
+  }).join('')
+  const results =
+    `<section class="hp-section hp-hikes" aria-labelledby="pop-h"><div class="hp-hikes-head"><h2 class="hp-h2" id="pop-h">${esc(L.t('page.hikes.popular'))}</h2>` +
+    `<p class="hp-hikes-line" data-line aria-live="polite"></p></div>` +
+    `<div class="hp-hike-grid" data-grid>${cards}</div>` +
+    `<button type="button" class="hp-btn-line hf-tap-min hp-hikes-more" data-more hidden></button>` +
+    `<p class="hp-hikes-hidden" data-hiddenline hidden></p>` +
+    `<div class="hp-hikes-empty" data-empty hidden><p class="hp-hikes-empty-t" data-empty-t></p><p data-empty-x></p>` +
+    `<button type="button" class="hp-btn-line hf-tap-min" data-widen hidden>${esc(L.t('page.hikes.widen'))}</button></div></section>`
+
+  const title = `${L.t('page.hikes.title')} · Hüttenfinder`
+  const desc = L.t('page.hikes.desc')
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${url}#page`,
+        name: L.t('page.hikes.title'),
+        url,
+        description: desc,
+        inLanguage: L.lang,
+        isPartOf: { '@id': `${SITE}/#website` },
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: TRAILS.length,
+          itemListElement: TRAILS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: trailUrl(L.lang, t) })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Hüttenfinder', item: SITE + homePath(L.lang) },
+          { '@type': 'ListItem', position: 2, name: L.t('page.nav.planHike') },
+        ],
+      },
+    ],
+  }
+  const head = [
+    '<meta charset="utf-8">',
+    "<script>document.documentElement.classList.add('hp-js')</script>",
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    `<title>${esc(title)}</title>`,
+    `<meta name="description" content="${esc(desc)}">`,
+    '<meta name="theme-color" content="#3A2A20">',
+    '<link rel="icon" type="image/svg+xml" href="/favicon.svg">',
+    // Not for search engines until the trails launch together (any trail still marked not indexed).
+    ...(TRAILS.every((t) => t.indexed) ? [] : ['<meta name="robots" content="noindex, follow">']),
+    `<link rel="canonical" href="${url}">`,
+    ...PAGE_LANGS.map((c) => `<link rel="alternate" hreflang="${c}" href="${SITE + hikesPath(c)}">`),
+    `<link rel="alternate" hreflang="x-default" href="${SITE + hikesPath(DEFAULT_LANG)}">`,
+    '<meta property="og:type" content="website">',
+    '<meta property="og:site_name" content="Hüttenfinder">',
+    `<meta property="og:title" content="${esc(title)}">`,
+    `<meta property="og:description" content="${esc(desc)}">`,
+    `<meta property="og:url" content="${url}">`,
+    `<meta property="og:locale" content="${OG_LOCALES[L.lang]}">`,
+    `<meta property="og:image" content="${SITE}/og-image.png">`,
+    `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`,
+    ...assets,
+  ].join('\n')
+  return (
+    `<!doctype html>\n<html lang="${L.lang}">\n<head>\n${head}\n</head>\n<body>\n<div class="hp hp-hikespage">` +
+    siteHeader(L, other, hikesPath(other), hikesPath(L.lang)) +
+    `<main class="hp-wrap hp-main">` +
+    `<div class="hp-hikes-top"><h1 class="hp-name">${esc(L.t('page.hikes.h1'))}</h1><p class="hp-lead">${esc(L.t('page.hikes.lead'))}</p></div>` +
+    filters +
+    results +
+    `</main>` +
+    siteFooter(L, L.t('page.nav.planHike'), 'page.footer.wrongPage') +
+    `</div>\n</body>\n</html>\n`
+  )
+}
+
 /* The booking page (/en/plan/book/): the nights picked on a trail page, one
    to book at a time on hut-reservation.org. The trip comes in the address
    (#t=<trail>&start=…&people=…), so nothing is stored anywhere; ticking a
    night as booked only changes that address. Built once per language, the
    same for every trail; src/bookpage.js fills it in. Not for search engines. */
 const bookPath = (lang) => `/${lang}/plan/book/`
-// Where Plan a hike goes from the booking page: the one trail page, until there is a page of trails.
-const hikesHome = (lang) => trailPath(lang, TRAILS[0])
+// Plan a hike (A1): the page of trails, /en/hikes/.
+const hikesPath = (lang) => `/${lang}/hikes/`
+const hikesHome = hikesPath
 function bookPage(L, assets) {
   const other = PAGE_LANGS.find((c) => c !== L.lang)
   const trails = Object.fromEntries(
@@ -2099,7 +2268,7 @@ if (CHECK) {
       fs.writeFileSync(path.join(dir, 'index.html'), page(i18n(c), h, assets))
     }
   }
-  const lists = [...REGIONS.map((r) => [(c) => regionPath(c, r), (L) => regionPage(L, r, assets)]), [dogsPath, (L) => dogsPage(L, assets)], [privPath, (L) => privPage(L, assets)], [weekendPath, (L) => weekendPage(L, assets)], ...TRAILS.map((t) => [(c) => trailPath(c, t), (L) => trailPage(L, t, assets)]), ...(TRAILS.length ? [[bookPath, (L) => bookPage(L, assets)]] : [])]
+  const lists = [...REGIONS.map((r) => [(c) => regionPath(c, r), (L) => regionPage(L, r, assets)]), [dogsPath, (L) => dogsPage(L, assets)], [privPath, (L) => privPage(L, assets)], [weekendPath, (L) => weekendPage(L, assets)], ...TRAILS.map((t) => [(c) => trailPath(c, t), (L) => trailPage(L, t, assets)]), ...(TRAILS.length ? [[hikesPath, (L) => hikesPage(L, assets)], [bookPath, (L) => bookPage(L, assets)]] : [])]
   for (const [where, make] of lists) {
     for (const c of PAGE_LANGS) {
       const dir = path.join(DIST, where(c))

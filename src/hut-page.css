@@ -1413,3 +1413,93 @@ html.hp-locked { overflow: hidden; }
 .hp-book-out { margin: 12px 0 0 36px; font-size: 14px; color: var(--ink-soft); }
 .hp-book-tips ul { margin: 8px 0 12px; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
 
+
+/* ---------------------------------------------------------------- Plan a hike (/en/hikes/), as A1 */
+.hp-hikespage .hp-main { display: flex; flex-direction: column; gap: 32px; }
+.hp-hikes-top { display: flex; flex-direction: column; gap: 8px; max-width: 680px; }
+.hp-hikes-top .hp-name { margin: 0; }
+.hp-lead { margin: 0; }
+/* The filters: First night, People, Nights in a row, then Region and Room type. */
+.hp-hikefilters { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 16px; background: var(--card); border: 1px solid var(--hair); border-radius: 8px; }
+.hp-hikefilters [hidden] { display: none !important; }
+.hp-hikef-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 36px; }
+.hp-hikef { display: flex; flex-direction: column; }
+.hp-hikef .hp-flabel { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; margin-bottom: 6px; }
+.hp .hp-firstfield {
+  display: inline-flex;
+  align-self: flex-start;
+  flex-direction: row;
+  align-items: center;
+  color: var(--ink);
+  font-family: inherit;
+  cursor: pointer;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line-control);
+  border-radius: 4px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+.hp .hp-firstfield .hp-dval { font-weight: 600; color: var(--ink); }
+.hp .hp-firstfield:hover { border-color: var(--ink); }
+.hp .hp-firstfield.is-active { border-color: var(--blue); box-shadow: 0 0 0 2px var(--powder-lt); }
+.hp-hikes [hidden] { display: none !important; }
+.hp-hikefilters .hp-pick { order: 0; flex: none; max-width: 620px; margin: 0; padding: 12px 12px 10px; background: #fff; border-color: var(--hair); }
+.hp-hikefilters .hp-calstep { border-color: var(--hair); }
+.hp-hikefilters .hp-pday { min-height: 34px; font-size: 13.5px; }
+.hp-hikefilters .hp-pday:disabled { color: #C5BAA9; }
+.hp-hikefilters .hp-calfoot { padding-top: 10px; border-top: 1px solid var(--hair); }
+.hp-flexpills { justify-content: center; }
+
+/* Popular trails: the cards, two to a row on a wide screen. */
+.hp-hikes { display: flex; flex-direction: column; gap: 14px; }
+.hp-hikes-head { display: flex; flex-direction: column; gap: 2px; }
+.hp-hikes-head .hp-h2 { margin: 0; }
+.hp-hikes-line, .hp-hikes-hidden { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.hp-hikes-line:empty { display: none; }
+.hp-hike-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); gap: 20px; }
+.hp-hike {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(58, 42, 32, 0.07), 0 6px 18px rgba(58, 42, 32, 0.08);
+  transition: border-color var(--dur) var(--ease);
+}
+.hp-hike[hidden] { display: none; }
+.hp-hike:hover { border-color: var(--blue); }
+.hp-hike-img { position: relative; height: 230px; overflow: hidden; background: var(--hair); }
+.hp-hike-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 400ms var(--ease); }
+.hp-hike:hover .hp-hike-img img { transform: scale(1.03); }
+.hp-hike-tag { position: absolute; left: 12px; top: 12px; padding: 3px 10px; border-radius: 100px; background: var(--card); color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.4; }
+.hp-hike-body { padding: 16px 18px 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.hp-hike-name { margin: 0; font-family: var(--font-display, 'Fraunces', Georgia, serif); font-size: 24px; font-weight: 500; line-height: 1.15; font-variation-settings: 'opsz' 36, 'SOFT' 75, 'WONK' 0; }
+.hp-hike:hover .hp-hike-name { color: var(--blue-deep); }
+.hp-hike-meta { margin: 2px 0 0; font-size: 14px; color: var(--ink-soft); }
+.hp-hike-chip { padding: 1px 8px; border: 1px solid var(--hair); border-radius: 100px; color: var(--ink-soft); font-size: 12.5px; line-height: 1.4; }
+.hp-hike-stops { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.hp-hike-stops li { display: flex; flex-direction: column; line-height: 1.35; }
+.hp-hike-stops b { font-size: 14.5px; font-weight: 600; }
+.hp-hike-stops span { font-size: 13.5px; color: var(--ink-soft); }
+.hp-hike-note { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
+.hp .hp-hike-go { margin-top: 4px; gap: 8px; }
+.hp-hike:hover .hp-hike-go { background: var(--blue-deep); }
+/* The whole card opens the trail. */
+.hp-hike-go::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+.hp-hikes-more { align-self: flex-start; }
+.hp-hikes-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px 20px; background: var(--card); border: 1px solid var(--hair); border-radius: 8px; }
+.hp-hikes-empty[hidden] { display: none; }
+.hp-hikes-empty p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+.hp-hikes-empty .hp-hikes-empty-t { font-size: 16px; font-weight: 600; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .hp-hike, .hp-hike-img img { transition: none; } .hp-hike:hover .hp-hike-img img { transform: none; } }
+@media (max-width: 720px) {
+  .hp-hikef-row { gap: 14px 20px; }
+  .hp-hike-img { height: 190px; }
+  .hp-hike-name { font-size: 22px; }
+}
+.hp-hikes-head .hp-h2 { font-family: var(--font-display); font-size: 28px; font-weight: 450; line-height: 1.12; font-variation-settings: 'opsz' 36, 'SOFT' 75, 'WONK' 0; }

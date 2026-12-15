@@ -81,6 +81,10 @@ if (filters) import('./regionpage.js').then((m) => m.init(filters))
 const trail = document.querySelector('[data-trail]')
 if (trail) import('./trailpage.js').then((m) => m.init(trail))
 
+// Plan a hike (/en/hikes/): the popular trails and their filters.
+const hikes = document.querySelector('[data-hikes]')
+if (hikes) import('./hikespage.js').then((m) => m.init(hikes))
+
 // The booking page (/en/plan/book/): the nights picked on a trail page.
 const book = document.querySelector('[data-book]')
 if (book) import('./bookpage.js').then((m) => m.init(book))

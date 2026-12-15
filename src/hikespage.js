@@ -1,0 +1,417 @@
+/* Plan a hike (/en/hikes/, scripts/build_hut_pages.mjs), as A1 on the design
+   canvas: the popular trails, filtered by first night (± a day or two), people,
+   nights, region and room type. Every trail's card is in the page already; this
+   shows the ones with beds for the group every night, in order, and fills in
+   what each card says for the dates picked.
+
+   A night only rules a trail out when it's known not to work: closed, full, or
+   too few spots for the group in the rooms picked. A hut that doesn't publish
+   its free beds, or a night past the 120 days availability.json covers, is
+   unknown, and unknown isn't no: the trail stays, with a note.
+
+   With a number of nights, a longer trail is cut to that many: the stretch that
+   works closest to the first night, then the one with most room. Trails with huts
+   that aren't online only show whole (as A1). With no region picked, the first
+   cards are the top trail of Salzburg, Tyrol, Upper Austria and Styria; with one,
+   its top trails ("rank" in data/trails.json). Four show, three on a phone, then
+   "Show all". The choices stay in the address. Loaded by src/hutpage.js. */
+import { bedsOn, totalOf } from './avail.js'
+
+const pad = (n) => String(n).padStart(2, '0')
+const toISO = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+const parseISO = (s) => (s ? new Date(`${s}T00:00:00`) : null)
+const addDays = (d, n) => {
+  const x = new Date(d)
+  x.setDate(x.getDate() + n)
+  return x
+}
+const firstOfMonth = (d) => new Date(d.getFullYear(), d.getMonth(), 1)
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+
+export function init(root) {
+  const cfg = JSON.parse(root.querySelector('script[type="application/json"]').textContent)
+  const plural = new Intl.PluralRules(cfg.locale)
+  const t = (key, vars) => {
+    let s = cfg.strings[key] ?? key
+    if (typeof s === 'object') s = s[plural.select(Number(vars?.count ?? 0))] ?? s.other
+    return vars ? s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m)) : s
+  }
+  const nf = (n) => Number(n).toLocaleString(cfg.numLocale)
+  const km0 = (v) => nf(Math.round(v))
+  const day = (d) => new Intl.DateTimeFormat(cfg.locale, { weekday: 'short', day: 'numeric', month: 'short' }).format(d)
+  const dayYear = (d) => new Intl.DateTimeFormat(cfg.locale, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(d)
+  const longDay = (d) => new Intl.DateTimeFormat(cfg.locale, { day: 'numeric', month: 'long' }).format(d)
+  const monthName = (d) => new Intl.DateTimeFormat(cfg.locale, { month: 'long' }).format(d)
+  const metres = (m) => `${nf(m)} m`
+  const dows = (() => {
+    const f = new Intl.DateTimeFormat(cfg.locale, { weekday: 'short' })
+    return Array.from({ length: 7 }, (_, i) => f.format(new Date(2024, 0, 1 + i)).replace(/\.$/, '').slice(0, 2))
+  })()
+  const today = parseISO(toISO(new Date()))
+  const narrow = () => window.matchMedia('(max-width: 720px)').matches
+  const TR = cfg.trails
+  const maxN = Math.max(...TR.map((x) => x.huts.length))
+
+  // ---------------------------------------------------------------- the choices, from the address
+
+  const q = new URLSearchParams(location.search)
+  const st = { start: '', flex: 1, people: cfg.people, nights: 0, regions: new Set(), rooms: new Set(), more: false }
+  if (/^\d{4}-\d{2}-\d{2}$/.test(q.get('start') || '') && parseISO(q.get('start')) >= today) st.start = q.get('start')
+  if (['0', '1', '2'].includes(q.get('flex'))) st.flex = Number(q.get('flex'))
+  const qp = Number(q.get('people'))
+  if (Number.isInteger(qp) && qp >= 1 && qp <= cfg.maxPeople) st.people = qp
+  const qn = Number(q.get('nights'))
+  if (Number.isInteger(qn) && qn >= 1 && qn <= maxN) st.nights = qn
+  for (const r of (q.get('region') || '').split(',')) if (cfg.regions.includes(r)) st.regions.add(r)
+  for (const r of (q.get('rooms') || '').split(',')) if (['0', '1', '2'].includes(r)) st.rooms.add(r)
+  const params = () => {
+    const p = new URLSearchParams()
+    if (st.start) p.set('start', st.start)
+    if (st.start && st.flex !== 1) p.set('flex', String(st.flex))
+    if (st.people !== cfg.people) p.set('people', String(st.people))
+    if (st.nights) p.set('nights', String(st.nights))
+    if (st.regions.size) p.set('region', [...st.regions].join(','))
+    if (st.rooms.size) p.set('rooms', [...st.rooms].sort().join(','))
+    return p
+  }
+
+  // ---------------------------------------------------------------- the page's parts
+
+  const $ = (sel) => document.querySelector(sel)
+  const first = root.querySelector('[data-first]')
+  const firstVal = first.querySelector('.hp-dval')
+  const emptyVal = firstVal.textContent
+  const calEl = root.querySelector('[data-cal]')
+  const peopleOut = root.querySelector('[data-people-out]')
+  const nightsOut = root.querySelector('[data-nights-out]')
+  const anyNights = nightsOut.textContent
+  const stepBtn = (k, d) => root.querySelector(`[data-${k}="${d}"]`)
+  const regionPills = [...root.querySelectorAll('[data-region]')]
+  const roomPills = [...root.querySelectorAll('[data-room]')]
+  const grid = $('[data-grid]')
+  const line = $('[data-line]')
+  const moreBtn = $('[data-more]')
+  const hiddenLine = $('[data-hiddenline]')
+  const empty = $('[data-empty]')
+  const cards = new Map(
+    [...grid.querySelectorAll('[data-hike]')].map((el) => [
+      el.dataset.hike,
+      { el, tag: el.querySelector('[data-tag]'), high: el.querySelector('[data-high]'), stops: el.querySelector('[data-stops]'), note: el.querySelector('[data-note]'), go: el.querySelector('[data-go]') },
+    ]),
+  )
+
+  let avail = null
+  fetch(cfg.avail)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      avail = d
+      draw()
+    })
+    .catch(() => {})
+  const lastNight = () => (avail && avail.generated && avail.window_days ? toISO(addDays(parseISO(avail.generated.slice(0, 10)), avail.window_days - 1)) : '')
+
+  /* One hut's night for the group: 'no' when it's known not to work, 'later' when the
+     night isn't published yet, 'ask' when the hut doesn't publish its beds, else the
+     spots free in the rooms picked. */
+  const nightOf = (h, iso, last) => {
+    if (!h.hr) return { k: 'ask' }
+    const rec = avail && avail.huts ? avail.huts[h.hr] || null : null
+    if (!rec) return { k: 'ask' }
+    if (!last || iso > last) return { k: 'later' }
+    const a = bedsOn(rec, iso)
+    if (!a || totalOf(a) <= 0) return { k: 'no' }
+    const n = st.rooms.size ? [...st.rooms].reduce((s, r) => s + a[Number(r)], 0) : totalOf(a)
+    return n < st.people ? { k: 'no' } : { k: 'ok', n }
+  }
+  // A stretch of huts from a first night: whether it works, and its tightest night.
+  const check = (huts, start, last) => {
+    let min = Infinity
+    let later = false
+    for (let i = 0; i < huts.length; i++) {
+      const v = nightOf(huts[i], toISO(addDays(start, i)), last)
+      if (v.k === 'no') return null
+      if (v.k === 'later') later = true
+      if (v.k === 'ok') min = Math.min(min, v.n)
+    }
+    return { min, later }
+  }
+  /* How a trail does for the choices: the stretch (from, len), the first night that works
+     best (closest to the one picked), the first nights that work, and its tightest night.
+     null: no first night in reach works. */
+  function judge(tr) {
+    const all = tr.huts.every((h) => h.hr)
+    const N = st.nights
+    const len = N && tr.huts.length > N ? N : tr.huts.length
+    if (len < tr.huts.length && !all) return null
+    const starts = []
+    for (let p = 0; p + len <= tr.huts.length; p++) starts.push(p)
+    if (!st.start || !avail) return { from: 0, len, best: st.start ? parseISO(st.start) : null, works: 1, min: Infinity, later: false, all }
+    const s = parseISO(st.start)
+    const last = lastNight()
+    const tries = []
+    for (let d = -st.flex; d <= st.flex; d++) if (addDays(s, d) >= today) tries.push(addDays(s, d))
+    let pick = null
+    for (const p of starts) {
+      const huts = tr.huts.slice(p, p + len)
+      const ok = tries.map((c) => [c, check(huts, c, last)]).filter(([, r]) => r)
+      if (!ok.length) continue
+      ok.sort((a, b) => Math.abs(a[0] - s) - Math.abs(b[0] - s) || a[0] - b[0])
+      const [best, res] = ok[0]
+      // Closest to the first night picked, then the most room, then earliest along the trail.
+      const score = Math.abs(best - s) / 864e5 * 1000 - Math.min(res.min, 99) + p * 0.01
+      if (!pick || score < pick.score) pick = { from: p, len, best, works: ok.length, min: res.min, later: res.later, all, score }
+    }
+    return pick
+  }
+
+  // ---------------------------------------------------------------- drawing
+
+  function fillCard(tr, j) {
+    const c = cards.get(tr.slug)
+    const huts = tr.huts.slice(j.from, j.from + j.len)
+    c.tag.textContent = t('page.hikes.nightsTag', { count: j.len, n: nf(j.len) })
+    const high = huts.filter((h) => h.m != null).sort((a, b) => b.m - a.m)[0]
+    if (c.high) {
+      c.high.hidden = !high
+      if (high) c.high.textContent = t('page.trail.highest', { elev: metres(high.m) })
+    }
+    // With nights picked, the huts of the stretch and the walk to each (A1).
+    const stops = st.nights && j.all
+      ? huts.map((h, q) => {
+          const i = j.from + q
+          let walk = ''
+          if (q > 0 || i === 0) walk = t('page.hikes.walkStage', { km: km0(h.km), from: h.from, n: nf(i + 1) })
+          else if (h.way) walk = h.way.km != null ? t('page.hikes.walkUp', { km: km0(h.way.km), from: h.way.from }) : h.way.t ? t('page.hikes.walkUpT', { t: h.way.t, from: h.way.from }) : ''
+          return `<li><b>${esc(h.name)}</b>${walk ? `<span>${esc(walk)}</span>` : ''}</li>`
+        }).join('')
+      : ''
+    c.stops.hidden = !stops
+    c.stops.innerHTML = stops
+    // The note: another first night, huts to ask, nights not published yet.
+    const notes = []
+    if (st.start && j.best && toISO(j.best) !== st.start) notes.push(t('page.hikes.from', { date: day(j.best) }))
+    const asks = huts.filter((h) => !h.hr).length
+    if (asks) notes.push(t('page.hikes.askOthers', { count: asks, n: nf(asks) }))
+    if (st.start && j.later && avail && avail.window_days) {
+      const firstLater = huts.map((_, i) => addDays(j.best, i)).find((d) => toISO(d) > lastNight())
+      if (firstLater) notes.push(t('page.hikes.notYet', { date: longDay(addDays(firstLater, -(avail.window_days - 1))) }))
+    }
+    c.note.hidden = !notes.length
+    c.note.textContent = notes.join(' ')
+    // See the trail: the trail page with the stretch and the first night that works.
+    const p = new URLSearchParams()
+    if (st.start && j.best) p.set('start', toISO(j.best))
+    if (st.people !== cfg.people) p.set('people', String(st.people))
+    if (st.rooms.size) p.set('rooms', [...st.rooms].sort().join(','))
+    const out = tr.huts.map((_, i) => i).filter((i) => i < j.from || i >= j.from + j.len)
+    if (out.length) p.set('out', out.join(','))
+    const qs = p.toString()
+    c.go.href = tr.path + (qs ? `?${qs}` : '')
+  }
+
+  function draw() {
+    const N = st.nights
+    const s = st.start ? parseISO(st.start) : null
+    // Every trail judged; the region pills count what each region would show.
+    const judged = TR.map((tr) => ({ tr, j: judge(tr) }))
+    const counts = {}
+    for (const { tr, j } of judged) if (j) counts[tr.region] = (counts[tr.region] || 0) + 1
+    const inRegion = (tr) => !st.regions.size || st.regions.has(tr.region)
+    const pool = judged.filter(({ tr }) => inRegion(tr))
+    const shown = pool.filter(({ j }) => j)
+    const fitting = pool.filter(({ tr }) => !N || tr.huts.length <= N || tr.huts.every((h) => h.hr))
+    const hidden = st.start && avail ? fitting.length - shown.length : 0
+    // Order: with nights picked, the lengths closest to it first; then the region's rank;
+    // then a first night that works as picked; then the most room.
+    shown.sort((a, b) => (N ? N - a.j.len - (N - b.j.len) : 0) || a.tr.rank - b.tr.rank || (a.j.best && b.j.best ? Math.abs(a.j.best - s) - Math.abs(b.j.best - s) : 0) || b.j.min - a.j.min)
+    // No region picked: the top trail of each first region, then the rest.
+    let order = shown
+    if (!st.regions.size) {
+      const lead = cfg.first.map((r) => shown.find((x) => x.tr.region === r)).filter(Boolean)
+      order = [...lead, ...shown.filter((x) => !lead.includes(x))]
+    }
+    const limit = narrow() ? 3 : 4
+    const visible = st.more ? order : order.slice(0, limit)
+    for (const c of cards.values()) c.el.hidden = true
+    for (const { tr, j } of visible) {
+      fillCard(tr, j)
+      const c = cards.get(tr.slug)
+      c.el.hidden = false
+      grid.appendChild(c.el)
+    }
+    moreBtn.hidden = order.length <= limit
+    moreBtn.textContent = st.more ? t('page.hikes.showFewer') : t('page.hikes.showAll', { count: order.length, n: nf(order.length) })
+
+    // The line under the heading, and what to try when nothing shows.
+    const range = !s ? '' : st.flex ? `${day(addDays(s, -st.flex))} – ${day(addDays(s, st.flex))}` : day(s)
+    const people = nf(st.people)
+    const last = lastNight()
+    const later = s && avail && avail.window_days && last && toISO(addDays(s, -st.flex)) > last
+    line.textContent = !order.length
+      ? ''
+      : !s
+        ? t('page.hikes.resultNoDate', { count: order.length, n: nf(order.length) })
+        : later
+          ? t('page.hikes.resultLater', { count: order.length, n: nf(order.length), when: longDay(addDays(s, -(avail.window_days - 1))) })
+          : t('page.hikes.resultDates', { count: order.length, n: nf(order.length), people, range })
+    hiddenLine.hidden = !(order.length && hidden > 0)
+    if (!hiddenLine.hidden) hiddenLine.textContent = t('page.hikes.hidden', { count: hidden, n: nf(hidden) })
+    let et = ''
+    let ex = ''
+    const names = [...st.regions].map((r) => regionPills.find((b) => b.dataset.region === r).firstChild.textContent)
+    if (!pool.length && st.regions.size) [et, ex] = [t('page.hikes.emptyRegion', { regions: names.join(` ${t('page.trail.and')} `) }), t('page.hikes.emptyRegionText')]
+    else if (!fitting.length) [et, ex] = [t('page.hikes.emptyNights', { n: nf(N) }), t('page.hikes.emptyNightsText')]
+    else if (!order.length) [et, ex] = [t('page.hikes.emptyBeds', { people, range }), t(st.flex < 2 ? 'page.hikes.emptyBedsText' : 'page.hikes.emptyBedsText2')]
+    empty.hidden = !et
+    $('[data-empty-t]').textContent = et
+    $('[data-empty-x]').textContent = ex
+    $('[data-widen]').hidden = !(et && order.length === 0 && fitting.length && st.flex < 2)
+
+    // The filters
+    firstVal.textContent = s ? (st.flex ? `${dayYear(s)} · ${t('page.hikes.flex', { count: st.flex, n: nf(st.flex) })}` : dayYear(s)) : emptyVal
+    first.classList.toggle('is-set', !!s)
+    peopleOut.textContent = nf(st.people)
+    stepBtn('people', -1).disabled = st.people <= 1
+    stepBtn('people', 1).disabled = st.people >= cfg.maxPeople
+    nightsOut.textContent = N ? nf(N) : anyNights
+    stepBtn('nights', -1).disabled = !N
+    stepBtn('nights', 1).disabled = N >= maxN
+    for (const b of regionPills) {
+      const r = b.dataset.region
+      b.setAttribute('aria-pressed', String(r ? st.regions.has(r) : !st.regions.size))
+      if (r) {
+        b.querySelector('.hp-pill-n').textContent = nf(counts[r] || 0)
+        b.classList.toggle('is-empty', !counts[r] && !st.regions.has(r))
+      }
+    }
+    for (const b of roomPills) b.setAttribute('aria-pressed', String(b.dataset.room ? st.rooms.has(b.dataset.room) : !st.rooms.size))
+
+    const qs = params().toString()
+    history.replaceState(null, '', location.pathname + (qs ? `?${qs}` : '') + location.hash)
+  }
+
+  // ---------------------------------------------------------------- the filters
+
+  for (const d of [-1, 1]) {
+    stepBtn('people', d).addEventListener('click', () => {
+      st.people = Math.min(cfg.maxPeople, Math.max(1, st.people + d))
+      draw()
+    })
+    stepBtn('nights', d).addEventListener('click', () => {
+      st.nights = Math.min(maxN, Math.max(0, st.nights + d))
+      draw()
+    })
+  }
+  for (const b of regionPills) {
+    b.addEventListener('click', () => {
+      const r = b.dataset.region
+      if (!r) st.regions.clear()
+      else if (st.regions.has(r)) st.regions.delete(r)
+      else st.regions.add(r)
+      st.more = false
+      draw()
+    })
+  }
+  for (const b of roomPills) {
+    b.addEventListener('click', () => {
+      const v = b.dataset.room
+      if (!v) st.rooms.clear()
+      else if (st.rooms.has(v)) st.rooms.delete(v)
+      else st.rooms.add(v)
+      if (st.rooms.size === 3) st.rooms.clear()
+      draw()
+    })
+  }
+  moreBtn.addEventListener('click', () => {
+    st.more = !st.more
+    draw()
+  })
+  $('[data-widen]').addEventListener('click', () => {
+    st.flex = 2
+    draw()
+  })
+
+  /* The first night: one calendar, any day from today, with how flexible at its
+     foot (Exact, ± 1 day, ± 2 days). A click outside or Escape closes it. */
+  const cal = { open: false, cursor: today }
+  function buildCal() {
+    const months = narrow() ? 1 : 2
+    const s = st.start ? parseISO(st.start) : null
+    const monthGrid = (m1) => {
+      const lead = (m1.getDay() + 6) % 7
+      const lastDay = new Date(m1.getFullYear(), m1.getMonth() + 1, 0).getDate()
+      let cells = '<span aria-hidden="true"></span>'.repeat(lead)
+      for (let n = 1; n <= lastDay; n++) {
+        const d = new Date(m1.getFullYear(), m1.getMonth(), n)
+        const on = s && +d === +s
+        const near = s && st.flex && !on && Math.abs(d - s) <= st.flex * 864e5 + 36e5
+        cells +=
+          `<button type="button" class="hp-pday hf-tap${+d === +today ? ' is-today' : ''}${on ? ' is-edge is-first is-last' : ''}${near ? ' is-in' : ''}" data-iso="${toISO(d)}"` +
+          ` aria-pressed="${!!on}" aria-label="${esc(t('date.dayAria', { mode: t('page.hikes.firstNight'), day: n, month: monthName(d), year: d.getFullYear() }))}"${d < today ? ' disabled' : ''}>${n}</button>`
+      }
+      return (
+        `<div class="hp-calmonth"><div class="hp-calname">${esc(monthName(m1))} ${m1.getFullYear()}</div>` +
+        `<div class="hp-caldow" aria-hidden="true">${dows.map((x) => `<span>${esc(x)}</span>`).join('')}</div>` +
+        `<div class="hp-caldays">${cells}</div></div>`
+      )
+    }
+    const firsts = Array.from({ length: months }, (_, i) => new Date(cal.cursor.getFullYear(), cal.cursor.getMonth() + i, 1))
+    const flexPill = (v, label) => `<button type="button" class="hf-tap hf-pill hp-pill" data-flex="${v}" aria-pressed="${st.flex === v}">${esc(label)}</button>`
+    calEl.innerHTML =
+      `<div class="hp-calnav"><button type="button" class="hp-calstep hf-tap" data-step="-1" aria-label="${esc(t('date.prevMonth'))}"${cal.cursor <= firstOfMonth(today) ? ' disabled' : ''}>‹</button>` +
+      `<button type="button" class="hp-calstep hf-tap" data-step="1" aria-label="${esc(t('date.nextMonth'))}">›</button></div>` +
+      `<div class="hp-calmonths">${firsts.map(monthGrid).join('')}</div>` +
+      `<div class="hp-calfoot"><div class="hp-pills hp-flexpills" role="group">${flexPill(0, t('page.hikes.exact'))}${flexPill(1, t('page.hikes.flex', { count: 1, n: nf(1) }))}${flexPill(2, t('page.hikes.flex', { count: 2, n: nf(2) }))}</div></div>`
+  }
+  function openCal() {
+    if (cal.open) return closeCal()
+    cal.open = true
+    calEl.hidden = false
+    first.setAttribute('aria-expanded', 'true')
+    first.classList.add('is-active')
+    cal.cursor = firstOfMonth(st.start ? parseISO(st.start) : today)
+    buildCal()
+  }
+  function closeCal(focus) {
+    if (!cal.open) return
+    cal.open = false
+    calEl.hidden = true
+    first.setAttribute('aria-expanded', 'false')
+    first.classList.remove('is-active')
+    if (focus) first.focus({ preventScroll: true })
+  }
+  first.addEventListener('click', openCal)
+  calEl.addEventListener('click', (e) => {
+    const step = e.target.closest('[data-step]')
+    if (step && !step.disabled) {
+      cal.cursor = new Date(cal.cursor.getFullYear(), cal.cursor.getMonth() + Number(step.dataset.step), 1)
+      buildCal()
+      calEl.querySelector(`[data-step="${step.dataset.step}"]`)?.focus()
+      return
+    }
+    const fx = e.target.closest('[data-flex]')
+    if (fx) {
+      st.flex = Number(fx.dataset.flex)
+      buildCal()
+      calEl.querySelector(`[data-flex="${st.flex}"]`)?.focus()
+      draw()
+      return
+    }
+    const d = e.target.closest('.hp-pday')
+    if (!d || d.disabled) return
+    st.start = d.dataset.iso
+    st.more = false
+    closeCal(true)
+    draw()
+  })
+  document.addEventListener('pointerdown', (e) => {
+    if (cal.open && !first.contains(e.target) && !calEl.contains(e.target)) closeCal()
+  })
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && cal.open) closeCal(true)
+  })
+  // Four cards on a wide screen, three on a phone.
+  window.matchMedia('(max-width: 720px)').addEventListener('change', draw)
+
+  draw()
+}

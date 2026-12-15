@@ -190,6 +190,17 @@ Before styling anything new there, find the nearest thing on those boards and co
   ("Add Bremer in between"). The profile and map labels stay short in both.
 - The booking sentence under the trail's name stops after "…take bookings on hut-reservation.org."
 
+## Plan a hike (`/en/hikes/`, src/hikespage.js) follows the A1 board (Treks.dc.html)
+
+- Every trail in data/trails.json gets a card; adding a trail is data, not code. All trails launch together
+  (Plan a hike, its trails and the custom-trip planner B3), until then everything is `noindex` and unlinked.
+- No region picked: the first cards are the top trail (`rank`) of Salzburg, Tyrol, Upper Austria and Styria,
+  in that order. A region picked: its top trails by rank. 4 cards on a wide screen, 3 on a phone, then "Show all".
+- A trail only drops out when a night is known not to work for the group. A hut that isn't online, or a night
+  past the 120 days of availability.json, is unknown and stays, with a note. With nights picked, a longer trail
+  is cut to that many (the stretch closest to the first night, then the most room); trails with huts that
+  aren't online only show whole.
+
 ## Decisions already made (don't reopen unless asked)
 
 - Map pins stay on canvas, so they aren't keyboard-focusable. The list is the
