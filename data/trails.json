@@ -282,7 +282,46 @@
    "passes_source": {
     "checked": "2026-12-14",
     "note": "Positions from OpenStreetMap (Nominatim), each within 25 m of the route line; heights as each entry says."
-   }
+   },
+   "alternatives": [
+    {
+     "night": "w84674198",
+     "to": "w84547654",
+     "hut": "w163209874",
+     "in": {
+      "time": "5:00",
+      "src": "tyrol.com",
+      "url": "https://www.tyrol.com/things-to-do/sports/hiking/refuge-huts/a-starkenburger-hut",
+      "note": "Starkenburger Hütte to Potsdamer Hütte, from the Starkenburger Hütte page"
+     },
+     "out": {
+      "time": "4:40",
+      "km": 10.5,
+      "src": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/49932",
+      "note": "Potsdamer Hütte to Franz-Senn-Hütte over the Wildkopfscharte (T3); the Alpenverein gives 6 h"
+     }
+    },
+    {
+     "night": "w84674198",
+     "to": "w84547654",
+     "hut": "n458799908",
+     "in": {
+      "time": "3:00",
+      "src": "tyrol.com",
+      "url": "https://www.tyrol.com/things-to-do/sports/hiking/refuge-huts/a-starkenburger-hut",
+      "note": "Starkenburger Hütte to Adolf-Pichler-Hütte, from the Starkenburger Hütte page"
+     },
+     "out": {
+      "time": "6:00",
+      "src": "Alpenverein",
+      "url": "https://www.alpenverein.at/franzsennhuette/",
+      "note": "given on the Franz-Senn-Hütte page as its neighbour"
+     }
+    }
+   ],
+   "alternatives_checked": "2026-12-15",
+   "_alternatives_note": "Huts off the trail to sleep at instead of a night, each with a published walk in from that night's hut and on to the next night's. Researched 15 Dec 2026: of the huts within 6 km of the route, only these two fit (night 1); see the project doc."
   }
  ]
 }

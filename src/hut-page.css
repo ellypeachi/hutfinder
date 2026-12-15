@@ -1288,6 +1288,10 @@ html.hp-locked { overflow: hidden; }
 .hp-sub { font-size: 12px; font-weight: 500; }
 .hp-gap-go .hp-sub { color: #fff; }
 .hp-fix-skip .hp-sub { color: var(--ink-soft); }
+/* A hut off the trail: a link to its page, drawn like the suggestion above it. */
+.hp .hp-fix a.hp-fix-skip { color: var(--ink); text-decoration: none; }
+.hp .hp-fix a.hp-fix-skip:hover { border-color: var(--ink); }
+.hp .hp-fix p.hp-fix-skip { margin: 0; cursor: default; }
 
 /* + Add night, Review and book */
 .hp-addnight {

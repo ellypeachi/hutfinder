@@ -1272,6 +1272,11 @@ const hmOf = (min) => `${Math.floor(min / 60)}:${String(min % 60).padStart(2, '0
       if (i > 0 && s.from_hut !== t.huts[i - 1]) throw new Error(`data/trails.json (${t.slug}): stage ${i + 1} should start at ${t.huts[i - 1]}`)
     })
     for (const w of t.ways_up || []) if (!t.huts.includes(w.hut)) throw new Error(`data/trails.json (${t.slug}): a way up to ${w.hut}, which isn't on the trail`)
+    for (const a of t.alternatives || []) {
+      if (!hutById.has(a.hut)) throw new Error(`data/trails.json (${t.slug}): no hut ${a.hut} in public/huts.json`)
+      if (t.huts.indexOf(a.to) !== t.huts.indexOf(a.night) + 1) throw new Error(`data/trails.json (${t.slug}): the alternative ${a.hut} should lead from a night to the next one`)
+      if (!a.in.url || !a.out.url) throw new Error(`data/trails.json (${t.slug}): the alternative ${a.hut} needs a source for each walk`)
+    }
   }
   // /hikes/ is the trails' own folder: no region page may take that address.
   if (REGIONS.some((r) => regionSlug(r) === 'hikes')) throw new Error('A region page would take /hikes/, the trail pages\' folder')
@@ -1563,6 +1568,9 @@ function trailPage(L, t, assets) {
       `${esc(L.t('page.trail.srcStages'))} ${src(t.stages_source.name, t.stages_source.url)}`,
       waySources.length ? `${esc(L.t('page.trail.srcWays'))} ${waySources.map(([nm, u]) => src(nm, u)).join(', ')}` : '',
       t.grades_source ? `${esc(L.t('page.trail.srcGrades'))} ${src(t.grades_source.name, t.grades_source.url)}` : '',
+      (t.alternatives || []).length
+        ? `${esc(L.t('page.trail.srcAlts'))} ${[...new Map(t.alternatives.flatMap((a) => [a.in, a.out]).map((w) => [w.src, w.url])).entries()].map(([nm, u]) => src(nm, u)).join(', ')}`
+        : '',
       t.passes && t.passes.length ? `${esc(L.t('page.trail.srcPasses'))} ${src('OpenStreetMap', 'https://www.openstreetmap.org/relation/6560812')}, ${src('almenrausch.at', 'https://www.almenrausch.at/touren/detail/tag-4-neue-regensburger-huette-dresdnerhuette/')}` : '',
     ].filter(Boolean).join(' · ') +
     `. ${esc(L.t('page.trail.srcNote'))}</p></section>`
@@ -1583,6 +1591,18 @@ function trailPage(L, t, assets) {
         stage: { km: t.stages[i].km, t: t.stages[i].time, up: t.stages[i].up, down: t.stages[i].down, g: t.stages[i].grade || null },
       }
     }),
+    // Huts off the trail to sleep at instead of a night (data/trails.json), suggested when that night is full.
+    alts: (t.alternatives || []).map((a) => {
+      const h = hutById.get(a.hut)
+      return {
+        i: t.huts.indexOf(a.night),
+        name: h.name,
+        hr: isBookable(h) && h.hr_hut_id != null ? String(h.hr_hut_id) : null,
+        url: builtIds.has(h.id) ? pagePath(L.lang, h) : null,
+        in: a.in.time,
+        out: a.out.time,
+      }
+    }),
   }
   // The first and last night, the group and the room types: each night then shows its
   // hut's free spots that night (src/trailpage.js). Needs JavaScript, so it only shows with it.
@@ -1594,7 +1614,7 @@ function trailPage(L, t, assets) {
     'page.trail.takeOut', 'page.trail.nights', 'page.trail.afterEnd', 'page.trail.noTrail', 'page.trail.addBetween', 'page.trail.twoStages', 'page.trail.nStages',
     'page.trail.undoPut', 'page.trail.fixClosed', 'page.trail.fixFull', 'page.trail.fixRooms', 'page.trail.fixShort', 'page.trail.startInstead',
     'page.trail.sameHuts', 'page.trail.sameHutsTight', 'page.trail.skipTo', 'page.trail.skipSub', 'page.trail.grade.blue', 'page.trail.grade.red', 'page.trail.grade.black',
-    'page.trail.mapWalk', 'page.trail.mapOut',
+    'page.trail.mapWalk', 'page.trail.mapOut', 'page.trail.sleepAt', 'page.trail.altSub', 'page.trail.altAsk', 'page.trail.altFor',
     'date.add', 'date.prevMonth', 'date.nextMonth', 'date.dayAria', 'date.nights', 'avail.full', 'page.trail.and']
   const tripConfig = {
     locale: L.locale,
@@ -1650,6 +1670,18 @@ function trailPage(L, t, assets) {
       meta: [elevText(L, h), h.club ? CLUB_LABEL[h.club] || h.club : null].filter(Boolean).join(' · '),
       img: photos[h.id] && photos[h.id].card ? `/${photos[h.id].card}` : null,
     })),
+    // The huts off the trail the planner may suggest, shown on the map only then.
+    alts: (t.alternatives || []).map((a) => {
+      const h = hutById.get(a.hut)
+      return {
+        name: h.name,
+        lat: h.lat,
+        lng: h.lng,
+        url: builtIds.has(h.id) ? pagePath(L.lang, h) : null,
+        meta: [elevText(L, h), h.club ? CLUB_LABEL[h.club] || h.club : null].filter(Boolean).join(' · '),
+        img: photos[h.id] && photos[h.id].card ? `/${photos[h.id].card}` : null,
+      }
+    }),
     hutPage: L.t('page.trail.hutPage'),
     ...(t.geo ? { line: t.geo.line } : {}),
   }

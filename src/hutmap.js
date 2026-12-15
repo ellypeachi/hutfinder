@@ -81,8 +81,9 @@ export function init(box) {
     let tipAt = -1
     let pinned = false
     const place = () => {
-      if (tipAt < 0) return
-      const p = map.latLngToContainerPoint(pins[tipAt].m.getLatLng())
+      if (tipAt === -1) return
+      const m = typeof tipAt === 'string' ? altPins[Number(tipAt.slice(1))] : pins[tipAt].m
+      const p = map.latLngToContainerPoint(m.getLatLng())
       const size = map.getSize()
       const w = tip.offsetWidth
       const h = tip.offsetHeight
@@ -91,9 +92,19 @@ export function init(box) {
       tip.style.left = `${x}px`
       tip.style.top = `${y}px`
     }
+    // A hut off the trail the planner suggests: on the map only while it does.
+    const altPins = (data.alts || []).map((h) =>
+      L.marker([h.lat, h.lng], { icon: L.divIcon({ className: 'hp-trailpin is-alt', html: '', iconSize: [18, 18] }), keyboard: false }).bindTooltip(escapeHtml(h.name), {
+        permanent: true,
+        direction: 'top',
+        offset: [0, -10],
+        className: 'hp-traillabel',
+      }),
+    )
     const showTip = (i, keep) => {
-      const h = data.trail[i]
-      const nt = (window.hpTrip && window.hpTrip.nights[i]) || {}
+      const alt = typeof i === 'string'
+      const h = alt ? data.alts[Number(i.slice(1))] : data.trail[i]
+      const nt = alt ? ((window.hpTrip && window.hpTrip.altHuts) || []).find((a) => `a${a.ai}` === i) || {} : (window.hpTrip && window.hpTrip.nights[i]) || {}
       tip.innerHTML =
         (h.img ? `<img src="${escapeHtml(h.img)}" alt="" width="72" height="54">` : '') +
         `<div>${nt.label ? `<p class="hp-maptip-k">${escapeHtml(nt.label)}</p>` : ''}<p class="hp-maptip-n">${escapeHtml(h.name)}</p>` +
@@ -115,6 +126,11 @@ export function init(box) {
       m.on('mouseover', () => !pinned && showTip(i))
       m.on('mouseout', () => !pinned && hideTip())
       m.on('click', () => (pinned && tipAt === i ? hideTip() : showTip(i, true)))
+    })
+    altPins.forEach((m, ai) => {
+      m.on('mouseover', () => !pinned && showTip(`a${ai}`))
+      m.on('mouseout', () => !pinned && hideTip())
+      m.on('click', () => (pinned && tipAt === `a${ai}` ? hideTip() : showTip(`a${ai}`, true)))
     })
     map.on('click', hideTip)
     map.on('move zoom', place)
@@ -152,7 +168,9 @@ export function init(box) {
         L.polyline(seg, { interactive: false, color: '#fff', weight: 8, opacity: 0.95, lineCap: 'round', lineJoin: 'round' }).addTo(alts)
         L.polyline(seg, { interactive: false, color: '#A5560E', weight: 4, dashArray: '1 8', lineCap: 'round', lineJoin: 'round' }).addTo(alts)
       }
-      if (tipAt >= 0) showTip(tipAt, pinned)
+      const shown = new Set((s.altHuts || []).map((a) => a.ai))
+      altPins.forEach((m, ai) => (shown.has(ai) ? m.addTo(map) : m.remove()))
+      if (tipAt !== -1) showTip(tipAt, pinned)
     }
     document.addEventListener('hp-trip', mark)
     mark()

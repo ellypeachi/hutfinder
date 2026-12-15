@@ -259,3 +259,5 @@
 /* The planner's marks on the pins: a night that doesn't work, a hut taken out. */
 .hp-trailpin.is-bad { background: var(--burgundy, #6B2230); }
 .hp-trailpin.is-out { background: var(--line-control, #8C7C68); }
+/* A hut off the trail the planner suggests instead of a full night: open, with a dashed ring. */
+.hp-trailpin.is-alt { background: #FFFFFF; border: 2px dashed var(--ink, #3A2A20); box-shadow: 0 1px 3px rgba(58, 42, 32, 0.3); }

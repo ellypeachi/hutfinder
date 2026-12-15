@@ -11,7 +11,10 @@
    out; the nights after it move up a day. A night that's full, short or
    closed for the group gets A2's box: "Start <day> instead" when a start
    within 10 days has spots every night, and "Skip <hut>, walk on to <next>"
-   when that walk fits in a day and the next hut has spots.
+   when that walk fits in a day and the next hut has spots, and the huts off
+   the trail that published walks link to that night and the next one
+   ("Sleep at Potsdamer Hütte instead"), linked to their own page: they're
+   suggestions, the trip itself doesn't change.
 
    Without a date the page keeps what it was built with: each hut's next free
    date. A night past the end of availability.json is "not published yet",
@@ -248,6 +251,7 @@ export function init(root) {
     // What the map shows on its pins and cards (src/hutmap.js).
     const mapNights = trip.nights.map(() => ({ out: true, label: t('page.trail.mapOut'), walk: '' }))
     const mapAlts = []
+    const mapAltHuts = []
 
     // The nights
     rows.forEach((r, i) => {
@@ -317,6 +321,23 @@ export function init(root) {
             `<button type="button" class="hp-gap-go" data-datefix="${toISO(dateFix)}"><span>${escHTML(t('page.trail.startInstead', { day: day(dateFix) }))}</span>` +
             `<span class="hp-sub">${escHTML(t(verdictOf(dateFix).spare ? 'page.trail.sameHuts' : 'page.trail.sameHutsTight'))}</span></button>`
         }
+        // A hut off the trail instead, when published walks link it to this night's hut and the next
+        // one, and it isn't known to be full: its free spots, or "call the hut" when it isn't online.
+        ;(trip.alts || []).forEach((a, ai) => {
+          if (a.i !== i || k[pos + 1] !== i + 1) return
+          let spots = t('page.trail.altAsk')
+          if (a.hr) {
+            const rec = avail && avail.huts ? avail.huts[a.hr] || null : null
+            const va = night(rec, toISO(date), last)
+            if (va.bad) return
+            spots = va.n == null ? t('page.trail.notYet') : t('page.trail.spots', { count: va.n, n: nf(va.n) })
+          }
+          const t1 = hmOf(w.min + minutesOf(a.in))
+          const sub = `${t('page.trail.altSub', { t1, from: w.from, t2: a.out, to: trip.nights[i + 1].short })} · ${spots}`
+          const inner = `<span>${escHTML(t('page.trail.sleepAt', { hut: a.name }))}</span><span class="hp-sub">${escHTML(sub)}</span>`
+          fixHTML += a.url ? `<a class="hp-btn-line hp-fix-skip" href="${escHTML(a.url)}">${inner}</a>` : `<p class="hp-btn-line hp-fix-skip">${inner}</p>`
+          mapAltHuts.push(ai)
+        })
         // Walk on past it, when that fits in a day and the next hut has spots that night.
         const nx = k[pos + 1]
         if (p >= 0 && nx != null) {
@@ -333,7 +354,7 @@ export function init(root) {
       mark(v, fixHTML)
       mapNights[i].bad = !!v.bad
     })
-    window.hpTrip = { nights: mapNights, alts: mapAlts }
+    window.hpTrip = { nights: mapNights, alts: mapAlts, altHuts: mapAltHuts.map((ai) => ({ ai, label: t('page.trail.altFor', { hut: trip.nights[trip.alts[ai].i].name }) })) }
     document.dispatchEvent(new CustomEvent('hp-trip'))
 
     // The next hut along the trail, after the last night, if it was taken out
