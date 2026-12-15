@@ -416,6 +416,8 @@ export const de = {
   "page.trail.leftOut": "{huts} ausgelassen: Die Tour beginnt hier",
   "page.trail.sleepAt": "Stattdessen übernachten: {hut}",
   "page.trail.altSub": "{t1} h ab {from} · {t2} h weiter bis {to}",
+  "page.trail.altSubEnd": "{t1} h ab {from} · {t2} h hinunter nach {place}: Die Tour endet dort, nicht in {end}",
+  "page.trail.fixNone": "Kein Starttag innerhalb von 10 Tagen passt. Such dir für diese Nacht eine andere Hütte.",
   "page.trail.altAsk": "nicht online buchbar: bei der Hütte anrufen",
   "page.trail.altFor": "Statt {hut}",
   "page.trail.srcAlts": "andere Hütten",

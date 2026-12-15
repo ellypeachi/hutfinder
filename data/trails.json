@@ -286,42 +286,62 @@
    "alternatives": [
     {
      "night": "w84674198",
-     "to": "w84547654",
      "hut": "w163209874",
      "in": {
       "time": "5:00",
       "src": "tyrol.com",
       "url": "https://www.tyrol.com/things-to-do/sports/hiking/refuge-huts/a-starkenburger-hut",
-      "note": "Starkenburger Hütte to Potsdamer Hütte, from the Starkenburger Hütte page"
+      "note": "Starkenburger Hütte to Potsdamer Hütte, from the Starkenburger Hütte page",
+      "from": "w84674198"
      },
      "out": {
       "time": "4:40",
       "km": 10.5,
       "src": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/49932",
-      "note": "Potsdamer Hütte to Franz-Senn-Hütte over the Wildkopfscharte (T3); the Alpenverein gives 6 h"
+      "note": "Potsdamer Hütte to Franz-Senn-Hütte over the Wildkopfscharte (T3); the Alpenverein gives 6 h",
+      "to": "w84547654"
      }
     },
     {
      "night": "w84674198",
-     "to": "w84547654",
      "hut": "n458799908",
      "in": {
       "time": "3:00",
       "src": "tyrol.com",
       "url": "https://www.tyrol.com/things-to-do/sports/hiking/refuge-huts/a-starkenburger-hut",
-      "note": "Starkenburger Hütte to Adolf-Pichler-Hütte, from the Starkenburger Hütte page"
+      "note": "Starkenburger Hütte to Adolf-Pichler-Hütte, from the Starkenburger Hütte page",
+      "from": "w84674198"
      },
      "out": {
       "time": "6:00",
       "src": "Alpenverein",
       "url": "https://www.alpenverein.at/franzsennhuette/",
-      "note": "given on the Franz-Senn-Hütte page as its neighbour"
+      "note": "given on the Franz-Senn-Hütte page as its neighbour",
+      "to": "w84547654"
+     }
+    },
+    {
+     "night": "w27028455",
+     "hut": "w125812029",
+     "in": {
+      "from": "w477497580",
+      "time": "6:30",
+      "src": "tyrol.com",
+      "url": "https://www.tyrol.com/activities/sport/hiking/refuge-huts/all-huts/bremer-huette",
+      "note": "Bremer Hütte to Tribulaunhütte (Gschnitzer Tribulaunhütte), from the Bremer Hütte page; Bergwelten gives 6-7 h"
+     },
+     "out": {
+      "place": "Gschnitz",
+      "time": "1:30",
+      "src": "almenrausch.at",
+      "url": "https://www.almenrausch.at/touren/detail/tribulaunhuette-2064-m-vom-gasthof-feuerstein/",
+      "note": "Down through the Sandestal to Gasthof Feuerstein in Gschnitz: 2 h up and 3.5 h there and back, so 1.5 h down. A different finish: the trip ends in Gschnitz, not Neustift"
      }
     }
    ],
    "alternatives_checked": "2026-12-15",
-   "_alternatives_note": "Huts off the trail to sleep at instead of a night, each with a published walk in from that night's hut and on to the next night's. Researched 15 Dec 2026: of the huts within 6 km of the route, only these two fit (night 1); see the project doc."
+   "_alternatives_note": "Huts off the trail to sleep at instead of a night. in.from is the hut the walk starts at (that night's hut, or the night before's); out.to is the next night's hut, or out.place a different finish in the valley. Each walk has a published time and source. Researched 15 Dec 2026, see the project doc."
   }
  ]
 }

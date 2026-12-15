@@ -1274,7 +1274,10 @@ const hmOf = (min) => `${Math.floor(min / 60)}:${String(min % 60).padStart(2, '0
     for (const w of t.ways_up || []) if (!t.huts.includes(w.hut)) throw new Error(`data/trails.json (${t.slug}): a way up to ${w.hut}, which isn't on the trail`)
     for (const a of t.alternatives || []) {
       if (!hutById.has(a.hut)) throw new Error(`data/trails.json (${t.slug}): no hut ${a.hut} in public/huts.json`)
-      if (t.huts.indexOf(a.to) !== t.huts.indexOf(a.night) + 1) throw new Error(`data/trails.json (${t.slug}): the alternative ${a.hut} should lead from a night to the next one`)
+      const n = t.huts.indexOf(a.night)
+      if (n < 0) throw new Error(`data/trails.json (${t.slug}): the alternative ${a.hut} is for ${a.night}, which isn't on the trail`)
+      if (a.in.from !== a.night && a.in.from !== t.huts[n - 1]) throw new Error(`data/trails.json (${t.slug}): the walk to ${a.hut} should start at that night's hut or the one before`)
+      if (a.out.place ? n !== t.huts.length - 1 : a.out.to !== t.huts[n + 1]) throw new Error(`data/trails.json (${t.slug}): the walk from ${a.hut} should go on to the next night, or (last night only) to a place in the valley`)
       if (!a.in.url || !a.out.url) throw new Error(`data/trails.json (${t.slug}): the alternative ${a.hut} needs a source for each walk`)
     }
   }
@@ -1581,6 +1584,7 @@ function trailPage(L, t, assets) {
     slug: t.slug,
     book: bookPath(L.lang),
     start: t.stages[0].from_place || null,
+    end: t.stages[t.stages.length - 1].to_place || null,
     nights: d.list.map((h, i) => {
       const w = wayOf.get(h.id)
       return {
@@ -1596,6 +1600,8 @@ function trailPage(L, t, assets) {
       const h = hutById.get(a.hut)
       return {
         i: t.huts.indexOf(a.night),
+        prev: a.in.from !== a.night,
+        place: a.out.place || null,
         name: h.name,
         hr: isBookable(h) && h.hr_hut_id != null ? String(h.hr_hut_id) : null,
         url: builtIds.has(h.id) ? pagePath(L.lang, h) : null,
@@ -1614,7 +1620,7 @@ function trailPage(L, t, assets) {
     'page.trail.takeOut', 'page.trail.nights', 'page.trail.afterEnd', 'page.trail.noTrail', 'page.trail.addBetween', 'page.trail.twoStages', 'page.trail.nStages',
     'page.trail.undoPut', 'page.trail.fixClosed', 'page.trail.fixFull', 'page.trail.fixRooms', 'page.trail.fixShort', 'page.trail.startInstead',
     'page.trail.sameHuts', 'page.trail.sameHutsTight', 'page.trail.skipTo', 'page.trail.skipSub', 'page.trail.grade.blue', 'page.trail.grade.red', 'page.trail.grade.black',
-    'page.trail.mapWalk', 'page.trail.mapOut', 'page.trail.sleepAt', 'page.trail.altSub', 'page.trail.altAsk', 'page.trail.altFor',
+    'page.trail.mapWalk', 'page.trail.mapOut', 'page.trail.sleepAt', 'page.trail.altSub', 'page.trail.altSubEnd', 'page.trail.altAsk', 'page.trail.altFor', 'page.trail.fixNone',
     'date.add', 'date.prevMonth', 'date.nextMonth', 'date.dayAria', 'date.nights', 'avail.full', 'page.trail.and']
   const tripConfig = {
     locale: L.locale,

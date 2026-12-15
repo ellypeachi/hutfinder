@@ -162,6 +162,20 @@ language, remembers a change, and sets `<html lang>`.
 - Explain what a change does before applying it.
 - Keep changes small and surgical. Don't over-engineer.
 - She gives direct feedback when something is wrong. Take it at face value.
+- When she asks for a design rule to be kept, add it to this file in the same change, so it survives a new or summarised session.
+
+## Trail pages follow the A2 mockup (don't deviate)
+
+The trail page (`/hikes/<slug>/`, src/trailpage.js) and its booking page copy the "A2 with stages" boards of the
+Hut Treks Concepts canvas (MainStages.dc.html, TrekPhoneStages.dc.html): wording, sizes, colours and order.
+Before styling anything new there, find the nearest thing on those boards and copy it.
+- Warning boxes (night taken out: rust edge; night full or closed: burgundy edge) use A2's sentences, then the
+  suggestions as full-width buttons with a second line. **The first suggestion is blue (`.hp-gap-go`), the rest
+  outlined (`.hp-fix-skip`)**, so every box with a way out has exactly one blue button. New kinds of suggestion
+  (another hut, a different finish) join the same list; they never get a style of their own.
+- With no way out, the full-night box says A2's "No start date within 10 days works. Try another hut for this night."
+- Suggestions never change the trip on their own: a hut off the trail is a link to its page, with its walk in,
+  walk on and free spots (or "call the hut").
 
 ## Decisions already made (don't reopen unless asked)
 

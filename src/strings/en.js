@@ -420,6 +420,8 @@ export const en = {
   "page.trail.leftOut": "{huts} left out: the trip starts here",
   "page.trail.sleepAt": "Sleep at {hut} instead",
   "page.trail.altSub": "{t1} h from {from} · {t2} h on to {to}",
+  "page.trail.altSubEnd": "{t1} h from {from} · {t2} h down to {place}: the trip ends there, not in {end}",
+  "page.trail.fixNone": "No start date within 10 days works. Try another hut for this night.",
   "page.trail.altAsk": "not bookable online: call the hut",
   "page.trail.altFor": "Instead of {hut}",
   "page.trail.srcAlts": "other huts",
