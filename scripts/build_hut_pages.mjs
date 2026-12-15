@@ -1504,26 +1504,14 @@ function trailPage(L, t, assets) {
   // A stage's difficulty in Austria's trail colours (data/trails.json, from tirol.at): a dot in
   // the colour and the word.
   const grade = (g) => (g ? `<span class="hp-grade is-${g}"><i aria-hidden="true"></i>${esc(L.t(`page.trail.grade.${g}`))}</span> · ` : '')
-  // What the hut's card opens to, besides that night's free spots by room type: what we
-  // know of the hut (shower, dogs, half board), its own note in the booking form, and how
-  // to reach it. Unknown stays out.
+  // What the hut's card opens to, besides that night's free spots by room type: the hut's
+  // page and its website, where it has them. The rest is on the hut page.
   const cardMore = (h) => {
-    const has = [
-      h.shower === true ? L.t('tag.shower') : null,
-      h.hr_dogs === true ? L.t('detail.dogsWelcome').replace(/^ · /, '') : null,
-      isNum(h.hr_half_board_eur) ? L.t('detail.halfBoard', { n: h.hr_half_board_eur }).replace(/^ · /, '') : null,
-    ].filter(Boolean)
-    const n = noteOf(recOf(h), L.lang)
     const links = [
-      h.phone ? `<a href="${esc(telHref(h.phone))}">${esc(L.t('page.trail.call', { phone: phoneLabel(h.phone) }))}</a>` : null,
-      h.website ? `<a href="${esc(webHref(h.website))}" rel="noopener">${esc(L.t('page.trail.website'))}</a>` : null,
       builtIds.has(h.id) ? `<a href="${pagePath(L.lang, h)}">${esc(L.t('page.trail.hutPage'))}&nbsp;›</a>` : null,
+      h.website ? `<a href="${esc(webHref(h.website))}" rel="noopener">${esc(L.t('page.trail.website'))}</a>` : null,
     ].filter(Boolean)
-    return (
-      (has.length ? `<span>${esc(has.join(' · ').replace(/^./, (c) => c.toUpperCase()))}</span>` : '') +
-      (n ? `<span><b>${esc(L.t('note.heading'))}:</b> <span lang="${n.lang}">${esc(n.text)}</span></span>` : '') +
-      (links.length ? `<span class="hp-stop-links">${links.join('<span aria-hidden="true"> · </span>')}</span>` : '')
-    )
+    return links.length ? `<span class="hp-stop-links">${links.join('<span aria-hidden="true"> · </span>')}</span>` : ''
   }
   // As A2's "Your trip", one row a night: the stage that ends at the hut, then the hut's card,
   // which opens in place. src/trailpage.js adds the dates, takes nights out and joins the
@@ -1532,7 +1520,7 @@ function trailPage(L, t, assets) {
   // (data-alt-card, hidden): the planner shows it instead when that hut is picked for the night.
   const stopCard = (h, attrs = '') => {
     const ph = photos[h.id]
-    const hutMeta = [elevText(L, h), h.club ? CLUB_LABEL[h.club] || h.club : null, bedsOf(h) ? L.t('tag.beds', { count: bedsOf(h), n: L.nf(bedsOf(h)) }) : null].filter(Boolean).join(' · ')
+    const hutMeta = [elevText(L, h), h.club ? CLUB_LABEL[h.club] || h.club : null].filter(Boolean).join(' · ')
     const nf = isBookable(h) ? nextFree(h) : null
     const free = nf ? `${gauge(nf.free, 11)} ${esc(nextFreeText(L, nf))}` : isBookable(h) && recOf(h) ? esc(L.t('avail.none')) : ''
     return (
@@ -1607,6 +1595,9 @@ function trailPage(L, t, assets) {
       }
     }),
     // Huts off the trail to sleep at instead of a night (data/trails.json), suggested when that night is full.
+    // In German the boxes name huts in full ("Bremer Hütte dazwischen einfügen"): "Bremer" alone
+    // reads as a person from Bremen. English keeps the short names ("Add Bremer in between").
+    fullNames: L.lang === 'de',
     alts: (t.alternatives || []).map((a) => {
       const h = hutById.get(a.hut)
       return {
@@ -1680,7 +1671,7 @@ function trailPage(L, t, assets) {
   // The huts in walking order on the hut pages' map (src/hutmap.js), numbered by stage,
   // with the trail's line where data/trail_geo.json has it.
   const mapData = {
-    // Each hut with what its card on the map shows (A2): photo, height and club. The night,
+    // Each hut with what its card on the map shows (A2): photo and height. The night,
     // its date and the walk there come from the planner (src/trailpage.js), as they change.
     trail: d.list.map((h, i) => ({
       n: i + 1,
@@ -1688,7 +1679,7 @@ function trailPage(L, t, assets) {
       lat: h.lat,
       lng: h.lng,
       url: builtIds.has(h.id) ? pagePath(L.lang, h) : null,
-      meta: [elevText(L, h), h.club ? CLUB_LABEL[h.club] || h.club : null].filter(Boolean).join(' · '),
+      meta: elevText(L, h) || '',
       img: photos[h.id] && photos[h.id].card ? `/${photos[h.id].card}` : null,
     })),
     // The huts off the trail the planner may suggest, shown on the map only then.
@@ -1699,7 +1690,7 @@ function trailPage(L, t, assets) {
         lat: h.lat,
         lng: h.lng,
         url: builtIds.has(h.id) ? pagePath(L.lang, h) : null,
-        meta: [elevText(L, h), h.club ? CLUB_LABEL[h.club] || h.club : null].filter(Boolean).join(' · '),
+        meta: elevText(L, h) || '',
         img: photos[h.id] && photos[h.id].card ? `/${photos[h.id].card}` : null,
       }
     }),

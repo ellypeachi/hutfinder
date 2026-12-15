@@ -206,6 +206,8 @@ export function init(root) {
     const vs = k.slice(0, nightsIn()).map((i, pos) => nightAt(i, addDays(from, pos)))
     return { ok: vs.every((v) => !v.bad), spare: vs.every((v) => v.n == null || v.n >= st.people + 3) }
   }
+  // A hut's name in the boxes: short in English ("Bremer"), in full in German ("Bremer Hütte").
+  const nm = (x) => (trip.fullNames ? x.name : x.short)
   const GRADES = ['blue', 'red', 'black']
   const gradeHTML = (g) => (g ? `<span class="hp-grade is-${g}"><i aria-hidden="true"></i>${escHTML(t(`page.trail.grade.${g}`))}</span> · ` : '')
 
@@ -258,7 +260,6 @@ export function init(root) {
         min,
         g: null,
         from,
-        short: a.prev ? trip.nights[p].short : w.from,
         km: '',
       }
     }
@@ -351,7 +352,7 @@ export function init(root) {
       // A night taken out before this one: as A2, say what that day is, with a way back.
       const skipped = []
       for (let j = p + 1; j < i; j++) skipped.push(j)
-      const undo = () => skipped.map((j) => `<button type="button" class="hp-btn-line" data-putback="${j}">${escHTML(t('page.trail.undoPut', { hut: trip.nights[j].short }))}</button>`).join('')
+      const undo = () => skipped.map((j) => `<button type="button" class="hp-btn-line" data-putback="${j}">${escHTML(t('page.trail.undoPut', { hut: nm(trip.nights[j]) }))}</button>`).join('')
       const names = joinNames(skipped.map((j) => trip.nights[j].name))
       let gapHTML = ''
       // A hut off the trail in place of this night: which one it stands in for, and the way back.
@@ -359,12 +360,12 @@ export function init(root) {
         const a = trip.alts[sw.get(i)]
         gapHTML =
           `<p>${escHTML(a.place ? t('page.trail.swapEnd', { hut: trip.nights[i].name, place: a.place, t: a.out, end: trip.end }) : t('page.trail.swapNote', { hut: trip.nights[i].name }))}</p>` +
-          `<button type="button" class="hp-btn-line" data-unswap="${i}">${escHTML(t('page.trail.undoPut', { hut: trip.nights[i].short }))}</button>`
+          `<button type="button" class="hp-btn-line" data-unswap="${i}">${escHTML(t('page.trail.undoPut', { hut: nm(trip.nights[i]) }))}</button>`
       } else if (skipped.length && p < 0) gapHTML = `<p>${escHTML(t('page.trail.leftOut', { huts: names }))}</p>${undo()}`
       else if (skipped.length && w.min > 480)
         gapHTML =
-          `<p>${escHTML(t('page.trail.noTrail', { a: trip.nights[p].short, b: trip.nights[i].short }))}</p>` +
-          `<button type="button" class="hp-gap-go" data-putback="${skipped.join(',')}">${escHTML(t('page.trail.addBetween', { huts: joinNames(skipped.map((j) => trip.nights[j].short)) }))}</button>`
+          `<p>${escHTML(t('page.trail.noTrail', { a: nm(trip.nights[p]), b: nm(trip.nights[i]) }))}</p>` +
+          `<button type="button" class="hp-gap-go" data-putback="${skipped.join(',')}">${escHTML(t('page.trail.addBetween', { huts: joinNames(skipped.map((j) => nm(trip.nights[j]))) }))}</button>`
       else if (skipped.length) gapHTML = `<p>${escHTML(t(skipped.length === 1 ? 'page.trail.twoStages' : 'page.trail.nStages', { n: nf(skipped.length + 1), huts: names }))}</p>${undo()}`
       r.gap.hidden = !gapHTML
       if (r.gap.innerHTML !== gapHTML) r.gap.innerHTML = gapHTML
@@ -419,10 +420,10 @@ export function init(root) {
           }
           const tw = walkTo(p, i)
           const t1 = hmOf((a.prev ? 0 : tw.min) + minutesOf(a.in))
-          const from = a.prev ? trip.nights[p].short : tw.from
+          const from = a.prev ? nm(trip.nights[p]) : tw.from
           const route = a.place
             ? t('page.trail.altSubEnd', { t1, from, t2: a.out, place: a.place, end: trip.end })
-            : t('page.trail.altSub', { t1, from, t2: a.out, to: trip.nights[i + 1].short })
+            : t('page.trail.altSub', { t1, from, t2: a.out, to: nm(trip.nights[i + 1]) })
           outs.push({ attrs: `data-swap="${ai}"`, label: t('page.trail.sleepAt', { hut: a.name }), sub: `${route} · ${spots}` })
           mapAltHuts.push({ ai, label: t('page.trail.altFor', { hut: trip.nights[i].name }) })
         })
@@ -435,8 +436,8 @@ export function init(root) {
             mapAlts.push([p, nx])
             outs.push({
               attrs: `data-skip="${i}"`,
-              label: t('page.trail.skipTo', { hut: trip.nights[i].short, next: trip.nights[nx].short }),
-              sub: t('page.trail.skipSub', { t: on.time, from: trip.nights[p].short, spots: t('page.trail.spots', { count: vn.n, n: nf(vn.n) }), day: day(date) }),
+              label: t('page.trail.skipTo', { hut: nm(trip.nights[i]), next: nm(trip.nights[nx]) }),
+              sub: t('page.trail.skipSub', { t: on.time, from: nm(trip.nights[p]), spots: t('page.trail.spots', { count: vn.n, n: nf(vn.n) }), day: day(date) }),
             })
           }
         }

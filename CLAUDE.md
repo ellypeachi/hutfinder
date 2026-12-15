@@ -179,6 +179,13 @@ Before styling anything new there, find the nearest thing on those boards and co
   address), and the list, map pins, profile and booking page follow. A rust box under it says "Instead of
   Starkenburger Hütte." (a different finish adds where the trip ends) with "Undo: put Starkenburger back".
 - Add night, Review and book and the lines under them start at the cards' left edge, not the timeline.
+- Hut cards in the list: photo, name, height and club, free spots. No bed count. Opened: the free spots by room
+  type, then "Hut page ›" and "Website" where the hut has them. No shower, dogs, half board, hut note or call.
+- The map card: photo, night and date, name, height, the walk there. No club. On a phone a tap on the pin or on
+  the hut's name label opens it (no hover there).
+- German names huts in full in the boxes ("Bremer Hütte dazwischen einfügen"); English keeps short names
+  ("Add Bremer in between"). The profile and map labels stay short in both.
+- The booking sentence under the trail's name stops after "…take bookings on hut-reservation.org."
 
 ## Decisions already made (don't reopen unless asked)
 

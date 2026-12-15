@@ -125,16 +125,28 @@ export function init(box) {
       tipAt = -1
       pinned = false
     }
-    pins.forEach(({ m }, i) => {
-      m.on('mouseover', () => !pinned && showTip(i))
-      m.on('mouseout', () => !pinned && hideTip())
-      m.on('click', () => (pinned && tipAt === i ? hideTip() : showTip(i, true)))
-    })
-    altPins.forEach((m, ai) => {
-      m.on('mouseover', () => !pinned && showTip(`a${ai}`))
-      m.on('mouseout', () => !pinned && hideTip())
-      m.on('click', () => (pinned && tipAt === `a${ai}` ? hideTip() : showTip(`a${ai}`, true)))
-    })
+    /* Hover shows the card where there's a mouse; a click or tap keeps it open. On a touch
+       screen there's no hover: a phone that saw the card appear on its pretend hover would
+       drop the tap, so there the tap alone opens it. A hut's name label opens it too, as
+       it's the bigger thing to tap. */
+    const hover = window.matchMedia('(hover: hover)').matches
+    const toggle = (i) => (pinned && tipAt === i ? hideTip() : showTip(i, true))
+    const wire = (m, i) => {
+      if (hover) {
+        m.on('mouseover', () => !pinned && showTip(i))
+        m.on('mouseout', () => !pinned && hideTip())
+      }
+      m.on('click', () => toggle(i))
+    }
+    pins.forEach(({ m }, i) => wire(m, i))
+    altPins.forEach((m, ai) => wire(m, `a${ai}`))
+    const tapName = (m, i) => {
+      const el = m.getTooltip() && m.getTooltip().getElement()
+      if (!el || el.dataset.tap) return
+      el.dataset.tap = '1'
+      L.DomEvent.disableClickPropagation(el)
+      L.DomEvent.on(el, 'click', () => toggle(i))
+    }
     map.on('click', hideTip)
     map.on('move zoom', place)
 
@@ -181,6 +193,7 @@ export function init(box) {
           altShown[ai] = n
         }
         m.addTo(map)
+        tapName(m, `a${ai}`)
         m.getElement()?.classList.toggle('is-bad', !!a.bad)
       })
       if (tipAt !== -1) showTip(tipAt, pinned)
@@ -234,6 +247,7 @@ export function init(box) {
         taken.push(box)
         // As A2: the name as text with a white halo, no box.
         m.bindTooltip(escapeHtml(label), { permanent: true, direction, offset, className: 'hp-traillabel' })
+        tapName(m, pins.findIndex((x) => x.m === m))
       }
     }
     map.on('zoomend', placeNames)
