@@ -1131,7 +1131,8 @@ html.hp-locked { overflow: hidden; }
 .hp-night:first-child::after, .hp-night.is-first::after { top: 24px; }
 .hp-night:last-child::after, .hp-night.is-last::after { bottom: auto; height: 24px; }
 .hp-night.is-first.is-last::after { display: none; }
-.hp-num {
+/* Only in a trip's list (trail and booking pages): the hut pages' calendar uses .hp-num for its day numbers. */
+.hp-night > .hp-num {
   position: absolute;
   z-index: 1;
   left: 0;
