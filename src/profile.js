@@ -45,8 +45,8 @@ export function layout(days, boxW = 776) {
 }
 
 /* geo: { heights, step, passes: [{ name, h, at }] }.
-   days: [{ from, to, n, name, label, note, start }]: metres along the line
-   (from null: not on the line), the night's number, the hut's short name,
+   days: [{ from, to, endH, n, name, label, note, start }]: metres along the line
+   (from null: not on the line; endH: the height it ends at, for a hut off the line), the night's number, the hut's short name,
    the line under the day ("Mon 12 Jul · 2:00 h") and a quieter one under
    it, and on the first day whether it starts at the line's start (a ring).
    fmt: { m(v) → "2,500 m" }. */
@@ -69,7 +69,7 @@ export function profileHTML(geo, days, fmt, boxW) {
 
   const segs = days.map((d, k) => {
     const [a, b] = xs[k]
-    const end = hAt(d.to)
+    const end = d.endH != null ? d.endH : hAt(d.to)
     if (d.from == null) return { a, b, pts: null, end, peaks: [] }
     const N = Math.max(24, Math.round((b - a) / 3))
     const pts = []

@@ -69,7 +69,8 @@ export function init(root) {
   // ---------------------------------------------------------------- the trip, from the address
 
   const q = new URLSearchParams(location.search)
-  const st = { start: '', end: '', people: cfg.people, rooms: new Set(), out: new Set() }
+  // alts: night → the hut off the trail picked for it instead (trip.alts, data/trails.json).
+  const st = { start: '', end: '', people: cfg.people, rooms: new Set(), out: new Set(), alts: new Map() }
   const isISO = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v || '')
   if (isISO(q.get('start')) && parseISO(q.get('start')) >= today) st.start = q.get('start')
   if (st.start && isISO(q.get('end'))) st.end = q.get('end')
@@ -78,6 +79,7 @@ export function init(root) {
   for (const r of (q.get('rooms') || '').split(',')) if (['0', '1', '2'].includes(r)) st.rooms.add(r)
   for (const o of (q.get('out') || '').split(',')) if (/^\d+$/.test(o) && Number(o) < N) st.out.add(Number(o))
   if (st.out.size >= N) st.out.clear()
+  for (const a of (q.get('alt') || '').split(',')) if (/^\d+$/.test(a) && trip.alts && trip.alts[Number(a)]) st.alts.set(trip.alts[Number(a)].i, Number(a))
 
   const kept = () => trip.nights.map((_, i) => i).filter((i) => !st.out.has(i))
   /* The end date: the morning after the last night. Left out, it follows the trip.
@@ -97,6 +99,7 @@ export function init(root) {
     if (st.people !== cfg.people) p.set('people', String(st.people))
     if (st.rooms.size) p.set('rooms', [...st.rooms].sort().join(','))
     if (st.out.size) p.set('out', [...st.out].sort((a, b) => a - b).join(','))
+    if (st.alts.size) p.set('alt', [...st.alts.values()].sort((a, b) => a - b).join(','))
     return p
   }
 
@@ -131,9 +134,13 @@ export function init(root) {
       facts: el.querySelector('.hp-stage-facts'),
       gap: el.querySelector('[data-gap]'),
       fix: el.querySelector('[data-fix]'),
-      free: el.querySelector('[data-free]'),
-      freeHTML: el.querySelector('[data-free]').innerHTML,
-      parts: el.querySelector('[data-parts]'),
+      cards: [...el.querySelectorAll('.hp-stop')].map((c) => ({
+        el: c,
+        ai: c.dataset.altCard != null ? Number(c.dataset.altCard) : -1,
+        free: c.querySelector('[data-free]'),
+        freeHTML: c.querySelector('[data-free]').innerHTML,
+        parts: c.querySelector('[data-parts]'),
+      })),
     }
   })
 
@@ -170,9 +177,26 @@ export function init(root) {
     const parts = winter ? '' : ['page.trail.inDorms', 'page.trail.inShared', 'page.trail.inPriv'].map((k, q) => (a[q] > 0 ? t(k, { n: nf(a[q]) }) : '')).filter(Boolean).join(' · ')
     return { html: `${gauge(n, 11)} ${escHTML(t(key, { count: n, n: nf(n) }))}`, bad: n < st.people, kind: 'short', n, parts }
   }
+  /* The huts off the trail in force: night → trip.alts index. One only stands while the
+     walks it was picked for still join up (its walk in starts at that night's hut or the
+     night before's, its walk on reaches the next night or, on the last night, the valley),
+     so taking a night out next to it puts the trail's hut back. */
+  let sw = new Map()
+  const swapsFor = (k) => {
+    const m = new Map()
+    for (const [i, ai] of st.alts) {
+      const a = trip.alts[ai]
+      const pos = k.indexOf(i)
+      const ok = a && a.i === i && pos >= 0 && (!a.prev || (k[pos - 1] === i - 1 && !st.alts.has(i - 1))) && (a.place ? pos === k.length - 1 && i === N - 1 : k[pos + 1] === i + 1 && !st.alts.has(i + 1))
+      if (ok) m.set(i, ai)
+      else st.alts.delete(i)
+    }
+    return m
+  }
+  const hutOf = (i) => (sw.has(i) ? trip.alts[sw.get(i)] : trip.nights[i])
   // Night i on a date, once the free beds are in.
   const nightAt = (i, date) => {
-    const hr = trip.nights[i].hr
+    const hr = hutOf(i).hr
     const rec = hr && avail && avail.huts ? avail.huts[hr] || null : null
     return night(hr ? rec : null, toISO(date), lastNight())
   }
@@ -217,9 +241,46 @@ export function init(root) {
     }
   }
 
+  /* The walk that ends at night i, as walkTo, when either end is a hut off the trail:
+     its published time (and distance where there is one), no stage and no grade. */
+  function walkOf(p, i) {
+    const a = sw.has(i) ? trip.alts[sw.get(i)] : null
+    const b = p >= 0 && sw.has(p) ? trip.alts[sw.get(p)] : null
+    if (a) {
+      const w = walkTo(p, i)
+      const min = (a.prev ? 0 : w.min) + minutesOf(a.in)
+      const from = a.prev ? trip.nights[p].name : w.from
+      return {
+        stage: '',
+        route: t('page.trail.fromTo', { from, to: a.name }),
+        facts: a.prev ? t('page.trail.hours', { t: a.in }) : t('page.trail.altVia', { t: hmOf(min), hut: trip.nights[i].name }),
+        time: hmOf(min),
+        min,
+        g: null,
+        from,
+        short: a.prev ? trip.nights[p].short : w.from,
+        km: '',
+      }
+    }
+    if (b) {
+      return {
+        stage: '',
+        route: t('page.trail.fromTo', { from: b.name, to: trip.nights[i].name }),
+        facts: b.outKm ? t('page.trail.altOn', { km: b.outKm, t: b.out }) : t('page.trail.hours', { t: b.out }),
+        time: b.out,
+        min: minutesOf(b.out),
+        g: null,
+        from: b.name,
+        km: b.outKm || '',
+      }
+    }
+    return walkTo(p, i)
+  }
+
   function draw() {
     fixEnd()
     const k = kept()
+    sw = swapsFor(k)
     const start = st.start ? parseISO(st.start) : null
     const inN = nightsIn()
     const end = start ? addDays(start, inN) : null
@@ -261,11 +322,24 @@ export function init(root) {
       r.el.classList.toggle('is-last', pos === k.length - 1)
       if (pos < 0) return
       const p = pos ? k[pos - 1] : -1
-      const w = walkTo(p, i)
+      const w = walkOf(p, i)
+      const hut = hutOf(i)
       const date = start ? addDays(start, pos) : null
       const past = !!start && pos >= inN
       r.el.classList.toggle('is-past', past)
-      mapNights[i] = { label: [date ? day(date) : '', w.stage].filter(Boolean).join(' · '), walk: w.time ? t('page.trail.mapWalk', { t: w.time, from: w.from, km: w.km }) : '' }
+      const mapNight = {
+        label: [date ? day(date) : '', w.stage].filter(Boolean).join(' · '),
+        walk: !w.time ? '' : w.km ? t('page.trail.mapWalk', { t: w.time, from: w.from, km: w.km }) : t('page.trail.walkFrom', { t: w.time, from: w.from }),
+      }
+      // A hut off the trail picked for the night: its own pin takes the night's number.
+      if (sw.has(i)) mapAltHuts.push({ ai: sw.get(i), n: nf(i + 1), ...mapNight })
+      else mapNights[i] = mapNight
+      // The trail's own hut and the cards of the huts that can stand in for it: the one picked shows.
+      const card = r.cards.find((c) => c.ai === (sw.has(i) ? sw.get(i) : -1))
+      for (const c of r.cards) c.el.hidden = c !== card
+      r.free = card.free
+      r.freeHTML = card.freeHTML
+      r.parts = card.parts
       r.num.textContent = nf(pos + 1)
       r.label.textContent = [date ? day(date) : '', w.stage, past ? t('page.trail.afterEnd') : ''].filter(Boolean).join(' · ')
       r.label.hidden = !r.label.textContent
@@ -280,7 +354,13 @@ export function init(root) {
       const undo = () => skipped.map((j) => `<button type="button" class="hp-btn-line" data-putback="${j}">${escHTML(t('page.trail.undoPut', { hut: trip.nights[j].short }))}</button>`).join('')
       const names = joinNames(skipped.map((j) => trip.nights[j].name))
       let gapHTML = ''
-      if (skipped.length && p < 0) gapHTML = `<p>${escHTML(t('page.trail.leftOut', { huts: names }))}</p>${undo()}`
+      // A hut off the trail in place of this night: which one it stands in for, and the way back.
+      if (sw.has(i)) {
+        const a = trip.alts[sw.get(i)]
+        gapHTML =
+          `<p>${escHTML(a.place ? t('page.trail.swapEnd', { hut: trip.nights[i].name, place: a.place, t: a.out, end: trip.end }) : t('page.trail.swapNote', { hut: trip.nights[i].name }))}</p>` +
+          `<button type="button" class="hp-btn-line" data-unswap="${i}">${escHTML(t('page.trail.undoPut', { hut: trip.nights[i].short }))}</button>`
+      } else if (skipped.length && p < 0) gapHTML = `<p>${escHTML(t('page.trail.leftOut', { huts: names }))}</p>${undo()}`
       else if (skipped.length && w.min > 480)
         gapHTML =
           `<p>${escHTML(t('page.trail.noTrail', { a: trip.nights[p].short, b: trip.nights[i].short }))}</p>` +
@@ -289,7 +369,7 @@ export function init(root) {
       r.gap.hidden = !gapHTML
       if (r.gap.innerHTML !== gapHTML) r.gap.innerHTML = gapHTML
       r.x.hidden = k.length < 2
-      r.x.setAttribute('aria-label', t('page.trail.takeOut', { n: nf(pos + 1), hut: trip.nights[i].name }))
+      r.x.setAttribute('aria-label', t('page.trail.takeOut', { n: nf(pos + 1), hut: hut.name }))
 
       const mark = (v, fixHTML = '') => {
         r.el.classList.toggle('is-short', !!v.bad)
@@ -307,14 +387,14 @@ export function init(root) {
       // Until the free beds are in, the next free date stays.
       if (!avail) return
       const v = nightAt(i, date)
-      if (trip.nights[i].hr && v.n == null && !unpublished && (!last || toISO(date) > last)) unpublished = date
+      if (hut.hr && v.n == null && !unpublished && (!last || toISO(date) > last)) unpublished = date
       r.free.innerHTML = v.html
 
       // A2's box under a night that doesn't work: what's wrong, then the ways out.
       let fixHTML = ''
       if (v.bad && !past) {
         const what =
-          v.kind === 'closed' ? t('page.trail.fixClosed') : v.kind === 'full' ? t('page.trail.fixFull') : v.kind === 'rooms' ? t('page.trail.fixRooms') : t('page.trail.fixShort', { count: v.n, n: nf(v.n), people: nf(st.people) })
+          v.kind === 'closed' ? t('page.trail.fixClosed', { hut: hut.name }) : v.kind === 'full' ? t('page.trail.fixFull') : v.kind === 'rooms' ? t('page.trail.fixRooms') : t('page.trail.fixShort', { count: v.n, n: nf(v.n), people: nf(st.people) })
         fixHTML = `<p>${escHTML(what)}</p>`
         // The ways out, in A2's order. As in A2 the first is the blue one, the others are outlined.
         const outs = []
@@ -322,10 +402,10 @@ export function init(root) {
           outs.push({ attrs: `data-datefix="${toISO(dateFix)}"`, label: t('page.trail.startInstead', { day: day(dateFix) }), sub: t(verdictOf(dateFix).spare ? 'page.trail.sameHuts' : 'page.trail.sameHutsTight') })
         }
         // A hut off the trail instead, when published walks link it up (data/trails.json) and it
-        // isn't known to be full: its free spots, or "call the hut" when it isn't online. It links to
-        // the hut's page; the trip itself doesn't change.
+        // isn't known to be full: its free spots, or "call the hut" when it isn't online. Picking
+        // it puts it in the trip for that night (A2's swap); the row then offers the way back.
         ;(trip.alts || []).forEach((a, ai) => {
-          if (a.i !== i) return
+          if (a.i !== i || sw.get(i) === ai) return
           // The walk there starts at this night's hut, or at the night before's.
           if (a.prev && p !== i - 1) return
           // It goes on to the next night, or (the last night only) down to another valley.
@@ -337,17 +417,18 @@ export function init(root) {
             if (va.bad) return
             spots = va.n == null ? t('page.trail.notYet') : t('page.trail.spots', { count: va.n, n: nf(va.n) })
           }
-          const t1 = hmOf((a.prev ? 0 : w.min) + minutesOf(a.in))
-          const from = a.prev ? trip.nights[p].short : w.from
+          const tw = walkTo(p, i)
+          const t1 = hmOf((a.prev ? 0 : tw.min) + minutesOf(a.in))
+          const from = a.prev ? trip.nights[p].short : tw.from
           const route = a.place
             ? t('page.trail.altSubEnd', { t1, from, t2: a.out, place: a.place, end: trip.end })
             : t('page.trail.altSub', { t1, from, t2: a.out, to: trip.nights[i + 1].short })
-          outs.push({ href: a.url, label: t('page.trail.sleepAt', { hut: a.name }), sub: `${route} · ${spots}` })
-          mapAltHuts.push(ai)
+          outs.push({ attrs: `data-swap="${ai}"`, label: t('page.trail.sleepAt', { hut: a.name }), sub: `${route} · ${spots}` })
+          mapAltHuts.push({ ai, label: t('page.trail.altFor', { hut: trip.nights[i].name }) })
         })
         // Walk on past it, when that fits in a day and the next hut has spots that night.
         const nx = k[pos + 1]
-        if (p >= 0 && nx != null) {
+        if (p >= 0 && nx != null && !sw.has(i) && !sw.has(p) && !sw.has(nx)) {
           const on = walkTo(p, nx)
           const vn = nightAt(nx, date)
           if (on.min <= 480 && !vn.bad && vn.n != null) {
@@ -359,17 +440,17 @@ export function init(root) {
             })
           }
         }
-        if (!outs.length && !dateFix) fixHTML = `<p>${escHTML(`${what} ${t('page.trail.fixNone')}`)}</p>`
         outs.forEach((o, n) => {
           const cls = n ? 'hp-btn-line hp-fix-skip' : 'hp-gap-go'
           const inner = `<span>${escHTML(o.label)}</span><span class="hp-sub">${escHTML(o.sub)}</span>`
-          fixHTML += o.href ? `<a class="${cls}" href="${escHTML(o.href)}">${inner}</a>` : o.attrs ? `<button type="button" class="${cls}" ${o.attrs}>${inner}</button>` : `<p class="hp-btn-line hp-fix-skip">${inner}</p>`
+          fixHTML += `<button type="button" class="${cls}" ${o.attrs}>${inner}</button>`
         })
       }
       mark(v, fixHTML)
-      mapNights[i].bad = !!v.bad
+      if (sw.has(i)) mapAltHuts.find((x) => x.ai === sw.get(i)).bad = !!v.bad
+      else mapNights[i].bad = !!v.bad
     })
-    window.hpTrip = { nights: mapNights, alts: mapAlts, altHuts: mapAltHuts.map((ai) => ({ ai, label: t('page.trail.altFor', { hut: trip.nights[trip.alts[ai].i].name }) })) }
+    window.hpTrip = { nights: mapNights, alts: mapAlts, altHuts: mapAltHuts }
     document.dispatchEvent(new CustomEvent('hp-trip'))
 
     // The next hut along the trail, after the last night, if it was taken out
@@ -432,6 +513,7 @@ export function init(root) {
   const takeOut = (i) => {
     if (kept().length < 2) return
     st.out.add(i)
+    st.alts.delete(i)
     fixEnd()
   }
   const putBack = (j) => st.out.delete(j)
@@ -452,6 +534,23 @@ export function init(root) {
       for (const j of js.slice().reverse()) putBack(j)
       draw()
       rows[js[0]].x.focus({ preventScroll: true })
+      return
+    }
+    // A hut off the trail instead of a night, and back.
+    const swap = e.target.closest('[data-swap]')
+    if (swap) {
+      const ai = Number(swap.dataset.swap)
+      st.alts.set(trip.alts[ai].i, ai)
+      draw()
+      rows[trip.alts[ai].i].gap.querySelector('button')?.focus({ preventScroll: true })
+      return
+    }
+    const unswap = e.target.closest('[data-unswap]')
+    if (unswap) {
+      const i = Number(unswap.dataset.unswap)
+      st.alts.delete(i)
+      draw()
+      rows[i].x.focus({ preventScroll: true })
       return
     }
     const skip = e.target.closest('[data-skip]')
@@ -615,16 +714,19 @@ export function init(root) {
     pBox = pIn.clientWidth || pBox
     pDays = k.map((i, pos) => {
       const p = pos ? k[pos - 1] : -1
-      const w = walkTo(p, i)
-      const onLine = p >= 0 || i === 0
+      const w = walkOf(p, i)
+      const off = sw.has(i) || (p >= 0 && sw.has(p))
+      const onLine = !off && (p >= 0 || i === 0)
+      const a = sw.has(i) ? trip.alts[sw.get(i)] : null
       return {
-        from: p >= 0 ? pdata.at[p] : i === 0 ? 0 : null,
+        from: onLine ? (p >= 0 ? pdata.at[p] : 0) : null,
         to: pdata.at[i],
+        endH: a ? a.m : null,
         n: nf(pos + 1),
-        name: trip.nights[i].short,
+        name: a ? a.short : trip.nights[i].short,
         label: [start ? day(addDays(start, pos)) : w.stage, w.time ? t('page.trail.hours', { t: w.time }) : ''].filter(Boolean).join(' · '),
-        note: onLine ? '' : t('page.trail.profileNotShown'),
-        start: p < 0 && i === 0,
+        note: off ? t('page.trail.profileOff') : onLine ? '' : t('page.trail.profileNotShown'),
+        start: onLine && p < 0 && i === 0,
       }
     })
     const html = profileHTML(pdata, pDays, { m: (v) => t('page.trail.metres', { n: nf(v) }) }, pBox)

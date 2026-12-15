@@ -1313,6 +1313,8 @@ html.hp-locked { overflow: hidden; }
 @media (pointer: coarse) { .hp-addnight { min-height: 44px; } }
 .hp-addnight:hover { border-color: var(--ink); }
 .hp .hp-bookall { align-self: flex-start; justify-content: center; text-align: center; white-space: normal; }
+/* Under the list, Add night, Review and book and the lines below them start where the cards do. */
+.hp-trip > .hp-addnight, .hp .hp-trip > .hp-bookall, .hp-trip > .hp-trip-asof, .hp-trip > .hp-trail-source { margin-left: 36px; }
 
 .hp-trail-src, .hp-trail-source { color: var(--ink-soft); }
 .hp-trail-source { margin: 0; font-size: 11.5px; line-height: 1.45; }

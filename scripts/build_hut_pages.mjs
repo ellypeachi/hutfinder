@@ -1528,27 +1528,38 @@ function trailPage(L, t, assets) {
   // As A2's "Your trip", one row a night: the stage that ends at the hut, then the hut's card,
   // which opens in place. src/trailpage.js adds the dates, takes nights out and joins the
   // stages either side, and says what to do about a night that's full.
+  // A night's hut card, which opens in place. `attrs` marks a hut off the trail's card
+  // (data-alt-card, hidden): the planner shows it instead when that hut is picked for the night.
+  const stopCard = (h, attrs = '') => {
+    const ph = photos[h.id]
+    const hutMeta = [elevText(L, h), h.club ? CLUB_LABEL[h.club] || h.club : null, bedsOf(h) ? L.t('tag.beds', { count: bedsOf(h), n: L.nf(bedsOf(h)) }) : null].filter(Boolean).join(' · ')
+    const nf = isBookable(h) ? nextFree(h) : null
+    const free = nf ? `${gauge(nf.free, 11)} ${esc(nextFreeText(L, nf))}` : isBookable(h) && recOf(h) ? esc(L.t('avail.none')) : ''
+    return (
+      `<details class="hp-stop"${attrs}><summary class="hf-card-head">` +
+      (ph && ph.card ? `<img class="hf-thumb" src="/${esc(ph.card)}" width="96" height="72" alt="" loading="lazy" decoding="async"/>` : '') +
+      `<span class="hf-card-title"><span class="hp-card-name">${esc(h.name)}</span>` +
+      (hutMeta ? `<span class="hf-card-meta">${esc(hutMeta)}</span>` : '') +
+      `<span class="hp-stop-free" data-free>${free}</span>` +
+      `</span><svg class="hf-chevron hp-stop-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>` +
+      `<div class="hp-stop-more"><span data-parts hidden></span>${cardMore(h)}</div></details>`
+    )
+  }
   const rows = t.stages
     .filter((s) => s.to_hut)
     .map((s, i) => {
       const h = hutById.get(s.to_hut)
-      const ph = photos[h.id]
       const stageFacts = L.t('page.trail.stageFacts', { km: km1(s.km), t: s.time, up: L.nf(s.up), down: L.nf(s.down) })
-      const hutMeta = [elevText(L, h), h.club ? CLUB_LABEL[h.club] || h.club : null, bedsOf(h) ? L.t('tag.beds', { count: bedsOf(h), n: L.nf(bedsOf(h)) }) : null].filter(Boolean).join(' · ')
-      const nf = isBookable(h) ? nextFree(h) : null
-      const free = nf ? `${gauge(nf.free, 11)} ${esc(nextFreeText(L, nf))}` : isBookable(h) && recOf(h) ? esc(L.t('avail.none')) : ''
+      const altCards = (t.alternatives || [])
+        .map((a, ai) => (a.night === h.id ? stopCard(hutById.get(a.hut), ` data-alt-card="${ai}" hidden`) : ''))
+        .join('')
       return (
         `<li class="hp-night" data-night data-i="${i}"${h.hr_hut_id != null && isBookable(h) ? ` data-hr="${esc(h.hr_hut_id)}"` : ''}><span class="hp-num" aria-hidden="true">${L.nf(i + 1)}</span>` +
         `<div class="hp-night-text"><p class="hp-stage-n">${esc(L.t('page.trail.stage', { n: L.nf(i + 1) }))}</p>` +
         `<h3 class="hp-stage-name">${esc(L.t('page.trail.fromTo', { from: placeName(s, 'from'), to: placeName(s, 'to') }))}</h3>` +
         `<p class="hp-stage-facts">${grade(s.grade)}${esc(stageFacts)}</p></div>` +
-        `<details class="hp-stop"><summary class="hf-card-head">` +
-        (ph && ph.card ? `<img class="hf-thumb" src="/${esc(ph.card)}" width="96" height="72" alt="" loading="lazy" decoding="async"/>` : '') +
-        `<span class="hf-card-title"><span class="hp-card-name">${esc(h.name)}</span>` +
-        (hutMeta ? `<span class="hf-card-meta">${esc(hutMeta)}</span>` : '') +
-        `<span class="hp-stop-free" data-free>${free}</span>` +
-        `</span><svg class="hf-chevron hp-stop-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>` +
-        `<div class="hp-stop-more"><span data-parts hidden></span>${cardMore(h)}</div></details>` +
+        stopCard(h) +
+        altCards +
         `<button type="button" class="hp-night-x" data-out aria-label="${esc(L.t('page.trail.takeOut', { n: L.nf(i + 1), hut: h.name }))}"><span aria-hidden="true">×</span></button>` +
         `<div class="hp-fix" data-fix role="status" hidden></div>` +
         `<div class="hp-gap" data-gap role="status" hidden></div></li>`
@@ -1603,10 +1614,13 @@ function trailPage(L, t, assets) {
         prev: a.in.from !== a.night,
         place: a.out.place || null,
         name: h.name,
+        short: shortName(h.name),
+        m: isNum(h.elevation) ? Math.round(h.elevation) : null,
         hr: isBookable(h) && h.hr_hut_id != null ? String(h.hr_hut_id) : null,
         url: builtIds.has(h.id) ? pagePath(L.lang, h) : null,
         in: a.in.time,
         out: a.out.time,
+        outKm: isNum(a.out.km) ? km1(a.out.km) : null,
       }
     }),
   }
@@ -1620,7 +1634,8 @@ function trailPage(L, t, assets) {
     'page.trail.takeOut', 'page.trail.nights', 'page.trail.afterEnd', 'page.trail.noTrail', 'page.trail.addBetween', 'page.trail.twoStages', 'page.trail.nStages',
     'page.trail.undoPut', 'page.trail.fixClosed', 'page.trail.fixFull', 'page.trail.fixRooms', 'page.trail.fixShort', 'page.trail.startInstead',
     'page.trail.sameHuts', 'page.trail.sameHutsTight', 'page.trail.skipTo', 'page.trail.skipSub', 'page.trail.grade.blue', 'page.trail.grade.red', 'page.trail.grade.black',
-    'page.trail.mapWalk', 'page.trail.mapOut', 'page.trail.sleepAt', 'page.trail.altSub', 'page.trail.altSubEnd', 'page.trail.altAsk', 'page.trail.altFor', 'page.trail.fixNone',
+    'page.trail.mapWalk', 'page.trail.mapOut', 'page.trail.sleepAt', 'page.trail.altSub', 'page.trail.altSubEnd', 'page.trail.altAsk', 'page.trail.altFor', 'page.trail.altVia',
+    'page.trail.altOn', 'page.trail.walkFrom', 'page.trail.swapNote', 'page.trail.swapEnd', 'page.trail.profileOff',
     'date.add', 'date.prevMonth', 'date.nextMonth', 'date.dayAria', 'date.nights', 'avail.full', 'page.trail.and']
   const tripConfig = {
     locale: L.locale,
@@ -1804,6 +1819,21 @@ function bookPage(L, assets) {
             }
           }),
           last: { to: t.stages[t.stages.length - 1].to_place || null, km: t.stages[t.stages.length - 1].km, t: t.stages[t.stages.length - 1].time },
+          // Huts off the trail picked instead of a night on the trail page (&alt=…).
+          alts: (t.alternatives || []).map((a) => {
+            const h = hutById.get(a.hut)
+            return {
+              i: t.huts.indexOf(a.night),
+              name: h.name,
+              hr: isBookable(h) && h.hr_hut_id != null ? String(h.hr_hut_id) : null,
+              url: isBookable(h) ? h.hr_booking_url : null,
+              page: builtIds.has(h.id) ? pagePath(L.lang, h) : null,
+              phone: h.phone || null,
+              website: h.website || null,
+              place: a.out.place || null,
+              out: a.out.time,
+            }
+          }),
         },
       ]
     }),

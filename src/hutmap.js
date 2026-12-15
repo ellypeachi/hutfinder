@@ -92,9 +92,12 @@ export function init(box) {
       tip.style.left = `${x}px`
       tip.style.top = `${y}px`
     }
-    // A hut off the trail the planner suggests: on the map only while it does.
+    /* A hut off the trail the planner suggests, on the map only while it does: an open pin
+       with a dashed ring, or, once it's picked for a night, a pin with the night's number. */
+    const altIcon = (n) => L.divIcon(n ? { className: 'hp-trailpin', html: escapeHtml(n), iconSize: [24, 24] } : { className: 'hp-trailpin is-alt', html: '', iconSize: [18, 18] })
+    const altShown = []
     const altPins = (data.alts || []).map((h) =>
-      L.marker([h.lat, h.lng], { icon: L.divIcon({ className: 'hp-trailpin is-alt', html: '', iconSize: [18, 18] }), keyboard: false }).bindTooltip(escapeHtml(h.name), {
+      L.marker([h.lat, h.lng], { icon: altIcon(''), keyboard: false }).bindTooltip(escapeHtml(h.name), {
         permanent: true,
         direction: 'top',
         offset: [0, -10],
@@ -168,8 +171,18 @@ export function init(box) {
         L.polyline(seg, { interactive: false, color: '#fff', weight: 8, opacity: 0.95, lineCap: 'round', lineJoin: 'round' }).addTo(alts)
         L.polyline(seg, { interactive: false, color: '#A5560E', weight: 4, dashArray: '1 8', lineCap: 'round', lineJoin: 'round' }).addTo(alts)
       }
-      const shown = new Set((s.altHuts || []).map((a) => a.ai))
-      altPins.forEach((m, ai) => (shown.has(ai) ? m.addTo(map) : m.remove()))
+      const shown = new Map((s.altHuts || []).map((a) => [a.ai, a]))
+      altPins.forEach((m, ai) => {
+        const a = shown.get(ai)
+        if (!a) return m.remove()
+        const n = a.bad ? '!' : a.n || ''
+        if (altShown[ai] !== n) {
+          m.setIcon(altIcon(n))
+          altShown[ai] = n
+        }
+        m.addTo(map)
+        m.getElement()?.classList.toggle('is-bad', !!a.bad)
+      })
       if (tipAt !== -1) showTip(tipAt, pinned)
     }
     document.addEventListener('hp-trip', mark)

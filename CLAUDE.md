@@ -169,13 +169,16 @@ language, remembers a change, and sets `<html lang>`.
 The trail page (`/hikes/<slug>/`, src/trailpage.js) and its booking page copy the "A2 with stages" boards of the
 Hut Treks Concepts canvas (MainStages.dc.html, TrekPhoneStages.dc.html): wording, sizes, colours and order.
 Before styling anything new there, find the nearest thing on those boards and copy it.
-- Warning boxes (night taken out: rust edge; night full or closed: burgundy edge) use A2's sentences, then the
-  suggestions as full-width buttons with a second line. **The first suggestion is blue (`.hp-gap-go`), the rest
-  outlined (`.hp-fix-skip`)**, so every box with a way out has exactly one blue button. New kinds of suggestion
-  (another hut, a different finish) join the same list; they never get a style of their own.
-- With no way out, the full-night box says A2's "No start date within 10 days works. Try another hut for this night."
-- Suggestions never change the trip on their own: a hut off the trail is a link to its page, with its walk in,
-  walk on and free spots (or "call the hut").
+- Warning boxes (night taken out or swapped: rust edge; night full or closed: burgundy edge) use A2's sentences,
+  except a closed night, which names the hut: "Starkenburger Hütte is closed that night." Then the suggestions as
+  full-width buttons with a second line. **In the full-night box the first suggestion is blue (`.hp-gap-go`), the
+  rest outlined (`.hp-fix-skip`)**, so it has exactly one blue button. New kinds of suggestion (another hut, a
+  different finish) join the same list; they never get a style of their own. "Undo: put X back" is always outlined.
+- With no way out, the full-night box says only what's wrong (no "No start date within 10 days works" line).
+- "Sleep at X instead" is A2's swap: it puts the hut off the trail in the trip for that night (`&alt=` in the
+  address), and the list, map pins, profile and booking page follow. A rust box under it says "Instead of
+  Starkenburger Hütte." (a different finish adds where the trip ends) with "Undo: put Starkenburger back".
+- Add night, Review and book and the lines under them start at the cards' left edge, not the timeline.
 
 ## Decisions already made (don't reopen unless asked)
 

@@ -46,7 +46,13 @@ export function init(root) {
     const keep = tr.nights.map((_, i) => i).filter((i) => !out.has(i))
     if (!keep.length) return null
     const booked = new Set((p.get('booked') || '').split(',').filter((x) => /^\d+$/.test(x)).map(Number))
-    return { p, tr, start, people, rooms, keep, booked }
+    // A hut off the trail picked on the trail page instead of a night (&alt=…): night → its hut.
+    const alts = new Map()
+    for (const a of (p.get('alt') || '').split(',')) {
+      const x = /^\d+$/.test(a) && tr.alts ? tr.alts[Number(a)] : null
+      if (x && keep.includes(x.i)) alts.set(x.i, x)
+    }
+    return { p, tr, start, people, rooms, keep, booked, alts }
   }
 
   let avail = null
@@ -81,7 +87,7 @@ export function init(root) {
     $('[data-book-list]').hidden = !trip
     $('[data-copy]').hidden = !trip
     if (!trip) return
-    const { tr, keep, booked } = trip
+    const { tr, keep, booked, alts } = trip
     const start = parseISO(trip.start)
     const crumb = $('[data-book-crumb]')
     crumb.hidden = false
@@ -97,7 +103,7 @@ export function init(root) {
     const roomsText = trip.rooms.map((r) => t(ROOM[Number(r)])).join(', ')
     list.innerHTML = keep
       .map((i, k) => {
-        const n = tr.nights[i]
+        const n = alts.get(i) || tr.nights[i]
         const date = addDays(start, k)
         const iso = toISO(date)
         const rec = n.hr && avail && avail.huts ? avail.huts[n.hr] || null : null
@@ -130,9 +136,11 @@ export function init(root) {
     const lastI = keep[keep.length - 1]
     const outEl = $('[data-book-out]')
     const endDate = day(addDays(start, keep.length))
-    const lastHut = tr.nights[lastI]
+    const lastHut = alts.get(lastI) || tr.nights[lastI]
     outEl.hidden = false
-    if (lastI === tr.nights.length - 1 && tr.last.to) outEl.textContent = t('page.book.walkOut', { date: endDate, hut: lastHut.name, to: tr.last.to, t: tr.last.t })
+    if (alts.has(lastI) && lastHut.place) outEl.textContent = t('page.book.walkOut', { date: endDate, hut: lastHut.name, to: lastHut.place, t: lastHut.out })
+    else if (alts.has(lastI)) outEl.hidden = true
+    else if (lastI === tr.nights.length - 1 && tr.last.to) outEl.textContent = t('page.book.walkOut', { date: endDate, hut: lastHut.name, to: tr.last.to, t: tr.last.t })
     else if (lastHut.way) outEl.textContent = t('page.book.wayDown', { date: endDate, hut: lastHut.name, from: lastHut.way.from, km: nf(lastHut.way.km) })
     else outEl.hidden = true
     $('[data-book-progress]').textContent = t('page.book.progress', { k: nf(keep.filter((i) => booked.has(i)).length), n: nf(keep.length) })
