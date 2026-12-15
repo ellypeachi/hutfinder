@@ -1521,7 +1521,7 @@ html.hp-locked { overflow: hidden; }
 .hp-sug[hidden] { display: none; }
 .hp-sug-t { margin: 0; padding: 10px 14px 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
 .hp-sug ul { margin: 0; padding: 0 0 6px; list-style: none; }
-.hp .hp-sug-a { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 8px 14px; min-height: 44px; box-sizing: border-box; color: var(--ink); text-decoration: none; font-size: 15px; line-height: 1.35; }
+.hp .hp-sug-a { display: flex; width: 100%; align-items: baseline; justify-content: space-between; gap: 12px; padding: 8px 14px; min-height: 44px; box-sizing: border-box; border: 0; background: #fff; color: var(--ink); font: inherit; font-size: 15px; line-height: 1.35; text-align: left; cursor: pointer; }
 .hp .hp-sug-a:hover, .hp .hp-sug-a:focus-visible { background: var(--cream); }
 .hp-sug-a b { font-weight: 700; }
 .hp-sug-m { flex-shrink: 0; font-size: 13px; color: var(--ink-soft); }
@@ -1530,7 +1530,8 @@ html.hp-locked { overflow: hidden; }
 .hp-starts-t { margin: 0; font-size: 14px; font-weight: 600; color: #fff; }
 .hp-starts-list { display: flex; flex-wrap: wrap; gap: 8px; }
 .hp .hp-start { display: inline-flex; flex-direction: column; padding: 8px 12px; border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 6px; background: rgba(255, 255, 255, 0.12); color: #fff; text-decoration: none; line-height: 1.35; font-size: 13px; }
-.hp .hp-start:hover { background: rgba(255, 255, 255, 0.22); border-color: #fff; }
+.hp .hp-start:hover, .hp .hp-start:focus-visible { background: rgba(255, 255, 255, 0.22); border-color: #fff; color: #fff; }
+.hp .hp-start:visited { color: #fff; }
 .hp-start-n { font-size: 14.5px; font-weight: 600; }
 /* On a phone, as A1's phone board: blue from the top, the heading, then the photo framed under it;
    suggestions and start huts two to a row. */
