@@ -736,7 +736,7 @@ html.hp-locked { overflow: hidden; }
   color: var(--ink);
 }
 .hp-pop-body { display: flex; flex-direction: column; gap: 0.9rem; padding: 0.75rem 1.4rem 1.25rem; }
-.hp-pop-body.no-photo { padding: 1.25rem 1.4rem; }
+.hp-pop-body.no-photo { padding: 2.6rem 1.4rem 1.25rem; }
 .hp-pop .hf-card-meta { font-size: 0.9rem; }
 .hp .hp-pop .hf-detail-namelink { color: var(--ink); }
 .hp .hp-pop .hf-call { color: var(--ink); }

@@ -979,11 +979,9 @@ export default function App() {
             display: "flex",
             flexDirection: "column",
             gap: "0.9rem",
-            padding: photo
-              ? "0.75rem 1.4rem 1.25rem"
-              : isNarrow
-              ? "2.6rem 1.4rem 1.25rem"
-              : "1.25rem 1.4rem",
+            /* Without a photo the close button sits over the name row, so the
+               name and its chevron start below it, on every screen. */
+            padding: photo ? "0.75rem 1.4rem 1.25rem" : "2.6rem 1.4rem 1.25rem",
           }}
         >
           <div>
