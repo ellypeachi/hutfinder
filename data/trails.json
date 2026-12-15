@@ -344,6 +344,147 @@
    ],
    "alternatives_checked": "2026-12-15",
    "_alternatives_note": "Huts off the trail to sleep at instead of a night. in.from is the hut the walk starts at (that night's hut, or the night before's); out.to is the next night's hut, or out.place a different finish in the valley. Each walk has a published time and source. Researched 15 Dec 2026, see the project doc."
+  },
+  {
+   "slug": "berliner-hoehenweg",
+   "indexed": false,
+   "name": "Berliner Höhenweg",
+   "name_en": "Berlin High Trail",
+   "spellings": [
+    "Berliner Hohenweg",
+    "Berliner Hoehenweg",
+    "Zillertaler Runde"
+   ],
+   "region": "Tirol",
+   "rank": 2,
+   "range": {
+    "en": "Zillertal Alps",
+    "de": "Zillertaler Alpen"
+   },
+   "start": {
+    "en": "Finkenberg",
+    "de": "Finkenberg"
+   },
+   "end": {
+    "en": "the Ahornbahn lift above Mayrhofen",
+    "de": "der Bergstation der Ahornbahn oberhalb von Mayrhofen"
+   },
+   "photo_hut": "n7884886401",
+   "huts": [
+    "w39727697",
+    "w178754385",
+    "w149548194",
+    "n7884886401",
+    "w124262161",
+    "w59484532",
+    "w141323531"
+   ],
+   "stages": [
+    {
+     "km": 7.6,
+     "time": "3:00",
+     "up": 1019,
+     "down": 497,
+     "from_place": "Finkenberg",
+     "to_hut": "w39727697",
+     "grade": "red"
+    },
+    {
+     "km": 14,
+     "time": "9:00",
+     "up": 1439,
+     "down": 865,
+     "from_hut": "w39727697",
+     "to_hut": "w178754385",
+     "grade": "black"
+    },
+    {
+     "km": 13.8,
+     "time": "5:00",
+     "up": 735,
+     "down": 911,
+     "from_hut": "w178754385",
+     "to_hut": "w149548194",
+     "grade": "black"
+    },
+    {
+     "km": 8,
+     "time": "6:00",
+     "up": 903,
+     "down": 1164,
+     "from_hut": "w149548194",
+     "to_hut": "n7884886401",
+     "grade": "black"
+    },
+    {
+     "km": 8.8,
+     "time": "6:00",
+     "up": 1193,
+     "down": 1030,
+     "from_hut": "n7884886401",
+     "to_hut": "w124262161",
+     "grade": "black"
+    },
+    {
+     "km": 9.7,
+     "time": "5:30",
+     "up": 1051,
+     "down": 1088,
+     "from_hut": "w124262161",
+     "to_hut": "w59484532",
+     "grade": "black"
+    },
+    {
+     "km": 12.6,
+     "time": "9:00",
+     "up": 1157,
+     "down": 1072,
+     "from_hut": "w59484532",
+     "to_hut": "w141323531",
+     "grade": "black"
+    },
+    {
+     "km": 3,
+     "time": "1:00",
+     "up": 33,
+     "down": 301,
+     "from_hut": "w141323531",
+     "to_place": "Ahornbahn",
+     "grade": "red"
+    }
+   ],
+   "stages_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/berliner-hoehenweg-in-8-etappen-durch-die-zillertaler-alpen",
+    "checked": "2026-12-15",
+    "note": "Distances, times and heights from Bergwelten's eight stage pages. Stage 3 passes the Olpererhütte; stage 8 ends at the Ahornbahn top station, with the cable car down to Mayrhofen.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/18865",
+     "https://www.bergwelten.com/t/w/18868",
+     "https://www.bergwelten.com/t/w/18883",
+     "https://www.bergwelten.com/t/w/18884",
+     "https://www.bergwelten.com/t/w/18886",
+     "https://www.bergwelten.com/t/w/18889",
+     "https://www.bergwelten.com/t/w/18890",
+     "https://www.bergwelten.com/t/w/18891"
+    ]
+   },
+   "grades_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/berliner-hoehenweg-in-8-etappen-durch-die-zillertaler-alpen",
+    "checked": "2026-12-15",
+    "note": "Austria's trail colours: blue easy, red intermediate, black difficult. Bergwelten rates stages 1 and 8 mittel (T2), so red; stages 2 to 7 schwer or T3 to T4 (stage 6 over the Lapenscharte is T4), so black.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/18865",
+     "https://www.bergwelten.com/t/w/18868",
+     "https://www.bergwelten.com/t/w/18883",
+     "https://www.bergwelten.com/t/w/18884",
+     "https://www.bergwelten.com/t/w/18886",
+     "https://www.bergwelten.com/t/w/18889",
+     "https://www.bergwelten.com/t/w/18890",
+     "https://www.bergwelten.com/t/w/18891"
+    ]
+   }
   }
  ]
 }
