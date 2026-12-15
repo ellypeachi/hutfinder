@@ -1814,10 +1814,10 @@ function hikesPage(L, assets) {
   const CLIENT = Object.keys(en).filter((k) => k.startsWith('page.hikes.')).concat(['page.trail.highest', 'date.add', 'date.dayAria', 'date.prevMonth', 'date.nextMonth', 'page.trail.and'])
   /* Plan a custom trail (A1): the huts it can start from, for the suggestions as you type
      and the huts with beds on the first night: every hut with beds or online booking.
-     [name, region, height, online booking (1/0), its page, hut-reservation.org id, photo (1/0)] */
+     [name, region, height, online booking (1/0), its page, hut-reservation.org id, photo (1/0), beds] */
   const startHuts = huts
     .filter((h) => (bedsOf(h) || 0) > 0 || isBookable(h))
-    .map((h) => [h.name, regionOf(h) || '', isNum(h.elevation) ? Math.round(h.elevation) : 0, isBookable(h) ? 1 : 0, builtIds.has(h.id) ? pagePath(L.lang, h) : '', isBookable(h) ? String(h.hr_hut_id) : '', hasPhoto(h) ? 1 : 0])
+    .map((h) => [h.name, regionOf(h) || '', isNum(h.elevation) ? Math.round(h.elevation) : 0, isBookable(h) ? 1 : 0, builtIds.has(h.id) ? pagePath(L.lang, h) : '', isBookable(h) ? String(h.hr_hut_id) : '', hasPhoto(h) ? 1 : 0, bedsOf(h) || 0])
   const cfg = {
     locale: L.locale,
     numLocale: NUMBER_LOCALES[L.lang] || L.locale,
@@ -1847,6 +1847,9 @@ function hikesPage(L, assets) {
     `${icon('calendar', 16, 1.8)}<span class="hp-dval" id="first-v">${esc(L.t('date.add'))}</span></button></div>` +
     stepper('people', L.t('page.trail.people'), 'people', L.nf(2), L.t('page.trail.peopleLess'), L.t('page.trail.peopleMore')) +
     stepper('nights', L.t('page.hikes.nights'), 'nights', L.t('pill.any'), L.t('page.hikes.nightsLess'), L.t('page.hikes.nightsMore')) +
+    `<div class="hp-hikef"><span class="hp-flabel" id="rooms-l">${esc(L.t('filter.roomType'))}</span><div class="hp-pills" role="group" aria-labelledby="rooms-l">` +
+    pill('data-room', '', L.t('pill.any'), true) + pill('data-room', '0', L.t('bucket.dorm'), false) + pill('data-room', '1', L.t('bucket.shared'), false) + pill('data-room', '2', L.t('bucket.priv'), false) +
+    `</div></div>` +
     `</div>` +
     `<div class="hp-pick hp-firstpick" role="dialog" aria-label="${esc(L.t('page.hikes.firstNight'))}" data-cal hidden></div>` +
     (regions.length
@@ -1855,9 +1858,6 @@ function hikesPage(L, assets) {
         regions.map((r) => pill('data-region', r, regionName(L, r), false, L.nf(TRAILS.filter((t) => t.region === r).length))).join('') +
         `</div></div>`
       : '') +
-    `<div class="hp-hikef"><span class="hp-flabel" id="rooms-l">${esc(L.t('filter.roomType'))}</span><div class="hp-pills" role="group" aria-labelledby="rooms-l">` +
-    pill('data-room', '', L.t('pill.any'), true) + pill('data-room', '0', L.t('bucket.dorm'), false) + pill('data-room', '1', L.t('bucket.shared'), false) + pill('data-room', '2', L.t('bucket.priv'), false) +
-    `</div></div>` +
     `<script type="application/json">${JSON.stringify(cfg).replace(/</g, '\\u003c')}</script></section>`
 
   // One card a trail, as A1: its photo with the nights on it, name, where and how many
@@ -1886,9 +1886,7 @@ function hikesPage(L, assets) {
     `<p class="hp-hikes-line" data-line aria-live="polite"></p></div>` +
     `<div class="hp-hike-grid" data-grid>${cards}</div>` +
     `<button type="button" class="hp-btn-line hf-tap-min hp-hikes-more" data-more hidden></button>` +
-    `<p class="hp-hikes-hidden" data-hiddenline hidden></p>` +
-    `<div class="hp-hikes-empty" data-empty hidden><p class="hp-hikes-empty-t" data-empty-t></p><p data-empty-x></p>` +
-    `<button type="button" class="hp-btn-line hf-tap-min" data-widen hidden>${esc(L.t('page.hikes.widen'))}</button></div></section>`
+    `<div class="hp-hikes-empty" data-empty hidden><p class="hp-hikes-empty-t" data-empty-t></p><p data-empty-x></p></div></section>`
 
   /* Plan a custom trail, as A1: a hut photo, then a hut name to start from (suggestions
      as you type) and the huts with beds for the group on the first night. Until the

@@ -4,10 +4,12 @@
    shows the ones with beds for the group every night, in order, and fills in
    what each card says for the dates picked.
 
-   A night only rules a trail out when it's known not to work: closed, full, or
-   too few spots for the group in the rooms picked. A hut that doesn't publish
-   its free beds, or a night past the 120 days availability.json covers, is
-   unknown, and unknown isn't no: the trail stays, with a note.
+   The trails with beds for the group every night come first. A night only counts
+   against a trail when it's known not to work: closed, full, or too few spots in
+   the rooms picked; a hut that doesn't publish its free beds, or a night past the
+   120 days availability.json covers, is unknown, and unknown isn't no. The other
+   trails follow (most nights with beds first), so the page always shows four
+   cards, three on a phone (Elly, 15 Dec).
 
    With a number of nights, a longer trail is cut to that many: the stretch that
    works closest to the first night, then the one with most room. Trails with huts
@@ -49,14 +51,8 @@ export function init(root) {
   const nf = (n) => Number(n).toLocaleString(cfg.numLocale)
   const km0 = (v) => nf(Math.round(v))
   const day = (d) => new Intl.DateTimeFormat(cfg.locale, { weekday: 'short', day: 'numeric', month: 'short' }).format(d)
-  const longDay = (d) => new Intl.DateTimeFormat(cfg.locale, { day: 'numeric', month: 'long' }).format(d)
   const monthName = (d) => new Intl.DateTimeFormat(cfg.locale, { month: 'long' }).format(d)
   const metres = (m) => `${nf(m)} m`
-  // "Sun 11 – Tue 13 Jul", as A1.
-  const span = (a, b) => {
-    const f = new Intl.DateTimeFormat(cfg.locale, { weekday: 'short', day: 'numeric', month: 'short' })
-    return f.formatRange ? f.formatRange(a, b) : `${f.format(a)} – ${f.format(b)}`
-  }
   // " in dormitories or private rooms", when room types are picked.
   const roomWords = () => (st.rooms.size ? t('page.hikes.rooms', { list: [...st.rooms].sort().map((r) => t(`page.hikes.room${r}`)).join(` ${t('page.hikes.or')} `) }) : '')
   const joinNames = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} ${t('page.trail.and')} ${a[a.length - 1]}`)
@@ -109,7 +105,6 @@ export function init(root) {
   const line = $('[data-line]')
   const heading = $('[data-heading]')
   const moreBtn = $('[data-more]')
-  const hiddenLine = $('[data-hiddenline]')
   const empty = $('[data-empty]')
   const cards = new Map(
     [...grid.querySelectorAll('[data-hike]')].map((el) => [
@@ -183,6 +178,23 @@ export function init(root) {
     }
     return pick
   }
+  /* A trail that doesn't work every night from the first night picked: the stretch with the
+     most nights not known to be full, and whether any of its huts has beds that night. */
+  function partial(tr) {
+    const all = tr.huts.every((h) => h.hr)
+    const N = st.nights
+    const len = N && tr.huts.length > N ? N : tr.huts.length
+    if (len < tr.huts.length && !all) return null
+    const s = parseISO(st.start)
+    const last = lastNight()
+    let pick = null
+    for (let p = 0; p + len <= tr.huts.length; p++) {
+      const vs = tr.huts.slice(p, p + len).map((h, i) => nightOf(h, toISO(addDays(s, i)), last))
+      const good = vs.filter((v) => v.k !== 'no').length
+      if (!pick || good > pick.good) pick = { from: p, len, best: s, works: 0, min: 0, later: false, all, good, free: vs.some((v) => v.k === 'ok'), part: true }
+    }
+    return pick
+  }
 
   // ---------------------------------------------------------------- drawing
 
@@ -212,10 +224,6 @@ export function init(root) {
     if (st.start && j.best && toISO(j.best) !== st.start) notes.push(t('page.hikes.from', { date: day(j.best) }))
     const asks = huts.filter((h) => !h.hr).length
     if (asks) notes.push(t('page.hikes.askOthers', { count: asks, n: nf(asks) }))
-    if (st.start && j.later && avail && avail.window_days) {
-      const firstLater = huts.map((_, i) => addDays(j.best, i)).find((d) => toISO(d) > lastNight())
-      if (firstLater) notes.push(t('page.hikes.notYet', { date: longDay(addDays(firstLater, -(avail.window_days - 1))) }))
-    }
     c.note.hidden = !notes.length
     c.note.textContent = notes.join(' ')
     // See the trail: the trail page with the stretch and the first night that works.
@@ -232,23 +240,30 @@ export function init(root) {
   function draw() {
     const N = st.nights
     const s = st.start ? parseISO(st.start) : null
-    // Every trail judged; the region pills count what each region would show.
+    // Every trail judged: those with beds every night first, then the rest, so the page
+    // always has its four cards (three on a phone).
     const judged = TR.map((tr) => ({ tr, j: judge(tr) }))
+    const fits = (tr) => !N || tr.huts.length <= N || tr.huts.every((h) => h.hr)
     const counts = {}
-    for (const { tr, j } of judged) if (j) counts[tr.region] = (counts[tr.region] || 0) + 1
+    for (const { tr } of judged) if (fits(tr)) counts[tr.region] = (counts[tr.region] || 0) + 1
     const inRegion = (tr) => !st.regions.size || st.regions.has(tr.region)
     const pool = judged.filter(({ tr }) => inRegion(tr))
-    const shown = pool.filter(({ j }) => j)
-    const fitting = pool.filter(({ tr }) => !N || tr.huts.length <= N || tr.huts.every((h) => h.hr))
-    const hidden = st.start && avail ? fitting.length - shown.length : 0
+    const fitting = pool.filter(({ tr }) => fits(tr))
+    const works = fitting.filter(({ j }) => j)
     // Order: with nights picked, the lengths closest to it first; then the region's rank;
     // then a first night that works as picked; then the most room.
-    shown.sort((a, b) => (N ? N - a.j.len - (N - b.j.len) : 0) || a.tr.rank - b.tr.rank || (a.j.best && b.j.best ? Math.abs(a.j.best - s) - Math.abs(b.j.best - s) : 0) || b.j.min - a.j.min)
-    // No region picked: the top trail of each first region, then the rest.
-    let order = shown
+    works.sort((a, b) => (N ? N - a.j.len - (N - b.j.len) : 0) || a.tr.rank - b.tr.rank || (a.j.best && b.j.best ? Math.abs(a.j.best - s) - Math.abs(b.j.best - s) : 0) || b.j.min - a.j.min)
+    const rest = fitting
+      .filter(({ j }) => !j)
+      .map(({ tr }) => ({ tr, j: partial(tr) }))
+      .filter(({ j }) => j)
+      .sort((a, b) => b.j.good - a.j.good || a.tr.rank - b.tr.rank)
+    // No region picked: the top trail of each first region (one with beds every night if it
+    // has one), then the rest.
+    let order = [...works, ...rest]
     if (!st.regions.size) {
-      const lead = cfg.first.map((r) => shown.find((x) => x.tr.region === r)).filter(Boolean)
-      order = [...lead, ...shown.filter((x) => !lead.includes(x))]
+      const lead = cfg.first.map((r) => works.find((x) => x.tr.region === r) || rest.find((x) => x.tr.region === r)).filter(Boolean)
+      order = [...lead, ...order.filter((x) => !lead.includes(x))]
     }
     const limit = narrow() ? 3 : 4
     const visible = st.more ? order : order.slice(0, limit)
@@ -262,32 +277,31 @@ export function init(root) {
     moreBtn.hidden = order.length <= limit
     moreBtn.textContent = st.more ? t('page.hikes.showFewer') : t('page.hikes.showAll', { count: order.length, n: nf(order.length) })
 
-    // The line under the heading, and what to try when nothing shows.
-    const range = !s ? '' : st.flex ? span(addDays(s, -st.flex), addDays(s, st.flex)) : day(s)
-    const rooms = roomWords()
+    /* The line under the heading, once the first night's free beds are published: how many
+       trails have beds every night from it, or else that the trails shown have huts with
+       free beds that night. Otherwise none. */
     const people = nf(st.people)
     const last = lastNight()
-    const later = s && avail && avail.window_days && last && toISO(addDays(s, -st.flex)) > last
+    const published = BY_DATES && s && avail && last && st.start <= last
     heading.textContent = t('page.hikes.popularIn', { where: st.regions.size ? joinNames(cfg.regions.filter((r) => st.regions.has(r)).map((r) => cfg.where[r])) : cfg.where[''] })
-    line.textContent = !BY_DATES || !order.length
+    line.textContent = !published || !visible.length
       ? ''
-      : !s
-        ? t('page.hikes.resultNoDate', { count: order.length, n: nf(order.length) })
-        : later
-          ? t('page.hikes.resultLater', { count: order.length, n: nf(order.length), when: longDay(addDays(s, -(avail.window_days - 1))) })
-          : t('page.hikes.resultDates', { count: order.length, n: nf(order.length), people, range, rooms })
-    hiddenLine.hidden = !(order.length && hidden > 0)
-    if (!hiddenLine.hidden) hiddenLine.textContent = t('page.hikes.hidden', { count: hidden, n: nf(hidden) })
+      : works.length
+        ? t('page.hikes.resultDates', { count: works.length, n: nf(works.length), people, rooms: roomWords(), date: day(s) })
+        : visible.every(({ j }) => j.free)
+          ? t('page.hikes.resultSome', { date: day(s) })
+          : ''
+    // A date that ends in a full stop ("Di., 12. Jän.") ends the sentence too.
+    line.textContent = line.textContent.replace(/\.\.$/, '.')
+    // Nothing to show: no trail in the regions picked, or none that fits the nights.
     let et = ''
     let ex = ''
     const names = [...st.regions].map((r) => cfg.regionNames[r] || r)
     if (!pool.length && st.regions.size) [et, ex] = [t('page.hikes.emptyRegion', { regions: names.join(` ${t('page.trail.and')} `) }), t('page.hikes.emptyRegionText')]
     else if (!fitting.length) [et, ex] = [t('page.hikes.emptyNights', { n: nf(N) }), t('page.hikes.emptyNightsText')]
-    else if (!order.length) [et, ex] = [t('page.hikes.emptyBeds', { people, range, rooms }), t(st.flex < 2 ? 'page.hikes.emptyBedsText' : 'page.hikes.emptyBedsText2')]
     empty.hidden = !et
     $('[data-empty-t]').textContent = et
     $('[data-empty-x]').textContent = ex
-    $('[data-widen]').hidden = !(et && order.length === 0 && fitting.length && st.flex < 2)
 
     // The filters
     firstVal.textContent = s ? (st.flex ? `${day(s)} ${s.getFullYear()} · ${t('page.hikes.flex', { count: st.flex, n: nf(st.flex) })}` : `${day(s)} ${s.getFullYear()}`) : emptyVal
@@ -316,7 +330,7 @@ export function init(root) {
 
   // ---------------------------------------------------------------- Plan a custom trail
 
-  const H = cfg.huts.map(([name, region, m, online, path, hr, photo]) => ({ name, region, m, online, path, hr, photo }))
+  const H = cfg.huts.map(([name, region, m, online, path, hr, photo, beds]) => ({ name, region, m, online, path, hr, photo, beds }))
   /* A name as a search key: lower case, accents gone, only letters and digits, with
      where each key letter sits in the name (to bold the match). */
   const keyOf = (str) => {
@@ -370,6 +384,8 @@ export function init(root) {
     if (!open) return
     const n = found.length
     sugT.textContent = !n ? t('page.hikes.matchNone', { q: raw }) : n > 6 ? t('page.hikes.matchSome', { k: nf(6), n: nf(n) }) : t('page.hikes.match', { count: n, n: nf(n) })
+    // Only "No hut matches" shows; the count is for screen readers.
+    sugT.classList.toggle('hf-vh', n > 0)
     sugList.innerHTML = top
       .map(({ h, from, to }) => {
         const meta = [cfg.regionNames[h.region] || '', h.m ? metres(h.m) : '', h.online ? '' : t('page.hikes.askHut')].filter(Boolean).join(' · ')
@@ -378,22 +394,28 @@ export function init(root) {
       })
       .join('')
   }
-  // Up to five huts with beds for the group on the first night, in the regions picked;
-  // those with a photo first, then the most room.
+  /* Always five huts to start from, as A1, in the regions picked. With the first night's free
+     beds published: huts with beds for the group that night (photo first, then most room).
+     Otherwise, or when none has: the biggest huts that book online, without a word on beds. */
   function drawStarts() {
     if (!starts) return
     const s = st.start ? parseISO(st.start) : null
     const last = lastNight()
-    const list = !s || !avail || !last || st.start > last
+    const inReg = (h) => h.hr && h.path && (!st.regions.size || st.regions.has(h.region))
+    let list = !s || !avail || !last || st.start > last
       ? []
-      : H.filter((h) => h.hr && h.path && (!st.regions.size || st.regions.has(h.region)))
+      : H.filter(inReg)
           .map((h) => ({ h, v: nightOf(h, st.start, last) }))
           .filter((x) => x.v.k === 'ok')
           .sort((a, b) => b.h.photo - a.h.photo || b.v.n - a.v.n)
           .slice(0, 5)
+    const withBeds = list.length > 0
+    if (!withBeds) list = H.filter(inReg).sort((a, b) => b.photo - a.photo || b.beds - a.beds).slice(0, 5).map((h) => ({ h }))
     starts.hidden = !list.length
     if (!list.length) return
-    starts.querySelector('[data-starts-t]').textContent = t('page.hikes.starts', { people: nf(st.people), rooms: roomWords(), date: day(s) })
+    starts.querySelector('[data-starts-t]').textContent = withBeds
+      ? t('page.hikes.starts', { people: nf(st.people), rooms: roomWords(), date: day(s) })
+      : t('page.hikes.startsAny')
     starts.querySelector('[data-starts-list]').innerHTML = list
       .map(({ h }) => `<a class="hp-start" href="${esc(h.path)}"><span class="hp-start-n">${esc(h.name)}</span>${h.m ? `<span>${esc(metres(h.m))}</span>` : ''}</a>`)
       .join('')
@@ -464,10 +486,6 @@ export function init(root) {
   }
   moreBtn.addEventListener('click', () => {
     st.more = !st.more
-    draw()
-  })
-  $('[data-widen]').addEventListener('click', () => {
-    st.flex = 2
     draw()
   })
 

@@ -196,14 +196,20 @@ Before styling anything new there, find the nearest thing on those boards and co
   (Plan a hike, its trails and the custom-trip planner B3), until then everything is `noindex` and unlinked.
 - No region picked: the first cards are the top trail (`rank`) of Salzburg, Tyrol, Upper Austria and Styria,
   in that order. A region picked: its top trails by rank. 4 cards on a wide screen, 3 on a phone, then "Show all".
-- Free beds decide which trails show (`BY_DATES` in src/hikespage.js). The heading reads "Popular trails in
-  Austria" (or the regions picked: "in Tyrol", "in der Steiermark"), with A1's line under it.
-- Plan a custom trail is A1's blue panel (on a phone: heading, framed photo, search). Until the custom-trip
-  planner (B3) exists, a hut there leads to its own page.
-- A trail only drops out when a night is known not to work for the group. A hut that isn't online, or a night
-  past the 120 days of availability.json, is unknown and stays, with a note. With nights picked, a longer trail
-  is cut to that many (the stretch closest to the first night, then the most room); trails with huts that
-  aren't online only show whole.
+- **Always 4 cards on a wide screen, 3 on a phone** (then "Show all"), so the page never looks empty: the trails
+  with beds for the group every night first, then the others, most nights with beds first. A night only counts
+  against a trail when it's known to be full or closed (unknown isn't no).
+- The heading reads "Popular trails in Austria" (or the regions picked: "in Tyrol", "in der Steiermark"). Under it,
+  once the first night's beds are published: "2 trails have mountain huts with beds for 2 every night from Mon 12
+  Jul.", or, when none does, "These trails have huts with free beds on Mon 12 Jul." Otherwise no line, and no
+  "free beds show from …" text anywhere (not under the heading, not on the cards).
+- Filters: First night, People, Nights and Room type in one row; Region under them.
+- Plan a custom trail is A1's blue panel (on a phone: heading, framed photo, search). The search shows no count
+  ("4 huts with beds match"), only "No hut with beds matches …". "Or start from a hut with beds for 2 on …" and
+  five huts always show; with no published first night it's "Or start from one of these huts". Until the
+  custom-trip planner (B3) exists, a hut there leads to its own page.
+- With nights picked, a longer trail is cut to that many (the stretch closest to the first night, then the most
+  room); trails with huts that aren't online only show whole.
 
 ## Decisions already made (don't reopen unless asked)
 

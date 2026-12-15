@@ -1546,3 +1546,6 @@ html.hp-locked { overflow: hidden; }
 .hp .hp-hikes-empty .hp-btn-line { margin-top: 4px; background: #fff; }
 .hp .hp-hikes-more { background: var(--card); }
 @media (max-width: 720px) { .hp-hikespage .hp-main { padding-top: 16px; } }
+.hp-sug .hf-vh { padding: 0; }
+/* Room type sits in the row with the fields: its pills centred on their 40px, so the labels line up. */
+.hp-hikef-row .hp-pills { min-height: 40px; }
