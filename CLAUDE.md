@@ -196,10 +196,11 @@ Before styling anything new there, find the nearest thing on those boards and co
   (Plan a hike, its trails and the custom-trip planner B3), until then everything is `noindex` and unlinked.
 - No region picked: the first cards are the top trail (`rank`) of Salzburg, Tyrol, Upper Austria and Styria,
   in that order. A region picked: its top trails by rank. 4 cards on a wide screen, 3 on a phone, then "Show all".
-- **For now the list doesn't depend on the dates** (`BY_DATES = false` in src/hikespage.js): every trail shows in
-  order, with no line about free beds under the heading, which reads "Popular trails in Austria" (or the regions
-  picked: "in Tyrol", "in der Steiermark"). First night, people and rooms only go on to the trail page.
-- With `BY_DATES` on, a trail only drops out when a night is known not to work for the group. A hut that isn't online, or a night
+- Free beds decide which trails show (`BY_DATES` in src/hikespage.js). The heading reads "Popular trails in
+  Austria" (or the regions picked: "in Tyrol", "in der Steiermark"), with A1's line under it.
+- Plan a custom trail is A1's blue panel (on a phone: heading, framed photo, search). Until the custom-trip
+  planner (B3) exists, a hut there leads to its own page.
+- A trail only drops out when a night is known not to work for the group. A hut that isn't online, or a night
   past the 120 days of availability.json, is unknown and stays, with a note. With nights picked, a longer trail
   is cut to that many (the stretch closest to the first night, then the most room); trails with huts that
   aren't online only show whole.

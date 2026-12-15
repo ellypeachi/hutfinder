@@ -9,17 +9,18 @@
    its free beds, or a night past the 120 days availability.json covers, is
    unknown, and unknown isn't no: the trail stays, with a note.
 
-   For now (Elly, 15 Dec) the list doesn't depend on the dates: every trail shows,
-   in order, with no line about free beds under the heading. BY_DATES turns the
-   checks below back on. The first night, people and room types still go to the
-   trail page with "See the trail".
-
    With a number of nights, a longer trail is cut to that many: the stretch that
    works closest to the first night, then the one with most room. Trails with huts
    that aren't online only show whole (as A1). With no region picked, the first
    cards are the top trail of Salzburg, Tyrol, Upper Austria and Styria; with one,
    its top trails ("rank" in data/trails.json). Four show, three on a phone, then
-   "Show all". The choices stay in the address. Loaded by src/hutpage.js. */
+   "Show all". The choices stay in the address.
+
+   Plan a custom trail (A1's blue panel): a hut name to start from, with
+   suggestions as you type (accents, hyphens and spaces ignored; "ue" finds
+   "ü"; names starting with it first; only the regions picked), and up to five
+   huts with beds for the group on the first night. Until the custom-trip
+   planner (B3) exists, a hut leads to its own page. Loaded by src/hutpage.js. */
 import { bedsOn, totalOf } from './avail.js'
 
 const pad = (n) => String(n).padStart(2, '0')
@@ -33,8 +34,9 @@ const addDays = (d, n) => {
 const firstOfMonth = (d) => new Date(d.getFullYear(), d.getMonth(), 1)
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 
-// Whether free beds decide which trails show (A1), or only the order and filters (for now).
-const BY_DATES = false
+// Free beds decide which trails show (A1). Off, every trail shows in order and the
+// dates only go on to the trail page.
+const BY_DATES = true
 
 export function init(root) {
   const cfg = JSON.parse(root.querySelector('script[type="application/json"]').textContent)
@@ -47,10 +49,16 @@ export function init(root) {
   const nf = (n) => Number(n).toLocaleString(cfg.numLocale)
   const km0 = (v) => nf(Math.round(v))
   const day = (d) => new Intl.DateTimeFormat(cfg.locale, { weekday: 'short', day: 'numeric', month: 'short' }).format(d)
-  const dayYear = (d) => new Intl.DateTimeFormat(cfg.locale, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(d)
   const longDay = (d) => new Intl.DateTimeFormat(cfg.locale, { day: 'numeric', month: 'long' }).format(d)
   const monthName = (d) => new Intl.DateTimeFormat(cfg.locale, { month: 'long' }).format(d)
   const metres = (m) => `${nf(m)} m`
+  // "Sun 11 – Tue 13 Jul", as A1.
+  const span = (a, b) => {
+    const f = new Intl.DateTimeFormat(cfg.locale, { weekday: 'short', day: 'numeric', month: 'short' })
+    return f.formatRange ? f.formatRange(a, b) : `${f.format(a)} – ${f.format(b)}`
+  }
+  // " in dormitories or private rooms", when room types are picked.
+  const roomWords = () => (st.rooms.size ? t('page.hikes.rooms', { list: [...st.rooms].sort().map((r) => t(`page.hikes.room${r}`)).join(` ${t('page.hikes.or')} `) }) : '')
   const joinNames = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} ${t('page.trail.and')} ${a[a.length - 1]}`)
   const dows = (() => {
     const f = new Intl.DateTimeFormat(cfg.locale, { weekday: 'short' })
@@ -255,7 +263,8 @@ export function init(root) {
     moreBtn.textContent = st.more ? t('page.hikes.showFewer') : t('page.hikes.showAll', { count: order.length, n: nf(order.length) })
 
     // The line under the heading, and what to try when nothing shows.
-    const range = !s ? '' : st.flex ? `${day(addDays(s, -st.flex))} – ${day(addDays(s, st.flex))}` : day(s)
+    const range = !s ? '' : st.flex ? span(addDays(s, -st.flex), addDays(s, st.flex)) : day(s)
+    const rooms = roomWords()
     const people = nf(st.people)
     const last = lastNight()
     const later = s && avail && avail.window_days && last && toISO(addDays(s, -st.flex)) > last
@@ -266,22 +275,22 @@ export function init(root) {
         ? t('page.hikes.resultNoDate', { count: order.length, n: nf(order.length) })
         : later
           ? t('page.hikes.resultLater', { count: order.length, n: nf(order.length), when: longDay(addDays(s, -(avail.window_days - 1))) })
-          : t('page.hikes.resultDates', { count: order.length, n: nf(order.length), people, range })
+          : t('page.hikes.resultDates', { count: order.length, n: nf(order.length), people, range, rooms })
     hiddenLine.hidden = !(order.length && hidden > 0)
     if (!hiddenLine.hidden) hiddenLine.textContent = t('page.hikes.hidden', { count: hidden, n: nf(hidden) })
     let et = ''
     let ex = ''
-    const names = [...st.regions].map((r) => regionPills.find((b) => b.dataset.region === r).firstChild.textContent)
+    const names = [...st.regions].map((r) => cfg.regionNames[r] || r)
     if (!pool.length && st.regions.size) [et, ex] = [t('page.hikes.emptyRegion', { regions: names.join(` ${t('page.trail.and')} `) }), t('page.hikes.emptyRegionText')]
     else if (!fitting.length) [et, ex] = [t('page.hikes.emptyNights', { n: nf(N) }), t('page.hikes.emptyNightsText')]
-    else if (!order.length) [et, ex] = [t('page.hikes.emptyBeds', { people, range }), t(st.flex < 2 ? 'page.hikes.emptyBedsText' : 'page.hikes.emptyBedsText2')]
+    else if (!order.length) [et, ex] = [t('page.hikes.emptyBeds', { people, range, rooms }), t(st.flex < 2 ? 'page.hikes.emptyBedsText' : 'page.hikes.emptyBedsText2')]
     empty.hidden = !et
     $('[data-empty-t]').textContent = et
     $('[data-empty-x]').textContent = ex
     $('[data-widen]').hidden = !(et && order.length === 0 && fitting.length && st.flex < 2)
 
     // The filters
-    firstVal.textContent = s ? (st.flex ? `${dayYear(s)} · ${t('page.hikes.flex', { count: st.flex, n: nf(st.flex) })}` : dayYear(s)) : emptyVal
+    firstVal.textContent = s ? (st.flex ? `${day(s)} ${s.getFullYear()} · ${t('page.hikes.flex', { count: st.flex, n: nf(st.flex) })}` : `${day(s)} ${s.getFullYear()}`) : emptyVal
     first.classList.toggle('is-set', !!s)
     peopleOut.textContent = nf(st.people)
     stepBtn('people', -1).disabled = st.people <= 1
@@ -299,8 +308,125 @@ export function init(root) {
     }
     for (const b of roomPills) b.setAttribute('aria-pressed', String(b.dataset.room ? st.rooms.has(b.dataset.room) : !st.rooms.size))
 
+    drawStarts()
+
     const qs = params().toString()
     history.replaceState(null, '', location.pathname + (qs ? `?${qs}` : '') + location.hash)
+  }
+
+  // ---------------------------------------------------------------- Plan a custom trail
+
+  const H = cfg.huts.map(([name, region, m, online, path, hr, photo]) => ({ name, region, m, online, path, hr, photo }))
+  /* A name as a search key: lower case, accents gone, only letters and digits, with
+     where each key letter sits in the name (to bold the match). */
+  const keyOf = (str) => {
+    let key = ''
+    const at = []
+    ;[...str].forEach((ch, i) => {
+      const c = ch.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss')
+      for (const x of c) if (/[a-z0-9]/.test(x)) {
+        key += x
+        at.push(i)
+      }
+    })
+    return { key, at }
+  }
+  const keys = H.map((h) => keyOf(h.name))
+  const qIn = document.querySelector('[data-hutq]')
+  const goBtn = document.querySelector('[data-hutgo]')
+  const sugBox = document.querySelector('[data-sug]')
+  const sugT = sugBox && sugBox.querySelector('.hp-sug-t')
+  const sugList = sugBox && sugBox.querySelector('[data-sug-list]')
+  const starts = document.querySelector('[data-starts]')
+  let sugShut = false
+  function drawSug() {
+    if (!qIn) return
+    const raw = qIn.value.trim()
+    const q1 = keyOf(raw).key
+    const q2 = q1.replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u')
+    const found = []
+    if (q1.length >= 2) {
+      H.forEach((h, k) => {
+        if (st.regions.size && !st.regions.has(h.region)) return
+        let q = q1
+        let at = keys[k].key.indexOf(q1)
+        if (at < 0 && q2 !== q1) {
+          q = q2
+          at = keys[k].key.indexOf(q2)
+        }
+        if (at < 0) return
+        const from = keys[k].at[at]
+        const to = keys[k].at[at + q.length - 1] + 1
+        const rank = at === 0 ? 0 : /[\s\-(.]/.test(h.name.charAt(from - 1)) ? 1 : 2
+        found.push({ h, from, to, rank })
+      })
+      found.sort((a, b) => a.rank - b.rank || b.h.online - a.h.online || a.h.name.localeCompare(b.h.name, cfg.locale))
+    }
+    const open = q1.length >= 2 && !sugShut
+    sugBox.hidden = !open
+    qIn.setAttribute('aria-expanded', String(open))
+    const top = found.slice(0, 6)
+    goBtn.href = top.length && top[0].h.path ? top[0].h.path : '#start-hut'
+    if (!open) return
+    const n = found.length
+    sugT.textContent = !n ? t('page.hikes.matchNone', { q: raw }) : n > 6 ? t('page.hikes.matchSome', { k: nf(6), n: nf(n) }) : t('page.hikes.match', { count: n, n: nf(n) })
+    sugList.innerHTML = top
+      .map(({ h, from, to }) => {
+        const meta = [cfg.regionNames[h.region] || '', h.m ? metres(h.m) : '', h.online ? '' : t('page.hikes.askHut')].filter(Boolean).join(' · ')
+        const name = `${esc(h.name.slice(0, from))}<b>${esc(h.name.slice(from, to))}</b>${esc(h.name.slice(to))}`
+        return `<li><a class="hp-sug-a" href="${esc(h.path || '#start-hut')}"><span>${name}</span><span class="hp-sug-m">${esc(meta)}</span></a></li>`
+      })
+      .join('')
+  }
+  // Up to five huts with beds for the group on the first night, in the regions picked;
+  // those with a photo first, then the most room.
+  function drawStarts() {
+    if (!starts) return
+    const s = st.start ? parseISO(st.start) : null
+    const last = lastNight()
+    const list = !s || !avail || !last || st.start > last
+      ? []
+      : H.filter((h) => h.hr && h.path && (!st.regions.size || st.regions.has(h.region)))
+          .map((h) => ({ h, v: nightOf(h, st.start, last) }))
+          .filter((x) => x.v.k === 'ok')
+          .sort((a, b) => b.h.photo - a.h.photo || b.v.n - a.v.n)
+          .slice(0, 5)
+    starts.hidden = !list.length
+    if (!list.length) return
+    starts.querySelector('[data-starts-t]').textContent = t('page.hikes.starts', { people: nf(st.people), rooms: roomWords(), date: day(s) })
+    starts.querySelector('[data-starts-list]').innerHTML = list
+      .map(({ h }) => `<a class="hp-start" href="${esc(h.path)}"><span class="hp-start-n">${esc(h.name)}</span>${h.m ? `<span>${esc(metres(h.m))}</span>` : ''}</a>`)
+      .join('')
+  }
+  if (qIn) {
+    qIn.addEventListener('input', () => {
+      sugShut = false
+      drawSug()
+    })
+    qIn.addEventListener('focus', () => {
+      if (sugShut) {
+        sugShut = false
+        drawSug()
+      }
+    })
+    qIn.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        sugShut = true
+        drawSug()
+      } else if (e.key === 'Enter' && goBtn.getAttribute('href') !== '#start-hut') location.href = goBtn.href
+    })
+    goBtn.addEventListener('click', (e) => {
+      if (goBtn.getAttribute('href') === '#start-hut') {
+        e.preventDefault()
+        qIn.focus()
+      }
+    })
+    document.addEventListener('pointerdown', (e) => {
+      if (!sugBox.hidden && !sugBox.contains(e.target) && e.target !== qIn) {
+        sugShut = true
+        drawSug()
+      }
+    })
   }
 
   // ---------------------------------------------------------------- the filters
@@ -323,6 +449,7 @@ export function init(root) {
       else st.regions.add(r)
       st.more = false
       draw()
+      if (qIn) drawSug()
     })
   }
   for (const b of roomPills) {

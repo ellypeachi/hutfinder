@@ -1812,6 +1812,12 @@ function hikesPage(L, assets) {
     }
   })
   const CLIENT = Object.keys(en).filter((k) => k.startsWith('page.hikes.')).concat(['page.trail.highest', 'date.add', 'date.dayAria', 'date.prevMonth', 'date.nextMonth', 'page.trail.and'])
+  /* Plan a custom trail (A1): the huts it can start from, for the suggestions as you type
+     and the huts with beds on the first night: every hut with beds or online booking.
+     [name, region, height, online booking (1/0), its page, hut-reservation.org id, photo (1/0)] */
+  const startHuts = huts
+    .filter((h) => (bedsOf(h) || 0) > 0 || isBookable(h))
+    .map((h) => [h.name, regionOf(h) || '', isNum(h.elevation) ? Math.round(h.elevation) : 0, isBookable(h) ? 1 : 0, builtIds.has(h.id) ? pagePath(L.lang, h) : '', isBookable(h) ? String(h.hr_hut_id) : '', hasPhoto(h) ? 1 : 0])
   const cfg = {
     locale: L.locale,
     numLocale: NUMBER_LOCALES[L.lang] || L.locale,
@@ -1822,7 +1828,9 @@ function hikesPage(L, assets) {
     first: ['Salzburg', 'Tirol', 'Oberösterreich', 'Steiermark'],
     // "Popular trails in …": Austria, or the regions picked (German: "in der Steiermark").
     where: Object.fromEntries([['', L.t('page.hikes.where.austria')], ...regions.map((r) => [r, L.t(`page.hikes.where.${REGION_KEYS[r]}`)])]),
+    regionNames: Object.fromEntries(Object.keys(REGION_KEYS).map((r) => [r, regionName(L, r)])),
     trails,
+    huts: startHuts,
     strings: Object.fromEntries(CLIENT.map((k) => [k, DICTS[L.lang][k] ?? en[k]])),
   }
   const pill = (attr, v, label, on, n = '') =>
@@ -1882,6 +1890,24 @@ function hikesPage(L, assets) {
     `<div class="hp-hikes-empty" data-empty hidden><p class="hp-hikes-empty-t" data-empty-t></p><p data-empty-x></p>` +
     `<button type="button" class="hp-btn-line hf-tap-min" data-widen hidden>${esc(L.t('page.hikes.widen'))}</button></div></section>`
 
+  /* Plan a custom trail, as A1: a hut photo, then a hut name to start from (suggestions
+     as you type) and the huts with beds for the group on the first night. Until the
+     custom-trip planner (B3) is built, a hut leads to its own page. */
+  const cHut = hutById.get('w84547654')
+  const cPh = photos[cHut.id]
+  const custom =
+    `<section class="hp-custom" aria-labelledby="custom-h" data-custom>` +
+    `<div class="hp-custom-img">` +
+    (cPh && cPh.full ? `<img src="/${esc(cPh.full)}" alt="${esc(cHut.name)}" loading="lazy" decoding="async">` : '') +
+    `<span class="hp-custom-cap">${esc(cHut.name)} · ${esc(elevText(L, cHut))}</span></div>` +
+    `<div class="hp-custom-body"><h2 class="hp-custom-h" id="custom-h">${esc(L.t('page.hikes.custom'))}</h2>` +
+    `<div class="hp-custom-find"><label for="start-hut" class="hf-vh">${esc(L.t('page.hikes.customLabel'))}</label>` +
+    `<input id="start-hut" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(L.t('page.hikes.customPh'))}" aria-describedby="sug-n" aria-controls="sug-list" aria-expanded="false" data-hutq>` +
+    `<a class="hp-custom-go" href="#start-hut" data-hutgo>${esc(L.t('page.hikes.customGo'))}</a>` +
+    `<div class="hp-sug" data-sug hidden><p class="hp-sug-t" id="sug-n" role="status"></p><ul id="sug-list" data-sug-list></ul></div></div>` +
+    `<div class="hp-starts" data-starts hidden><p class="hp-starts-t" data-starts-t></p><div class="hp-starts-list" data-starts-list></div></div>` +
+    `</div></section>`
+
   const title = `${L.t('page.hikes.title')} · Hüttenfinder`
   const desc = L.t('page.hikes.desc')
   const ld = {
@@ -1940,6 +1966,7 @@ function hikesPage(L, assets) {
     `<div class="hp-hikes-top"><h1 class="hp-name">${esc(L.t('page.hikes.h1'))}</h1><p class="hp-lead">${esc(L.t('page.hikes.lead'))}</p></div>` +
     filters +
     results +
+    custom +
     `</main>` +
     siteFooter(L, L.t('page.nav.planHike'), 'page.footer.wrongPage') +
     `</div>\n</body>\n</html>\n`
