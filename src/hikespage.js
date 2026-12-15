@@ -9,6 +9,11 @@
    its free beds, or a night past the 120 days availability.json covers, is
    unknown, and unknown isn't no: the trail stays, with a note.
 
+   For now (Elly, 15 Dec) the list doesn't depend on the dates: every trail shows,
+   in order, with no line about free beds under the heading. BY_DATES turns the
+   checks below back on. The first night, people and room types still go to the
+   trail page with "See the trail".
+
    With a number of nights, a longer trail is cut to that many: the stretch that
    works closest to the first night, then the one with most room. Trails with huts
    that aren't online only show whole (as A1). With no region picked, the first
@@ -28,6 +33,9 @@ const addDays = (d, n) => {
 const firstOfMonth = (d) => new Date(d.getFullYear(), d.getMonth(), 1)
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 
+// Whether free beds decide which trails show (A1), or only the order and filters (for now).
+const BY_DATES = false
+
 export function init(root) {
   const cfg = JSON.parse(root.querySelector('script[type="application/json"]').textContent)
   const plural = new Intl.PluralRules(cfg.locale)
@@ -43,6 +51,7 @@ export function init(root) {
   const longDay = (d) => new Intl.DateTimeFormat(cfg.locale, { day: 'numeric', month: 'long' }).format(d)
   const monthName = (d) => new Intl.DateTimeFormat(cfg.locale, { month: 'long' }).format(d)
   const metres = (m) => `${nf(m)} m`
+  const joinNames = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} ${t('page.trail.and')} ${a[a.length - 1]}`)
   const dows = (() => {
     const f = new Intl.DateTimeFormat(cfg.locale, { weekday: 'short' })
     return Array.from({ length: 7 }, (_, i) => f.format(new Date(2024, 0, 1 + i)).replace(/\.$/, '').slice(0, 2))
@@ -90,6 +99,7 @@ export function init(root) {
   const roomPills = [...root.querySelectorAll('[data-room]')]
   const grid = $('[data-grid]')
   const line = $('[data-line]')
+  const heading = $('[data-heading]')
   const moreBtn = $('[data-more]')
   const hiddenLine = $('[data-hiddenline]')
   const empty = $('[data-empty]')
@@ -101,13 +111,15 @@ export function init(root) {
   )
 
   let avail = null
-  fetch(cfg.avail)
-    .then((r) => (r.ok ? r.json() : null))
-    .then((d) => {
-      avail = d
-      draw()
-    })
-    .catch(() => {})
+  if (BY_DATES) {
+    fetch(cfg.avail)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        avail = d
+        draw()
+      })
+      .catch(() => {})
+  }
   const lastNight = () => (avail && avail.generated && avail.window_days ? toISO(addDays(parseISO(avail.generated.slice(0, 10)), avail.window_days - 1)) : '')
 
   /* One hut's night for the group: 'no' when it's known not to work, 'later' when the
@@ -247,7 +259,8 @@ export function init(root) {
     const people = nf(st.people)
     const last = lastNight()
     const later = s && avail && avail.window_days && last && toISO(addDays(s, -st.flex)) > last
-    line.textContent = !order.length
+    heading.textContent = t('page.hikes.popularIn', { where: st.regions.size ? joinNames(cfg.regions.filter((r) => st.regions.has(r)).map((r) => cfg.where[r])) : cfg.where[''] })
+    line.textContent = !BY_DATES || !order.length
       ? ''
       : !s
         ? t('page.hikes.resultNoDate', { count: order.length, n: nf(order.length) })

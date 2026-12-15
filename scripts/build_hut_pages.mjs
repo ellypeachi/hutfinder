@@ -1820,6 +1820,8 @@ function hikesPage(L, assets) {
     maxPeople: 12,
     regions,
     first: ['Salzburg', 'Tirol', 'Oberösterreich', 'Steiermark'],
+    // "Popular trails in …": Austria, or the regions picked (German: "in der Steiermark").
+    where: Object.fromEntries([['', L.t('page.hikes.where.austria')], ...regions.map((r) => [r, L.t(`page.hikes.where.${REGION_KEYS[r]}`)])]),
     trails,
     strings: Object.fromEntries(CLIENT.map((k) => [k, DICTS[L.lang][k] ?? en[k]])),
   }
@@ -1872,7 +1874,7 @@ function hikesPage(L, assets) {
     )
   }).join('')
   const results =
-    `<section class="hp-section hp-hikes" aria-labelledby="pop-h"><div class="hp-hikes-head"><h2 class="hp-h2" id="pop-h">${esc(L.t('page.hikes.popular'))}</h2>` +
+    `<section class="hp-section hp-hikes" aria-labelledby="pop-h"><div class="hp-hikes-head"><h2 class="hp-h2" id="pop-h" data-heading>${esc(L.t('page.hikes.popularIn', { where: L.t('page.hikes.where.austria') }))}</h2>` +
     `<p class="hp-hikes-line" data-line aria-live="polite"></p></div>` +
     `<div class="hp-hike-grid" data-grid>${cards}</div>` +
     `<button type="button" class="hp-btn-line hf-tap-min hp-hikes-more" data-more hidden></button>` +
