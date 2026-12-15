@@ -163,19 +163,21 @@ export function init(root) {
      `bad` when the night is known not to work for the group (A2 marks it "!", in
      burgundy), and the free spots by room type for the opened card. Unknown is
      never bad. A winter-room night counts as free beds, never as a room type. */
+  // A night that doesn't work for the group: a burgundy "!" in front of its words on the card.
+  const WARN = '<span class="hp-warn" aria-hidden="true">!</span>'
   const night = (rec, iso, last) => {
     if (!rec) return { html: escHTML(t('page.trail.notOnline')), n: null }
     if (!last || iso > last) return { html: escHTML(t('page.trail.notYet')), n: null }
     const a = bedsOn(rec, iso)
-    if (!a) return { html: escHTML(t('page.trail.closed')), bad: true, kind: 'closed', n: 0 }
+    if (!a) return { html: `${WARN} ${escHTML(t('page.trail.closed'))}`, bad: true, kind: 'closed', n: 0 }
     const all = totalOf(a)
     const n = st.rooms.size ? [...st.rooms].reduce((s, r) => s + a[Number(r)], 0) : all
-    if (all <= 0) return { html: `${gauge(0, 11)} ${escHTML(t('avail.full'))}`, bad: true, kind: 'full', n: 0 }
-    if (n <= 0) return { html: `${gauge(0, 11)} ${escHTML(t('page.trail.noneInRooms'))}`, bad: true, kind: 'rooms', n: 0 }
+    if (all <= 0) return { html: `${WARN} ${escHTML(t('avail.full'))}`, bad: true, kind: 'full', n: 0 }
+    if (n <= 0) return { html: `${WARN} ${escHTML(t('page.trail.noneInRooms'))}`, bad: true, kind: 'rooms', n: 0 }
     const winter = isWinterNight(rec, iso)
     const key = n < st.people ? 'page.trail.only' : winter ? 'page.trail.winterSpots' : 'page.trail.spots'
     const parts = winter ? '' : ['page.trail.inDorms', 'page.trail.inShared', 'page.trail.inPriv'].map((k, q) => (a[q] > 0 ? t(k, { n: nf(a[q]) }) : '')).filter(Boolean).join(' · ')
-    return { html: `${gauge(n, 11)} ${escHTML(t(key, { count: n, n: nf(n) }))}`, bad: n < st.people, kind: 'short', n, parts }
+    return { html: `${n < st.people ? WARN : gauge(n, 11)} ${escHTML(t(key, { count: n, n: nf(n) }))}`, bad: n < st.people, kind: 'short', n, parts }
   }
   /* The huts off the trail in force: night → trip.alts index. One only stands while the
      walks it was picked for still join up (its walk in starts at that night's hut or the
@@ -446,6 +448,8 @@ export function init(root) {
           const inner = `<span>${escHTML(o.label)}</span><span class="hp-sub">${escHTML(o.sub)}</span>`
           fixHTML += `<button type="button" class="${cls}" ${o.attrs}>${inner}</button>`
         })
+        // Nothing to suggest: no box. The card already says it, with its "!".
+        if (!outs.length) fixHTML = ''
       }
       mark(v, fixHTML)
       if (sw.has(i)) mapAltHuts.find((x) => x.ai === sw.get(i)).bad = !!v.bad

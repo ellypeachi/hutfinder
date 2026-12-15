@@ -96,14 +96,8 @@ export function init(box) {
        with a dashed ring, or, once it's picked for a night, a pin with the night's number. */
     const altIcon = (n) => L.divIcon(n ? { className: 'hp-trailpin', html: escapeHtml(n), iconSize: [24, 24] } : { className: 'hp-trailpin is-alt', html: '', iconSize: [18, 18] })
     const altShown = []
-    const altPins = (data.alts || []).map((h) =>
-      L.marker([h.lat, h.lng], { icon: altIcon(''), keyboard: false }).bindTooltip(escapeHtml(h.name), {
-        permanent: true,
-        direction: 'top',
-        offset: [0, -10],
-        className: 'hp-traillabel',
-      }),
-    )
+    // Their names are placed with the trail's (placeNames, below), so none covers another.
+    const altPins = (data.alts || []).map((h) => L.marker([h.lat, h.lng], { icon: altIcon(''), keyboard: false }))
     const showTip = (i, keep) => {
       const alt = typeof i === 'string'
       const h = alt ? data.alts[Number(i.slice(1))] : data.trail[i]
@@ -193,9 +187,9 @@ export function init(box) {
           altShown[ai] = n
         }
         m.addTo(map)
-        tapName(m, `a${ai}`)
         m.getElement()?.classList.toggle('is-bad', !!a.bad)
       })
+      if (placeNames) placeNames()
       if (tipAt !== -1) showTip(tipAt, pinned)
     }
     document.addEventListener('hp-trip', mark)
@@ -211,7 +205,9 @@ export function init(box) {
     const shortName = (name) => name.replace(/[- ]?[Hh]ütte$/, '')
     placeNames = () => {
       const pt = (m) => map.latLngToContainerPoint(m.getLatLng())
-      const taken = pins.map(({ m }) => {
+      // The trail's pins and the huts off it that are on the map now.
+      const alts = altPins.map((m, ai) => [m, ai]).filter(([m]) => map.hasLayer(m))
+      const taken = [...pins.map(({ m }) => m), ...alts.map(([m]) => m)].map((m) => {
         const p = pt(m)
         return [p.x - 13, p.y - 13, p.x + 13, p.y + 13]
       })
@@ -230,7 +226,7 @@ export function init(box) {
           ['top', [0, -12], [p.x - w / 2, p.y - 14 - hh, p.x + w / 2, p.y - 14]],
         ]
       }
-      for (const { h, m } of pins) {
+      const name = (m, h, key) => {
         const p = pt(m)
         let label = h.name
         let pick = sides(p, ctx.measureText(label).width + 16).find((sd) => clear(sd[2]))
@@ -241,14 +237,16 @@ export function init(box) {
         m.unbindTooltip()
         if (!pick) {
           m.bindTooltip(escapeHtml(h.name), { direction: 'top', offset: [0, -12] })
-          continue
+          return
         }
         const [direction, offset, box] = pick
         taken.push(box)
-        // As A2: the name as text with a white halo, no box.
+        // As A2: the name on a small white label.
         m.bindTooltip(escapeHtml(label), { permanent: true, direction, offset, className: 'hp-traillabel' })
-        tapName(m, pins.findIndex((x) => x.m === m))
+        tapName(m, key)
       }
+      pins.forEach(({ h, m }, i) => name(m, h, i))
+      alts.forEach(([m, ai]) => name(m, data.alts[ai], `a${ai}`))
     }
     map.on('zoomend', placeNames)
   }

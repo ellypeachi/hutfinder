@@ -174,7 +174,9 @@ Before styling anything new there, find the nearest thing on those boards and co
   full-width buttons with a second line. **In the full-night box the first suggestion is blue (`.hp-gap-go`), the
   rest outlined (`.hp-fix-skip`)**, so it has exactly one blue button. New kinds of suggestion (another hut, a
   different finish) join the same list; they never get a style of their own. "Undo: put X back" is always outlined.
-- With no way out, the full-night box says only what's wrong (no "No start date within 10 days works" line).
+- A night that doesn't work (closed, full, too few spots) has a small burgundy "!" in front of its words on the hut
+  card ("! Closed that night"). The burgundy box under it only appears when there's a way out to offer; with
+  none, there's no box.
 - "Sleep at X instead" is A2's swap: it puts the hut off the trail in the trip for that night (`&alt=` in the
   address), and the list, map pins, profile and booking page follow. A rust box under it says "Instead of
   Starkenburger Hütte." (a different finish adds where the trip ends) with "Undo: put Starkenburger back".
@@ -182,7 +184,8 @@ Before styling anything new there, find the nearest thing on those boards and co
 - Hut cards in the list: photo, name, height and club, free spots. No bed count. Opened: the free spots by room
   type, then "Hut page ›" and "Website" where the hut has them. No shower, dogs, half board, hut note or call.
 - The map card: photo, night and date, name, height, the walk there. No club. On a phone a tap on the pin or on
-  the hut's name label opens it (no hover there).
+  the hut's name label opens it (no hover there). Suggested huts' names are placed with the trail huts' names,
+  so no label covers another or a pin.
 - German names huts in full in the boxes ("Bremer Hütte dazwischen einfügen"); English keeps short names
   ("Add Bremer in between"). The profile and map labels stay short in both.
 - The booking sentence under the trail's name stops after "…take bookings on hut-reservation.org."
