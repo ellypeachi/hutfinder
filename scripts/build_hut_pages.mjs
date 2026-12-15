@@ -43,7 +43,7 @@ import { de } from '../src/strings/de.js'
 import { nl } from '../src/strings/nl.js'
 import { fr } from '../src/strings/fr.js'
 import { cs } from '../src/strings/cs.js'
-import { bedsOn, capsOf, isWinterNight, nextFreeOf, noteOf, openNights, totalOf, WINTER } from '../src/avail.js'
+import { bedsOn, capsOf, isWinterNight, laterOf, nextFreeOf, noteOf, openNights, totalOf, WINTER } from '../src/avail.js'
 import { seasonText } from '../src/seasons.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -457,6 +457,11 @@ const nextFree = (h) => nextFreeOf(recOf(h), TODAY)
 // The same for one room type (0 dorm, 1 shared, 2 private), for a page about it.
 const nextFreeIn = (h, i) => nextFreeOf(recOf(h), TODAY, i)
 // "Next free: 21.11.2026 (28 beds)", saying so when they are in the winter room.
+// Nothing free in the next months: "…, but from 12.06.2027" when hut-reservation.org already shows a later night.
+const noneText = (L, h, i) => {
+  const later = laterOf(recOf(h), i)
+  return later ? L.t('avail.noneUntil', { date: fmtISO(later.date) }) : L.t('avail.none')
+}
 const nextFreeText = (L, nf) => L.t(nf.winter ? 'avail.nextFreeWinter' : 'avail.nextFree', { date: fmtISO(nf.date), n: L.nf(nf.free) })
 
 /* The hut's opening season as words (src/seasons.js), or null. As a sentence
@@ -544,7 +549,7 @@ function bedsSection(L, h) {
   if (!days.length) {
     /* Nothing open in the next months. Where we know the season, it says why
        and when, in place of the bare "no open dates". */
-    const why = season ? `<p class="hp-summary hp-season">${seasonHTML(season)}</p>` : `<p class="hp-summary">${esc(L.t('avail.none'))}</p>`
+    const why = season && !laterOf(recOf(h)) ? `<p class="hp-summary hp-season">${seasonHTML(season)}</p>` : `<p class="hp-summary">${esc(noneText(L, h))}</p>`
     return `<section class="hp-section" aria-labelledby="beds-h">${head}<div class="hp-cal">${why}${hutNoteHTML(L, h)}<div>${bookButton(L, h)}</div></div></section>`
   }
   const seasonLine = (season ? `<p class="hp-season">${seasonHTML(season)}</p>` : '') + hutNoteHTML(L, h)
@@ -778,7 +783,7 @@ function card(L, o, d, filterable = false, lineOf = null) {
       : nf
       ? `<span>${gauge(nf.free, 11)} ${esc(nextFreeText(L, nf))}</span>`
       : recOf(o)
-        ? `<span>${esc(L.t('avail.none'))}</span>`
+        ? `<span>${esc(noneText(L, o))}</span>`
         : ''
     // With dates picked, the filters put the free beds of those nights here.
     if (filterable) line = `<div class="hp-avail">${line}</div>`
@@ -884,7 +889,7 @@ const CLIENT_STRINGS = [
   'empty.nothingFreeNights', 'empty.nothingFreeNight', 'empty.noMatch',
   'more.applied', 'more.show', 'chip.removeAria',
   // the hut pop-up
-  'avail.nextFree', 'avail.none', 'book.online', 'book.aria', 'call.label', 'call.aria', 'band.notBookable',
+  'avail.nextFree', 'avail.none', 'avail.noneUntil', 'book.online', 'book.aria', 'call.label', 'call.aria', 'band.notBookable',
   'contact.website', 'contact.websiteAria', 'contact.email', 'contact.emailAria',
   'detail.closeAria', 'detail.hutPageAria', 'detail.description', 'detail.readMore', 'detail.showLess',
   'detail.priceList', 'detail.priceListAria', 'page.nextFree.priv',
@@ -1150,7 +1155,7 @@ function privPage(L, assets) {
     const nf = nextFreeIn(o, PRIV)
     return nf
       ? `<span>${gauge(nf.free, 11)} ${esc(L.t('page.nextFree.priv', { date: fmtISO(nf.date), n: L.nf(nf.free) }))}</span>`
-      : recOf(o) ? `<span>${esc(L.t('avail.none'))}</span>` : ''
+      : recOf(o) ? `<span>${esc(noneText(L, o, PRIV))}</span>` : ''
   }
   const sections = regions
     .map((r) => {
@@ -1523,7 +1528,7 @@ function trailPage(L, t, assets) {
     const ph = photos[h.id]
     const hutMeta = [elevText(L, h), h.club ? CLUB_LABEL[h.club] || h.club : null].filter(Boolean).join(' · ')
     const nf = isBookable(h) ? nextFree(h) : null
-    const free = nf ? `${gauge(nf.free, 11)} ${esc(nextFreeText(L, nf))}` : isBookable(h) && recOf(h) ? esc(L.t('avail.none')) : ''
+    const free = nf ? `${gauge(nf.free, 11)} ${esc(nextFreeText(L, nf))}` : isBookable(h) && recOf(h) ? esc(noneText(L, h)) : ''
     return (
       `<details class="hp-stop"${attrs}><summary class="hf-card-head">` +
       (ph && ph.card ? `<img class="hf-thumb" src="/${esc(ph.card)}" width="96" height="72" alt="" loading="lazy" decoding="async"/>` : '') +

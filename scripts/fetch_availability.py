@@ -32,6 +32,12 @@ because what the booking system sells on those nights isn't a place to sleep
 email).
 src/avail.js reads both for the app and the pages.
 
+A hut with no free bed in the window gets "later": its first night after the
+window with free beds ("2027-06-12"), and "later_beds", that night's [dorm,
+shared, private], when the calendar feed already shows one (hut-reservation.org
+opens some huts' summer early). The pages then say "nothing free in the next
+months, but from 12.06.2027". Closures checked by hand apply to it too.
+
 The booking form's own word on each hut, read for its next open night (or
 tomorrow when nothing is open) from hutStatus, the call the form makes once
 you pick dates:
@@ -200,6 +206,7 @@ def main():
 
         cm = catmap.get(hid, {})
         days, cap, wr, wrcap = {}, None, {}, 0
+        later = {}  # serviced nights after the window with free beds
         for d in data if isinstance(data, list) else []:
             status = d.get("hutStatus")
             if status not in ("SERVICED", "UNSERVICED"):
@@ -216,12 +223,16 @@ def main():
                 if today <= dd and dd.toordinal() <= cutoff:
                     wr[ds] = free
                 continue
-            if dd < today or dd.toordinal() > cutoff:
+            if dd < today:
                 continue
             buckets = [0, 0, 0]
             for cid, free in (d.get("freeBedsPerCategory") or {}).items():
                 idx = cm.get(str(cid), SHARED)  # unknown category -> shared
                 buckets[idx] += free or 0
+            if dd.toordinal() > cutoff:
+                if sum(buckets) > 0:
+                    later[ds] = buckets
+                continue
             days[ds] = buckets
             cap = cap or d.get("totalSleepingPlaces")
 
@@ -232,6 +243,7 @@ def main():
         inside = lambda d: any(a <= d <= b for a, b in shut) or date.fromisoformat(d).weekday() in rest
         days = {d: v for d, v in days.items() if not inside(d)}
         wr = {d: v for d, v in wr.items() if not inside(d)}
+        later = {d: v for d, v in later.items() if not inside(d)}
 
         # The booking form's word for the next open night, or tomorrow.
         note = {}
@@ -241,7 +253,7 @@ def main():
                 answer, refused = form.status(hid, nights[0] if nights else date.fromordinal(today.toordinal() + 1).isoformat())
                 note = note_of(answer)
                 if refused == 113:  # "The hut is not open to reservations"
-                    days, wr = {}, {}
+                    days, wr, later = {}, {}, {}
                     locked += 1
                     print(f"  - {hid}: not open to reservations")
             except Exception as e:
@@ -251,6 +263,10 @@ def main():
         out[str(hid)] = {"cap": cap, "caps": capmap.get(hid, [0, 0, 0]), "days": days}
         if wr:
             out[str(hid)].update(wr=wr, wrcap=wrcap)
+        # Nothing free in the window: the first free night after it, if the feed shows one.
+        if later and not any(sum(v) > 0 for v in days.values()) and not any(v > 0 for v in wr.values()):
+            first = min(later)
+            out[str(hid)].update(later=first, later_beds=later[first])
         if note:
             out[str(hid)]["note"] = note
             notes += 1

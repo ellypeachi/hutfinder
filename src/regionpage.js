@@ -8,7 +8,7 @@
    or a room type are picked, and those huts are the "Ask the hut directly"
    section. Only huts known not to match drop out. */
 import { bedColor, gauge } from './gauge.js'
-import { bedsOn, fewestOn, freeEvery, nextFreeOf, WINTER } from './avail.js'
+import { bedsOn, fewestOn, freeEvery, laterOf, nextFreeOf, WINTER } from './avail.js'
 
 const BUCKETS = ['dorm', 'shared', 'priv']
 const MULTI = ['region', 'type', 'band'] // any mix can be picked; the other groups take one
@@ -499,7 +499,10 @@ export function init(root) {
     if (!rec) return ''
     const i = BUCKETS.indexOf(fixedRoom)
     const f = nextFreeOf(rec, toISO(new Date()), i >= 0 ? i : undefined)
-    if (!f) return `<span>${escHTML(t('avail.none'))}</span>`
+    if (!f) {
+      const later = laterOf(rec, i >= 0 ? i : undefined)
+      return `<span>${escHTML(later ? t('avail.noneUntil', { date: fmt(later.date) }) : t('avail.none'))}</span>`
+    }
     const key = i >= 0 ? `page.nextFree.${fixedRoom}` : f.winter ? 'avail.nextFreeWinter' : 'avail.nextFree'
     return `<span>${gauge(f.free, 11)} ${escHTML(t(key, { date: fmt(f.date), n: nf(f.free) }))}</span>`
   }

@@ -81,6 +81,15 @@ export function nextFreeOf(rec, from, i) {
    else English, else German. One or two words ("Geschlossen", "Winter") say
    no more than "no open dates" already does, so those don't show.
    Returns { text, lang } or null. */
+/* A hut with nothing free in the window: its first free night after it, when
+   hut-reservation.org already shows one (scripts/fetch_availability.py), of room
+   type i if given. { date, free } or null. */
+export function laterOf(rec, i) {
+  if (!rec || !rec.later || !rec.later_beds) return null
+  const free = i == null ? rec.later_beds.reduce((a, b) => a + b, 0) : rec.later_beds[i] || 0
+  return free > 0 ? { date: rec.later, free } : null
+}
+
 export function noteOf(rec, lang) {
   const n = rec && rec.note
   if (!n) return null

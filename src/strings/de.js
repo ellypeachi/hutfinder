@@ -67,6 +67,7 @@ export const de = {
   "avail.beds": { one: "{n} Bett", other: "{n} Betten" },
   "avail.nextFree": "Nächste freie Nacht: {date} ({n} Betten)",
   "avail.none": "In den nächsten Monaten nichts frei",
+  "avail.noneUntil": "In den nächsten Monaten nichts frei, aber ab {date}",
   "season.heading": "Öffnungszeiten",
   "note.heading": "Hinweis der Hütte",
   "season.openUntil": "Geöffnet bis {date}",
