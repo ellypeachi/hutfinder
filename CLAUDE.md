@@ -204,7 +204,8 @@ Before styling anything new there, find the nearest thing on those boards and co
   Jul.", or, when none does, "These trails have huts with free beds on Mon 12 Jul." Otherwise no line, and no
   "free beds show from …" text anywhere (not under the heading, not on the cards).
 - Filters: First night, People, Nights and Room type in one row; Region under them.
-- Plan a custom trail is A1's blue panel (on a phone: heading, framed photo, search). The search shows no count
+- Plan a custom trail is A1's blue panel (on a phone: heading, framed photo, search). Picking a suggested hut
+  fills the field with its name; "Start trail from here" then starts from it. The search shows no count
   ("4 huts with beds match"), only "No hut with beds matches …". "Or start from a hut with beds for 2 on …" and
   five huts always show; with no published first night it's "Or start from one of these huts". Until the
   custom-trip planner (B3) exists, a hut there leads to its own page.

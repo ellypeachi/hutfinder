@@ -20,7 +20,8 @@
 
    Plan a custom trail (A1's blue panel): a hut name to start from, with
    suggestions as you type (accents, hyphens and spaces ignored; "ue" finds
-   "ü"; names starting with it first; only the regions picked), and up to five
+   "ü"; names starting with it first; only the regions picked; picking one fills
+   the field, and "Start trail from here" goes from that hut), and up to five
    huts with beds for the group on the first night. Until the custom-trip
    planner (B3) exists, a hut leads to its own page. Loaded by src/hutpage.js. */
 import { bedsOn, totalOf } from './avail.js'
@@ -353,6 +354,9 @@ export function init(root) {
   const sugList = sugBox && sugBox.querySelector('[data-sug-list]')
   const starts = document.querySelector('[data-starts]')
   let sugShut = false
+  // The hut picked from the suggestions, while the field still holds its name.
+  let picked = null
+  let shownSugs = []
   function drawSug() {
     if (!qIn) return
     const raw = qIn.value.trim()
@@ -380,7 +384,10 @@ export function init(root) {
     sugBox.hidden = !open
     qIn.setAttribute('aria-expanded', String(open))
     const top = found.slice(0, 6)
-    goBtn.href = top.length && top[0].h.path ? top[0].h.path : '#start-hut'
+    // "Start trail from here": the hut picked, else the best match for what's typed.
+    const from = picked && picked.name === raw ? picked : top.length ? top[0].h : null
+    goBtn.href = from && from.path ? from.path : '#start-hut'
+    shownSugs = top.map((x) => x.h)
     if (!open) return
     const n = found.length
     sugT.textContent = !n ? t('page.hikes.matchNone', { q: raw }) : n > 6 ? t('page.hikes.matchSome', { k: nf(6), n: nf(n) }) : t('page.hikes.match', { count: n, n: nf(n) })
@@ -390,7 +397,7 @@ export function init(root) {
       .map(({ h, from, to }) => {
         const meta = [cfg.regionNames[h.region] || '', h.m ? metres(h.m) : '', h.online ? '' : t('page.hikes.askHut')].filter(Boolean).join(' · ')
         const name = `${esc(h.name.slice(0, from))}<b>${esc(h.name.slice(from, to))}</b>${esc(h.name.slice(to))}`
-        return `<li><a class="hp-sug-a" href="${esc(h.path || '#start-hut')}"><span>${name}</span><span class="hp-sug-m">${esc(meta)}</span></a></li>`
+        return `<li><button type="button" class="hp-sug-a" data-sug-i="${shownSugs.indexOf(h)}"><span>${name}</span><span class="hp-sug-m">${esc(meta)}</span></button></li>`
       })
       .join('')
   }
@@ -423,7 +430,18 @@ export function init(root) {
   if (qIn) {
     qIn.addEventListener('input', () => {
       sugShut = false
+      picked = null
       drawSug()
+    })
+    // Picking a suggestion fills the field with the hut's name; the button then starts from it.
+    sugBox.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-sug-i]')
+      if (!b) return
+      picked = shownSugs[Number(b.dataset.sugI)]
+      qIn.value = picked.name
+      sugShut = true
+      drawSug()
+      goBtn.focus()
     })
     qIn.addEventListener('focus', () => {
       if (sugShut) {
