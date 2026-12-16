@@ -1420,6 +1420,96 @@
      "https://www.bergwelten.com/t/w/45412"
     ]
    }
+  },
+  {
+   "slug": "hochschwab-ueberschreitung",
+   "indexed": false,
+   "name": "Hochschwab-Überschreitung",
+   "name_en": "Hochschwab Crossing",
+   "spellings": [
+    "Hochschwab Ueberschreitung",
+    "Hochschwab Überschreitung",
+    "BergZeitReise Hochschwab",
+    "Hochschwab Traverse"
+   ],
+   "region": "Steiermark",
+   "rank": 3,
+   "range": {
+    "en": "Hochschwab",
+    "de": "Hochschwab"
+   },
+   "range_in": {
+    "en": "the Hochschwab",
+    "de": "den Hochschwab"
+   },
+   "from": {
+    "en": "from Etmißl",
+    "de": "von Etmißl"
+   },
+   "to": {
+    "en": "to Seewiesen",
+    "de": "nach Seewiesen"
+   },
+   "photo_hut": "w83204281",
+   "huts": [
+    "w86141335",
+    "w83204281"
+   ],
+   "stages": [
+    {
+     "km": 19.3,
+     "time": "6:50",
+     "up": 1322,
+     "down": 520,
+     "from_place": "Etmißl",
+     "to_hut": "w86141335",
+     "grade": "black"
+    },
+    {
+     "km": 11.3,
+     "time": "5:00",
+     "up": 940,
+     "down": 300,
+     "from_hut": "w86141335",
+     "to_hut": "w83204281"
+    },
+    {
+     "km": 13.8,
+     "time": "4:30",
+     "up": 230,
+     "down": 1451,
+     "from_hut": "w83204281",
+     "to_place": "Seewiesen",
+     "grade": "red"
+    }
+   ],
+   "stages_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/t/w/18062",
+    "checked": "2026-12-16",
+    "note": "Stage 1 is Bergwelten's BergZeitReise Hochsteiermark stage 2 (Etmißl, Tragöß and the Grüner See to the Sonnschienalm). Stage 2 is the BergZeitReise's Sonnschienalm to Schiestlhaus over the Hochschwab, from Tourismusverband Hochsteiermark's 'at a glance' text on steiermark.com (the same page's figures box gives 19 km and 6:30 h, which belong to the stage before). Stage 3 is Bergwelten's Schiestlhaus over the Hochschwab summit and past the Voisthaler Hütte to Seewiesen.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/18062",
+     "https://www.steiermark.com/en/Hochsteiermark/Region/Outdoor-activities/Hiking%20and%20Pilgrimage/Bergzeitreise-trail/Etappe-02-BergZeitReise-Sonnschienalm-Hochschwab-Schiestlhaus_tour_324738",
+     "https://www.bergwelten.com/t/w/45321"
+    ],
+    "also": [
+     {
+      "name": "steiermark.com",
+      "url": "https://www.steiermark.com/en/Hochsteiermark/Region/Outdoor-activities/Hiking%20and%20Pilgrimage/Bergzeitreise-trail/Etappe-02-BergZeitReise-Sonnschienalm-Hochschwab-Schiestlhaus_tour_324738"
+     }
+    ]
+   },
+   "grades_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/t/w/18062",
+    "checked": "2026-12-16",
+    "note": "Austria's trail colours: blue easy, red intermediate, black difficult. Bergwelten rates stage 1 schwer (T3), so black, and stage 3 mittel (T2), so red. Stage 2 has no rating, only 'technically easy, orientation hard in fog', so no colour.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/18062",
+     "https://www.bergwelten.com/t/w/45321"
+    ]
+   }
   }
  ]
 }

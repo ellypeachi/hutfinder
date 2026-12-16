@@ -214,5 +214,26 @@
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
   }
+ },
+ "hochschwab-ueberschreitung": {
+  "line": "im_aHynr{Ah@~Bf@Nb@hA`CxIt@jMi@hE?vTZdCvAxDNhE]lLX|Hs@pDeE`JiDtQUhIZzHeBpO{FlOaAfEsClFe@zBCzIw@nEOjDj@~Iy@tKRpXsAhJiAdBSdJc@hBVlAHrKo@lCoAnBiAp@yFzMg@rHaB`DaClCqI~MuCnHkErDqF`@?`@x@|@eOsBmCwA{EiGeCrBwAmANlBj@~A_@f@gCoA{@XHfAWhAiCE[v@s@w@_@uBP_BOi@KVWtE`@hF`Ax@BfCn@jDp@`CrC~DvBdAYdEmAnC^nKiAhBsAxFmBnEqHzL@fAe@xAgAvJs@fAkAfJoAhEFtAWx@aCpBEj@lChEpBrSbExBdBjE{@z@KUw@b@J_AuA@K^}Br@_C_Cc@h@cBk@oBzBaDyE?uCyAmBcCdRKvIqC~EBvFmAlFaAnAsAdIkBnF}GhKaDeCc@mA}DmBGc@kD{@iBP{@\\wAjE_DA_ErBiDG_HfK}@jEqBXkAxD}Ev@_DsBoBhAqBEeJrBy@Sw@gBuA{@_FpE_BZkCPoDoAmBE}HhFeI~IaV`O{AFoAfAqIzCaJ`BgB`AcA`GFrEw@Hk@aA}ATi@w@oACiC`Gc@SWt@o@Mc@TEj@aCgCa@gA_AvDrA|Ef@~@xFbDF~AUl@VxBeA`DAvCwArDiAf@kBrDgAbEWxKmIpNw@jDLlAQp@oEzGmEdAoD|Da@_AfBeOIu@}BwHu@cBu@UEeDaCeBMaA}FaA_AeCy@}LPcF{@wEB{BlGwU^uHOeCiBiEa@_F}@mXBqFa@eDZcC`AqAnCq@}B}B~ASe@g@h@mAq@mB{@qTRuBz@aAoAq@p@uBDiBcAkB{@t@cA}Cu@w@i@BUg@s@dC}@KaBsEkAJgCk@eC{Dk@QyAeF}CaEoBqEqG_GYuAkAiAaBgFoCy@cAiBeEmAoAAsBaDcC{@_@{AsBuCUyAhBqGlDcFRaG_@gFsBwC_D}BcLoCqCiB_BkFgD_H@sHi@}HgBeEaB{PmEwLwAqH@_Ak@}@GiAcAuAqFGkEgBq@}@yBcICuCi@PYiAaB}@c@yAMy@XiC`AeBnA{E}@uMUiKHoXu@gB}EuF}AcGJmOVkFv@sC_@wAj@uEkBiFC{@qAeCYeEk@_CmCeDE}@kD_JkBwDwAsAcBcE[oB\\_E]g@EwBeCqDgE}CiEsAm@r@",
+  "line_source": {
+   "name": "OpenStreetMap",
+   "credit": "© OpenStreetMap contributors",
+   "license": "ODbL",
+   "url": "https://www.openstreetmap.org/copyright",
+   "via": "OpenStreetMap's waymarked hiking routes around the Hochschwab via Waymarked Trails, joined from Etmißl through each hut",
+   "fetched": "2026-12-16"
+  },
+  "heights_step_m": 100,
+  "heights": [714, 718, 719, 725, 732, 741, 743, 746, 747, 756, 764, 774, 767, 776, 785, 788, 794, 808, 800, 800, 816, 827, 832, 836, 847, 853, 857, 863, 868, 883, 895, 905, 910, 918, 931, 937, 949, 956, 960, 962, 973, 976, 989, 993, 1013, 1028, 1048, 1060, 1071, 1085, 1093, 1113, 1120, 1122, 1138, 1162, 1173, 1183, 1193, 1201, 1212, 1220, 1209, 1202, 1184, 1161, 1133, 1126, 1128, 1112, 1097, 1082, 1065, 1056, 1052, 1038, 1030, 1020, 1010, 998, 983, 963, 958, 949, 939, 925, 908, 902, 890, 886, 861, 846, 841, 831, 826, 842, 871, 895, 926, 955, 973, 987, 1004, 1013, 1023, 1030, 1045, 1032, 1031, 1036, 1035, 1030, 1029, 1021, 1022, 1010, 1006, 998, 985, 990, 986, 984, 975, 968, 960, 950, 935, 927, 927, 931, 932, 931, 967, 995, 995, 1022, 1036, 1024, 1013, 1014, 1019, 1028, 1038, 1051, 1056, 1060, 1071, 1073, 1070, 1073, 1083, 1092, 1115, 1138, 1159, 1186, 1214, 1266, 1305, 1336, 1361, 1392, 1391, 1427, 1453, 1479, 1501, 1515, 1525, 1526, 1524, 1525, 1524, 1520, 1514, 1513, 1515, 1523, 1520, 1514, 1510, 1498, 1488, 1489, 1492, 1491, 1485, 1480, 1477, 1467, 1458, 1449, 1442, 1443, 1446, 1439, 1431, 1437, 1449, 1464, 1488, 1500, 1491, 1483, 1477, 1473, 1477, 1488, 1501, 1514, 1522, 1539, 1557, 1571, 1586, 1600, 1612, 1631, 1651, 1662, 1674, 1679, 1676, 1678, 1692, 1699, 1702, 1722, 1741, 1757, 1780, 1806, 1830, 1856, 1884, 1912, 1936, 1954, 1963, 1970, 1983, 2003, 2017, 2029, 2045, 2053, 2053, 2066, 2073, 2085, 2094, 2098, 2103, 2120, 2124, 2125, 2123, 2121, 2130, 2113, 2102, 2130, 2154, 2158, 2162, 2168, 2162, 2155, 2146, 2145, 2149, 2151, 2146, 2143, 2133, 2134, 2144, 2146, 2159, 2188, 2221, 2249, 2251, 2234, 2219, 2197, 2163, 2139, 2139],
+  "heights_source": {
+   "name": "EU-DEM v1.1",
+   "credit": "Copernicus EU-DEM",
+   "note": "Produced using Copernicus data and information funded by the European Union - EU-DEM layers.",
+   "url": "https://www.opentopodata.org/datasets/eudem/",
+   "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
+   "fetched": "2026-12-16"
+  }
  }
 }
