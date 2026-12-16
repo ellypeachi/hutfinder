@@ -191,7 +191,11 @@ Before styling anything new there, find the nearest thing on those boards and co
 - The booking sentence under the trail's name stops after "…take bookings on hut-reservation.org."
 - A night inside a closure checked by hand (`closed` in data/overrides.json, a hut's own or a season's gap) is
   closed on the trail page and Plan a hike, also past the 120 days of free beds (`inClosure()` in src/avail.js).
-  E.g. the Nördlinger Hütte, shut for renovation from September 2026 to the 2028 season.
+  E.g. the Nördlinger Hütte, shut for renovation from 1 September 2026 to June 2028.
+- A closure that is a renovation (`"closed_reason": "renovation"` in data/overrides.json) with a known end says
+  so wherever its nights or "next free" show: "Closed for renovations till June 2028" / "Wegen Renovierung
+  geschlossen bis Juni 2028" (Elly, 16 Dec): the month after the range ends (`renovationOf()` in src/avail.js).
+  Check the hut's own website for the dates first.
 
 ## Plan a hike (`/en/hikes/`, src/hikespage.js) follows the A1 board (Treks.dc.html)
 

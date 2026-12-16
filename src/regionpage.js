@@ -495,7 +495,8 @@ export function init(root) {
   const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   // The next free date, of the page's own room type where it has one, as on its cards.
-  const nextFreeHTML = (rec) => {
+  const nextFreeHTML = (rec, o) => {
+    if (o && o.reno) return `<span>${escHTML(o.reno)}</span>`
     if (!rec) return ''
     const i = BUCKETS.indexOf(fixedRoom)
     const f = nextFreeOf(rec, toISO(new Date()), i >= 0 ? i : undefined)
@@ -557,7 +558,7 @@ export function init(root) {
     body += descHTML(o)
     if (o.book) {
       // The free beds of the picked nights, or else the next free date.
-      const beds = bedsHTML(rec, nightsOf()) ?? (avail ? nextFreeHTML(rec) : '')
+      const beds = bedsHTML(rec, nightsOf()) ?? (avail ? nextFreeHTML(rec, o) : '')
       body +=
         `<div class="hp-pop-book"><div class="hp-pop-bookrow">` +
         `<a class="hp-btn" href="${escAttr(o.book)}" target="_blank" rel="noopener" aria-label="${escAttr(t('book.aria', { hut: o.n }))}">${escHTML(t('book.online'))}</a>` +

@@ -68,6 +68,7 @@ export const fr = {
   "avail.nextFree": "Prochaine nuit libre : {date} ({n} lits)",
   "avail.none": "Rien de libre dans les prochains mois",
   "avail.noneUntil": "Disponible à partir du {date}",
+  "avail.renovation": "Fermé pour rénovation jusqu’en {month}",
   "season.heading": "Saison d'ouverture",
   "note.heading": "Message du refuge",
   "season.openUntil": "Ouvert jusqu'au {date}",

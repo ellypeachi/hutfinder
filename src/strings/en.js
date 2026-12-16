@@ -71,6 +71,7 @@ export const en = {
   "avail.nextFree": "Next free: {date} ({n} beds)",
   "avail.none": "No open dates in the next months",
   "avail.noneUntil": "Available from {date}",
+  "avail.renovation": "Closed for renovations till {month}",
   "season.heading": "Opening season",
   "note.heading": "Note from the hut",
   "season.openUntil": "Open until {date}",

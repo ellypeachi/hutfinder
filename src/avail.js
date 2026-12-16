@@ -88,6 +88,17 @@ export function nextFreeOf(rec, from, i) {
    pairs, both nights included), as the trail and Plan a hike pages get them. */
 export const inClosure = (ranges, iso) => !!ranges && ranges.some(([a, b]) => a <= iso && iso <= b)
 
+/* A hut shut for renovation on a night (its "closed_reason" in data/overrides.json):
+   the first day after the closure, e.g. "2028-06-01" for "till June 2028", else null. */
+export function renovationOf(h, iso) {
+  if (!h || h.closed_reason !== 'renovation') return null
+  const r = (h.closed || []).find(([a, b]) => a <= iso && iso <= b)
+  if (!r) return null
+  const d = new Date(`${r[1]}T00:00:00Z`)
+  d.setUTCDate(d.getUTCDate() + 1)
+  return d.toISOString().slice(0, 10)
+}
+
 export function laterOf(rec, i) {
   if (!rec || !rec.later || !rec.later_beds) return null
   const free = i == null ? rec.later_beds.reduce((a, b) => a + b, 0) : rec.later_beds[i] || 0

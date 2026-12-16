@@ -43,7 +43,7 @@ import { de } from '../src/strings/de.js'
 import { nl } from '../src/strings/nl.js'
 import { fr } from '../src/strings/fr.js'
 import { cs } from '../src/strings/cs.js'
-import { bedsOn, capsOf, isWinterNight, laterOf, nextFreeOf, noteOf, openNights, totalOf, WINTER } from '../src/avail.js'
+import { bedsOn, capsOf, isWinterNight, laterOf, nextFreeOf, noteOf, openNights, renovationOf, totalOf, WINTER } from '../src/avail.js'
 import { seasonText } from '../src/seasons.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -467,7 +467,14 @@ const nextFree = (h) => nextFreeOf(recOf(h), TODAY)
 const nextFreeIn = (h, i) => nextFreeOf(recOf(h), TODAY, i)
 // "Next free: 21.11.2026 (28 beds)", saying so when they are in the winter room.
 // Nothing free in the next months: "Available from 12.06.2027" when hut-reservation.org already shows a later night.
+// "Closed for renovations till June 2028", for a hut shut for renovation on `iso` (today by default), else null.
+const renovationText = (L, h, iso = TODAY) => {
+  const back = renovationOf(h, iso)
+  return back ? L.t('avail.renovation', { month: L.date(back, { month: 'long', year: 'numeric' }) }) : null
+}
 const noneText = (L, h, i) => {
+  const reno = renovationText(L, h)
+  if (reno) return reno
   const later = laterOf(recOf(h), i)
   return later ? L.t('avail.noneUntil', { date: fmtISO(later.date) }) : L.t('avail.none')
 }
@@ -558,7 +565,7 @@ function bedsSection(L, h) {
   if (!days.length) {
     /* Nothing open in the next months. Where we know the season, it says why
        and when, in place of the bare "no open dates". */
-    const why = season && !laterOf(recOf(h)) ? `<p class="hp-summary hp-season">${seasonHTML(season)}</p>` : `<p class="hp-summary">${esc(noneText(L, h))}</p>`
+    const why = season && !laterOf(recOf(h)) && !renovationOf(h, TODAY) ? `<p class="hp-summary hp-season">${seasonHTML(season)}</p>` : `<p class="hp-summary">${esc(noneText(L, h))}</p>`
     return `<section class="hp-section" aria-labelledby="beds-h">${head}<div class="hp-cal">${why}${hutNoteHTML(L, h)}<div>${bookButton(L, h)}</div></div></section>`
   }
   const seasonLine = (season ? `<p class="hp-season">${seasonHTML(season)}</p>` : '') + hutNoteHTML(L, h)
@@ -927,6 +934,8 @@ function popData(L, h) {
     o.c = `${esc(L.t('detail.photoCredit'))} ${link(ph.page, esc(ph.credit || ''))} · ${link(ph.license_url, `<span class="hp-nowrap">${esc(ph.license || '')}</span>`)}`
   }
   if (h.phone) o.tel = [telHref(h.phone), phoneLabel(h.phone)]
+  const reno = renovationText(L, h)
+  if (reno) o.reno = reno
   if (h.website) o.web = [webHref(h.website), webLabel(h.website)]
   if (h.email) o.mail = h.email
   o.tags = hutTags(L, h).map((g) => (g.href ? [g.label, 0, g.href] : g.club ? [g.label, 1] : [g.label]))
@@ -1606,6 +1615,7 @@ function trailPage(L, t, assets) {
         short: shortName(h.name),
         hr: isBookable(h) && h.hr_hut_id != null ? String(h.hr_hut_id) : null,
         closed: closedOf(h),
+        reno: h.closed_reason === 'renovation' && closedOf(h) ? { range: (h.closed || []).find(([, b]) => b >= TODAY) || null, text: renovationText(L, h, ((h.closed || []).find(([, b]) => b >= TODAY) || [])[0] || TODAY) } : null,
         way: w ? { km: km1(w.km), t: w.time, from: w.from[L.lang] } : null,
         stage: { km: t.stages[i].km, t: t.stages[i].time, up: t.stages[i].up, down: t.stages[i].down, g: t.stages[i].grade || null },
       }

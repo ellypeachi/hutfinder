@@ -217,9 +217,11 @@
 
   "w166643728": {
     "_name": "Nördlinger Hütte",
-    "_source": "https://www.seefeld.com/en/infrastructures/noerdlinger-huette.html (closed for renovation from September 2026 until the start of the 2028 season); https://www.alpenverein.de/artikel/schliesstermine-der-dav-huetten-im-sommer-2026_23162cca-554f-4f6d-9032-e74fa07e181b (open until 30 August 2026). The 2028 reopening date isn't published yet, so the range stops at the end of 2027.",
+    "_source": "https://www.noerdlingerhuette.at/ ('Ab 1. September 2026 wegen Sanierung geschlossen', '2027 bleibt die Hütte geschlossen', 'Geplante Eröffnung Juni 2028'). No day in June is given, so the closure runs to 31 May 2028.",
     "_checked": "2026-12-16",
-    "closed": [["2026-08-31", "2027-12-31"]],
-    "closed_source": "verified"
+    "closed": [["2026-09-01", "2028-05-31"]],
+    "closed_source": "verified",
+    "closed_reason": "renovation",
+    "closed_reason_source": "verified"
   }
 }

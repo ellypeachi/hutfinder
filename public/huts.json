@@ -26601,11 +26601,13 @@
     "warden_source": "inferred",
     "closed": [
       [
-        "2026-08-31",
-        "2027-12-31"
+        "2026-09-01",
+        "2028-05-31"
       ]
     ],
-    "closed_source": "verified"
+    "closed_source": "verified",
+    "closed_reason": "renovation",
+    "closed_reason_source": "verified"
   },
   {
     "id": "n1648619778",

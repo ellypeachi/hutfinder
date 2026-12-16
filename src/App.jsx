@@ -4,7 +4,7 @@ import DateRange from "./DateRange";
 import { useI18n } from "./i18n";
 import NightLandscape from "./NightLandscape";
 import LanguageMenu from "./LanguageMenu";
-import { bedsOn, fewestOn, freeEvery, laterOf, nextFreeOf, noteOf, WINTER } from "./avail";
+import { bedsOn, fewestOn, freeEvery, laterOf, nextFreeOf, noteOf, renovationOf, WINTER } from "./avail";
 import { seasonText } from "./seasons";
 /* The data's own values on the left, a strings key on the right. Anything
    the strings file doesn't cover falls back to the raw value rather than
@@ -772,6 +772,12 @@ export default function App() {
           {t(nf.winter ? "avail.nextFreeWinter" : "avail.nextFree", { date: fmtISO(nf.date), n: nf.free })}
         </span>
       );
+    }
+    // Shut for renovation: "Closed for renovations till June 2028".
+    const back = renovationOf(hut, todayISO());
+    if (back) {
+      const month = new Date(`${back}T00:00:00Z`).toLocaleDateString(locale, { month: "long", year: "numeric", timeZone: "UTC" });
+      return <span style={{ color: "var(--ink-soft)" }}>{t("avail.renovation", { month })}</span>;
     }
     // Nothing free in the next months, but hut-reservation.org already shows a later night.
     const later = laterOf(rec);

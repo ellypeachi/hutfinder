@@ -165,8 +165,10 @@ export function init(root) {
      never bad. A winter-room night counts as free beds, never as a room type. */
   // A night that doesn't work for the group: a burgundy "!" in front of its words on the card.
   const WARN = '<span class="hp-warn" aria-hidden="true">!</span>'
-  const night = (rec, iso, last, closed) => {
-    // A closure checked by hand (a renovation, a holiday) is closed, published or not.
+  const night = (rec, iso, last, closed, reno) => {
+    // A closure checked by hand (a renovation, a holiday) is closed, published or not;
+    // a renovation says till when ("Closed for renovations till June 2028").
+    if (reno && reno.range && reno.text && reno.range[0] <= iso && iso <= reno.range[1]) return { html: `${WARN} ${escHTML(reno.text)}`, bad: true, kind: 'closed', n: 0 }
     if (inClosure(closed, iso)) return { html: `${WARN} ${escHTML(t('page.trail.closed'))}`, bad: true, kind: 'closed', n: 0 }
     if (!rec) return { html: escHTML(t('page.trail.notOnline')), n: null }
     if (!last || iso > last) return { html: escHTML(t('page.trail.notYet')), n: null }
@@ -202,7 +204,7 @@ export function init(root) {
   const nightAt = (i, date) => {
     const hr = hutOf(i).hr
     const rec = hr && avail && avail.huts ? avail.huts[hr] || null : null
-    return night(hr ? rec : null, toISO(date), lastNight(), hutOf(i).closed)
+    return night(hr ? rec : null, toISO(date), lastNight(), hutOf(i).closed, hutOf(i).reno)
   }
   // Whether every night inside the dates works for the group from this start (A2's "Start … instead").
   const verdictOf = (from) => {

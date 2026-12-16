@@ -71,6 +71,7 @@ export const cs = {
   "avail.nextFree": "Nejbližší volná noc: {date} ({n} lůžek)",
   "avail.none": "V nejbližších měsících nic volného",
   "avail.noneUntil": "Volno od {date}",
+  "avail.renovation": "Zavřeno kvůli rekonstrukci (otevření: {month})",
   "season.heading": "Otevírací sezóna",
   "note.heading": "Zpráva od chaty",
   "season.openUntil": "Otevřeno do {date}",
