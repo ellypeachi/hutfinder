@@ -1276,6 +1276,150 @@
      "https://www.bergwelten.com/t/w/50565"
     ]
    }
+  },
+  {
+   "slug": "gesaeuse-huettenrunde",
+   "indexed": false,
+   "name": "Gesäuse Hüttenrunde",
+   "name_en": "Gesäuse Hut Round",
+   "spellings": [
+    "Gesaeuse Huettenrunde",
+    "Gesäuse Hut Loop",
+    "Hüttenrunde Gesäuse"
+   ],
+   "region": "Steiermark",
+   "rank": 2,
+   "range": {
+    "en": "Gesäuse",
+    "de": "Gesäuse"
+   },
+   "range_in": {
+    "en": "the Gesäuse",
+    "de": "das Gesäuse"
+   },
+   "from": {
+    "en": "from Admont",
+    "de": "von Admont"
+   },
+   "to": {
+    "en": "and back",
+    "de": "und zurück"
+   },
+   "photo_hut": "w144785838",
+   "huts": [
+    "w187790403",
+    "w144785838",
+    "w222617200",
+    "n946045507",
+    "w126017358",
+    "w92644628",
+    "w450754344"
+   ],
+   "stages": [
+    {
+     "km": 14.4,
+     "time": "6:00",
+     "up": 1237,
+     "down": 360,
+     "from_place": "Admont",
+     "to_hut": "w187790403",
+     "grade": "red"
+    },
+    {
+     "km": 13.2,
+     "time": "5:45",
+     "up": 950,
+     "down": 770,
+     "from_hut": "w187790403",
+     "to_hut": "w144785838",
+     "grade": "red"
+    },
+    {
+     "km": 18.9,
+     "time": "7:45",
+     "up": 1230,
+     "down": 1383,
+     "from_hut": "w144785838",
+     "to_hut": "w222617200",
+     "grade": "red"
+    },
+    {
+     "km": 13.5,
+     "time": "5:45",
+     "up": 965,
+     "down": 968,
+     "from_hut": "w222617200",
+     "to_hut": "n946045507"
+    },
+    {
+     "km": 12.4,
+     "time": "4:45",
+     "up": 570,
+     "down": 994,
+     "from_hut": "n946045507",
+     "to_hut": "w126017358",
+     "grade": "red"
+    },
+    {
+     "km": 8.1,
+     "time": "3:45",
+     "up": 864,
+     "down": 512,
+     "from_hut": "w126017358",
+     "to_hut": "w92644628",
+     "grade": "red"
+    },
+    {
+     "km": 14,
+     "time": "5:30",
+     "up": 641,
+     "down": 1053,
+     "from_hut": "w92644628",
+     "to_hut": "w450754344",
+     "grade": "red"
+    },
+    {
+     "km": 19.4,
+     "time": "6:00",
+     "up": 233,
+     "down": 903,
+     "from_hut": "w450754344",
+     "to_place": "Admont",
+     "grade": "red"
+    }
+   ],
+   "stages_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/die-gesaeuse-huettenrunde",
+    "checked": "2026-12-16",
+    "note": "Bergwelten's 8 stages of the Gesäuse Hüttenrunde, a round from Admont. Stage 1 passes the Oberst-Klinke-Hütte. Stage 6 walks down from the Haindlkarhütte to its car park on the Gesäuse road, takes the Gesäuse Sammeltaxi to the Buchauer Sattel, and walks up past the Grabneralm to the Admonter Haus; the map draws the taxi as a straight line.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/6966",
+     "https://www.bergwelten.com/t/w/6967",
+     "https://www.bergwelten.com/t/w/6968",
+     "https://www.bergwelten.com/t/w/6969",
+     "https://www.bergwelten.com/t/w/51442",
+     "https://www.bergwelten.com/t/w/6970",
+     "https://www.bergwelten.com/t/w/6971",
+     "https://www.bergwelten.com/t/w/45412"
+    ]
+   },
+   "grades_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/die-gesaeuse-huettenrunde",
+    "checked": "2026-12-16",
+    "note": "Austria's trail colours: blue easy, red intermediate, black difficult. Bergwelten rates every stage mittel (T2), so red, except stage 4 (Ennstaler Hütte to Buchsteinhaus), which has no rating, so no colour.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/6966",
+     "https://www.bergwelten.com/t/w/6967",
+     "https://www.bergwelten.com/t/w/6968",
+     "https://www.bergwelten.com/t/w/6969",
+     "https://www.bergwelten.com/t/w/51442",
+     "https://www.bergwelten.com/t/w/6970",
+     "https://www.bergwelten.com/t/w/6971",
+     "https://www.bergwelten.com/t/w/45412"
+    ]
+   }
   }
  ]
 }
