@@ -1510,6 +1510,91 @@
      "https://www.bergwelten.com/t/w/45321"
     ]
    }
+  },
+  {
+   "slug": "totes-gebirge-huettentour",
+   "indexed": false,
+   "name": "Totes Gebirge Hüttentour",
+   "name_en": "Totes Gebirge Hut Hike",
+   "spellings": [
+    "Totes Gebirge Huettentour",
+    "Totes Gebirge Durchquerung",
+    "Totes Gebirge Hut Trek"
+   ],
+   "region": "Steiermark",
+   "rank": 4,
+   "range": {
+    "en": "Totes Gebirge",
+    "de": "Totes Gebirge"
+   },
+   "range_in": {
+    "en": "the Totes Gebirge",
+    "de": "das Tote Gebirge"
+   },
+   "from": {
+    "en": "from the Loserhütte above Altaussee",
+    "de": "von der Loserhütte oberhalb von Altaussee"
+   },
+   "to": {
+    "en": "to Gößl on Lake Grundlsee",
+    "de": "nach Gößl am Grundlsee"
+   },
+   "photo_hut": "w141809448",
+   "huts": [
+    "w141809448",
+    "w232521425"
+   ],
+   "stages": [
+    {
+     "km": 9.2,
+     "time": "4:00",
+     "up": 632,
+     "down": 497,
+     "from_place": "Loserhütte",
+     "to_hut": "w141809448",
+     "grade": "black"
+    },
+    {
+     "km": 9.9,
+     "time": "4:00",
+     "up": 460,
+     "down": 459,
+     "from_hut": "w141809448",
+     "to_hut": "w232521425",
+     "grade": "red"
+    },
+    {
+     "km": 9.1,
+     "time": "3:30",
+     "up": 107,
+     "down": 1031,
+     "from_hut": "w232521425",
+     "to_place": "Gößl",
+     "grade": "red"
+    }
+   ],
+   "stages_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/lp/totes-gebirge",
+    "checked": "2026-12-16",
+    "note": "Bergwelten's 3-stage hut hike across the Totes Gebirge's karst plateau, from the Loserhütte (by car from Altaussee) to Gößl on Lake Grundlsee.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/36700",
+     "https://www.bergwelten.com/t/w/36701",
+     "https://www.bergwelten.com/t/w/36702"
+    ]
+   },
+   "grades_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/lp/totes-gebirge",
+    "checked": "2026-12-16",
+    "note": "Austria's trail colours: blue easy, red intermediate, black difficult. Bergwelten rates stage 1 schwer (T3), so black, and stages 2 and 3 mittel (T2), so red.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/36700",
+     "https://www.bergwelten.com/t/w/36701",
+     "https://www.bergwelten.com/t/w/36702"
+    ]
+   }
   }
  ]
 }

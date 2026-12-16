@@ -235,5 +235,26 @@
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
   }
+ },
+ "totes-gebirge-huettentour": {
+  "line": "i{zaHasbsAL_Cc@kDcBeCaAToDm@qAiAkEM}Ay@wAsBJg@mBeKo@{Ao@Kc@_BYiFgAoBq@YkBsGwCwDSg@LuCQk@aCoBgCBcA]iEuJg@sDcFsHqAkO|AuDBoAdAqAC}A~AuEn@sFu@sGeAgDg@c@a@eEeAeBJkCbA_B_@mBVsGs@_IF{D{@eFmB}DQiDo@sAm@u@cBSoJiNwHcEOsBg@u@HQaCsA?qCe@}DVgBU}DgAu@}AaDuCqBiEqFcB[eBqAyIaJuCoEgCu@o@w@OyAyCo@kAkAEaEq@}IyAaFiAcJkB}Hm@mAS_Ew@aEH}AkA{IoB{GAcB`A_EJqClA}BDcA|@_Aj@{DeAiBMoCcAiA?yAs@eBaAsI?_D}BmE[_FaB_CbAgFSkEeAyA{@mEXuBo@yEoBiCeBe@gBoC_@b@_DwAgAuFcBk@wCuEaBi@s@RiDkC|@}Ar@@dAiArAAl@w@~ASR{@`AQ`AkArCk@hBT~Ak@jAN`@eBUqEwAkEHwBOq@sCuBkAgEMaBd@N^a@|@wBIqG\\y@GuDRw@y@y@i@oB_@sH_DmHoAaFK{BR}D}@iGZgGQqEmAeGIuCw@{FaA}DcAiIeAaDYmDbAeHAwG_@_AFcDrBmAVo@r@?VkAvBcCp@iE}B_FFgDiAiEC{A]w@DmAwC_JW_L{BsGHiBfAYTqAAyFvBqKI_Bc@}@RQMk@jAEEwAMiAo@}@?aA}AmBg@aC}CoFoAiAu@mBeB_BaCqFaAmG\\_JnAuCh@oExCcFdBiAlG{LlA}DxA}Mv@iApDs@n@qApCMxCaCrBN`@k@^t@bBqAfCXzCsBfBqCfADLa@lCiAbA_BbDs@hIe@d@q@nB?fBcBjCDb@Ym@mCa@C_@mDwAqB]mDoDqKO}BoA{Dm@aGm@oA^eA]eBAkDeA}Bo@Uu@sBIaD_A{BUsCeA_C[oBiCcFAkCaCmDg@yDmDgLiAyF",
+  "line_source": {
+   "name": "OpenStreetMap",
+   "credit": "© OpenStreetMap contributors",
+   "license": "ODbL",
+   "url": "https://www.openstreetmap.org/copyright",
+   "via": "OpenStreetMap's waymarked hiking routes in the Totes Gebirge via Waymarked Trails, joined from the Loserhütte through each hut",
+   "fetched": "2026-12-16"
+  },
+  "heights_step_m": 100,
+  "heights": [1513, 1525, 1533, 1567, 1580, 1596, 1605, 1602, 1598, 1618, 1605, 1621, 1618, 1619, 1597, 1593, 1607, 1592, 1593, 1579, 1596, 1589, 1584, 1584, 1580, 1582, 1575, 1582, 1586, 1575, 1576, 1550, 1535, 1547, 1541, 1542, 1554, 1540, 1561, 1568, 1564, 1546, 1547, 1519, 1505, 1498, 1500, 1504, 1485, 1452, 1443, 1432, 1423, 1411, 1394, 1391, 1388, 1377, 1359, 1342, 1340, 1332, 1327, 1331, 1333, 1345, 1361, 1372, 1390, 1413, 1428, 1448, 1470, 1484, 1499, 1508, 1506, 1507, 1513, 1509, 1514, 1521, 1538, 1555, 1567, 1568, 1568, 1575, 1595, 1604, 1615, 1625, 1632, 1625, 1619, 1615, 1623, 1628, 1638, 1657, 1674, 1689, 1706, 1718, 1730, 1745, 1762, 1772, 1784, 1797, 1798, 1801, 1801, 1807, 1820, 1822, 1819, 1810, 1799, 1794, 1780, 1779, 1782, 1777, 1792, 1813, 1812, 1808, 1805, 1801, 1804, 1806, 1802, 1802, 1795, 1792, 1798, 1791, 1795, 1801, 1820, 1836, 1839, 1846, 1853, 1860, 1868, 1864, 1850, 1851, 1836, 1818, 1813, 1812, 1822, 1829, 1841, 1852, 1861, 1860, 1861, 1850, 1828, 1796, 1772, 1752, 1730, 1703, 1684, 1667, 1648, 1631, 1625, 1624, 1629, 1644, 1657, 1665, 1662, 1664, 1672, 1664, 1665, 1669, 1673, 1665, 1653, 1639, 1630, 1630, 1632, 1640],
+  "heights_source": {
+   "name": "EU-DEM v1.1",
+   "credit": "Copernicus EU-DEM",
+   "note": "Produced using Copernicus data and information funded by the European Union - EU-DEM layers.",
+   "url": "https://www.opentopodata.org/datasets/eudem/",
+   "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
+   "fetched": "2026-12-16"
+  }
  }
 }
