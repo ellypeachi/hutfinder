@@ -196,6 +196,10 @@ Before styling anything new there, find the nearest thing on those boards and co
   so wherever its nights or "next free" show: "Closed for renovations till June 2028" / "Wegen Renovierung
   geschlossen bis Juni 2028" (Elly, 16 Dec): the month after the range ends (`renovationOf()` in src/avail.js).
   Check the hut's own website for the dates first.
+  E.g. the Nördlinger Hütte, shut for renovation from September 2026 to the 2028 season.
+- Trails go on the site even when some huts don't book online (Elly, 16 Dec). The chips under the booking
+  sentence then say "3 huts bookable online" and "2 huts to contact directly" ("Hütten direkt anfragen"); with
+  none online, "Contact each hut directly". All online: "All 7 huts bookable online" ("Both huts" for two).
 
 ## Plan a hike (`/en/hikes/`, src/hikespage.js) follows the A1 board (Treks.dc.html)
 

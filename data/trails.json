@@ -793,6 +793,135 @@
      "https://www.bergwelten.com/t/w/36325"
     ]
    }
+  },
+  {
+   "slug": "montafoner-huettenrunde-raetikon",
+   "indexed": false,
+   "name": "Montafoner Hüttenrunde: Rätikon",
+   "name_en": "Montafon Hut Round: Rätikon",
+   "spellings": [
+    "Montafoner Hüttenrunde",
+    "Montafoner Huettenrunde",
+    "Rätikon Höhenweg",
+    "Raetikon Hoehenweg",
+    "Rätikon Hüttentour"
+   ],
+   "region": "Vorarlberg",
+   "rank": 1,
+   "range": {
+    "en": "Rätikon",
+    "de": "Rätikon"
+   },
+   "range_in": {
+    "en": "the Rätikon",
+    "de": "den Rätikon"
+   },
+   "from": {
+    "en": "from Gargellen",
+    "de": "von Gargellen"
+   },
+   "to": {
+    "en": "to Latschau above Tschagguns",
+    "de": "nach Latschau oberhalb von Tschagguns"
+   },
+   "photo_hut": "w178691836",
+   "huts": [
+    "w378887261",
+    "w178691836",
+    "w177277435",
+    "w131906872",
+    "w187162092"
+   ],
+   "stages": [
+    {
+     "km": 9.8,
+     "time": "4:45",
+     "up": 990,
+     "down": 190,
+     "from_place": "Gargellen",
+     "to_hut": "w378887261",
+     "grade": "red"
+    },
+    {
+     "km": 4.6,
+     "time": "2:30",
+     "up": 211,
+     "down": 679,
+     "from_hut": "w378887261",
+     "to_hut": "w178691836",
+     "grade": "black"
+    },
+    {
+     "km": 10.6,
+     "time": "4:45",
+     "up": 1130,
+     "down": 490,
+     "from_hut": "w178691836",
+     "to_hut": "w177277435",
+     "grade": "red"
+    },
+    {
+     "km": 2.97,
+     "time": "1:10",
+     "up": 7,
+     "down": 417,
+     "from_hut": "w177277435",
+     "to_hut": "w131906872",
+     "grade": "red"
+    },
+    {
+     "km": 4.8,
+     "time": "2:00",
+     "up": 227,
+     "down": 454,
+     "from_hut": "w131906872",
+     "to_hut": "w187162092",
+     "grade": "red"
+    },
+    {
+     "km": 13.5,
+     "time": "5:15",
+     "up": 491,
+     "down": 1257,
+     "from_hut": "w187162092",
+     "to_place": "Latschau",
+     "grade": "red"
+    }
+   ],
+   "stages_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/lp/die-montafoner-httenrunde-den-bergen-so-nah",
+    "checked": "2026-12-16",
+    "note": "The Rätikon half of the Montafoner Hüttenrunde: Bergwelten's stages 8 to 13, from Gargellen to Latschau. Stage 4 (Totalphütte to Douglasshütte) is Montafon Tourismus's figures: Bergwelten gives 417 m up and 420 m down for what is a 400 m walk down to the Lünersee.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/42558",
+     "https://www.bergwelten.com/t/w/42559",
+     "https://www.bergwelten.com/t/w/42560",
+     "https://www.montafon.at/en/montafon-hut-round-totalphuette-to-douglass-hut_vc17523",
+     "https://www.bergwelten.com/t/w/42562",
+     "https://www.bergwelten.com/t/w/42563"
+    ],
+    "also": [
+     {
+      "name": "montafon.at",
+      "url": "https://www.montafon.at/en/montafon-hut-round-totalphuette-to-douglass-hut_vc17523"
+     }
+    ]
+   },
+   "grades_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/lp/die-montafoner-httenrunde-den-bergen-so-nah",
+    "checked": "2026-12-16",
+    "note": "Austria's trail colours: blue easy, red intermediate, black difficult. Bergwelten rates every stage mittel (T2), so red, except the Tilisunahütte to the Lindauer Hütte over the Bilkengrat, schwer (T3), so black.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/42558",
+     "https://www.bergwelten.com/t/w/42559",
+     "https://www.bergwelten.com/t/w/42560",
+     "https://www.bergwelten.com/t/w/42561",
+     "https://www.bergwelten.com/t/w/42562",
+     "https://www.bergwelten.com/t/w/42563"
+    ]
+   }
   }
  ]
 }

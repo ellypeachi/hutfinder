@@ -1501,7 +1501,12 @@ function trailPage(L, t, assets) {
       : `<figure class="hp-figure hp-trailphoto"><img class="hp-photo" src="/${esc(ph.full)}" alt="${photoAlt}" fetchpriority="high"/>${credit(L, ph, false)}</figure>`
 
   const tags = [
-    ...(d.book === n ? [{ label: L.t(n === 2 ? 'page.trail.allBookableBoth' : 'page.trail.allBookable', { n: L.nf(n) }) }] : []),
+    // All huts book online, some do (and the rest are asked directly), or none does.
+    ...(d.book === n
+      ? [{ label: L.t(n === 2 ? 'page.trail.allBookableBoth' : 'page.trail.allBookable', { n: L.nf(n) }) }]
+      : d.book
+        ? [{ label: L.t('page.trail.someBookable', { count: d.book, n: L.nf(d.book) }) }, { label: L.t('page.trail.someDirect', { count: n - d.book, n: L.nf(n - d.book) }) }]
+        : [{ label: L.t('page.trail.noneBookable') }]),
     ...(d.high ? [{ label: L.t('page.trail.highest', { elev: elevText(L, d.high) }) }] : []),
   ]
   const facts =
