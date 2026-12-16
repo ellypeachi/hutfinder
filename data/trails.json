@@ -2738,6 +2738,129 @@
      "https://www.bergwelten.com/t/w/36622"
     ]
    }
+  },
+  {
+   "slug": "tauernhoehenweg",
+   "indexed": false,
+   "name": "Tauernhöhenweg",
+   "name_en": "Tauern High Trail",
+   "spellings": [
+    "Tauernhoehenweg",
+    "Tauern Höhenweg",
+    "Tauern High Route",
+    "Tauernhöhenweg Glocknerhaus Kölnbrein"
+   ],
+   "region": "Kärnten",
+   "rank": 2,
+   "range": {
+    "en": "Hohe Tauern",
+    "de": "Hohe Tauern"
+   },
+   "range_in": {
+    "en": "the Hohe Tauern",
+    "de": "die Hohen Tauern"
+   },
+   "from": {
+    "en": "from the Glocknerhaus",
+    "de": "vom Glocknerhaus"
+   },
+   "to": {
+    "en": "to the Kölnbrein dam",
+    "de": "zur Kölnbreinsperre"
+   },
+   "photo_hut": "w209732086",
+   "huts": [
+    "n665645393",
+    "w85718959",
+    "w209732086",
+    "w209723442",
+    "w453515563"
+   ],
+   "stages": [
+    {
+     "km": 8,
+     "time": "5:00",
+     "up": 880,
+     "down": 732,
+     "from_place": "Glocknerhaus",
+     "to_hut": "n665645393",
+     "grade": "black"
+    },
+    {
+     "km": 14.1,
+     "time": "10:00",
+     "up": 1802,
+     "down": 1036,
+     "from_hut": "n665645393",
+     "to_hut": "w85718959",
+     "grade": "black"
+    },
+    {
+     "km": 6.7,
+     "time": "6:00",
+     "up": 481,
+     "down": 976,
+     "from_hut": "w85718959",
+     "to_hut": "w209732086",
+     "grade": "black"
+    },
+    {
+     "km": 10,
+     "time": "4:00",
+     "up": 427,
+     "down": 550,
+     "from_hut": "w209732086",
+     "to_hut": "w209723442",
+     "grade": "red"
+    },
+    {
+     "km": 13.2,
+     "time": "6:00",
+     "up": 593,
+     "down": 475,
+     "from_hut": "w209723442",
+     "to_hut": "w453515563",
+     "grade": "black"
+    },
+    {
+     "km": 14.9,
+     "time": "6:00",
+     "up": 348,
+     "down": 1006,
+     "from_hut": "w453515563",
+     "to_place": "Kölnbreinsperre",
+     "grade": "black"
+    }
+   ],
+   "_note": "Rank 2 in Carinthia: the Tauernhöhenweg from the Glocknerhaus over the Hocharn and the Sonnblick to the Ankogel group, mostly on the Carinthian side of the main ridge. The Berggasthof Wallackhaus on the Großglockner Hochalpenstraße was added to the hut list for this trail. Stages 2 and 3 are high alpine, over 3,000 m, with fixed ropes and glacier remnants.",
+   "stages_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/lp/der-tauernhoehenweg",
+    "checked": "2026-12-16",
+    "note": "Bergwelten's six stages of the Tauernhöhenweg: from the Glocknerhaus on the Klagenfurter Jubiläumsweg over the Untere Pfandlscharte, the Spielmann and the Hochtor to the Wallackhaus; over the Weißenbachscharte, the Hinteres Modereck, the Hocharn and the Goldzechscharte to the Zittelhaus on the Sonnblick; down past the Rojacher Hütte and over the Niedere Scharte to the Duisburger Hütte; over the Feldseescharte to the Hagener Hütte; past the Mindener Hütte and over the Luggertörl to the Hannoverhaus; over the Großelendscharte past the Osnabrücker Hütte to the Kölnbrein dam car park. Bergwelten warns of ice at the Goldzechscharte and on the glacier below the Zittelhaus. The map's line for stage 1 is about 3 km longer and for stage 6 about 1.5 km longer than Bergwelten's.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/37019",
+     "https://www.bergwelten.com/t/w/37020",
+     "https://www.bergwelten.com/t/w/37021",
+     "https://www.bergwelten.com/t/w/37022",
+     "https://www.bergwelten.com/t/w/37023",
+     "https://www.bergwelten.com/t/w/37024"
+    ]
+   },
+   "grades_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/lp/der-tauernhoehenweg",
+    "checked": "2026-12-16",
+    "note": "Austria's trail colours: blue easy, red intermediate, black difficult. Bergwelten rates stage 4 mittel (T2), so red, and the others schwer (T3, and T4 for stages 2 and 3), so black.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/37019",
+     "https://www.bergwelten.com/t/w/37020",
+     "https://www.bergwelten.com/t/w/37021",
+     "https://www.bergwelten.com/t/w/37022",
+     "https://www.bergwelten.com/t/w/37023",
+     "https://www.bergwelten.com/t/w/37024"
+    ]
+   }
   }
  ]
 }
