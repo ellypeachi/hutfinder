@@ -202,6 +202,8 @@ export function init(root) {
   const hutOf = (i) => (sw.has(i) ? trip.alts[sw.get(i)] : trip.nights[i])
   // Night i on a date, once the free beds are in.
   const nightAt = (i, date) => {
+    // A night in a village: guesthouses and hotels there, never full as far as we know.
+    if (hutOf(i).village) return { html: escHTML(hutOf(i).village), n: null }
     const hr = hutOf(i).hr
     const rec = hr && avail && avail.huts ? avail.huts[hr] || null : null
     return night(hr ? rec : null, toISO(date), lastNight(), hutOf(i).closed, hutOf(i).reno)

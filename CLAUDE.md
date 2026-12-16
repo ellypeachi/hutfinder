@@ -200,6 +200,11 @@ Before styling anything new there, find the nearest thing on those boards and co
 - Trails go on the site even when some huts don't book online (Elly, 16 Dec). The chips under the booking
   sentence then say "3 huts bookable online" and "2 huts to contact directly" ("Hütten direkt anfragen"); with
   none online, "Contact each hut directly". All online: "All 7 huts bookable online" ("Both huts" for two).
+- A night in a village (data/trails.json `villages`, "village:<key>" in `huts` and the stages, e.g. the Dachstein
+  Rundwanderweg's Bad Mitterndorf, Hallstatt and Bad Goisern) gets a card like a hut's (Elly, 16 Dec, option A):
+  name, "Village · 806 m", "Guesthouses and hotels in the village", opened "Places to stay ›" (the tourist board's
+  page). It never counts as a hut: "2 of the 4 huts", a chip "3 nights in villages", "4 nights in huts, 3 in
+  villages", and on the booking page "book a guesthouse or hotel there yourself".
 
 ## Plan a hike (`/en/hikes/`, src/hikespage.js) follows the A1 board (Treks.dc.html)
 

@@ -66,6 +66,7 @@ export function init(root) {
   const lastNight = () => (avail && avail.generated && avail.window_days ? toISO(addDays(parseISO(avail.generated.slice(0, 10)), avail.window_days - 1)) : '')
 
   function freeLine(n, rec, iso, trip) {
+    if (n.village) return { html: esc(n.village), short: false }
     if (!n.hr) return { html: esc(t('page.trail.notOnline')), short: false }
     if (!avail) return { html: '', short: false }
     const last = lastNight()
@@ -123,10 +124,11 @@ export function init(root) {
             : n.url
               ? `<a class="hp-btn" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(t('page.book.bookOn'))}</a>` +
                 `<p class="hp-book-enter"><b>${esc(t('page.book.enter'))}</b> ${esc(enter)}</p>`
-              : `<p class="hp-book-enter">${esc(t('page.book.notOnline'))}</p>`) +
+              : `<p class="hp-book-enter">${esc(t(n.village ? 'page.book.village' : 'page.book.notOnline'))}</p>`) +
           (!done && f.short ? `<p class="hp-book-short">${esc(t(f.msg, { n: nf(f.free || 0), people: nf(trip.people) }))}</p>` : '') +
           (!done && (f.short || !n.url) && n.phone ? `<a class="hp-btn-line hf-tap-min" href="tel:${esc(n.phone.replace(/\s/g, ''))}">${esc(t('page.book.call', { phone: n.phone }))}</a>` : '') +
           (!done && !n.url && n.website ? ` <a class="hp-btn-line hf-tap-min" href="${esc(n.website)}" target="_blank" rel="noopener">${esc(t('page.book.website'))}</a>` : '') +
+          (!done && n.stay ? ` <a class="hp-btn-line hf-tap-min" href="${esc(n.stay)}" target="_blank" rel="noopener">${esc(t('page.book.stay'))}</a>` : '') +
           `<label class="hp-bookmark"><input type="checkbox" data-booked="${i}"${done ? ' checked' : ''}> ${esc(t('page.book.mark'))}</label>` +
           `</div></li>`
         )

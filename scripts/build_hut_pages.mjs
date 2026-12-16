@@ -1275,6 +1275,17 @@ function weekendPage(L, assets) {
    JavaScript. Addresses are English in every language. */
 const TRAILS = exists('data/trails.json') ? readJSON('data/trails.json').trails : []
 const hutById = new Map(huts.map((h) => [h.id, h]))
+/* A night in a village rather than a hut (data/trails.json "villages", e.g. the Dachstein
+   Rundwanderweg's Bad Mitterndorf): a night stop like a hut, as "village:<key>" in the trail's
+   huts and stages, with its own card ("Village · 812 m", "Guesthouses and hotels in the
+   village", a link to places to stay: its tourist board's page, "stay": { de, en }, de when
+   there's no English one). It never gets a hut page and never counts as a hut. */
+const stayOf = (L, h) => (h.stay ? h.stay[L.lang] || h.stay.de || null : null)
+for (const t of TRAILS) {
+  for (const [k, v] of Object.entries(t.villages || {})) {
+    hutById.set(`village:${k}`, { id: `village:${k}`, name: v.name, elevation: v.elevation, lat: v.lat, lng: v.lng, village: true, stay: v.stay, hr_hut_id: null, phone: null, website: null })
+  }
+}
 const trailPath = (lang, t) => `/${lang}/hikes/${t.slug}/`
 const trailUrl = (lang, t) => SITE + trailPath(lang, t)
 const minutesOf = (hm) => {
@@ -1319,9 +1330,11 @@ function trailData(t) {
   const min = t.stages.reduce((a, s) => a + minutesOf(s.time), 0)
   const up = t.stages.reduce((a, s) => a + s.up, 0)
   const down = t.stages.reduce((a, s) => a + s.down, 0)
-  const high = list.filter((h) => isNum(h.elevation)).sort((a, b) => b.elevation - a.elevation)[0]
+  const high = list.filter((h) => isNum(h.elevation) && !h.village).sort((a, b) => b.elevation - a.elevation)[0]
   const book = list.filter(isBookable).length
-  return { list, km, min, up, down, high, book }
+  // Huts and village nights, counted apart: "2 of the 4 huts", "3 nights in villages".
+  const villages = list.filter((h) => h.village).length
+  return { list, km, min, up, down, high, book, hutsN: list.length - villages, villages }
 }
 
 /* A trail's line on the map and its elevation profile, from
@@ -1472,7 +1485,10 @@ function trailPage(L, t, assets) {
   const km1 = (v) => L.nf(v, { maximumFractionDigits: 1, minimumFractionDigits: 1 })
   const m = (v) => L.t('page.trail.metres', { n: L.nf(v) }).replace(' ', '\u00a0')
   const stages = L.t('page.trail.stages', { count: t.stages.length, n: L.nf(t.stages.length) })
-  const nights = L.t('page.trail.nights', { count: n, n: L.nf(n) })
+  const hn = d.hutsN
+  const nights = d.villages
+    ? L.t('page.trail.nightsMixed', { huts: L.t('date.nights', { count: hn, n: L.nf(hn) }), v: L.nf(d.villages) })
+    : L.t('page.trail.nights', { count: n, n: L.nf(n) })
   const region = regionName(L, t.region)
   const title = L.t('page.trail.title', { name: t.name, alt: t.name_en })
   const desc = L.t('page.trail.meta', { name: t.name, alt: t.name_en, stages, km: km1(d.km), nights })
@@ -1480,9 +1496,12 @@ function trailPage(L, t, assets) {
   // name and the kind of hike stay in the title and the structured data.
   const meta = [`${t.range[L.lang]}, ${region}`, stages].join(' · ')
   const summary = [
-    L.t('page.trail.route', { range: t.range_in[L.lang], from: t.from[L.lang], to: t.to[L.lang] }),
-    d.book === n ? L.t(n === 2 ? 'page.trail.bookBoth' : 'page.trail.bookAll', { n: L.nf(n) }) : d.book ? `${L.t('page.trail.bookSome', { count: d.book, k: L.nf(d.book), n: L.nf(n) })} ${L.t('page.trail.bookSomeRest', { count: n - d.book })}` : L.t('page.trail.bookNone'),
-  ].join(' ')
+    d.villages
+      ? L.t('page.trail.routeMixed', { range: t.range_in[L.lang], from: t.from[L.lang], to: t.to[L.lang], huts: L.t('date.nights', { count: hn, n: L.nf(hn) }), villages: L.t('date.nights', { count: d.villages, n: L.nf(d.villages) }) })
+      : L.t('page.trail.route', { range: t.range_in[L.lang], from: t.from[L.lang], to: t.to[L.lang] }),
+    d.book === hn ? L.t(hn === 2 ? 'page.trail.bookBoth' : 'page.trail.bookAll', { n: L.nf(hn) }) : d.book ? `${L.t('page.trail.bookSome', { count: d.book, k: L.nf(d.book), n: L.nf(hn) })} ${L.t('page.trail.bookSomeRest', { count: hn - d.book })}` : L.t('page.trail.bookNone'),
+    d.villages ? L.t('page.trail.villagesBook') : '',
+  ].filter(Boolean).join(' ')
 
   const ph = photos[t.photo_hut]
   const photoHut = hutById.get(t.photo_hut)
@@ -1502,11 +1521,12 @@ function trailPage(L, t, assets) {
 
   const tags = [
     // All huts book online, some do (and the rest are asked directly), or none does.
-    ...(d.book === n
-      ? [{ label: L.t(n === 2 ? 'page.trail.allBookableBoth' : 'page.trail.allBookable', { n: L.nf(n) }) }]
+    ...(d.book === hn
+      ? [{ label: L.t(hn === 2 ? 'page.trail.allBookableBoth' : 'page.trail.allBookable', { n: L.nf(hn) }) }]
       : d.book
-        ? [{ label: L.t('page.trail.someBookable', { count: d.book, n: L.nf(d.book) }) }, { label: L.t('page.trail.someDirect', { count: n - d.book, n: L.nf(n - d.book) }) }]
+        ? [{ label: L.t('page.trail.someBookable', { count: d.book, n: L.nf(d.book) }) }, { label: L.t('page.trail.someDirect', { count: hn - d.book, n: L.nf(hn - d.book) }) }]
         : [{ label: L.t('page.trail.noneBookable') }]),
+    ...(d.villages ? [{ label: L.t('page.trail.villageNights', { count: d.villages, n: L.nf(d.villages) }) }] : []),
     ...(d.high ? [{ label: L.t('page.trail.highest', { elev: elevText(L, d.high) }) }] : []),
   ]
   const facts =
@@ -1551,7 +1571,19 @@ function trailPage(L, t, assets) {
   // stages either side, and says what to do about a night that's full.
   // A night's hut card, which opens in place. `attrs` marks a hut off the trail's card
   // (data-alt-card, hidden): the planner shows it instead when that hut is picked for the night.
+  // A village night's card (Elly, 16 Dec: like a hut's): "Village · 812 m", where to sleep,
+  // and opened, a link to the village's places to stay.
+  const villageCard = (h) =>
+    `<details class="hp-stop"><summary class="hf-card-head">` +
+    `<span class="hf-card-title"><span class="hp-card-name">${esc(h.name)}</span>` +
+    `<span class="hf-card-meta">${esc([L.t('page.trail.village'), elevText(L, h)].filter(Boolean).join(' · '))}</span>` +
+    `<span class="hp-stop-free" data-free>${esc(L.t('page.trail.villageStay'))}</span>` +
+    `</span><svg class="hf-chevron hp-stop-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>` +
+    `<div class="hp-stop-more"><span data-parts hidden></span>` +
+    (stayOf(L, h) ? `<span class="hp-stop-links"><a href="${esc(stayOf(L, h))}" rel="noopener">${esc(L.t('page.trail.stayLink'))}&nbsp;›</a></span>` : '') +
+    `</div></details>`
   const stopCard = (h, attrs = '') => {
+    if (h.village) return villageCard(h)
     const ph = photos[h.id]
     const hutMeta = [elevText(L, h), h.club ? CLUB_LABEL[h.club] || h.club : null].filter(Boolean).join(' · ')
     const nf = isBookable(h) ? nextFree(h) : null
@@ -1624,6 +1656,7 @@ function trailPage(L, t, assets) {
         name: h.name,
         short: shortName(h.name),
         hr: isBookable(h) && h.hr_hut_id != null ? String(h.hr_hut_id) : null,
+        village: h.village ? L.t('page.trail.villageStay') : null,
         closed: closedOf(h),
         reno: h.closed_reason === 'renovation' && closedOf(h) ? { range: (h.closed || []).find(([, b]) => b >= TODAY) || null, text: renovationText(L, h, ((h.closed || []).find(([, b]) => b >= TODAY) || [])[0] || TODAY) } : null,
         way: w ? { km: km1(w.km), t: w.time, from: w.from[L.lang] } : null,
@@ -1762,7 +1795,7 @@ function trailPage(L, t, assets) {
           itemListElement: d.list.map((h, i) => ({
             '@type': 'ListItem',
             position: i + 1,
-            item: { '@type': 'LodgingBusiness', name: h.name, ...(builtIds.has(h.id) ? { '@id': `${pageUrl(L.lang, h)}#hut`, url: pageUrl(L.lang, h) } : {}) },
+            item: h.village ? { '@type': 'Place', name: h.name } : { '@type': 'LodgingBusiness', name: h.name, ...(builtIds.has(h.id) ? { '@id': `${pageUrl(L.lang, h)}#hut`, url: pageUrl(L.lang, h) } : {}) },
           })),
         },
         isPartOf: { '@id': `${SITE}/#website` },
@@ -1839,6 +1872,8 @@ function hikesPage(L, assets) {
         return {
           name: h.name,
           hr: isBookable(h) && h.hr_hut_id != null ? String(h.hr_hut_id) : null,
+          // A night in a village: no hut to ask, so it isn't in "ask the other huts".
+          ...(h.village ? { v: 1 } : {}),
           closed: closedOf(h),
           m: isNum(h.elevation) ? Math.round(h.elevation) : null,
           km: t.stages[i].km,
@@ -2038,6 +2073,8 @@ function bookPage(L, assets) {
               photo: ph && ph.card ? `/${ph.card}` : null,
               phone: h.phone || null,
               website: h.website || null,
+              // A night in a village: book a guesthouse or hotel there, from its places to stay.
+              ...(h.village ? { village: L.t('page.trail.villageStay'), stay: stayOf(L, h) } : {}),
               stage: { km: t.stages[i].km, t: t.stages[i].time },
               way: wayOf.get(h.id) ? { km: wayOf.get(h.id).km, from: wayOf.get(h.id).from[L.lang] } : null,
             }

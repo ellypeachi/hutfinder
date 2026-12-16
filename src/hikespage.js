@@ -225,7 +225,7 @@ export function init(root) {
     // The note: another first night, huts to ask, nights not published yet.
     const notes = []
     if (st.start && j.best && toISO(j.best) !== st.start) notes.push(t('page.hikes.from', { date: day(j.best) }))
-    const asks = huts.filter((h) => !h.hr).length
+    const asks = huts.filter((h) => !h.hr && !h.v).length
     if (asks) notes.push(t('page.hikes.askOthers', { count: asks, n: nf(asks) }))
     c.note.hidden = !notes.length
     c.note.textContent = notes.join(' ')

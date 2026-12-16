@@ -1595,6 +1595,185 @@
      "https://www.bergwelten.com/t/w/36702"
     ]
    }
+  },
+  {
+   "slug": "dachstein-rundwanderweg",
+   "indexed": false,
+   "name": "Dachstein Rundwanderweg",
+   "name_en": "Dachstein Circular Trail",
+   "spellings": [
+    "Dachstein-Rundwanderweg",
+    "Dachsteinrundwanderweg",
+    "Dachstein Circular Hiking Trail",
+    "Dachstein Round Trail",
+    "Dachstein Loop"
+   ],
+   "region": "Oberösterreich",
+   "rank": 3,
+   "range": {
+    "en": "Dachstein Mountains",
+    "de": "Dachsteingebirge"
+   },
+   "range_in": {
+    "en": "the Dachstein Mountains",
+    "de": "das Dachsteingebirge"
+   },
+   "from": {
+    "en": "from the Gosausee",
+    "de": "vom Gosausee"
+   },
+   "to": {
+    "en": "and back",
+    "de": "und zurück"
+   },
+   "photo_hut": "w233382674",
+   "huts": [
+    "w84131551",
+    "w233382674",
+    "w179362547",
+    "w291970539",
+    "village:bad-mitterndorf",
+    "village:hallstatt",
+    "village:bad-goisern"
+   ],
+   "villages": {
+    "bad-mitterndorf": {
+     "name": "Bad Mitterndorf",
+     "elevation": 806,
+     "lat": 47.55537,
+     "lng": 13.93233,
+     "stay": {
+      "de": "https://www.steiermark.com/de/Ausseerland-Salzkammergut/Unterkuenfte-in-Bad-Mitterndorf-online-buchen_841505_lpc_21946771"
+     }
+    },
+    "hallstatt": {
+     "name": "Hallstatt",
+     "elevation": 505,
+     "lat": 47.5631,
+     "lng": 13.64987,
+     "stay": {
+      "de": "https://dachstein.salzkammergut.at/erlebnisse/tourdata-listen/unterkuenfte-in-hallstatt.html",
+      "en": "https://dachstein.salzkammergut.at/en/adventure/listen-tourdata/accommodations-in-hallstatt.html"
+     }
+    },
+    "bad-goisern": {
+     "name": "Bad Goisern",
+     "elevation": 501,
+     "lat": 47.64089,
+     "lng": 13.61648,
+     "stay": {
+      "de": "https://dachstein.salzkammergut.at/unterkuenfte-in-bad-goisern.html"
+     }
+    }
+   },
+   "stages": [
+    {
+     "km": 13.4,
+     "time": "6:15",
+     "up": 1233,
+     "down": 420,
+     "from_place": "Gosausee",
+     "to_hut": "w84131551",
+     "grade": "red"
+    },
+    {
+     "km": 13.7,
+     "time": "6:00",
+     "up": 876,
+     "down": 887,
+     "from_hut": "w84131551",
+     "to_hut": "w233382674",
+     "grade": "red"
+    },
+    {
+     "km": 9.4,
+     "time": "5:00",
+     "up": 215,
+     "down": 925,
+     "from_hut": "w233382674",
+     "to_hut": "w179362547",
+     "grade": "black"
+    },
+    {
+     "km": 14.3,
+     "time": "6:30",
+     "up": 488,
+     "down": 828,
+     "from_hut": "w179362547",
+     "to_hut": "w291970539",
+     "grade": "black"
+    },
+    {
+     "km": 22.6,
+     "time": "6:55",
+     "up": 378,
+     "down": 1405,
+     "from_hut": "w291970539",
+     "to_hut": "village:bad-mitterndorf",
+     "grade": "black"
+    },
+    {
+     "km": 31.4,
+     "time": "8:00",
+     "up": 252,
+     "down": 533,
+     "from_hut": "village:bad-mitterndorf",
+     "to_hut": "village:hallstatt",
+     "grade": "red"
+    },
+    {
+     "km": 12,
+     "time": "3:00",
+     "up": 4,
+     "down": 39,
+     "from_hut": "village:hallstatt",
+     "to_hut": "village:bad-goisern",
+     "grade": "blue"
+    },
+    {
+     "km": 21.1,
+     "time": "7:30",
+     "up": 1377,
+     "down": 939,
+     "from_hut": "village:bad-goisern",
+     "to_place": "Gosausee",
+     "grade": "red"
+    }
+   ],
+   "_note": "Rank 3 in Upper Austria, after Rund um den Gosaukamm and the Welser Höhenweg. Nights 5 to 7 are in villages (Elly, 16 Dec: a card like a hut's, 'Village · 806 m', with the tourist board's places to stay). A village's height is EU-DEM's at the point where the line reaches it.",
+   "stages_source": {
+    "name": "Schladming-Dachstein",
+    "url": "https://www.schladming-dachstein.at/de/aktivitaeten/touren/Dachstein-Rundwanderweg_tour_6299",
+    "checked": "2026-12-16",
+    "note": "The tourist board's 8 stages of the Dachstein Rundwanderweg, a round from the Gosausee. Stage 3 takes the Dachstein Gletscherbahn from the Türlwandhütte up to the Hunerkogel (its ↑ 215 m leave the ride out; the map draws it as a straight line), or climbs the Hunerscharten-Klettersteig. Stage 4 ends at Berggasthof Steinerhaus on the Stoderzinken. Stages 5 and 6 are titled Steinitzenalm on the stage pages, which has had no beds since 2021; their figures run to and from Bad Mitterndorf, as steiermark.com's text for them says. Stage 6 ends with the ferry to Hallstatt, and stage 7 starts with it back (straight lines on the map); the map's line for stage 6 follows the marked paths and is about 4 km longer. Stage 2's figures don't add up between the two huts' heights (Bergwelten gives about 850 m up and 700 m down); they are kept as published.",
+    "pages": [
+     "https://www.schladming-dachstein.at/de/aktivitaeten/touren/Gosausee-Hofp-C3-BCrglh-C3-BCtte-7C-Dachstein-Rundwanderweg-3A-Etappe-01_tour_9818",
+     "https://www.schladming-dachstein.at/de/aktivitaeten/touren/Hofp-C3-BCrglh-C3-BCtte-S-C3-BCdwandh-C3-BCtte-7C-Dachstein-Rundwanderweg-3A-Etappe-02_tour_9820",
+     "https://www.schladming-dachstein.at/de/aktivitaeten/touren/S-C3-BCdwandh-C3-BCtte-Guttenberghaus-7C-Dachstein-Rundwanderweg-3A-Etappe-03_tour_9819",
+     "https://www.schladming-dachstein.at/de/aktivitaeten/touren/Guttenberghaus-Stoderzinken-7C-Dachstein-Rundwanderweg-3A-Etappe-04_tour_9822",
+     "https://www.schladming-dachstein.at/de/aktivitaeten/touren/Stoderzinken-Bad-Mitterndorf-7C-Dachstein-Rundwanderweg-3A-Etappe-05_tour_9816",
+     "https://www.schladming-dachstein.at/de/aktivitaeten/touren/Steinitzenalm-Hallstatt-7C-Dachstein-Rundwanderweg-3A-Etappe-06_tour_9814",
+     "https://www.schladming-dachstein.at/de/aktivitaeten/touren/Hallstatt-Bad-Goisern-7C-Dachstein-Rundwanderweg-3A-Etappe-07_tour_9815",
+     "https://www.schladming-dachstein.at/de/aktivitaeten/touren/Bad-Goisern-Gosausee-7C-Dachstein-Rundwanderweg-3A-Etappe-08_tour_9817"
+    ],
+    "also": [
+     {
+      "name": "steiermark.com",
+      "url": "https://www.steiermark.com/de/Ausseerland-Salzkammergut/Region/Sommerfrische/Wandern/Wandertouren/Steinitzenalm-Hallstatt-Dachstein-Rundwanderweg-Etappe-06_tour_1430587"
+     }
+    ]
+   },
+   "grades_source": {
+    "name": "Schladming-Dachstein",
+    "url": "https://www.schladming-dachstein.at/de/aktivitaeten/touren/Dachstein-Rundwanderweg_tour_6299",
+    "checked": "2026-12-16",
+    "note": "Austria's trail colours: blue easy, red intermediate, black difficult. The stage pages rate stages 1, 2, 6 and 8 mittel (red), 3, 4 and 5 schwer (black) and 7 leicht (blue).",
+    "pages": [
+     "https://www.schladming-dachstein.at/de/aktivitaeten/touren/Gosausee-Hofp-C3-BCrglh-C3-BCtte-7C-Dachstein-Rundwanderweg-3A-Etappe-01_tour_9818",
+     "https://www.schladming-dachstein.at/de/aktivitaeten/touren/S-C3-BCdwandh-C3-BCtte-Guttenberghaus-7C-Dachstein-Rundwanderweg-3A-Etappe-03_tour_9819",
+     "https://www.schladming-dachstein.at/de/aktivitaeten/touren/Hallstatt-Bad-Goisern-7C-Dachstein-Rundwanderweg-3A-Etappe-07_tour_9815"
+    ]
+   }
   }
  ]
 }
