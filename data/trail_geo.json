@@ -487,5 +487,26 @@
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
   }
+ },
+ "hoellengebirgsueberschreitung": {
+  "line": "su~bH_burAnAfB@c@dAUnAyApIU\\WDoB|CyBv@oA~LvCDo@hA_@fA_COsF{IiC|BcJXaFr@}Dl@k@l@f@p@lGdFdDf@`ARpI\\r@`GqGrHiCpB{Bl@yAjAIdA^Pt@pAx@nDeAbAr@t@xArAKh@gCtCp@hD~BvDoAjItBnDqBdBJbA}A^C`AsBnApAnCe@dALJyAdAQNsE^aBBiFu@a@Oo@OEtAvAp@dChDzAv@tCj@Z`@xFxAbG\\rL~CdKXdDj@j@JrBxCvIv@hFRzIvAvC_AnGJlAg@hHeBpIRdByBpAyAtDxBlBnCbFNjBjBjExGfHnGdPxF`Hb@IjBxAh@tBp@n@Zx@f@tGXVNnBf@b@Y~Az@pBDj@YTt@lE_@tAt@|ACpAXjAe@vCDpCy@lC`@pFp@pB?nCWp@h@lC[tA{BaBq@D[x@mASM`A\\lAcB`A[jAqEf@[dBoAj@Ht@yAZVbDGjGwAvD_A^qAMeExCi@nAS|C]f@DjBa@lC@|A_HfRE`Am@|AE~Cs@hDDl@mCzDmAl@a@pAFz@k@jAOvCdD~FvAp@nCPxAvBt@vCw@lEiAjBA~@q@pB@tBe@JC|@oDzCuCbEcBlG_AbAHrAh@|@?xBaAd@}@pDpAfHNjEWGUvAAbEe@lC@lAXvA~AbAz@EkA?iA}@K\\jBrJd@HhA~AlAXnAnCbC`Kx@hARjFrDrLWfABnAdBtDwAkDg@@Mx@`@zHiBpFO`@e@Se@l@kBdFkCtCo@vBe@HQjAaBhAaAtEk@y@SbAo@i@Bb@MMKb@g@[gAfE{@f@EnA]U{B|CmBiAuCt@uBSuC|DmC|@_BM@zAuApAa@|AHh@_BLiAhAi@EqAnAuCnFYXi@Oq@|Bo@ReAzDT`@AbBl@fB^xGm@lFVtB{@fBIrHqArFeFLEnBoArAq@lBiDF{BkAGaAaE@_CkAImATg@HiCrAcDFqA}@{BDmCoA{BYuCi@[g@yBy@{@SJeAaBMsAu@yABmDYwBLc@Wu@{@HIk@}@MKVE]oAb@i@_CMPAe@O`@c@mAQV?eB{@X]uANy@Y??oBQcAWJGc@u@n@c@[_@No@fA_Cl@w@Su@eAIkBg@xBe@qAyA}AoFqAKeAeAGQo@mALMe@cBHSs@q@NCyFcBoFEoAwAo@Rc@_@i@iC}@qAmBYcEoCyGiAa@_@w@`BbBp@uAZRrAaBrBUN}C~@{@VwAh@?d@_AtAFbAqH?eP|@aW\\e@_@mADaA|BeJWkGPc@rCy@^yEa@eCBcBfAcC~DsBtCaIPuCkBuGp@gHkC_LjBlAf@SPm@YiCjB{GbCvITLNa@[uQi@sDkAuDiFaFaA}BhCIjG`B\\WbAXH[|@KdBlDdCbClAzDnBhCn@dFbC|DPhAQiAcC}Do@eFwCuEqGyVgAeBuBgA]{DQkDXaXsCyc@^{Ja@oDKeGjBoUn@yW~B}Nf@iA_AoGXeCgA{GTgGs@sEJsFe@eEmDaPSqDh@a@iCoNsGuVNaLOgFo@iFoAgB",
+  "line_source": {
+   "name": "OpenStreetMap",
+   "credit": "© OpenStreetMap contributors",
+   "license": "ODbL",
+   "url": "https://www.openstreetmap.org/copyright",
+   "via": "OpenStreetMap's waymarked hiking routes in the Höllengebirge via Waymarked Trails, with its paths and forest roads, joined from the Kreh through each night and back",
+   "fetched": "2026-12-16"
+  },
+  "heights_step_m": 100,
+  "heights": [673, 660, 656, 667, 677, 690, 706, 716, 723, 741, 780, 787, 770, 792, 819, 823, 824, 835, 844, 855, 842, 861, 896, 929, 978, 1013, 1058, 1102, 1147, 1186, 1233, 1284, 1323, 1352, 1375, 1408, 1477, 1530, 1569, 1598, 1598, 1589, 1570, 1569, 1586, 1580, 1568, 1552, 1545, 1565, 1587, 1592, 1590, 1594, 1584, 1572, 1563, 1537, 1539, 1544, 1559, 1562, 1577, 1589, 1603, 1621, 1623, 1629, 1640, 1647, 1663, 1676, 1685, 1711, 1733, 1743, 1731, 1715, 1710, 1716, 1729, 1748, 1758, 1765, 1761, 1762, 1773, 1772, 1758, 1760, 1748, 1730, 1716, 1701, 1685, 1673, 1663, 1667, 1681, 1684, 1686, 1681, 1682, 1680, 1647, 1618, 1574, 1572, 1587, 1579, 1551, 1523, 1532, 1567, 1595, 1604, 1613, 1640, 1669, 1683, 1714, 1745, 1779, 1790, 1797, 1794, 1792, 1791, 1793, 1778, 1753, 1738, 1716, 1688, 1662, 1654, 1657, 1641, 1620, 1578, 1549, 1522, 1488, 1456, 1419, 1395, 1371, 1361, 1375, 1392, 1410, 1442, 1481, 1516, 1553, 1584, 1599, 1620, 1625, 1617, 1609, 1597, 1581, 1572, 1563, 1550, 1542, 1545, 1552, 1564, 1563, 1544, 1536, 1537, 1517, 1493, 1454, 1416, 1390, 1344, 1313, 1246, 1211, 1174, 1128, 1093, 1063, 1020, 985, 975, 957, 942, 925, 883, 836, 808, 786, 780, 781, 781, 773, 778, 777, 771, 773, 782, 794, 806, 816, 824, 828, 838, 851, 856, 874, 911, 907, 950, 945, 953, 972, 973, 964, 954, 958, 956, 952, 945, 936, 925, 918, 913, 900, 891, 875, 859, 850, 842, 826, 805, 780, 762, 757, 755, 745, 739, 739, 739, 745, 754, 756, 748, 741, 732, 735, 716, 706, 694, 691, 689, 684, 686, 689, 688, 674, 676, 672, 673, 672, 676, 678, 680, 679, 680, 684, 693, 687, 683, 680, 674, 672, 673, 668, 664, 665, 671, 666, 658, 660, 669, 672, 671, 669],
+  "heights_source": {
+   "name": "EU-DEM v1.1",
+   "credit": "Copernicus EU-DEM",
+   "note": "Produced using Copernicus data and information funded by the European Union - EU-DEM layers.",
+   "url": "https://www.opentopodata.org/datasets/eudem/",
+   "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
+   "fetched": "2026-12-16"
+  }
  }
 }

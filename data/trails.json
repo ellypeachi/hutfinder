@@ -2984,6 +2984,94 @@
      "https://www.bergwelten.com/t/w/37077"
     ]
    }
+  },
+  {
+   "slug": "hoellengebirgsueberschreitung",
+   "indexed": false,
+   "name": "Höllengebirgsüberschreitung",
+   "name_en": "Höllengebirge Traverse",
+   "spellings": [
+    "Hoellengebirgsueberschreitung",
+    "Höllengebirge Überschreitung",
+    "Hoellengebirge traverse",
+    "Höllengebirge Hüttentour",
+    "Rieder Hütte Hochleckenhaus"
+   ],
+   "region": "Oberösterreich",
+   "rank": 4,
+   "range": {
+    "en": "Höllengebirge",
+    "de": "Höllengebirge"
+   },
+   "range_in": {
+    "en": "the Höllengebirge",
+    "de": "das Höllengebirge"
+   },
+   "from": {
+    "en": "from the Gasthaus in der Kreh above Ebensee",
+    "de": "vom Gasthaus in der Kreh oberhalb von Ebensee"
+   },
+   "to": {
+    "en": "and back",
+    "de": "und zurück"
+   },
+   "photo_hut": "w87676412",
+   "huts": [
+    "w93710626",
+    "w87676412"
+   ],
+   "stages": [
+    {
+     "km": 9.6,
+     "time": "4:00",
+     "up": 1277,
+     "down": 167,
+     "from_place": "Kreh",
+     "to_hut": "w93710626",
+     "grade": "red"
+    },
+    {
+     "km": 8.6,
+     "time": "6:00",
+     "up": 676,
+     "down": 854,
+     "from_hut": "w93710626",
+     "to_hut": "w87676412",
+     "grade": "black"
+    },
+    {
+     "km": 11.6,
+     "time": "4:00",
+     "up": 178,
+     "down": 1104,
+     "from_hut": "w87676412",
+     "to_place": "Kreh",
+     "grade": "red"
+    }
+   ],
+   "_note": "Rank 4 in Upper Austria: a three-day round over the Höllengebirge between the Traunsee and the Attersee, starting and ending at the Gasthaus in der Kreh in the Langbath valley above Ebensee.",
+   "stages_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/die-hoellengebirgsueberschreitung",
+    "checked": "2026-12-16",
+    "note": "Bergwelten's three stages of the Höllengebirgsüberschreitung by Christina Schwann: from the Gasthaus in der Kreh on path 832 up to the Feuerkogel and across the plateau to the Rieder Hütte; past the Brunnkogel over the Grünalmkogel and the Pfaffengrabenhöhe, past the Jagerköpfl and the Grißalm to the Hochleckenhaus; down past the Aurach spring to the Taferlklause, past the Langbath lakes and back to the Kreh. Stage 2 has easy scrambling.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/35858",
+     "https://www.bergwelten.com/t/w/35859",
+     "https://www.bergwelten.com/t/w/35860"
+    ]
+   },
+   "grades_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/die-hoellengebirgsueberschreitung",
+    "checked": "2026-12-16",
+    "note": "Austria's trail colours: blue easy, red intermediate, black difficult. Bergwelten rates stages 1 and 3 mittel (T2), so red, and stage 2 schwer (T3), so black.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/35858",
+     "https://www.bergwelten.com/t/w/35859",
+     "https://www.bergwelten.com/t/w/35860"
+    ]
+   }
   }
  ]
 }
