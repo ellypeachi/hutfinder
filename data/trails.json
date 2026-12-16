@@ -2588,6 +2588,156 @@
      "https://www.wanderdoerfer.at/salzburg/wanderweg/3-tages-huettentour-tag-3/"
     ]
    }
+  },
+  {
+   "slug": "glocknerrunde",
+   "indexed": false,
+   "name": "Glocknerrunde",
+   "name_en": "Grossglockner Trail",
+   "spellings": [
+    "Glockner Runde",
+    "Großglocknerrunde",
+    "Grossglocknerrunde",
+    "Glockner Trail",
+    "Glocknerrunde Hohe Tauern"
+   ],
+   "region": "Salzburg",
+   "rank": 4,
+   "range": {
+    "en": "Glockner Group",
+    "de": "Glocknergruppe"
+   },
+   "range_in": {
+    "en": "the Glockner Group",
+    "de": "die Glocknergruppe"
+   },
+   "from": {
+    "en": "from the Mooserboden reservoir above Kaprun",
+    "de": "vom Stausee Mooserboden oberhalb von Kaprun"
+   },
+   "to": {
+    "en": "to the Kaprun glacier railway car park",
+    "de": "zum Parkplatz der Kapruner Gletscherbahnen"
+   },
+   "photo_hut": "w724669146",
+   "huts": [
+    "w94208773",
+    "n1567490026",
+    "village:kals",
+    "w724669146",
+    "w114133557",
+    "village:fusch"
+   ],
+   "villages": {
+    "kals": {
+     "name": "Kals am Großglockner",
+     "elevation": 1320,
+     "lat": 46.99997,
+     "lng": 12.64452
+    },
+    "fusch": {
+     "name": "Fusch an der Großglocknerstraße",
+     "elevation": 810,
+     "lat": 47.228,
+     "lng": 12.827
+    }
+   },
+   "stages": [
+    {
+     "km": 12.2,
+     "time": "6:00",
+     "up": 984,
+     "down": 724,
+     "from_place": "Mooserboden",
+     "to_hut": "w94208773",
+     "grade": "red"
+    },
+    {
+     "km": 13.3,
+     "time": "8:00",
+     "up": 1168,
+     "down": 815,
+     "from_hut": "w94208773",
+     "to_hut": "n1567490026",
+     "grade": "black"
+    },
+    {
+     "km": 11.4,
+     "time": "5:30",
+     "up": 211,
+     "down": 1535,
+     "from_hut": "n1567490026",
+     "to_hut": "village:kals",
+     "grade": "black"
+    },
+    {
+     "km": 14,
+     "time": "7:00",
+     "up": 1521,
+     "down": 210,
+     "from_hut": "village:kals",
+     "to_hut": "w724669146",
+     "grade": "black"
+    },
+    {
+     "km": 7,
+     "time": "3:00",
+     "up": 223,
+     "down": 732,
+     "from_hut": "w724669146",
+     "to_hut": "w114133557",
+     "grade": "black"
+    },
+    {
+     "km": 22,
+     "time": "8:00",
+     "up": 690,
+     "down": 2007,
+     "from_hut": "w114133557",
+     "to_hut": "village:fusch",
+     "grade": "red"
+    },
+    {
+     "km": 15,
+     "time": "7:30",
+     "up": 1564,
+     "down": 1461,
+     "from_hut": "village:fusch",
+     "to_place": "Kaprun",
+     "grade": "black"
+    }
+   ],
+   "_note": "Rank 4 in Salzburg: the Glocknerrunde, round the Großglockner through Salzburg, East Tyrol and Carinthia. It starts and ends in Kaprun's valley (Mooserboden is reached by bus and lifts from Kaprun). Kals am Großglockner and Fusch an der Großglocknerstraße are village nights; no tourist board page of places to stay turned up for either, so their cards have no link. A village's height is EU-DEM's at the point where the line reaches it. The Berghotel Rudolfshütte was added to the hut list for this trail.",
+   "stages_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/glocknerrunde",
+    "checked": "2026-12-16",
+    "note": "Bergwelten's seven stages of the Glocknerrunde, taking 5a and 6a (over the Glocknerhaus) rather than 5b and 6b (down to Heiligenblut): from the Mooserboden over the Kapruner Törl to the Rudolfshütte; past the Weißsee, over the Kalser Tauern and the Gradötzsattel to the Sudetendeutsche Hütte; over the Dürrenfeldscharte and the Hohes Tor down to Kals; past the Glorer Hütte to the Salmhütte; over the Stockerscharte and past the Margaritze reservoir to the Glocknerhaus; over the Untere Pfandlscharte, past the Trauneralm and through Ferleiten to Fusch; past the Hirzbachalm and the Gleiwitzer Hütte over the Brandlscharte down to the car park of Kaprun's glacier railways (the Gletscherjet valley station). The map's line for stage 3 is about 1.4 km longer and for stage 7 about 2.6 km longer than Bergwelten's. Bergwelten warns of old snow early in the season on stage 3 and recommends crampons or microspikes then.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/36605",
+     "https://www.bergwelten.com/t/w/36607",
+     "https://www.bergwelten.com/t/w/36608",
+     "https://www.bergwelten.com/t/w/36613",
+     "https://www.bergwelten.com/t/w/36615",
+     "https://www.bergwelten.com/t/w/36620",
+     "https://www.bergwelten.com/t/w/36622"
+    ]
+   },
+   "grades_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/glocknerrunde",
+    "checked": "2026-12-16",
+    "note": "Austria's trail colours: blue easy, red intermediate, black difficult. Bergwelten rates stages 1 and 6 mittel (T2), so red, and stages 2, 3, 4, 5 and 7 schwer (T3), so black.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/36605",
+     "https://www.bergwelten.com/t/w/36607",
+     "https://www.bergwelten.com/t/w/36608",
+     "https://www.bergwelten.com/t/w/36613",
+     "https://www.bergwelten.com/t/w/36615",
+     "https://www.bergwelten.com/t/w/36620",
+     "https://www.bergwelten.com/t/w/36622"
+    ]
+   }
   }
  ]
 }
