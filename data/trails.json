@@ -1774,6 +1774,131 @@
      "https://www.schladming-dachstein.at/de/aktivitaeten/touren/Hallstatt-Bad-Goisern-7C-Dachstein-Rundwanderweg-3A-Etappe-07_tour_9815"
     ]
    }
+  },
+  {
+   "slug": "karnischer-hoehenweg",
+   "indexed": false,
+   "name": "Karnischer Höhenweg",
+   "name_en": "Carnic High Trail",
+   "spellings": [
+    "Karnischer Hoehenweg",
+    "Karnischer Höhenweg 403",
+    "Carnic Peace Trail",
+    "Carnic High Route",
+    "Friedensweg",
+    "Traversata Carnica"
+   ],
+   "region": "Kärnten",
+   "rank": 1,
+   "range": {
+    "en": "Carnic Alps",
+    "de": "Karnische Alpen"
+   },
+   "range_in": {
+    "en": "the Carnic Alps",
+    "de": "die Karnischen Alpen"
+   },
+   "from": {
+    "en": "from the Leckfeldalm above Sillian",
+    "de": "von der Leckfeldalm über Sillian"
+   },
+   "to": {
+    "en": "to the Nassfeld",
+    "de": "zum Nassfeld"
+   },
+   "photo_hut": "w86101191",
+   "huts": [
+    "w136869246",
+    "w205397977",
+    "w233647338",
+    "w86101191",
+    "w136126326"
+   ],
+   "stages": [
+    {
+     "km": 12,
+     "time": "6:00",
+     "up": 950,
+     "down": 550,
+     "from_place": "Leckfeldalm",
+     "to_hut": "w136869246",
+     "grade": "red"
+    },
+    {
+     "km": 12,
+     "time": "5:15",
+     "up": 810,
+     "down": 1170,
+     "from_hut": "w136869246",
+     "to_hut": "w205397977",
+     "grade": "red"
+    },
+    {
+     "km": 17.8,
+     "time": "8:15",
+     "up": 1170,
+     "down": 1245,
+     "from_hut": "w205397977",
+     "to_hut": "w233647338",
+     "grade": "black"
+    },
+    {
+     "km": 14.5,
+     "time": "7:00",
+     "up": 790,
+     "down": 690,
+     "from_hut": "w233647338",
+     "to_hut": "w86101191",
+     "grade": "red"
+    },
+    {
+     "km": 25,
+     "time": "10:00",
+     "up": 1540,
+     "down": 1770,
+     "from_hut": "w86101191",
+     "to_hut": "w136126326",
+     "grade": "black"
+    },
+    {
+     "km": 23.6,
+     "time": "9:00",
+     "up": 870,
+     "down": 1000,
+     "from_hut": "w136126326",
+     "to_place": "Nassfeld",
+     "grade": "red"
+    }
+   ],
+   "_note": "Rank 1 in Carinthia. The hut part of the trail: Bergwelten's stages 7 and 8, on to Thörl-Maglern, sleep at inns.",
+   "stages_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/lp/karnischer-hoehenweg",
+    "checked": "2026-12-16",
+    "note": "Bergwelten's stages 1 to 6 of the Karnischer Höhenweg, its hut nights from the Leckfeldalm above Sillian to the Nassfeld. Stage 1 passes the Sillianer Hütte, stage 2 the Filmoor-Standschützenhütte; stage 4 crosses into Italy over the Giramondo pass; stage 5 passes the Untere Valentinalm and the Plöckenhaus. Stage 6's figures run to the Alpenhotel Plattner, a short walk up the road from the Nassfeld pass, where the map's line ends. Bergwelten's stages 7 and 8, on to Thörl-Maglern, sleep at inns, so they're left out.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/7238",
+     "https://www.bergwelten.com/t/w/7240",
+     "https://www.bergwelten.com/t/w/7243",
+     "https://www.bergwelten.com/t/w/7244",
+     "https://www.bergwelten.com/t/w/7276",
+     "https://www.bergwelten.com/t/w/7277"
+    ]
+   },
+   "grades_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/lp/karnischer-hoehenweg",
+    "checked": "2026-12-16",
+    "note": "Austria's trail colours: blue easy, red intermediate, black difficult. Bergwelten rates stages 3 and 5 schwer (T3), so black, and the others mittel (T2), so red.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/7238",
+     "https://www.bergwelten.com/t/w/7240",
+     "https://www.bergwelten.com/t/w/7243",
+     "https://www.bergwelten.com/t/w/7244",
+     "https://www.bergwelten.com/t/w/7276",
+     "https://www.bergwelten.com/t/w/7277"
+    ]
+   }
   }
  ]
 }
