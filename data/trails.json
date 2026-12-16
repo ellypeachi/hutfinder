@@ -1046,6 +1046,127 @@
     "checked": "2026-12-16",
     "note": "Austria's trail colours: blue easy, red intermediate, black difficult. Bergwelten rates stages 1 and 7 mittel (T2), so red, and stages 2 to 6 schwer (T4), so black."
    }
+  },
+  {
+   "slug": "karwendel-hoehenweg",
+   "indexed": false,
+   "name": "Karwendel Höhenweg",
+   "name_en": "Karwendel High Trail",
+   "spellings": [
+    "Karwendel Hohenweg",
+    "Karwendel Hoehenweg",
+    "Karwendel-Höhenweg"
+   ],
+   "region": "Tirol",
+   "rank": 5,
+   "range": {
+    "en": "Karwendel",
+    "de": "Karwendel"
+   },
+   "range_in": {
+    "en": "the Karwendel",
+    "de": "das Karwendel"
+   },
+   "from": {
+    "en": "from Reith bei Seefeld",
+    "de": "von Reith bei Seefeld"
+   },
+   "to": {
+    "en": "to Scharnitz",
+    "de": "nach Scharnitz"
+   },
+   "photo_hut": "w117889584",
+   "huts": [
+    "w166643728",
+    "w26716681",
+    "w117889584",
+    "w148049142",
+    "w119196451"
+   ],
+   "stages": [
+    {
+     "km": 6.5,
+     "time": "4:30",
+     "up": 1130,
+     "down": 10,
+     "from_place": "Reith bei Seefeld",
+     "to_hut": "w166643728",
+     "grade": "red"
+    },
+    {
+     "km": 6.7,
+     "time": "4:00",
+     "up": 370,
+     "down": 795,
+     "from_hut": "w166643728",
+     "to_hut": "w26716681",
+     "grade": "black"
+    },
+    {
+     "km": 16.5,
+     "time": "9:00",
+     "up": 1150,
+     "down": 1400,
+     "from_hut": "w26716681",
+     "to_hut": "w117889584",
+     "grade": "black"
+    },
+    {
+     "km": 8.9,
+     "time": "4:30",
+     "up": 590,
+     "down": 390,
+     "from_hut": "w117889584",
+     "to_hut": "w148049142",
+     "grade": "black"
+    },
+    {
+     "km": 9,
+     "time": "6:00",
+     "up": 800,
+     "down": 1100,
+     "from_hut": "w148049142",
+     "to_hut": "w119196451",
+     "grade": "black"
+    },
+    {
+     "km": 19.3,
+     "time": "5:30",
+     "up": 30,
+     "down": 835,
+     "from_hut": "w119196451",
+     "to_place": "Scharnitz",
+     "grade": "red"
+    }
+   ],
+   "stages_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/6-tage-im-groessten-naturpark-oesterreichs",
+    "checked": "2026-12-16",
+    "note": "Bergwelten's 6 stages of the Karwendel Höhenweg, Reith bei Seefeld to Scharnitz. Stage 3 goes over the Frau Hitt Sattel, the Seegrube and the Hafelekar; stage 5's figures include the Großer Bettelwurf summit, which the map line leaves out.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/35103",
+     "https://www.bergwelten.com/t/w/35105",
+     "https://www.bergwelten.com/t/w/35106",
+     "https://www.bergwelten.com/t/w/35107",
+     "https://www.bergwelten.com/t/w/35108",
+     "https://www.bergwelten.com/t/w/35109"
+    ]
+   },
+   "grades_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/6-tage-im-groessten-naturpark-oesterreichs",
+    "checked": "2026-12-16",
+    "note": "Austria's trail colours: blue easy, red intermediate, black difficult. Bergwelten rates stages 1 and 6 mittel (T2), so red, and stages 2 to 5 schwer (T3 to T4), so black.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/35103",
+     "https://www.bergwelten.com/t/w/35105",
+     "https://www.bergwelten.com/t/w/35106",
+     "https://www.bergwelten.com/t/w/35107",
+     "https://www.bergwelten.com/t/w/35108",
+     "https://www.bergwelten.com/t/w/35109"
+    ]
+   }
   }
  ]
 }
