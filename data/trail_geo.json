@@ -298,5 +298,26 @@
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
   }
+ },
+ "steinernes-meer-huettentour": {
+  "line": "egr`HemmmAyCoEGsAwA}Ak@gCo@D_AqEUXJrCc@k@OhAGkAiAqD{H{E}AsFqAy@MoCQGq@lBMSOyFf@yG_@G]nA?oAgB}Da@gEAuJs@_CwCa@{CiB{@Hq@_@Up@iBq@WdA~@fBYbGY~@iAQSlBcCdFcBv@JyJwBeG_BuH}Ac@`AUX_AOy@]p@u@yAqBlA\\gGUQVSe@WRQMa@m@MCq@^MMQ`@i@@a@_@I^aBg@n@IaBWc@[TCaA[@@mAgAoCe@L{@q@b@s@Gu@}@Ae@eBQVp@kDf@qXI_B_AsC_DiAsEcKtBoBz@cD]kFi@}BaBoCuBeGyEmEgALMW[f@{A_@aAb@eBrDMo@{@g@Y{AsAD]]yAyDgIcBg@a@I}@_AcAEo@gImB_DmCcCg@g@i@HMg@IW[z@u@i@MCg@gAmA{@Cl@k@u@Wv@m@y@aAo@R^yByAJ@m@k@OH_@gB[aAoACq@xEgMSOXu@sCcDsCf@{@pEsBpDgGj@q@b@RoAOi@iA[wNlBmAfBcCb@]fBo@f@o@xBiFhAoAWmAz@w@IWpA}CiByDvCeCd@f@n@oB~@e@fAgEvA_J_Aq@s@q@nBQhE_@T?nAyA|AgAxLkBzCwBdAaDnCk@fAu@Uq@ZgAdCJv@mDMgDh@_@f@uFm@tFl@^g@fDi@lDLKw@fAeCp@[t@Tj@gA`DoCvBeAjB{CfAyLxA}A?oA^UPiEp@oBp@r@~I~@fEwAd@gAnB_Ag@o@dCe@xDwC|ChBVqAv@HlA{@nAVhFiAn@yBn@g@\\gBbCc@lAgBvNmBhAZNh@SnAp@c@fGk@rBqDz@qEnAe@rCD`C_An@VfE{Br@Bl@x@bEnAl@w@tA@pAaF`@gDx@o@hFz@dAnBjB[~FdDTh@nCwB|@}Cf@]|@gEd@IAaDdAeFd@g@`AqDb@STmAhAQ|@iAZ`@~@[|@w@Jl@rAkAXyAv@MnBoBfA?f@|BpAAnCiBd@@tBgFhDcEd@gB@oCpB}DpDGL\\lC_@Hb@Wb@r@|@a@f@JVvB|@j@bC@jBdD|Cb@IC_Cx@IE}D^j@P]F`@p@AH`@QAIl@VrAhBpBVxCZY^lBjAx@Gk@jAPFmA\\F?uB^s@Bd@^o@^lAh@e@D|AFi@r@a@By@JZ^S@a@\\RBbBJUF\\Nk@Jl@u@dCPxBxDfEbCLfAhEj@{@T_DfA|BtAzFrCxCb@tBhBp@z@UbAv@tBKGkAp@GCg@t@gAR^Ve@`B`C?q@n@}@H}BXXV}A`@SlFh@zAz@lAfB~Ej@~B}@pFz@fBSdBkAhCcDvMgDh@Rt@zA`Br@|UbApIpClLvA\\y@tB_BjD}FxFc@~FgDrB]zLqIpF{AlFXtF}@|IgHdBi@nCJdV`JfBbIn@]tBtKtDzJdA[jAh@n@pCvCpC",
+  "line_source": {
+   "name": "OpenStreetMap",
+   "credit": "© OpenStreetMap contributors",
+   "license": "ODbL",
+   "url": "https://www.openstreetmap.org/copyright",
+   "via": "OpenStreetMap's waymarked hiking routes in the Steinernes Meer via Waymarked Trails, joined from Saalfelden through each hut",
+   "fetched": "2026-12-16"
+  },
+  "heights_step_m": 100,
+  "heights": [837, 850, 865, 884, 903, 913, 933, 945, 953, 965, 980, 996, 1001, 1012, 1028, 1053, 1078, 1097, 1155, 1195, 1222, 1255, 1260, 1292, 1322, 1341, 1352, 1367, 1387, 1402, 1421, 1431, 1446, 1483, 1512, 1532, 1539, 1582, 1629, 1657, 1679, 1687, 1691, 1704, 1716, 1717, 1707, 1713, 1722, 1746, 1734, 1723, 1741, 1764, 1784, 1796, 1788, 1796, 1819, 1856, 1872, 1887, 1915, 1930, 1954, 1991, 2033, 2077, 2124, 2151, 2196, 2231, 2244, 2219, 2197, 2175, 2151, 2146, 2139, 2125, 2111, 2104, 2083, 2059, 2033, 2014, 2014, 2029, 2040, 2051, 2052, 2045, 2042, 2036, 2029, 2035, 2050, 2064, 2072, 2086, 2087, 2094, 2098, 2106, 2113, 2118, 2131, 2125, 2113, 2108, 2108, 2118, 2129, 2127, 2115, 2110, 2102, 2096, 2093, 2082, 2080, 2069, 2060, 2043, 2031, 2031, 2038, 2044, 2045, 2056, 2045, 2036, 2024, 2011, 2021, 2043, 2070, 2093, 2109, 2117, 2133, 2146, 2146, 2153, 2153, 2154, 2158, 2176, 2181, 2172, 2182, 2205, 2226, 2250, 2270, 2283, 2295, 2302, 2297, 2288, 2271, 2259, 2257, 2256, 2250, 2252, 2255, 2246, 2234, 2223, 2203, 2183, 2173, 2170, 2142, 2119, 2108, 2084, 2076, 2050, 2006, 1916, 1873, 1823, 1804, 1756, 1705, 1659, 1627, 1637, 1592, 1547, 1529, 1506, 1491, 1471, 1465, 1443, 1422, 1375, 1358, 1329, 1317, 1291, 1267, 1240, 1218, 1198, 1173, 1159, 1155, 1138, 1121, 1104, 1088, 1072, 1055, 1038, 1027, 1012, 1000, 985, 968, 954, 945, 935, 923, 914, 905, 895, 885, 874, 871, 867, 858, 853, 847, 841, 840, 836, 830, 826, 823, 817, 817, 813, 810, 807, 804, 805, 806],
+  "heights_source": {
+   "name": "EU-DEM v1.1",
+   "credit": "Copernicus EU-DEM",
+   "note": "Produced using Copernicus data and information funded by the European Union - EU-DEM layers.",
+   "url": "https://www.opentopodata.org/datasets/eudem/",
+   "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
+   "fetched": "2026-12-16"
+  }
  }
 }

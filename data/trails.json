@@ -1899,6 +1899,114 @@
      "https://www.bergwelten.com/t/w/7277"
     ]
    }
+  },
+  {
+   "slug": "steinernes-meer-huettentour",
+   "indexed": false,
+   "name": "Steinernes Meer Hüttentour",
+   "name_en": "Steinernes Meer Hut Hike",
+   "spellings": [
+    "Steinernes Meer Huettentour",
+    "Steinernes Meer Durchquerung",
+    "Durchs Steinerne Meer",
+    "Steinernes Meer hut tour",
+    "Sea of Stone hut hike"
+   ],
+   "region": "Salzburg",
+   "rank": 1,
+   "range": {
+    "en": "Steinernes Meer",
+    "de": "Steinernes Meer"
+   },
+   "range_in": {
+    "en": "the Steinernes Meer",
+    "de": "das Steinerne Meer"
+   },
+   "from": {
+    "en": "from Saalfelden",
+    "de": "von Saalfelden"
+   },
+   "to": {
+    "en": "to Maria Alm",
+    "de": "nach Maria Alm"
+   },
+   "photo_hut": "w32499717",
+   "huts": [
+    "n389786192",
+    "w32499717",
+    "w29176116"
+   ],
+   "stages": [
+    {
+     "km": 3.9,
+     "time": "2:30",
+     "up": 854,
+     "down": 30,
+     "from_place": "Saalfelden",
+     "to_hut": "n389786192",
+     "grade": "red"
+    },
+    {
+     "km": 7,
+     "time": "3:30",
+     "up": 710,
+     "down": 290,
+     "from_hut": "n389786192",
+     "to_hut": "w32499717",
+     "grade": "black"
+    },
+    {
+     "km": 6.5,
+     "time": "3:00",
+     "up": 350,
+     "down": 290,
+     "from_hut": "w32499717",
+     "to_hut": "w29176116",
+     "grade": "red"
+    },
+    {
+     "km": 7.5,
+     "time": "4:00",
+     "up": 0,
+     "down": 1350,
+     "from_hut": "w29176116",
+     "to_place": "Maria Alm"
+    }
+   ],
+   "_note": "Rank 1 in Salzburg, its first trail. The Salzburg side of the Steinernes Meer, so every night is in Austria: the German Kärlingerhaus, which most longer rounds use, isn't in our hut list.",
+   "stages_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/t/w/38599",
+    "checked": "2026-12-16",
+    "note": "Stage 1 is Bergwelten's walk up to the Peter-Wiechenthaler-Hütte from the Bachwinkl car park in Saalfelden; stage 2 Bergwelten's crossing over the Weißbachlscharte (some rope-protected passages) to the Ingolstädter Haus. Stage 3, the Eichstätter Weg to the Riemannhaus, is alpenvereinaktiv's. Stage 4, down the Ramseidersteig and the Griesbachwinkl to Maria Alm, is the Deutscher Alpenverein's Steinernes Meer brochure, which gives only the 1,350 m of descent.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/28850",
+     "https://www.bergwelten.com/t/w/38599",
+     "https://www.outdooractive.com/de/route/bergtour/berchtesgadener-alpen/uebergang-ingolstaedter-haus-zum-riemannhaus/39071513/",
+     "https://magazin.alpenverein.de/files/1403-das-steinerne-meer-broschuere_ol.pdf"
+    ],
+    "also": [
+     {
+      "name": "alpenvereinaktiv",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/uebergang-ingolstaedter-haus-zum-riemannhaus/39071513/"
+     },
+     {
+      "name": "Deutscher Alpenverein",
+      "url": "https://magazin.alpenverein.de/files/1403-das-steinerne-meer-broschuere_ol.pdf"
+     }
+    ]
+   },
+   "grades_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/t/w/38599",
+    "checked": "2026-12-16",
+    "note": "Austria's trail colours: blue easy, red intermediate, black difficult. Bergwelten rates stage 1 mittel (T2), so red, and stage 2 schwer (T3), so black; alpenvereinaktiv rates stage 3 mittel, so red. Stage 4 has no rating, so no colour.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/28850",
+     "https://www.bergwelten.com/t/w/38599",
+     "https://www.outdooractive.com/de/route/bergtour/berchtesgadener-alpen/uebergang-ingolstaedter-haus-zum-riemannhaus/39071513/"
+    ]
+   }
   }
  ]
 }
