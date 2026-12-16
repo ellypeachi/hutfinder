@@ -3072,6 +3072,105 @@
      "https://www.bergwelten.com/t/w/35860"
     ]
    }
+  },
+  {
+   "slug": "verwallrunde",
+   "indexed": false,
+   "name": "Verwallrunde",
+   "name_en": "Verwall Hut Tour",
+   "spellings": [
+    "Verwall Runde",
+    "Verwalltour",
+    "Verwall-Runde Montafon Arlberg",
+    "Verwall hut tour"
+   ],
+   "region": "Vorarlberg",
+   "rank": 2,
+   "range": {
+    "en": "Verwall",
+    "de": "Verwall"
+   },
+   "range_in": {
+    "en": "the Verwall",
+    "de": "das Verwall"
+   },
+   "from": {
+    "en": "from the Wormser Hütte above Schruns",
+    "de": "von der Wormser Hütte oberhalb von Schruns"
+   },
+   "to": {
+    "en": "to St. Christoph am Arlberg",
+    "de": "nach St. Christoph am Arlberg"
+   },
+   "photo_hut": "w130176573",
+   "huts": [
+    "w85801026",
+    "w163922893",
+    "w130176573"
+   ],
+   "stages": [
+    {
+     "km": 20.6,
+     "time": "10:00",
+     "up": 1180,
+     "down": 1180,
+     "from_place": "Wormser Hütte",
+     "to_hut": "w85801026",
+     "grade": "red"
+    },
+    {
+     "km": 11.8,
+     "time": "6:00",
+     "up": 620,
+     "down": 1230,
+     "from_hut": "w85801026",
+     "to_hut": "w163922893",
+     "grade": "red"
+    },
+    {
+     "km": 9.4,
+     "time": "5:30",
+     "up": 1220,
+     "down": 820,
+     "from_hut": "w163922893",
+     "to_hut": "w130176573",
+     "grade": "red"
+    },
+    {
+     "km": 6.5,
+     "time": "2:00",
+     "up": 110,
+     "down": 430,
+     "from_hut": "w130176573",
+     "to_place": "St. Christoph am Arlberg",
+     "grade": "red"
+    }
+   ],
+   "_note": "Rank 2 in Vorarlberg: the Verwall hut tour from the Montafon to the Arlberg. It starts at the Wormser Hütte, reached with the Hochjoch and Sennigrat lifts from Schruns, and ends at the bus stop on the Arlberg pass. The Konstanzer Hütte stands just across the border in Tyrol.",
+   "stages_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/die-verwallrunde",
+    "checked": "2026-12-16",
+    "note": "Bergwelten's four stages of the Verwallrunde by Christina Schwann: from the Wormser Hütte over the Kreuzjoch, the Grasjoch, the Wormser Törl and along the Piziguter Grat, over the Roßberg, the Valschavieljöchle and the Madererjöchle to the Neue Heilbronner Hütte; on the Bruckmannweg over the Wannenjöchle into the Fasul valley to the Konstanzer Hütte; on the Reutlinger Weg over the Gstansjoch, past the Kaltenberg lake and over the Krachenjoch to the Kaltenberghütte; down to St. Christoph am Arlberg. Bergwelten titles stage 4 'Kaltenberghütte – Schruns' but describes the walk down to St. Christoph, where it ends. The map's line for stage 2 is about 1 km longer than Bergwelten's.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/27223",
+     "https://www.bergwelten.com/t/w/27298",
+     "https://www.bergwelten.com/t/w/27299",
+     "https://www.bergwelten.com/t/w/27301"
+    ]
+   },
+   "grades_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/die-verwallrunde",
+    "checked": "2026-12-16",
+    "note": "Austria's trail colours: blue easy, red intermediate, black difficult. Bergwelten rates all four stages mittel (T2), so red.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/27223",
+     "https://www.bergwelten.com/t/w/27298",
+     "https://www.bergwelten.com/t/w/27299",
+     "https://www.bergwelten.com/t/w/27301"
+    ]
+   }
   }
  ]
 }
