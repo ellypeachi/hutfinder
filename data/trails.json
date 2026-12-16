@@ -2861,6 +2861,129 @@
      "https://www.bergwelten.com/t/w/37024"
     ]
    }
+  },
+  {
+   "slug": "wiener-hoehenweg",
+   "indexed": false,
+   "name": "Wiener Höhenweg",
+   "name_en": "Vienna High Trail",
+   "spellings": [
+    "Wiener Hoehenweg",
+    "Wiener Höhenweg Schobergruppe",
+    "Vienna Höhenweg",
+    "Schobergruppe Hüttentour"
+   ],
+   "region": "Kärnten",
+   "rank": 3,
+   "range": {
+    "en": "Schober Group",
+    "de": "Schobergruppe"
+   },
+   "range_in": {
+    "en": "the Schober Group",
+    "de": "die Schobergruppe"
+   },
+   "from": {
+    "en": "from the Iselsberg pass",
+    "de": "vom Iselsberg"
+   },
+   "to": {
+    "en": "to the Glocknerhaus",
+    "de": "zum Glocknerhaus"
+   },
+   "photo_hut": "n389785661",
+   "huts": [
+    "n389786541",
+    "w92957930",
+    "n389785661",
+    "n301262877",
+    "w126087678"
+   ],
+   "stages": [
+    {
+     "km": 5.7,
+     "time": "2:30",
+     "up": 720,
+     "down": 20,
+     "from_place": "Iselsberg",
+     "to_hut": "n389786541",
+     "grade": "red"
+    },
+    {
+     "km": 8.4,
+     "time": "4:00",
+     "up": 817,
+     "down": 213,
+     "from_hut": "n389786541",
+     "to_hut": "w92957930",
+     "grade": "red"
+    },
+    {
+     "km": 6,
+     "time": "4:00",
+     "up": 662,
+     "down": 702,
+     "from_hut": "w92957930",
+     "to_hut": "n389785661",
+     "grade": "black"
+    },
+    {
+     "km": 5.4,
+     "time": "5:00",
+     "up": 719,
+     "down": 862,
+     "from_hut": "n389785661",
+     "to_hut": "n301262877",
+     "grade": "black"
+    },
+    {
+     "km": 9.3,
+     "time": "5:00",
+     "up": 846,
+     "down": 540,
+     "from_hut": "n301262877",
+     "to_hut": "w126087678",
+     "grade": "black"
+    },
+    {
+     "km": 10.8,
+     "time": "5:00",
+     "up": 577,
+     "down": 1123,
+     "from_hut": "w126087678",
+     "to_place": "Glocknerhaus",
+     "grade": "black"
+    }
+   ],
+   "_note": "Rank 3 in Carinthia: the Wiener Höhenweg through the Schober group in the Hohe Tauern National Park, from the Iselsberg pass on the Carinthia–East Tyrol border to the Glocknerhaus, where the Tauernhöhenweg starts. The Glorer Hütte stands just across the border in East Tyrol.",
+   "stages_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/wiener-hoehenweg-in-6-etappen-durch-die-schobergruppe",
+    "checked": "2026-12-16",
+    "note": "Bergwelten's six stages of the Wiener Höhenweg by Christina Geyer: from the Iselsberg pass to the Winklerner Hütte; past the Roaner Alm over the Obere Seescharte to the Wangenitzseehütte; past the Kreuzsee over the Kreuzseeschartl and the Niedere Gradenscharte to the Adolf-Nossberger-Hütte; over the Hornscharte to the Elberfelder Hütte; over the Kesselkeessattel and the Peischlachtörl to the Glorer Hütte; past the Salmhütte, over the Stockerscharte and past the Margaritze reservoir to the Glocknerhaus. The Hornscharte and the Niedere Gradenscharte have fixed ropes. The map's line for stage 1 is about 1 km shorter than Bergwelten's.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/37072",
+     "https://www.bergwelten.com/t/w/37073",
+     "https://www.bergwelten.com/t/w/37074",
+     "https://www.bergwelten.com/t/w/37075",
+     "https://www.bergwelten.com/t/w/37076",
+     "https://www.bergwelten.com/t/w/37077"
+    ]
+   },
+   "grades_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/wiener-hoehenweg-in-6-etappen-durch-die-schobergruppe",
+    "checked": "2026-12-16",
+    "note": "Austria's trail colours: blue easy, red intermediate, black difficult. Bergwelten rates stages 1 and 2 mittel (T2), so red, and stages 3 to 6 schwer (T3), so black.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/37072",
+     "https://www.bergwelten.com/t/w/37073",
+     "https://www.bergwelten.com/t/w/37074",
+     "https://www.bergwelten.com/t/w/37075",
+     "https://www.bergwelten.com/t/w/37076",
+     "https://www.bergwelten.com/t/w/37077"
+    ]
+   }
   }
  ]
 }
