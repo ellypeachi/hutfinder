@@ -373,7 +373,7 @@ export const de = {
   "page.trail.route": "Eine Hüttentour durch {range}, {from} {to}, jede Nacht auf einer anderen Hütte.",
   "page.trail.bookAll": "Alle {n} Hütten sind auf hut-reservation.org online buchbar.",
   "page.trail.bookBoth": "Beide Hütten sind auf hut-reservation.org online buchbar.",
-  "page.trail.bookSome": "{k} der {n} Hütten sind auf hut-reservation.org online buchbar. Die anderen buchst du per Telefon oder E-Mail direkt bei der Hütte.",
+  "page.trail.bookSome": { one: "{k} der {n} Hütten sind auf hut-reservation.org online buchbar. Die andere buchst du per Telefon oder E-Mail direkt bei der Hütte.", other: "{k} der {n} Hütten sind auf hut-reservation.org online buchbar. Die anderen buchst du per Telefon oder E-Mail direkt bei der Hütte." },
   "page.trail.bookNone": "Keine der Hütten ist online buchbar, du buchst also jede Nacht per Telefon oder E-Mail direkt bei der Hütte: wie du sie erreichst, steht unten.",
   "page.trail.allBookable": "Alle {n} Hütten online buchbar",
   "page.trail.allBookableBoth": "Beide Hütten online buchbar",

@@ -1167,6 +1167,115 @@
      "https://www.bergwelten.com/t/w/35109"
     ]
    }
+  },
+  {
+   "slug": "welser-hoehenweg",
+   "indexed": false,
+   "name": "Welser Höhenweg",
+   "name_en": "Welser High Trail",
+   "spellings": [
+    "Welser Hohenweg",
+    "Welser Hoehenweg",
+    "Welser Variante"
+   ],
+   "region": "Oberösterreich",
+   "rank": 2,
+   "range": {
+    "en": "Totes Gebirge",
+    "de": "Totes Gebirge"
+   },
+   "range_in": {
+    "en": "the Totes Gebirge",
+    "de": "das Tote Gebirge"
+   },
+   "from": {
+    "en": "from the Almtal near Grünau",
+    "de": "vom Almtal bei Grünau"
+   },
+   "to": {
+    "en": "to Bad Ischl",
+    "de": "nach Bad Ischl"
+   },
+   "photo_hut": "w232521425",
+   "huts": [
+    "w174282665",
+    "w232521425",
+    "w141809448",
+    "w169882694"
+   ],
+   "stages": [
+    {
+     "km": 12.5,
+     "time": "5:00",
+     "up": 1158,
+     "down": 8,
+     "from_place": "Jagersimmerl",
+     "to_hut": "w174282665",
+     "grade": "black"
+    },
+    {
+     "km": 9.1,
+     "time": "4:00",
+     "up": 575,
+     "down": 662,
+     "from_hut": "w174282665",
+     "to_hut": "w232521425",
+     "grade": "black"
+    },
+    {
+     "km": 10.3,
+     "time": "4:00",
+     "up": 464,
+     "down": 466,
+     "from_hut": "w232521425",
+     "to_hut": "w141809448",
+     "grade": "red"
+    },
+    {
+     "km": 14.3,
+     "time": "6:00",
+     "up": 723,
+     "down": 988,
+     "from_hut": "w141809448",
+     "to_hut": "w169882694",
+     "grade": "black"
+    },
+    {
+     "km": 14.3,
+     "time": "4:00",
+     "up": 71,
+     "down": 974,
+     "from_hut": "w169882694",
+     "to_place": "Bad Ischl",
+     "grade": "red"
+    }
+   ],
+   "stages_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/welser-hoehenweg-welser-variante-in-fuenf-tagen-ueber-das-tote-gebirge",
+    "checked": "2026-12-16",
+    "note": "Bergwelten's Welser Höhenweg, Welser variant, in 5 stages: from the Gasthof Jagersimmerl in the Almtal to Bad Ischl. Stage 4 passes the Wildenseehütte.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/50560",
+     "https://www.bergwelten.com/t/w/50561",
+     "https://www.bergwelten.com/t/w/50563",
+     "https://www.bergwelten.com/t/w/50564",
+     "https://www.bergwelten.com/t/w/50565"
+    ]
+   },
+   "grades_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/welser-hoehenweg-welser-variante-in-fuenf-tagen-ueber-das-tote-gebirge",
+    "checked": "2026-12-16",
+    "note": "Austria's trail colours: blue easy, red intermediate, black difficult. Bergwelten rates stages 1, 2 and 4 schwer (T3), so black, and stages 3 and 5 mittel (T2), so red.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/50560",
+     "https://www.bergwelten.com/t/w/50561",
+     "https://www.bergwelten.com/t/w/50563",
+     "https://www.bergwelten.com/t/w/50564",
+     "https://www.bergwelten.com/t/w/50565"
+    ]
+   }
   }
  ]
 }

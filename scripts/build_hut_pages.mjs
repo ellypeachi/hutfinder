@@ -1481,7 +1481,7 @@ function trailPage(L, t, assets) {
   const meta = [`${t.range[L.lang]}, ${region}`, stages].join(' · ')
   const summary = [
     L.t('page.trail.route', { range: t.range_in[L.lang], from: t.from[L.lang], to: t.to[L.lang] }),
-    d.book === n ? L.t(n === 2 ? 'page.trail.bookBoth' : 'page.trail.bookAll', { n: L.nf(n) }) : d.book ? L.t('page.trail.bookSome', { k: L.nf(d.book), n: L.nf(n) }) : L.t('page.trail.bookNone'),
+    d.book === n ? L.t(n === 2 ? 'page.trail.bookBoth' : 'page.trail.bookAll', { n: L.nf(n) }) : d.book ? L.t('page.trail.bookSome', { count: n - d.book, k: L.nf(d.book), n: L.nf(n) }) : L.t('page.trail.bookNone'),
   ].join(' ')
 
   const ph = photos[t.photo_hut]
