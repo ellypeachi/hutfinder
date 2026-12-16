@@ -2514,6 +2514,80 @@
      "https://www.bergwelten.com/t/w/8896"
     ]
    }
+  },
+  {
+   "slug": "grossarltal-huettentour",
+   "indexed": false,
+   "name": "Großarltal-Hüttentour",
+   "name_en": "Großarl Valley Hut Tour",
+   "spellings": [
+    "Grossarltal Huettentour",
+    "Großarltal 3-Tages-Hüttentour",
+    "Grossarl hut tour",
+    "Tal der Almen Hüttentour",
+    "Tappenkarsee Draugstein Ellmaualm"
+   ],
+   "region": "Salzburg",
+   "rank": 3,
+   "range": {
+    "en": "Radstadt Tauern",
+    "de": "Radstädter Tauern"
+   },
+   "range_in": {
+    "en": "the Radstadt Tauern",
+    "de": "die Radstädter Tauern"
+   },
+   "from": {
+    "en": "from Hüttschlag",
+    "de": "von Hüttschlag"
+   },
+   "to": {
+    "en": "to the Sonneggbrücke car park above Großarl",
+    "de": "zum Parkplatz Sonneggbrücke oberhalb von Großarl"
+   },
+   "photo_hut": "w129099296",
+   "huts": [
+    "w254568994",
+    "w127788419"
+   ],
+   "stages": [
+    {
+     "km": 11.0,
+     "time": "6:15",
+     "up": 1218,
+     "down": 736,
+     "from_place": "Hüttschlag",
+     "to_hut": "w254568994"
+    },
+    {
+     "km": 10.9,
+     "time": "5:15",
+     "up": 611,
+     "down": 596,
+     "from_hut": "w254568994",
+     "to_hut": "w127788419"
+    },
+    {
+     "km": 12.4,
+     "time": "5:15",
+     "up": 374,
+     "down": 1026,
+     "from_hut": "w127788419",
+     "to_place": "Sonneggbrücke"
+    }
+   ],
+   "_note": "Rank 3 in Salzburg: the Großarl valley tourist board's three-day hut tour through the 'valley of the alms'. Both nights are on staffed alms. The first night can also be at the Schrambachhütte next door on the Draugsteinalm, and the second at the Weißalm, passed half an hour before the Ellmaualm; the page shows the hut the stage ends at. The photo is of the Tappenkarseehütte, which stage 1 passes. The trail starts at the Hallmoosalm car parks in Hüttschlag's Karteis valley.",
+   "stages_source": {
+    "name": "Tourismusverband Großarltal (Österreichs Wanderdörfer)",
+    "url": "https://www.wanderdoerfer.at/salzburg/wanderweg/3-tages-huettentour-tag-1/",
+    "checked": "2026-12-16",
+    "note": "The tourist board's '3-Tages Hüttentour', days 1 to 3: from the Hallmoosalm car park past the Karteisalm over the Kreuzeck and Karteistörl to the Tappenkarseehütte and Tappenkarsee, over the Draugsteintörl to the Draugsteinalm; over the Filzmoossattel, Filzmooshöhe and Filzmooshörndl down to the Filzmoosalm, then past the Loosbühelalm and Weißalm to the Ellmaualm; over the Gründegg and Penkkopf past the Karseggalm and Breitenebenalm to the Sonneggbrücke car park, with a hiking taxi back to the valley. Times are the page's walking times. The map's line for day 3 is about 1.5 km shorter than the page's: it doesn't take the detour over the Henerbichl and the Trögseen.",
+    "pages": [
+     "https://www.wanderdoerfer.at/salzburg/wanderweg/3-tages-huettentour-tag-1/",
+     "https://www.wanderdoerfer.at/salzburg/wanderweg/3-tages-huettentour-tag-2/",
+     "https://www.wanderdoerfer.at/salzburg/wanderweg/3-tages-huettentour-tag-3/"
+    ]
+   }
   }
  ]
 }

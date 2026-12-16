@@ -403,5 +403,26 @@
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
   }
+ },
+ "grossarltal-huettentour": {
+  "line": "su}~G_o~oAcBsEyA{@cB~@wB{@}BwE\\CvB`CdAHnBiBTiBrAbApEeAxBfA|Ca@hCn@uJaOw@KeAeAm@eD{D}DwAoHuA}CLqA[cBkCqEoC{CRuBlAmE@aG|@mEuAgGk@eJp@cAx@iEDaFTFRyA|AgAb@}A`BwBlAyEpBmBxBuDfAaEnDO`FxArIkB~A_BTfBdIqLJgGyBeFi@kLZiHcBgPcDaEwFdC_HOiFcAHYcAe@uAmCcAu@h@gJ_Ao@[eDeAkBDw@}IaDmD{@SVq@q@mDd@sB}@aAiAHu@dAg@p@iCc@_@F[YAIw@m@St@aA{Bj@z@cBeIj@}Fm@eI~@gEM_K}B_McHp@h@sA|FWVE_Bm@g@Aq@cA~EoBnDKzBXnBKrEb@d@LpAQdCPLnAjK|@vAx@|DeAf@@n@r@~@wA`A}AhDsBz@k@dBQrDaAnBBlAkAxE]dFLx@S`Al@fHgAbD{@dLRdEd@`BQh@JbBdAjEz@AVb@~@zAlApE|BfDvArErC`ClApFMTLUmAqFsCaCwAsE}BgDmAqE_A{AWc@{@@x@lEz@fNUjD_A`EgAxAmDlBaErFgEbBoBfBy@@y@hCgBz@fAtCZAp@lA?x@`@H[|NLjA[tAIxCmAhDu@bH}ApCWpFiAdFTrHOpC}CnL{@tAwCbBdCsAlAeBlCyJ^gEUsHjAmFRqFeCY_LiF}FiBAaD[g@uBT{AdAqK{Di@a@BgDo@_@yAwCuCiBi@oCaEeB_BkBy@`@g@hCa@Vg@|Ew@rBy@bAaFvBsBlCjAaBO{AYy@oDi@kDmFc@cDgDkJGmAZyAQi@yErBqCtCi@RiAa@c@~@iB~@qLVcF~B{@I{@oAm@yCyBwD_A_DoEwE[kBTqAu@_@@{@_@}@_A^}@O{@bAkCxIaDrEiGrAeEjBc@OwCnD_AtDqH|A_EdLKzDgA|E_AVKm@e@KgEiFkGgCoDzBeAdBc@BXbEw@|CoBxBgDvAOt@i@?qAfCK~G}@xHTlCk@w@SV_DsB}CFg@kA_CgAcApCmHrJNyDo@_Mn@_LMmGk@iIaAcDi@yOm@c@o@Pa@y@y@Q_BcB}GcBm@`@_AK{AtAyAPoAvAcCAsC~@}EJoBnBy@dBuAW{Ax@wCG{ElCoBQoB`@{CEo@hByEbAoAx@aDd@iD{@kCGG`@e@LEz@_Bn@cAjBi@CeCxAaFvIeAhAMOQp@sBY_@e@gBV{I_E]xAqGnC_EzEcCzAqA|C`@`FH_ETa@jJaCtBXk@Nj@OuBYoItBq@l@GtGUv@I]H\\Pa@@kBThA_@zA\\xAK`DyBvK[|DjAzMBvOV|@n@N`AhBj@lBCx@Eb@gAv@yDP}Ar@Np@u@h@eAqAgBm@q@x@[QfAh@vCxFpCSfKzErDoA`BVtDuAnDuFvA_AuBzLgBzDeD~PPr@`@GxAnAxAaB|@^e@xA@z@p@_Ai@nDqDnGWhAgBhAVL{@f@mB~Cs@tDaAjBYnAVLs@~BJ`BcB`My@vCd@Gl@}ANj@gClF[xGmDhIKfA",
+  "line_source": {
+   "name": "OpenStreetMap",
+   "credit": "© OpenStreetMap contributors",
+   "license": "ODbL",
+   "url": "https://www.openstreetmap.org/copyright",
+   "via": "OpenStreetMap's paths and tracks in the Großarl valley, joined from the Hallmoosalm car park through each night",
+   "fetched": "2026-12-16"
+  },
+  "heights_step_m": 100,
+  "heights": [1283, 1303, 1304, 1312, 1324, 1323, 1345, 1353, 1376, 1378, 1390, 1399, 1425, 1446, 1452, 1472, 1477, 1501, 1515, 1543, 1565, 1574, 1617, 1635, 1650, 1658, 1675, 1696, 1719, 1743, 1774, 1798, 1820, 1842, 1859, 1876, 1902, 1925, 1949, 1966, 1972, 1997, 2049, 2076, 2078, 2080, 2092, 2112, 2144, 2171, 2164, 2149, 2131, 2123, 2128, 2128, 2111, 2078, 2047, 2012, 1989, 1971, 1947, 1929, 1919, 1893, 1864, 1833, 1814, 1803, 1791, 1785, 1774, 1769, 1770, 1761, 1765, 1760, 1760, 1774, 1782, 1802, 1827, 1851, 1884, 1911, 1927, 1935, 1944, 1959, 1988, 2008, 2035, 2063, 2064, 2037, 2008, 1982, 1965, 1943, 1925, 1916, 1903, 1895, 1869, 1853, 1834, 1817, 1797, 1784, 1784, 1797, 1817, 1834, 1853, 1869, 1882, 1890, 1910, 1935, 1951, 1975, 1992, 2010, 2028, 2049, 2062, 2073, 2078, 2074, 2076, 2075, 2061, 2054, 2058, 2071, 2077, 2082, 2096, 2130, 2139, 2140, 2124, 2093, 2081, 2076, 2069, 2057, 2038, 2013, 1993, 1974, 1951, 1938, 1924, 1908, 1899, 1889, 1876, 1851, 1831, 1810, 1790, 1768, 1747, 1728, 1719, 1709, 1722, 1721, 1726, 1743, 1746, 1750, 1752, 1743, 1736, 1750, 1774, 1787, 1792, 1791, 1788, 1777, 1773, 1766, 1759, 1776, 1775, 1760, 1734, 1711, 1725, 1736, 1746, 1741, 1726, 1731, 1732, 1729, 1726, 1716, 1718, 1731, 1737, 1758, 1766, 1776, 1756, 1755, 1770, 1781, 1778, 1789, 1793, 1819, 1854, 1889, 1916, 1948, 1971, 1979, 1990, 2009, 2030, 2041, 2058, 2082, 2112, 2132, 2127, 2099, 2073, 2046, 2029, 2010, 1999, 1994, 1995, 1995, 1989, 1983, 1977, 1972, 1985, 1986, 1981, 1976, 1973, 1978, 1974, 1952, 1936, 1925, 1918, 1904, 1884, 1863, 1847, 1853, 1853, 1846, 1843, 1845, 1835, 1835, 1811, 1797, 1785, 1796, 1809, 1833, 1831, 1831, 1830, 1808, 1788, 1773, 1766, 1757, 1743, 1725, 1702, 1676, 1658, 1631, 1610, 1601, 1591, 1585, 1591, 1590, 1571, 1539, 1510, 1497, 1497, 1489, 1473, 1461, 1444, 1416, 1401, 1377, 1357, 1343, 1326, 1310, 1294, 1282, 1262, 1240, 1226, 1218, 1208, 1204, 1198, 1187, 1169, 1162],
+  "heights_source": {
+   "name": "EU-DEM v1.1",
+   "credit": "Copernicus EU-DEM",
+   "note": "Produced using Copernicus data and information funded by the European Union - EU-DEM layers.",
+   "url": "https://www.opentopodata.org/datasets/eudem/",
+   "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
+   "fetched": "2026-12-16"
+  }
  }
 }
