@@ -2107,6 +2107,190 @@
      "https://www.bergwelten.com/t/w/46850"
     ]
    }
+  },
+  {
+   "slug": "haute-route-niederoesterreich-oetscher-duerrenstein",
+   "indexed": false,
+   "name": "Haute Route Niederösterreich: Ötscher und Dürrenstein",
+   "name_en": "Haute Route Lower Austria: Ötscher and Dürrenstein",
+   "spellings": [
+    "Haute Route Niederoesterreich Oetscher",
+    "Haute Route NÖ Ötscher",
+    "Haute Route Lower Austria Ötscher",
+    "Ötscher Dürrenstein Hochkar Weitwanderung"
+   ],
+   "region": "Niederösterreich",
+   "rank": 2,
+   "range": {
+    "en": "Ybbstal Alps",
+    "de": "Ybbstaler Alpen"
+   },
+   "range_in": {
+    "en": "the Ybbstal Alps",
+    "de": "die Ybbstaler Alpen"
+   },
+   "from": {
+    "en": "from Frein an der Mürz",
+    "de": "von Frein an der Mürz"
+   },
+   "to": {
+    "en": "to Altenmarkt bei St. Gallen",
+    "de": "nach Altenmarkt bei St. Gallen"
+   },
+   "photo_hut": "w129263669",
+   "huts": [
+    "village:kernhofer-gscheid",
+    "w72490875",
+    "village:langau",
+    "w129263669",
+    "w135330195",
+    "village:goestling",
+    "village:hollenstein"
+   ],
+   "villages": {
+    "kernhofer-gscheid": {
+     "name": "Kernhofer Gscheid",
+     "elevation": 970,
+     "lat": 47.82831,
+     "lng": 15.4839
+    },
+    "langau": {
+     "name": "Langau",
+     "elevation": 690,
+     "lat": 47.84568,
+     "lng": 15.12867,
+     "stay": {
+      "de": "https://www.mostviertel.at/ybbstaler-alpen/unterkuenfte-finden",
+      "en": "https://www.mostviertel.at/en/ybbstaler-alpen/all-accommodation-options"
+     }
+    },
+    "goestling": {
+     "name": "Göstling an der Ybbs",
+     "elevation": 530,
+     "lat": 47.80782,
+     "lng": 14.93231,
+     "stay": {
+      "de": "https://www.ybbstaler-alpen.at/unterkuenfte-in-goestling-an-der-ybbs"
+     }
+    },
+    "hollenstein": {
+     "name": "Hollenstein an der Ybbs",
+     "elevation": 452,
+     "lat": 47.80415,
+     "lng": 14.77215,
+     "stay": {
+      "de": "https://www.mostviertel.at/ybbstaler-alpen/unterkuenfte-finden",
+      "en": "https://www.mostviertel.at/en/ybbstaler-alpen/all-accommodation-options"
+     }
+    }
+   },
+   "stages": [
+    {
+     "km": 16.8,
+     "time": "7:30",
+     "up": 1038,
+     "down": 952,
+     "from_place": "Frein an der Mürz",
+     "to_hut": "village:kernhofer-gscheid",
+     "grade": "black"
+    },
+    {
+     "km": 26.7,
+     "time": "7:30",
+     "up": 480,
+     "down": 467,
+     "from_hut": "village:kernhofer-gscheid",
+     "to_hut": "w72490875",
+     "grade": "black"
+    },
+    {
+     "km": 12.7,
+     "time": "7:15",
+     "up": 1231,
+     "down": 1440,
+     "from_hut": "w72490875",
+     "to_hut": "village:langau",
+     "grade": "black"
+    },
+    {
+     "km": 14.9,
+     "time": "6:00",
+     "up": 1134,
+     "down": 465,
+     "from_hut": "village:langau",
+     "to_hut": "w129263669",
+     "grade": "black"
+    },
+    {
+     "km": 20.4,
+     "time": "11:00",
+     "up": 1295,
+     "down": 1170,
+     "from_hut": "w129263669",
+     "to_hut": "w135330195",
+     "grade": "black"
+    },
+    {
+     "km": 21.5,
+     "time": "8:00",
+     "up": 739,
+     "down": 1685,
+     "from_hut": "w135330195",
+     "to_hut": "village:goestling",
+     "grade": "black"
+    },
+    {
+     "km": 21.9,
+     "time": "5:30",
+     "up": 977,
+     "down": 1050,
+     "from_hut": "village:goestling",
+     "to_hut": "village:hollenstein",
+     "grade": "black"
+    },
+    {
+     "km": 21.6,
+     "time": "8:45",
+     "up": 1577,
+     "down": 1607,
+     "from_hut": "village:hollenstein",
+     "to_place": "Altenmarkt bei St. Gallen",
+     "grade": "black"
+    }
+   ],
+   "_note": "Rank 2 in Lower Austria: the second half of the Haute Route Niederösterreich, after its Schneeberg and Rax part. Kernhofer Gscheid is a pass with two inns (Gschoadwirt, Wirtshaus Göllerblick), shown as a village night; it has no tourist board page of places to stay, so its card has no link. The other villages link to the Ybbstal Alps' places to stay. A village's height is EU-DEM's at the point where the line reaches it (Kernhofer Gscheid: OpenStreetMap's 970 m for the pass).",
+   "stages_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/die-haute-route-niederoesterreich-in-12-etappen-ueber-die-hoechsten-gipfel",
+    "checked": "2026-12-16",
+    "note": "Bergwelten's stages 5 to 12 of the Haute Route Niederösterreich: over the Göller to Kernhofer Gscheid; past the Hubertussee and Mitterbach to the Schutzhaus Vorderötscher; through the Ötschergräben and over the Rauer Kamm and the Ötscher to Langau; over the Dürrenstein to the Ybbstaler Hütte; on over the Dürrenstein, Ringkogel and Schmalzmauer to the Hochkarschutzhaus; over the Hochkar to Göstling; over the Königsberg to Hollenstein; over the Voralpe and Stumpfmauer to Altenmarkt bei St. Gallen station. The map's lines for stages 6 and 7 run about 7 and 9 km longer than Bergwelten's: OpenStreetMap's paths there don't join up along the published route.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/46851",
+     "https://www.bergwelten.com/t/w/46852",
+     "https://www.bergwelten.com/t/w/46853",
+     "https://www.bergwelten.com/t/w/46854",
+     "https://www.bergwelten.com/t/w/46855",
+     "https://www.bergwelten.com/t/w/46856",
+     "https://www.bergwelten.com/t/w/46857",
+     "https://www.bergwelten.com/t/w/46858"
+    ]
+   },
+   "grades_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/die-haute-route-niederoesterreich-in-12-etappen-ueber-die-hoechsten-gipfel",
+    "checked": "2026-12-16",
+    "note": "Austria's trail colours: blue easy, red intermediate, black difficult. Bergwelten rates all eight stages schwer (T4), so black.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/46851",
+     "https://www.bergwelten.com/t/w/46852",
+     "https://www.bergwelten.com/t/w/46853",
+     "https://www.bergwelten.com/t/w/46854",
+     "https://www.bergwelten.com/t/w/46855",
+     "https://www.bergwelten.com/t/w/46856",
+     "https://www.bergwelten.com/t/w/46857",
+     "https://www.bergwelten.com/t/w/46858"
+    ]
+   }
   }
  ]
 }
