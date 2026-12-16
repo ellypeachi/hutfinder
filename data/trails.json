@@ -4,7 +4,8 @@
   "A slug never changes once the page is out. Huts are ids from public/huts.json, in walking order. Stages run from the first place to the last; a stage ends at the hut of that night.",
   "Unknown stays out: leave a field away rather than guess it. Every number names its source.",
   "\"indexed\": true puts a trail page in the sitemap and lets search engines index it; until then it is live at its address but noindex and unlinked.",
-  "\"rank\" orders a region's trails on Plan a hike (/en/hikes/): 1 is its most popular. With no region picked the page shows the top trail of Salzburg, Tyrol, Upper Austria and Styria."
+  "\"rank\" orders a region's trails on Plan a hike (/en/hikes/): 1 is its most popular. With no region picked the page shows the top trail of Salzburg, Tyrol, Upper Austria and Styria.",
+  "\"stages_source\".\"also\": [{ \"name\", \"url\" }] lists a second source when some stages come from elsewhere; the trail page names both."
  ],
  "trails": [
   {
@@ -483,6 +484,104 @@
      "https://www.bergwelten.com/t/w/18889",
      "https://www.bergwelten.com/t/w/18890",
      "https://www.bergwelten.com/t/w/18891"
+    ]
+   }
+  },
+  {
+   "slug": "karwendel-durchquerung",
+   "indexed": false,
+   "name": "Karwendel-Durchquerung",
+   "name_en": "Karwendel Crossing",
+   "spellings": [
+    "Karwendeldurchquerung",
+    "Karwendel Durchquerung",
+    "Karwendel Traverse"
+   ],
+   "region": "Tirol",
+   "rank": 3,
+   "range": {
+    "en": "Karwendel",
+    "de": "Karwendel"
+   },
+   "start": {
+    "en": "Scharnitz",
+    "de": "Scharnitz"
+   },
+   "end": {
+    "en": "Pertisau on Lake Achensee",
+    "de": "Pertisau am Achensee"
+   },
+   "photo_hut": "w26960869",
+   "huts": [
+    "w26959900",
+    "w26960869",
+    "w29269844"
+   ],
+   "stages": [
+    {
+     "km": 18.6,
+     "time": "6:00",
+     "up": 840,
+     "down": 45,
+     "from_place": "Scharnitz",
+     "to_hut": "w26959900",
+     "grade": "red"
+    },
+    {
+     "km": 8.7,
+     "time": "3:30",
+     "up": 496,
+     "down": 461,
+     "from_hut": "w26959900",
+     "to_hut": "w26960869",
+     "grade": "red"
+    },
+    {
+     "km": 11.4,
+     "time": "5:00",
+     "up": 905,
+     "down": 799,
+     "from_hut": "w26960869",
+     "to_hut": "w29269844",
+     "grade": "red"
+    },
+    {
+     "km": 11.7,
+     "time": "4:00",
+     "up": 5,
+     "down": 984,
+     "from_hut": "w29269844",
+     "to_place": "Pertisau",
+     "grade": "red"
+    }
+   ],
+   "stages_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/karwendel-durchquerung-in-6-etappen",
+    "checked": "2026-12-16",
+    "note": "Stages 2 to 4 are Bergwelten's Karwendel crossing stages 4 to 6 (Karwendelhaus, Falkenhütte, Lamsenjochhütte, Pertisau). Bergwelten starts in Mittenwald, so stage 1 from Scharnitz is Tirol Werbung's, from its classic Karwendel crossing.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/39305",
+     "https://www.bergwelten.com/t/w/39306",
+     "https://www.bergwelten.com/t/w/39307",
+     "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/etappe-1-von-scharnitz-zum-karwendelhaus-die-klassische-karwendeldurchquerung"
+    ],
+    "also": [
+     {
+      "name": "tirol.at",
+      "url": "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/etappe-1-von-scharnitz-zum-karwendelhaus-die-klassische-karwendeldurchquerung"
+     }
+    ]
+   },
+   "grades_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/karwendel-durchquerung-in-6-etappen",
+    "checked": "2026-12-16",
+    "note": "Austria's trail colours: blue easy, red intermediate, black difficult. Bergwelten rates stages 2 to 4 mittel (T2) and tirol.at rates stage 1 mittelschwierig, so all four are red.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/39305",
+     "https://www.bergwelten.com/t/w/39306",
+     "https://www.bergwelten.com/t/w/39307"
     ]
    }
   }

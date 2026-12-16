@@ -1595,7 +1595,8 @@ function trailPage(L, t, assets) {
     // Where the figures come from, in one quiet line: stages, ways up, difficulty, passes.
     `<p class="hp-trail-source">${esc(L.t('page.trail.sources', { date: checked(t.stages_source.checked) }))} ` +
     [
-      `${esc(L.t('page.trail.srcStages'))} ${src(t.stages_source.name, t.stages_source.url)}`,
+      // A trail whose stages come from two places lists both ("also": [{ name, url }]).
+      `${esc(L.t('page.trail.srcStages'))} ${[t.stages_source, ...(t.stages_source.also || [])].map((s) => src(s.name, s.url)).join(', ')}`,
       waySources.length ? `${esc(L.t('page.trail.srcWays'))} ${waySources.map(([nm, u]) => src(nm, u)).join(', ')}` : '',
       t.grades_source ? `${esc(L.t('page.trail.srcGrades'))} ${src(t.grades_source.name, t.grades_source.url)}` : '',
       (t.alternatives || []).length

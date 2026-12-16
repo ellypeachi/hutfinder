@@ -46,5 +46,26 @@
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-15"
   }
+ },
+ "karwendel-durchquerung": {
+  "line": "csf`H_jwcAOuCnEgHSaDrAwG[mEk@{BRiB}@}Cf@_@gAmJEyB^eEaA{CuBuCQgAf@aAWgAPmDiFgZq@uN]_ByAY{BuGYiFaDmEyBaAi@oH{FoLYoBmBmDsDeEsA{EwAw@QoEoAoE}HqM_GwGeAqFe@_@uADgByDcDwAkCuGkBuBeCaGaBuAoBmDoMyCoGcD_CUgJcH}AmFiBi@o@L}Au@i@mDk@iAgCOcE_C{BgBiDiFk@aCXiDaC_EEwFw@wCkB{BoAIaBuAoDqMuRqa@kCuHaF{Iw@cF?qCYoBb@{H_BcDmJg]q@kEEiGqAyGuAwD{@aJVwIScGoD{K?sHiDsPkAoBcEeCaBuHHsOi@sQdBkFL_Fr@sCQiKfA}O@iEk@yEcHsSMyA~@gHbAcPrAyIzA{FdA{KlCyErBaGNiDY}FmBrEeBlCw@X`@oDKwCZgGdAoCc@qAj@yASkEZmBNqGSeGb@qEM}Cb@aB?uFl@kD@{BZWjA^jAqApA{Gi@z@eCbAlBmEZwD~C}F|E{Di@}AoAHfAsCzBuBHcCYgBZo@uCcA}@TgA[y@f@h@gD_@?a@eA?gCrCgCf@EDwCvAvAv@?Z~@[_Aq@Qs@{B{AyIWgF}@oFh@gHg@aCFwAxDqQAyByAwGTqF]aATgCfAaEBsB]w@n@oCOcH~AmIJ_Ir@mD{@wB?yAbBuEr@_G|BeAj@qBAsAd@yBO_Ct@aDz@kA~Aa@bAsB|A{APiAj@k@z@@`@oAzCwDt@gCNoB|DcIz@wEhA_Cx@qDHmDt@uBLgDUoFbAkBZ{HpCsDjBuDxCsBbA}AhAYhBwE|Bc@LeAfAsAj@CbAz@j@U`@{COwCs@gAwCg@b@cAJoBn@q@VsBxLcJ|L_Gv@iAtCaBZkAzA{@ImBeCSe@c@|@aB@gAi@m@e@Ru@m@j@yAbBgAw@[WeBaAuAQmCs@gBH_EtA_DgD_C}@yC?kGWmA`AaM`AwEpDiCnBTv@z@vGu@\\XC`ApDu@DjDjAdAfAMdLwJhAgBzAcHnBUhGaHp@gBtA}Hz@LbBcAbDk@J|Cu@bIbDaCv@B~AqOjAw@RiA?}B]iBh@eBO_CdBoAl@yEzD_PjDsJ~CkF{@_BFyBk@kMi@}DF_Ep@}FGuAy@oEiAcB]wFyBgCEgA_AoAD}IrB}Hp@_N`@eAYgAFcAh@oAjB]^uBI_AVS}@}B}AmB`@mBo@qAFY}CiFYsCd@mBeAcAfAyCm@}IDeCw@{D?oAo@}An@Cq@mDCgBo@u@AqDsA{E\\K^yBu@kBk@yH}AuDToAQcCwA{F|@OE}AeAyKg@u@BaA]w@?{BoAsPiCuBfSuNA{@uAoGkAa@eIsNeIkQeBiGf@}GnBqJLqGv@qBj@[_@dBJZpAiCpBwJhA_AQiA|ABWcAj@U[cAbBGhBuAPr@E`ElCeGFmApBeHNmBqCsCoBgDqAHd@gDM_Bb@m@[_@a@XFiAdA_@hB{CbBmFRcCvA_Aw@i@cALpBcBv@wA`B_@t@}@pAClDaDgC{@p@cB`CoByCYtAeCKoAz@EfAwAJs@nAWbCaHxDo@Rb@MtA|AsBtMuDtEuFbGoCj@{C|KsKvAwEjAcBJ{AWmCjAq@bCFJe@",
+  "line_source": {
+   "name": "OpenStreetMap",
+   "credit": "© OpenStreetMap contributors",
+   "license": "ODbL",
+   "url": "https://www.openstreetmap.org/relation/3305327",
+   "via": "OpenStreetMap's waymarked hiking routes in the Karwendel (Adlerweg and local trails) via Waymarked Trails, joined from Scharnitz through each hut",
+   "fetched": "2026-12-16"
+  },
+  "heights_step_m": 100,
+  "heights": [973, 990, 1003, 1033, 1026, 1035, 1042, 1049, 1066, 1076, 1095, 1117, 1131, 1139, 1138, 1141, 1145, 1141, 1130, 1144, 1147, 1134, 1147, 1166, 1151, 1152, 1147, 1141, 1142, 1137, 1127, 1119, 1115, 1107, 1104, 1112, 1116, 1102, 1117, 1106, 1101, 1106, 1111, 1115, 1122, 1126, 1125, 1129, 1132, 1139, 1147, 1151, 1156, 1149, 1147, 1144, 1142, 1148, 1150, 1157, 1164, 1165, 1165, 1166, 1169, 1173, 1167, 1175, 1172, 1171, 1170, 1175, 1174, 1177, 1180, 1185, 1187, 1189, 1190, 1197, 1201, 1204, 1200, 1210, 1215, 1212, 1212, 1213, 1214, 1224, 1241, 1251, 1257, 1264, 1271, 1278, 1281, 1283, 1283, 1289, 1297, 1304, 1311, 1314, 1314, 1308, 1308, 1312, 1319, 1321, 1320, 1310, 1307, 1308, 1306, 1313, 1310, 1314, 1319, 1319, 1319, 1325, 1332, 1335, 1345, 1350, 1361, 1370, 1378, 1390, 1399, 1408, 1409, 1420, 1428, 1446, 1457, 1464, 1470, 1480, 1474, 1483, 1491, 1495, 1514, 1538, 1553, 1561, 1576, 1580, 1607, 1641, 1669, 1680, 1692, 1715, 1745, 1766, 1760, 1763, 1767, 1774, 1772, 1775, 1783, 1793, 1788, 1778, 1775, 1772, 1759, 1756, 1749, 1750, 1744, 1734, 1705, 1696, 1682, 1671, 1656, 1645, 1640, 1621, 1603, 1583, 1572, 1562, 1555, 1536, 1524, 1505, 1495, 1479, 1467, 1445, 1437, 1410, 1404, 1400, 1399, 1389, 1388, 1392, 1395, 1394, 1383, 1406, 1424, 1427, 1438, 1447, 1456, 1464, 1474, 1481, 1475, 1486, 1500, 1506, 1521, 1526, 1527, 1539, 1534, 1551, 1558, 1568, 1570, 1574, 1583, 1602, 1626, 1647, 1664, 1674, 1685, 1699, 1721, 1743, 1770, 1795, 1810, 1833, 1844, 1825, 1789, 1794, 1782, 1769, 1757, 1737, 1721, 1707, 1692, 1680, 1673, 1669, 1662, 1671, 1695, 1685, 1682, 1687, 1691, 1728, 1767, 1780, 1774, 1759, 1761, 1781, 1778, 1766, 1754, 1734, 1706, 1689, 1682, 1659, 1639, 1637, 1629, 1601, 1575, 1548, 1528, 1506, 1489, 1460, 1440, 1426, 1402, 1382, 1357, 1341, 1319, 1290, 1272, 1241, 1228, 1224, 1228, 1231, 1233, 1243, 1252, 1257, 1270, 1286, 1299, 1314, 1327, 1327, 1318, 1378, 1389, 1386, 1402, 1417, 1440, 1464, 1477, 1491, 1501, 1519, 1539, 1545, 1562, 1584, 1591, 1604, 1632, 1648, 1661, 1683, 1710, 1723, 1736, 1752, 1749, 1767, 1794, 1803, 1817, 1836, 1850, 1873, 1893, 1891, 1904, 1930, 1933, 1936, 1922, 1938, 1927, 1913, 1930, 1945, 1911, 1908, 1924],
+  "heights_source": {
+   "name": "EU-DEM v1.1",
+   "credit": "Copernicus EU-DEM",
+   "note": "Produced using Copernicus data and information funded by the European Union - EU-DEM layers.",
+   "url": "https://www.opentopodata.org/datasets/eudem/",
+   "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
+   "fetched": "2026-12-16"
+  }
  }
 }
