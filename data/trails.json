@@ -2007,6 +2007,106 @@
      "https://www.outdooractive.com/de/route/bergtour/berchtesgadener-alpen/uebergang-ingolstaedter-haus-zum-riemannhaus/39071513/"
     ]
    }
+  },
+  {
+   "slug": "haute-route-niederoesterreich-schneeberg-rax",
+   "indexed": false,
+   "name": "Haute Route Niederösterreich: Schneeberg und Rax",
+   "name_en": "Haute Route Lower Austria: Schneeberg and Rax",
+   "spellings": [
+    "Haute Route Niederoesterreich",
+    "Haute Route NÖ",
+    "Haute Route Lower Austria",
+    "Schneeberg Rax Hüttentour",
+    "Schneeberg und Rax Hüttentour"
+   ],
+   "region": "Niederösterreich",
+   "rank": 1,
+   "range": {
+    "en": "Schneeberg and Rax",
+    "de": "Schneeberg und Rax"
+   },
+   "range_in": {
+    "en": "the Schneeberg and the Rax",
+    "de": "Schneeberg und Rax"
+   },
+   "from": {
+    "en": "from Ternitz",
+    "de": "von Ternitz"
+   },
+   "to": {
+    "en": "to Frein an der Mürz",
+    "de": "nach Frein an der Mürz"
+   },
+   "photo_hut": "w135297091",
+   "huts": [
+    "w159456443",
+    "w87608952",
+    "w135297091"
+   ],
+   "stages": [
+    {
+     "km": 22.9,
+     "time": "7:30",
+     "up": 1152,
+     "down": 522,
+     "from_place": "Ternitz",
+     "to_hut": "w159456443",
+     "grade": "black"
+    },
+    {
+     "km": 18.5,
+     "time": "9:00",
+     "up": 1451,
+     "down": 1974,
+     "from_hut": "w159456443",
+     "to_hut": "w87608952",
+     "grade": "black"
+    },
+    {
+     "km": 12.6,
+     "time": "7:30",
+     "up": 1579,
+     "down": 361,
+     "from_hut": "w87608952",
+     "to_hut": "w135297091",
+     "grade": "black"
+    },
+    {
+     "km": 25.7,
+     "time": "9:30",
+     "up": 964,
+     "down": 1831,
+     "from_hut": "w135297091",
+     "to_place": "Frein an der Mürz",
+     "grade": "black"
+    }
+   ],
+   "_note": "Rank 1 in Lower Austria, its first trail: the hut part of the Haute Route Niederösterreich. Its stages 5 to 12 sleep mostly at inns and in villages (Kernhofer Gscheid, Langau, Göstling, Hollenstein), and the Hochkarschutzhaus isn't in our hut list yet.",
+   "stages_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/die-haute-route-niederoesterreich-in-12-etappen-ueber-die-hoechsten-gipfel",
+    "checked": "2026-12-16",
+    "note": "Bergwelten's stages 1 to 4 of the Haute Route Niederösterreich (12 stages from Ternitz to Altenmarkt): stage 1 by Puchberg am Schneeberg to the Öhlerschutzhaus; stage 2 up the Fadensteig over the Schneeberg past the Fischerhütte and down the Weichtalklamm; stage 3 up the Großes Höllental past the Ottohaus to the Habsburghaus; stage 4 down the Bärenloch (partly protected, exposed) and the Reißtalklamm, then over the Kreuzsattel to Frein an der Mürz. The map's line for stage 4 is about 2.5 km longer.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/46847",
+     "https://www.bergwelten.com/t/w/46848",
+     "https://www.bergwelten.com/t/w/46849",
+     "https://www.bergwelten.com/t/w/46850"
+    ]
+   },
+   "grades_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/die-haute-route-niederoesterreich-in-12-etappen-ueber-die-hoechsten-gipfel",
+    "checked": "2026-12-16",
+    "note": "Austria's trail colours: blue easy, red intermediate, black difficult. Bergwelten rates all four stages schwer (T4), so black.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/46847",
+     "https://www.bergwelten.com/t/w/46848",
+     "https://www.bergwelten.com/t/w/46849",
+     "https://www.bergwelten.com/t/w/46850"
+    ]
+   }
   }
  ]
 }
