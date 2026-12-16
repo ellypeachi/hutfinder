@@ -707,6 +707,92 @@
      "https://www.bergwelten.com/t/w/18705"
     ]
    }
+  },
+  {
+   "slug": "rund-um-den-gosaukamm",
+   "indexed": false,
+   "name": "Rund um den Gosaukamm",
+   "name_en": "Around the Gosaukamm",
+   "spellings": [
+    "Gosaukamm Runde",
+    "Gosaukammrunde",
+    "Gosaukamm-Runde",
+    "Dachstein West"
+   ],
+   "region": "Oberösterreich",
+   "rank": 1,
+   "range": {
+    "en": "Dachstein Mountains",
+    "de": "Dachsteingebirge"
+   },
+   "range_in": {
+    "en": "the Dachstein Mountains",
+    "de": "das Dachsteingebirge"
+   },
+   "from": {
+    "en": "from Lake Gosau",
+    "de": "vom Vorderen Gosausee"
+   },
+   "to": {
+    "en": "and back",
+    "de": "zurück zum Gosausee"
+   },
+   "photo_hut": "w84131551",
+   "huts": [
+    "w84131551",
+    "w84131545"
+   ],
+   "stages": [
+    {
+     "km": 12.1,
+     "time": "5:00",
+     "up": 1094,
+     "down": 321,
+     "from_place": "Gosausee",
+     "to_hut": "w84131551",
+     "grade": "red"
+    },
+    {
+     "km": 7.7,
+     "time": "8:50",
+     "up": 871,
+     "down": 382,
+     "from_hut": "w84131551",
+     "to_hut": "w84131545",
+     "grade": "black"
+    },
+    {
+     "km": 10.7,
+     "time": "4:30",
+     "up": 76,
+     "down": 1340,
+     "from_hut": "w84131545",
+     "to_place": "Gosausee",
+     "grade": "red"
+    }
+   ],
+   "stages_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/rund-um-den-gosaukamm",
+    "checked": "2026-12-16",
+    "note": "Bergwelten's round of the Gosaukamm with its Adamekhütte variants: day 1, then variant 2A and variant 3A. Day 1 goes up past the Gablonzer Hütte and the Stuhlalm, by the Theodor-Körner-Hütte.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/16885",
+     "https://www.bergwelten.com/t/w/36324",
+     "https://www.bergwelten.com/t/w/36325"
+    ]
+   },
+   "grades_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/rund-um-den-gosaukamm",
+    "checked": "2026-12-16",
+    "note": "Austria's trail colours: blue easy, red intermediate, black difficult. Bergwelten rates days 1 and 3 mittel (T2), so red, and the Hofpürglhütte to the Adamekhütte schwer (T4), so black.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/16885",
+     "https://www.bergwelten.com/t/w/36324",
+     "https://www.bergwelten.com/t/w/36325"
+    ]
+   }
   }
  ]
 }

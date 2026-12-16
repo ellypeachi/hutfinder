@@ -1481,7 +1481,7 @@ function trailPage(L, t, assets) {
   const meta = [`${t.range[L.lang]}, ${region}`, stages].join(' · ')
   const summary = [
     L.t('page.trail.route', { range: t.range_in[L.lang], from: t.from[L.lang], to: t.to[L.lang] }),
-    d.book === n ? L.t('page.trail.bookAll', { n: L.nf(n) }) : d.book ? L.t('page.trail.bookSome', { k: L.nf(d.book), n: L.nf(n) }) : L.t('page.trail.bookNone'),
+    d.book === n ? L.t(n === 2 ? 'page.trail.bookBoth' : 'page.trail.bookAll', { n: L.nf(n) }) : d.book ? L.t('page.trail.bookSome', { k: L.nf(d.book), n: L.nf(n) }) : L.t('page.trail.bookNone'),
   ].join(' ')
 
   const ph = photos[t.photo_hut]
@@ -1501,7 +1501,7 @@ function trailPage(L, t, assets) {
       : `<figure class="hp-figure hp-trailphoto"><img class="hp-photo" src="/${esc(ph.full)}" alt="${photoAlt}" fetchpriority="high"/>${credit(L, ph, false)}</figure>`
 
   const tags = [
-    ...(d.book === n ? [{ label: L.t('page.trail.allBookable', { n: L.nf(n) }) }] : []),
+    ...(d.book === n ? [{ label: L.t(n === 2 ? 'page.trail.allBookableBoth' : 'page.trail.allBookable', { n: L.nf(n) }) }] : []),
     ...(d.high ? [{ label: L.t('page.trail.highest', { elev: elevText(L, d.high) }) }] : []),
   ]
   const facts =

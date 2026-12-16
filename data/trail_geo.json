@@ -53,7 +53,7 @@
    "name": "OpenStreetMap",
    "credit": "© OpenStreetMap contributors",
    "license": "ODbL",
-   "url": "https://www.openstreetmap.org/relation/3305327",
+   "url": "https://www.openstreetmap.org/copyright",
    "via": "OpenStreetMap's waymarked hiking routes in the Karwendel (Adlerweg and local trails) via Waymarked Trails, joined from Scharnitz through each hut",
    "fetched": "2026-12-16"
   },
@@ -74,12 +74,33 @@
    "name": "OpenStreetMap",
    "credit": "© OpenStreetMap contributors",
    "license": "ODbL",
-   "url": "https://www.openstreetmap.org/relation/193066",
+   "url": "https://www.openstreetmap.org/copyright",
    "via": "OpenStreetMap's waymarked hiking routes in the Schladminger Tauern (Wanderweg 702 and its neighbours) via Waymarked Trails, joined from the Hochwurzen through each hut",
    "fetched": "2026-12-16"
   },
   "heights_step_m": 100,
   "heights": [1811, 1804, 1799, 1793, 1783, 1776, 1763, 1747, 1739, 1755, 1767, 1779, 1785, 1800, 1808, 1832, 1846, 1857, 1888, 1903, 1903, 1888, 1877, 1873, 1864, 1854, 1841, 1818, 1797, 1785, 1790, 1812, 1831, 1848, 1870, 1888, 1928, 1953, 1965, 1971, 1972, 1944, 1914, 1927, 1953, 1967, 1951, 1942, 1948, 1953, 1965, 1987, 2016, 2047, 2070, 2092, 2103, 2113, 2124, 2124, 2116, 2122, 2124, 2130, 2149, 2169, 2182, 2187, 2203, 2213, 2221, 2225, 2205, 2181, 2203, 2197, 2182, 2174, 2174, 2180, 2186, 2199, 2219, 2233, 2223, 2208, 2188, 2185, 2215, 2238, 2245, 2225, 2196, 2176, 2163, 2159, 2147, 2142, 2150, 2149, 2170, 2184, 2161, 2141, 2105, 2079, 2046, 2026, 1999, 1991, 1969, 1954, 1938, 1939, 1908, 1924, 1930, 1939, 1958, 1971, 1987, 2012, 2030, 2034, 2042, 2052, 2058, 2078, 2099, 2115, 2135, 2161, 2178, 2191, 2219, 2251, 2298, 2332, 2356, 2389, 2403, 2385, 2399, 2400, 2361, 2319, 2304, 2279, 2280, 2273, 2255, 2230, 2196, 2169, 2128, 2117, 2120, 2085, 2045, 2001, 1979, 1963, 1939, 1916, 1888, 1865, 1844, 1856, 1858, 1847, 1839, 1826, 1824, 1821, 1823, 1831, 1837, 1830, 1821, 1813, 1825, 1841, 1855, 1870, 1878, 1870, 1890, 1876, 1883, 1871, 1884, 1927, 1948, 1962, 1988, 2022, 2066, 2082, 2150, 2184, 2213, 2216, 2188, 2138, 2112, 2083, 2056, 2024, 2026, 2045, 2067, 2087, 2117, 2119, 2149, 2142, 2175, 2192, 2197, 2165, 2115, 2105, 2100, 2110, 2139, 2149, 2186, 2236, 2272, 2314, 2348, 2317, 2257, 2223, 2148, 2076, 2041, 2001, 1959, 1925, 1877, 1820, 1752, 1711, 1720, 1724, 1720, 1709, 1707, 1694, 1697, 1691, 1662, 1620, 1613, 1627, 1676, 1692, 1687, 1720, 1754, 1803, 1812, 1850, 1874, 1916, 1953, 1979, 1996, 2044, 2081, 2127, 2163, 2207, 2241, 2281, 2319, 2365, 2403, 2442, 2445, 2441, 2478, 2509, 2545, 2569, 2583, 2566, 2521, 2480, 2449, 2414, 2369, 2339, 2328, 2331, 2330, 2331, 2331, 2317, 2314, 2314, 2300, 2289, 2286, 2275, 2251, 2269, 2272, 2254, 2217, 2170, 2146, 2108, 2097, 2053, 2006, 1960, 1917, 1887, 1863, 1842, 1819, 1796, 1791, 1787, 1762, 1728, 1696, 1684, 1676, 1665, 1646],
+  "heights_source": {
+   "name": "EU-DEM v1.1",
+   "credit": "Copernicus EU-DEM",
+   "note": "Produced using Copernicus data and information funded by the European Union - EU-DEM layers.",
+   "url": "https://www.opentopodata.org/datasets/eudem/",
+   "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
+   "fetched": "2026-12-16"
+  }
+ },
+ "rund-um-den-gosaukamm": {
+  "line": "iwbaHupjqAvAJm@|CbACn@pAh@GcAjA@l@bBj@hF@l@dAh@u@x@rAf@FAb@p@~@tAXh@rCeA[[jBj@vBLhF}@nGvAtCBfBmC`IyAmBJnD{@kBmAs@c@XGdCm@j@MjJgCiB_@~CiArCcA~AuA|@ZfAEhBt@xAWXvAfAlDx@bCdDtAj@nBnC`ApDjBnD~E~C~@zA~BMnB^`AMzC_GfAgAjBSj@o@jACb@l@|BPtBm@|BuAfHmHbH}CxAmBzEe@n@}@l@JbA`BF|CTj@~CfDvKmEhGwEvEqGfDiBrBUlGqFlDS|BqA`Dr@vAxBj@aADkCj@eCEwF~B{J~AgRrA}Ht@iBGiBzCsGn@Up@yAbAbB|ABvAr@`AaAXDXhAXy@PhAj@mA@jANYp@D^z@I`@r@ZLcCz@mCr@cA`ANVeB~AFGcAlAiC~Ar@b@I|@pA^QVlAjB`@~@vCxA|@bCCfAr@nBHbA~CtEkA|Dn@vD`MpB^h@wAd@iJhAuC`CeDz@eFhB{FM_BrEkJhBo@jBC`As@vB^rBhBtCa@f@^nCyAp@cG?qDhCuN\\qEB}Ba@uDcDgIkDyB}F_Gg@qCgAcBy@uJHgFQs@`@aEFqHd@uBzBuCnCoAZiBx@qACw@U[c@r@mN_CsDmAc@q@oAR{AgAsCCaBeAoA}ABoGiD{Bm@gA{@uEQcGyCwEe@kCV{@HsGfBeENwKd@wARwDGuJzBwG~E{CW}Jj@cDp@{Tv@{D^}HfBgEr@kDCaDnAmLv@oAr@SnAwGl@k@EyHj@uEi@{BVmCm@Z@]]HOh@Q_A[~@IcAUnAo@gBn@YP{@_AmArA_Bu@YZs@OOnCuCDyAyAiBk@iEgExAQUN[O}@jAcALcE|BgEmAaL^kArBqC`Ca@|C_BDm@`Ay@pBsKg@aJqAoGz@iBPoCSuAXoBe@iDwAkDmBa@C{@a@A{A{Bg@MuAeCw@uEWYO_DfByDt@sFcDoBy@qEIkCoAcAqCfCqBY{@~A}Ar@}EjHaBoAiAB{@Ju@nA{Al@",
+  "line_source": {
+   "name": "OpenStreetMap",
+   "credit": "© OpenStreetMap contributors",
+   "license": "ODbL",
+   "url": "https://www.openstreetmap.org/copyright",
+   "via": "OpenStreetMap's waymarked hiking routes around the Gosaukamm via Waymarked Trails, joined from the Vorderer Gosausee past the Gablonzer Hütte and the Stuhlalm to each hut",
+   "fetched": "2026-12-16"
+  },
+  "heights_step_m": 100,
+  "heights": [976, 1009, 1053, 1079, 1122, 1138, 1187, 1216, 1236, 1260, 1286, 1319, 1363, 1395, 1398, 1420, 1424, 1465, 1493, 1498, 1515, 1521, 1533, 1563, 1591, 1596, 1592, 1581, 1574, 1558, 1528, 1504, 1498, 1522, 1531, 1541, 1521, 1527, 1523, 1539, 1537, 1527, 1527, 1514, 1513, 1485, 1466, 1467, 1453, 1450, 1450, 1458, 1464, 1462, 1462, 1467, 1459, 1467, 1469, 1470, 1482, 1494, 1476, 1459, 1452, 1455, 1452, 1459, 1460, 1459, 1437, 1444, 1465, 1486, 1525, 1559, 1590, 1604, 1629, 1646, 1647, 1620, 1635, 1644, 1628, 1642, 1645, 1643, 1632, 1630, 1634, 1638, 1628, 1645, 1657, 1674, 1679, 1682, 1681, 1669, 1676, 1675, 1673, 1684, 1679, 1678, 1678, 1676, 1689, 1684, 1692, 1697, 1686, 1685, 1685, 1681, 1671, 1685, 1683, 1683, 1695, 1696, 1695, 1698, 1700, 1690, 1689, 1699, 1712, 1721, 1747, 1761, 1763, 1783, 1790, 1763, 1732, 1726, 1716, 1736, 1734, 1717, 1716, 1699, 1707, 1710, 1725, 1753, 1737, 1708, 1677, 1686, 1701, 1736, 1759, 1773, 1790, 1844, 1886, 1916, 1934, 1943, 1995, 2025, 2070, 2090, 2118, 2142, 2159, 2177, 2194, 2243, 2255, 2261, 2259, 2246, 2222, 2214, 2202, 2173, 2177, 2179, 2188, 2208, 2230, 2208, 2207, 2217, 2253, 2224, 2176, 2177, 2187, 2179, 2183, 2198, 2197, 2203, 2189],
   "heights_source": {
    "name": "EU-DEM v1.1",
    "credit": "Copernicus EU-DEM",
