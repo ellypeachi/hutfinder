@@ -922,6 +922,130 @@
      "https://www.bergwelten.com/t/w/42563"
     ]
    }
+  },
+  {
+   "slug": "lechtaler-hoehenweg",
+   "indexed": false,
+   "name": "Lechtaler Höhenweg",
+   "name_en": "Lechtal High Trail",
+   "spellings": [
+    "Lechtaler Hohenweg",
+    "Lechtaler Hoehenweg",
+    "Lechtal High Route"
+   ],
+   "region": "Tirol",
+   "rank": 4,
+   "range": {
+    "en": "Lechtal Alps",
+    "de": "Lechtaler Alpen"
+   },
+   "range_in": {
+    "en": "the Lechtal Alps",
+    "de": "die Lechtaler Alpen"
+   },
+   "from": {
+    "en": "from the Rüfikopf lift above Lech",
+    "de": "von der Bergstation Rüfikopf oberhalb von Lech"
+   },
+   "to": {
+    "en": "to the Untermarkter Alm above Imst",
+    "de": "zur Untermarkter Alm oberhalb von Imst"
+   },
+   "photo_hut": "w194341853",
+   "huts": [
+    "w297173189",
+    "w163539999",
+    "w194341853",
+    "w132681267",
+    "w104676616",
+    "w232173119"
+   ],
+   "stages": [
+    {
+     "km": 5.7,
+     "time": "2:00",
+     "up": 322,
+     "down": 349,
+     "from_place": "Rüfikopf",
+     "to_hut": "w297173189",
+     "grade": "red"
+    },
+    {
+     "km": 8.8,
+     "time": "5:00",
+     "up": 628,
+     "down": 663,
+     "from_hut": "w297173189",
+     "to_hut": "w163539999",
+     "grade": "black"
+    },
+    {
+     "km": 12.7,
+     "time": "7:00",
+     "up": 980,
+     "down": 871,
+     "from_hut": "w163539999",
+     "to_hut": "w194341853",
+     "grade": "black"
+    },
+    {
+     "km": 10.2,
+     "time": "6:00",
+     "up": 902,
+     "down": 1051,
+     "from_hut": "w194341853",
+     "to_hut": "w132681267",
+     "grade": "black"
+    },
+    {
+     "km": 13.7,
+     "time": "9:00",
+     "up": 1108,
+     "down": 1283,
+     "from_hut": "w132681267",
+     "to_hut": "w104676616",
+     "grade": "black"
+    },
+    {
+     "km": 13.3,
+     "time": "9:00",
+     "up": 1452,
+     "down": 1560,
+     "from_hut": "w104676616",
+     "to_hut": "w232173119",
+     "grade": "black"
+    },
+    {
+     "km": 3.5,
+     "time": "1:12",
+     "up": 0,
+     "down": 438,
+     "from_hut": "w232173119",
+     "to_place": "Untermarkter Alm",
+     "grade": "red"
+    }
+   ],
+   "stages_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/lechtaler-hoehenweg-vom-arlberggebiet-bis-nach-hochimst",
+    "checked": "2026-12-16",
+    "note": "Bergwelten's 7 stages, from the Rüfikopf top station above Lech to the Ualmbahn top station on the Untermarkter Alm. Stage 3 passes the Kaiserjochhaus, stage 5 the Württemberger Haus, stage 6 the Hanauer Hütte.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-1-von-lech-am-arlberg-zur-stuttgarter-huette",
+     "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-2-von-der-stuttgarter-huette-zur-leutkircher-huette",
+     "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-3-von-leutkircher-huette-zur-ansbacher-huette",
+     "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-4-von-der-ansbacher-huette-zur-memminger-huette",
+     "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-5-von-der-memminger-huette-zur-steinseehuette",
+     "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-6-von-der-steinseehuette-zur-muttekopfhuette",
+     "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-7-von-der-muttekopfhuette-bis-zur-untermarkter-alm"
+    ]
+   },
+   "grades_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/lechtaler-hoehenweg-vom-arlberggebiet-bis-nach-hochimst",
+    "checked": "2026-12-16",
+    "note": "Austria's trail colours: blue easy, red intermediate, black difficult. Bergwelten rates stages 1 and 7 mittel (T2), so red, and stages 2 to 6 schwer (T4), so black."
+   }
   }
  ]
 }
