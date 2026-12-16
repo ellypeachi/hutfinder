@@ -24,7 +24,7 @@
    the field, and "Start trail from here" goes from that hut), and up to five
    huts with beds for the group on the first night. Until the custom-trip
    planner (B3) exists, a hut leads to its own page. Loaded by src/hutpage.js. */
-import { bedsOn, totalOf } from './avail.js'
+import { bedsOn, inClosure, totalOf } from './avail.js'
 
 const pad = (n) => String(n).padStart(2, '0')
 const toISO = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
@@ -130,6 +130,8 @@ export function init(root) {
      night isn't published yet, 'ask' when the hut doesn't publish its beds, else the
      spots free in the rooms picked. */
   const nightOf = (h, iso, last) => {
+    // A closure checked by hand (a renovation, a holiday) is a no, published or not.
+    if (inClosure(h.closed, iso)) return { k: 'no' }
     if (!h.hr) return { k: 'ask' }
     const rec = avail && avail.huts ? avail.huts[h.hr] || null : null
     if (!rec) return { k: 'ask' }

@@ -26598,7 +26598,14 @@
     "beds_dorm": 34,
     "beds_emergency": 0,
     "winterraum_heated": false,
-    "warden_source": "inferred"
+    "warden_source": "inferred",
+    "closed": [
+      [
+        "2026-08-31",
+        "2027-12-31"
+      ]
+    ],
+    "closed_source": "verified"
   },
   {
     "id": "n1648619778",

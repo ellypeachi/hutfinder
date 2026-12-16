@@ -22,7 +22,7 @@
    (?start=2027-07-12&end=2027-07-17&people=2&rooms=0&out=4), so a link opens
    it again. Loaded by src/hutpage.js. */
 import { gauge } from './gauge.js'
-import { bedsOn, isWinterNight, totalOf } from './avail.js'
+import { bedsOn, inClosure, isWinterNight, totalOf } from './avail.js'
 import { profileHTML, profileAt } from './profile.js'
 
 const pad = (n) => String(n).padStart(2, '0')
@@ -165,7 +165,9 @@ export function init(root) {
      never bad. A winter-room night counts as free beds, never as a room type. */
   // A night that doesn't work for the group: a burgundy "!" in front of its words on the card.
   const WARN = '<span class="hp-warn" aria-hidden="true">!</span>'
-  const night = (rec, iso, last) => {
+  const night = (rec, iso, last, closed) => {
+    // A closure checked by hand (a renovation, a holiday) is closed, published or not.
+    if (inClosure(closed, iso)) return { html: `${WARN} ${escHTML(t('page.trail.closed'))}`, bad: true, kind: 'closed', n: 0 }
     if (!rec) return { html: escHTML(t('page.trail.notOnline')), n: null }
     if (!last || iso > last) return { html: escHTML(t('page.trail.notYet')), n: null }
     const a = bedsOn(rec, iso)
@@ -200,7 +202,7 @@ export function init(root) {
   const nightAt = (i, date) => {
     const hr = hutOf(i).hr
     const rec = hr && avail && avail.huts ? avail.huts[hr] || null : null
-    return night(hr ? rec : null, toISO(date), lastNight())
+    return night(hr ? rec : null, toISO(date), lastNight(), hutOf(i).closed)
   }
   // Whether every night inside the dates works for the group from this start (A2's "Start … instead").
   const verdictOf = (from) => {
@@ -416,7 +418,7 @@ export function init(root) {
           let spots = t('page.trail.altAsk')
           if (a.hr) {
             const rec = avail && avail.huts ? avail.huts[a.hr] || null : null
-            const va = night(rec, toISO(date), last)
+            const va = night(rec, toISO(date), last, a.closed)
             if (va.bad) return
             spots = va.n == null ? t('page.trail.notYet') : t('page.trail.spots', { count: va.n, n: nf(va.n) })
           }

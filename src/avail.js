@@ -84,6 +84,10 @@ export function nextFreeOf(rec, from, i) {
 /* A hut with nothing free in the window: its first free night after it, when
    hut-reservation.org already shows one (scripts/fetch_availability.py), of room
    type i if given. { date, free } or null. */
+/* Whether a night falls inside one of a hut's closures checked by hand ([from, to]
+   pairs, both nights included), as the trail and Plan a hike pages get them. */
+export const inClosure = (ranges, iso) => !!ranges && ranges.some(([a, b]) => a <= iso && iso <= b)
+
 export function laterOf(rec, i) {
   if (!rec || !rec.later || !rec.later_beds) return null
   const free = i == null ? rec.later_beds.reduce((a, b) => a + b, 0) : rec.later_beds[i] || 0

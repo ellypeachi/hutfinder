@@ -189,6 +189,9 @@ Before styling anything new there, find the nearest thing on those boards and co
 - German names huts in full in the boxes ("Bremer Hütte dazwischen einfügen"); English keeps short names
   ("Add Bremer in between"). The profile and map labels stay short in both.
 - The booking sentence under the trail's name stops after "…take bookings on hut-reservation.org."
+- A night inside a closure checked by hand (`closed` in data/overrides.json, a hut's own or a season's gap) is
+  closed on the trail page and Plan a hike, also past the 120 days of free beds (`inClosure()` in src/avail.js).
+  E.g. the Nördlinger Hütte, shut for renovation from September 2026 to the 2028 season.
 
 ## Plan a hike (`/en/hikes/`, src/hikespage.js) follows the A1 board (Treks.dc.html)
 

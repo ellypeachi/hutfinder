@@ -92,6 +92,15 @@ const hasOwnText = (h) => {
   const e = textOf(h)
   return !!e && HUT_TEXT_LANGS.some((c) => e[c])
 }
+// A hut's closures checked by hand (data/overrides.json: its own "closed" ranges and its
+// seasons' gaps), still to come, for the trail and Plan a hike pages: a night inside one
+// is closed even past the 120 days of free beds. null when there are none.
+function closedOf(h) {
+  const today = new Date().toISOString().slice(0, 10)
+  const all = [...(h.closed || []), ...(h.seasons || []).flatMap((s) => s.closed || [])].filter(([, b]) => b >= today)
+  return all.length ? all : null
+}
+
 const isBookable = (h) => h.hr_hut_id != null && !!h.hr_booking_url
 const recOf = (h) => (h.hr_hut_id != null && avail.huts ? avail.huts[String(h.hr_hut_id)] || null : null)
 const isNum = (v) => typeof v === 'number' && !Number.isNaN(v)
@@ -1596,6 +1605,7 @@ function trailPage(L, t, assets) {
         name: h.name,
         short: shortName(h.name),
         hr: isBookable(h) && h.hr_hut_id != null ? String(h.hr_hut_id) : null,
+        closed: closedOf(h),
         way: w ? { km: km1(w.km), t: w.time, from: w.from[L.lang] } : null,
         stage: { km: t.stages[i].km, t: t.stages[i].time, up: t.stages[i].up, down: t.stages[i].down, g: t.stages[i].grade || null },
       }
@@ -1614,6 +1624,7 @@ function trailPage(L, t, assets) {
         short: shortName(h.name),
         m: isNum(h.elevation) ? Math.round(h.elevation) : null,
         hr: isBookable(h) && h.hr_hut_id != null ? String(h.hr_hut_id) : null,
+        closed: closedOf(h),
         url: builtIds.has(h.id) ? pagePath(L.lang, h) : null,
         in: a.in.time,
         out: a.out.time,
@@ -1808,6 +1819,7 @@ function hikesPage(L, assets) {
         return {
           name: h.name,
           hr: isBookable(h) && h.hr_hut_id != null ? String(h.hr_hut_id) : null,
+          closed: closedOf(h),
           m: isNum(h.elevation) ? Math.round(h.elevation) : null,
           km: t.stages[i].km,
           from: i ? d.list[i - 1].name : t.stages[0].from_place,
