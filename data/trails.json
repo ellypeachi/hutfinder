@@ -3171,6 +3171,141 @@
      "https://www.bergwelten.com/t/w/27301"
     ]
    }
+  },
+  {
+   "slug": "montafoner-huettenrunde-verwall-silvretta",
+   "indexed": false,
+   "name": "Montafoner Hüttenrunde: Verwall und Silvretta",
+   "name_en": "Montafon Hut Round: Verwall and Silvretta",
+   "spellings": [
+    "Montafoner Hüttenrunde Silvretta",
+    "Montafoner Huettenrunde Verwall",
+    "Montafon hut round Silvretta",
+    "Silvretta Hüttentour"
+   ],
+   "region": "Vorarlberg",
+   "rank": 3,
+   "range": {
+    "en": "Verwall and Silvretta",
+    "de": "Verwall und Silvretta"
+   },
+   "range_in": {
+    "en": "the Verwall and the Silvretta",
+    "de": "Verwall und Silvretta"
+   },
+   "from": {
+    "en": "from Silbertal",
+    "de": "von Silbertal"
+   },
+   "to": {
+    "en": "to Gargellen",
+    "de": "nach Gargellen"
+   },
+   "photo_hut": "w85800043",
+   "huts": [
+    "w50302011",
+    "w85801026",
+    "w85800333",
+    "w85800219",
+    "w85800043",
+    "w85800400"
+   ],
+   "stages": [
+    {
+     "km": 8.6,
+     "time": "4:15",
+     "up": 1429,
+     "down": 8,
+     "from_place": "Silbertal",
+     "to_hut": "w50302011",
+     "grade": "red"
+    },
+    {
+     "km": 22.2,
+     "time": "8:30",
+     "up": 1346,
+     "down": 1341,
+     "from_hut": "w50302011",
+     "to_hut": "w85801026",
+     "grade": "black"
+    },
+    {
+     "km": 18.3,
+     "time": "8:15",
+     "up": 928,
+     "down": 1192,
+     "from_hut": "w85801026",
+     "to_hut": "w85800333",
+     "grade": "black"
+    },
+    {
+     "km": 7.7,
+     "time": "3:30",
+     "up": 704,
+     "down": 291,
+     "from_hut": "w85800333",
+     "to_hut": "w85800219",
+     "grade": "red"
+    },
+    {
+     "km": 10.7,
+     "time": "4:44",
+     "up": 798,
+     "down": 706,
+     "from_hut": "w85800219",
+     "to_hut": "w85800043",
+     "grade": "black"
+    },
+    {
+     "km": 4.6,
+     "time": "2:45",
+     "up": 397,
+     "down": 747,
+     "from_hut": "w85800043",
+     "to_hut": "w85800400",
+     "grade": "red"
+    },
+    {
+     "km": 12.2,
+     "time": "5:00",
+     "up": 326,
+     "down": 1109,
+     "from_hut": "w85800400",
+     "to_place": "Gargellen",
+     "grade": "red"
+    }
+   ],
+   "_note": "Rank 3 in Vorarlberg: the Verwall and Silvretta half of the Montafoner Hüttenrunde, from Silbertal to Gargellen, where the Rätikon half (rank 1) starts. Stage 2 is the same walk as stage 1 of the Verwallrunde.",
+   "stages_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/lp/die-montafoner-httenrunde-den-bergen-so-nah",
+    "checked": "2026-12-16",
+    "note": "Bergwelten's stages 1 to 7 of the Montafoner Hüttenrunde: from Silbertal past the Innerkapellalpe and the Schwarzsee to the Wormser Hütte; over the Kreuzjoch, the Furkla, the Wormser Törl and the Roßbergjoch to the Neue Heilbronner Hütte; past the Verbella Alpe, the Kops and Vallüla lakes to the Bielerhöhe and the Madlenerhaus; past the Silvretta reservoir and over the Radsattel to the Wiesbadener Hütte; through the Ochsental and the Klostertal over the Litzner Sattel to the Saarbrücker Hütte; over the Seelücke and the Plattenjoch, past the Schottensee in Switzerland, to the Tübinger Hütte; over the Mittelbergjoch and the Vergaldner Joch down to Gargellen. Bergwelten warns of old snow on stage 6 into early summer. The map's line for stage 2 is about 1.5 km shorter than Bergwelten's.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/42549",
+     "https://www.bergwelten.com/t/w/42550",
+     "https://www.bergwelten.com/t/w/42551",
+     "https://www.bergwelten.com/t/w/42554",
+     "https://www.bergwelten.com/t/w/42555",
+     "https://www.bergwelten.com/t/w/42556",
+     "https://www.bergwelten.com/t/w/42557"
+    ]
+   },
+   "grades_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/lp/die-montafoner-httenrunde-den-bergen-so-nah",
+    "checked": "2026-12-16",
+    "note": "Austria's trail colours: blue easy, red intermediate, black difficult. Bergwelten rates stages 1, 4, 6 and 7 mittel (T2), so red, and stages 2, 3 and 5 schwer (T3), so black.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/42549",
+     "https://www.bergwelten.com/t/w/42550",
+     "https://www.bergwelten.com/t/w/42551",
+     "https://www.bergwelten.com/t/w/42554",
+     "https://www.bergwelten.com/t/w/42555",
+     "https://www.bergwelten.com/t/w/42556",
+     "https://www.bergwelten.com/t/w/42557"
+    ]
+   }
   }
  ]
 }
