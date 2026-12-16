@@ -252,5 +252,32 @@
     "winterraum_beds": null,
     "email": "info@steinerhaus.at",
     "email_source": "verified"
+  },
+
+  "w135330195": {
+    "_add": true,
+    "_name": "Hochkarschutzhaus",
+    "_source": "OpenStreetMap way 135330195 (tagged amenity=restaurant and tourism=hostel, so the hut import skipped it: name, position, phone). ÖTK hut at the Hochkar valley station, 1491 m and '6 Betten, 30 Lager' (austria-forum.org, Hochkar-Schutzhaus), '32 plain sleeping places' (lower-austria.info); the two bed counts differ, so beds are left empty. Stage 9 of the Haute Route Niederösterreich ends here.",
+    "_checked": "2026-12-16",
+    "name": "Hochkarschutzhaus",
+    "type": "schutzhuette",
+    "region": "Niederösterreich",
+    "elevation": 1491,
+    "lat": 47.71935,
+    "lng": 14.9194,
+    "open_from": null,
+    "open_to": null,
+    "warden": "bewirtschaftet",
+    "sleeping": null,
+    "winterraum": false,
+    "phone": "+43 7484 7203",
+    "website": null,
+    "hr_hut_id": null,
+    "elevation_estimated": false,
+    "association": null,
+    "shower": null,
+    "pets": null,
+    "warden_source": "verified",
+    "winterraum_beds": null
   }
 }
