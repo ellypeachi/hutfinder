@@ -43065,5 +43065,30 @@
     "pets": null,
     "winterraum_beds": null,
     "warden_source": "inferred"
+  },
+  {
+    "id": "w291970539",
+    "name": "Berggasthof Steinerhaus",
+    "type": "schutzhuette",
+    "region": "Steiermark",
+    "elevation": 1829,
+    "lat": 47.45814,
+    "lng": 13.81408,
+    "open_from": null,
+    "open_to": null,
+    "warden": "bewirtschaftet",
+    "sleeping": null,
+    "winterraum": false,
+    "phone": "+43 3686 2646",
+    "website": "http://www.steinerhaus.at",
+    "hr_hut_id": null,
+    "elevation_estimated": false,
+    "association": null,
+    "shower": null,
+    "pets": null,
+    "warden_source": "verified",
+    "winterraum_beds": null,
+    "email": "info@steinerhaus.at",
+    "email_source": "verified"
   }
 ]

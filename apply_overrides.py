@@ -11,6 +11,10 @@ Usage:
     python3 apply_overrides.py --check    report only, change nothing
 
 Run this as the LAST step of the pipeline, after huts.json is rebuilt.
+
+An entry with "_add": true is a hut the OSM import can't see (e.g. an inn
+OSM tags as a restaurant). It holds the whole record, and it's added to
+huts.json when its id isn't there yet.
 """
 import json
 import os
@@ -45,6 +49,14 @@ for hut_id, fields in overrides.items():
     if hut_id.startswith('_'):
         continue
     hut = by_id.get(hut_id)
+    if hut is None and fields.get('_add'):
+        record = {'id': hut_id, **{k: v for k, v in fields.items() if not k.startswith('_')}}
+        changes.append(f'  {record.get("name", hut_id)}: added')
+        if not check_only:
+            huts.append(record)
+            by_id[hut_id] = record
+        applied += 1
+        continue
     if hut is None:
         missing.append(hut_id)
         continue
