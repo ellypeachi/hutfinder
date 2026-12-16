@@ -457,7 +457,7 @@ const nextFree = (h) => nextFreeOf(recOf(h), TODAY)
 // The same for one room type (0 dorm, 1 shared, 2 private), for a page about it.
 const nextFreeIn = (h, i) => nextFreeOf(recOf(h), TODAY, i)
 // "Next free: 21.11.2026 (28 beds)", saying so when they are in the winter room.
-// Nothing free in the next months: "…, but from 12.06.2027" when hut-reservation.org already shows a later night.
+// Nothing free in the next months: "Available from 12.06.2027" when hut-reservation.org already shows a later night.
 const noneText = (L, h, i) => {
   const later = laterOf(recOf(h), i)
   return later ? L.t('avail.noneUntil', { date: fmtISO(later.date) }) : L.t('avail.none')

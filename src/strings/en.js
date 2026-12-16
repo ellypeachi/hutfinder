@@ -70,7 +70,7 @@ export const en = {
   "avail.beds": { one: "{n} bed", other: "{n} beds" },
   "avail.nextFree": "Next free: {date} ({n} beds)",
   "avail.none": "No open dates in the next months",
-  "avail.noneUntil": "No open dates in the next months, but free from {date}",
+  "avail.noneUntil": "Available from {date}",
   "season.heading": "Opening season",
   "note.heading": "Note from the hut",
   "season.openUntil": "Open until {date}",

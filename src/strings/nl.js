@@ -66,7 +66,7 @@ export const nl = {
   "avail.beds": { one: "{n} bed", other: "{n} bedden" },
   "avail.nextFree": "Eerstvolgende vrije nacht: {date} ({n} bedden)",
   "avail.none": "De komende maanden niets vrij",
-  "avail.noneUntil": "De komende maanden niets vrij, maar vanaf {date} wel",
+  "avail.noneUntil": "Beschikbaar vanaf {date}",
   "season.heading": "Openingsseizoen",
   "note.heading": "Bericht van de hut",
   "season.openUntil": "Open tot {date}",

@@ -35,8 +35,9 @@ src/avail.js reads both for the app and the pages.
 A hut with no free bed in the window gets "later": its first night after the
 window with free beds ("2027-06-12"), and "later_beds", that night's [dorm,
 shared, private], when the calendar feed already shows one (hut-reservation.org
-opens some huts' summer early). The pages then say "nothing free in the next
-months, but from 12.06.2027". Closures checked by hand apply to it too.
+opens some huts' summer early). The pages then say "Available from 12.06.2027"
+instead of "No open dates in the next months". Closures checked by hand apply
+to it too.
 
 The booking form's own word on each hut, read for its next open night (or
 tomorrow when nothing is open) from hutStatus, the call the form makes once
