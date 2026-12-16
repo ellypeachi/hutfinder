@@ -382,5 +382,26 @@
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
   }
+ },
+ "raurisertal-huettentour": {
+  "line": "who~GqhhnArAd@lCsEdA[pDCzH{AxB{CdDJbCiAxCl@|EbDf@jDdBdB`A~EpBdEvC|CRHd@{@~@bB|AFGZhAq@|@DtE`E`@?n@xACbBfBf@ShB|@UM|A|Bo@CtB^Kd@jA|Ab@b@y@rAvBhFrBh@nBjA`BPJbBqBfC~Az@lBv@h@n@c@_@cDv@VhAmA~@QNcHnAL\\`Ax@`@tBRjAcCzD_AdDb@v@j@G~ElEtHfDtBp@|BtAlAnBTbFcBxE_EzCkA|IRrAs@hD~@bFuAjH_G~@FbDiEp@Hc@S~@}@|@{BvCiCd@d@Dv@p@s@X`C`@Nv@uBp@]n@TXqBXNH]G{@Z_AlBqCv@YVsAb@`ALw@Om@~AmBV{AbBaCbDqBa@pC`@z@YvBjAhDBpEVkBh@O~B|@\\[hAn@Bg@^RFeB\\@X}@`@z@ZWZ\\d@oA`@JPm@r@d@^}@p@OBg@lAVDu@tC|@Bj@l@DVbAe@`@d@a@WcAe@FKy@aAS}AaEGt@c@c@G|@m@iBQReCgL]{FmA}@PyBa@oDmAbCBcC_AlAwBqFoAdAeDoCZ~AEbDq@i@i@qBA}Ak@_B{A}@aAkDuCcCSf@w@Qw@xAoCzBoC~Fs@n@eGpBiCjCwKdFqJ|FyC_Cs@kDoAFQ]Ih@NkBo@oDyBrAg@eE@aGg@qLPuDe@yE_AeDo@m@sA{Fa@{DoAJkCoHcAV{@pANrAMZcAb@a@~@PhEmA~Aw@fCqDJk@i@kEBuBqAk@iAqAMgAaBuBmAeC}CU_A_AMg@mBm@o@wAu@wAVaBo@iBJaAY}AXuFeDqCgMyA}AiAcEkAk@uAcCJqBv@}Aq@mAeBo@cI`@oBoAiEz@s@Qq@yB{Ab@{BAcEhCm@?wAdHw@|@gC`@e@j@wG`@aG~AiEYe@c@u@\\yCOu@UUm@mE@aH_BiFEyCeAoHeAqGe@_@\\Qt@HtBpCbB[f@p@dAdBl@m@t@YfB|ArAm@r@`Dl@u@^Il@f@\\j@tBnC~@W`@tATIdEfChDvAzNp@RW~@Xd@h@AQhBv@\\CxDl@MrAf@_@|@vAEzAd@Eb@pAdCbD\\aBrE{@A]p@vAfBKzB]r@DnDZf@Q`C^pFn@zBoBrD_AHc@c@",
+  "line_source": {
+   "name": "OpenStreetMap",
+   "credit": "© OpenStreetMap contributors",
+   "license": "ODbL",
+   "url": "https://www.openstreetmap.org/copyright",
+   "via": "OpenStreetMap's paths and tracks in the Rauris Valley, joined from the Bodenhaus through each night and back",
+   "fetched": "2026-12-16"
+  },
+  "heights_step_m": 100,
+  "heights": [1228, 1233, 1238, 1247, 1250, 1250, 1257, 1261, 1264, 1267, 1276, 1280, 1290, 1297, 1311, 1316, 1325, 1341, 1354, 1361, 1371, 1385, 1401, 1426, 1438, 1457, 1445, 1471, 1490, 1502, 1511, 1525, 1538, 1537, 1538, 1555, 1560, 1565, 1564, 1566, 1572, 1574, 1575, 1576, 1580, 1584, 1583, 1584, 1587, 1593, 1595, 1597, 1599, 1599, 1604, 1609, 1623, 1649, 1680, 1729, 1744, 1769, 1799, 1815, 1844, 1873, 1882, 1889, 1891, 1910, 1964, 1985, 2017, 2053, 2089, 2132, 2166, 2159, 2127, 2103, 2079, 2077, 2066, 2039, 2033, 1996, 1976, 1973, 1949, 1932, 1906, 1911, 1897, 1900, 1898, 1885, 1875, 1855, 1862, 1850, 1836, 1833, 1825, 1805, 1798, 1789, 1774, 1762, 1750, 1742, 1741, 1740, 1748, 1755, 1765, 1768, 1769, 1772, 1781, 1785, 1786, 1782, 1790, 1801, 1803, 1800, 1806, 1813, 1812, 1812, 1823, 1822, 1814, 1804, 1804, 1806, 1808, 1815, 1827, 1833, 1849, 1853, 1847, 1847, 1837, 1825, 1818, 1805, 1805, 1785, 1787, 1788, 1784, 1765, 1753, 1754, 1744, 1745, 1756, 1773, 1771, 1761, 1763, 1762, 1758, 1759, 1734, 1711, 1687, 1669, 1663, 1646, 1582, 1552, 1540, 1528, 1494, 1447, 1418, 1400, 1388, 1368, 1338, 1320, 1298, 1284, 1259, 1244, 1235, 1234, 1233],
+  "heights_source": {
+   "name": "EU-DEM v1.1",
+   "credit": "Copernicus EU-DEM",
+   "note": "Produced using Copernicus data and information funded by the European Union - EU-DEM layers.",
+   "url": "https://www.opentopodata.org/datasets/eudem/",
+   "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
+   "fetched": "2026-12-16"
+  }
  }
 }

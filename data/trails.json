@@ -2426,6 +2426,94 @@
      "https://www.bergwelten.com/t/w/10250"
     ]
    }
+  },
+  {
+   "slug": "raurisertal-huettentour",
+   "indexed": false,
+   "name": "Raurisertal-Hüttentour",
+   "name_en": "Rauris Valley Hut Tour",
+   "spellings": [
+    "Raurisertal Huettentour",
+    "Rauriser Tal Hüttentour",
+    "Rauris Hüttentour",
+    "Rauris valley hut hike",
+    "Kolm Saigurn Neubau Hüttentour"
+   ],
+   "region": "Salzburg",
+   "rank": 2,
+   "range": {
+    "en": "Goldberg Group",
+    "de": "Goldberggruppe"
+   },
+   "range_in": {
+    "en": "the Goldberg Group",
+    "de": "die Goldberggruppe"
+   },
+   "from": {
+    "en": "from the Bodenhaus in the Rauris Valley",
+    "de": "vom Bodenhaus im Raurisertal"
+   },
+   "to": {
+    "en": "and back",
+    "de": "und zurück"
+   },
+   "photo_hut": "w126233467",
+   "huts": [
+    "w126213398",
+    "w126233467"
+   ],
+   "stages": [
+    {
+     "km": 5.2,
+     "time": "2:15",
+     "up": 390,
+     "down": 30,
+     "from_place": "Bodenhaus",
+     "to_hut": "w126213398",
+     "grade": "blue"
+    },
+    {
+     "km": 1.8,
+     "time": "2:00",
+     "up": 580,
+     "down": 0,
+     "from_hut": "w126213398",
+     "to_hut": "w126233467",
+     "grade": "red"
+    },
+    {
+     "km": 11.2,
+     "time": "4:15",
+     "up": 190,
+     "down": 1130,
+     "from_hut": "w126233467",
+     "to_place": "Bodenhaus",
+     "grade": "blue"
+    }
+   ],
+   "_note": "Rank 2 in Salzburg: a short, family-friendly three-day hut tour in the Rauris Valley, in the Hohe Tauern National Park. It starts and ends at the toll station by the Gasthof Bodenhaus.",
+   "stages_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/das-raurisertal",
+    "checked": "2026-12-16",
+    "note": "Bergwelten's three stages of \"Das Raurisertal: 3 Tage im Nationalpark Hohe Tauern\" by Birgit Eder (Wandaverlag): from the Bodenhaus toll station on path 29 past the Lenzanger car park to the Naturfreundehaus Kolm-Saigurn; past the Barbarafall and over the Melcherböden to the Naturfreundehaus Neubau; down to the Gainschniggalm, across below the Filzenalm to the Mitterastenalm and down path 25 to the Bodenhaus (the higher of the two ways back the page gives; the other takes the bus). Bergwelten gives stage 2 as 1.8 km; the map's line for it is about 2.4 km.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/4287",
+     "https://www.bergwelten.com/t/w/6335",
+     "https://www.bergwelten.com/t/w/8896"
+    ]
+   },
+   "grades_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/das-raurisertal",
+    "checked": "2026-12-16",
+    "note": "Austria's trail colours: blue easy, red intermediate, black difficult. Bergwelten rates stages 1 and 3 leicht (T1), so blue, and stage 2 mittel (T2), so red.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/4287",
+     "https://www.bergwelten.com/t/w/6335",
+     "https://www.bergwelten.com/t/w/8896"
+    ]
+   }
   }
  ]
 }
