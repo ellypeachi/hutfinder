@@ -547,7 +547,9 @@ function legend(L) {
   return `<span class="hp-legend"><span>${gauge(9, 10)}${esc(L.t('page.legend.many'))}</span><span>${gauge(2, 10)}${esc(L.t('page.legend.few'))}</span><span>${gauge(0, 10)}${esc(L.t('avail.full'))}</span></span>`
 }
 
+// No booking button while a hut is shut for renovation: its "Closed for renovations till …" line says why.
 function bookButton(L, h, cls = 'hp-btn') {
+  if (renovationOf(h, TODAY)) return ''
   return `<a class="${cls}" href="${esc(h.hr_booking_url)}" target="_blank" rel="noopener" aria-label="${esc(L.t('book.aria', { hut: h.name }))}">${esc(L.t('book.online'))}</a>`
 }
 
@@ -686,6 +688,8 @@ function band(L, h) {
     const price = h.hr_price_pdf
       ? `<a class="hf-tap-min" href="${esc(h.hr_price_pdf)}" target="_blank" rel="noopener" aria-label="${esc(L.t('detail.priceListAria', { hut: h.name }))}"><span class="hp-u">${esc(L.t('page.priceList'))}</span></a>`
       : ''
+    const reno = renovationText(L, h)
+    if (reno) return { html: `<div class="hp-band"><span class="hp-long">${esc(reno)}</span></div>`, skip: null }
     return { html: `<div class="hp-band">${bookButton(L, h)}<span class="hp-long">${esc(L.t('page.bookedThrough'))}</span>${price}</div>`, skip: null }
   }
   if (h.phone)
@@ -940,7 +944,7 @@ function popData(L, h) {
   if (h.email) o.mail = h.email
   o.tags = hutTags(L, h).map((g) => (g.href ? [g.label, 0, g.href] : g.club ? [g.label, 1] : [g.label]))
   if (isBookable(h)) {
-    o.book = h.hr_booking_url
+    if (!renovationOf(h, TODAY)) o.book = h.hr_booking_url
     const x = (h.club ? CLUB_LABEL[h.club] || h.club : '') +
       (isNum(h.hr_half_board_eur) ? L.t('detail.halfBoard', { n: h.hr_half_board_eur }) : '') +
       (h.hr_dogs === true ? L.t('detail.dogsWelcome') : h.hr_dogs === false ? L.t('detail.noDogs') : '')

@@ -565,7 +565,7 @@ export function init(root) {
         (o.x ? `<span>${escHTML(o.x)}</span>` : '') +
         (o.pdf ? `<a class="hp-pop-pdf hf-tap" href="${escAttr(o.pdf)}" target="_blank" rel="noopener" aria-label="${escAttr(t('detail.priceListAria', { hut: o.n }))}"><span class="hp-u">${escHTML(t('detail.priceList'))}</span></a>` : '') +
         `</div>${beds ? `<div class="hp-avail hp-pop-avail">${beds}</div>` : ''}</div>`
-    } else body += callBand(o)
+    } else body += (o.reno ? `<div class="hp-avail hp-pop-avail"><span>${escHTML(o.reno)}</span></div>` : '') + callBand(o)
     box.setAttribute('aria-label', o.n)
     box.innerHTML =
       `<button type="button" class="hf-close hp-pop-x${o.p ? ' on-photo' : ''}" aria-label="${escAttr(t('detail.closeAria', { hut: o.n }))}"><span aria-hidden="true">×</span></button>` +

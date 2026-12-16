@@ -791,7 +791,8 @@ export default function App() {
      season and writes the words; the hut pages use the same. */
   const seasonOf = (hut) => (hut.seasons ? seasonText(hut.seasons, { t, locale, today: todayISO() }) : null);
 
-  const bookButton = (hut) => (
+  // No booking button while a hut is shut for renovation: its "Closed for renovations till …" line says why.
+  const bookButton = (hut) => renovationOf(hut, todayISO()) ? null : (
     <a
       href={hut.hr_booking_url}
       target="_blank"
