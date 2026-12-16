@@ -2291,6 +2291,141 @@
      "https://www.bergwelten.com/t/w/46858"
     ]
    }
+  },
+  {
+   "slug": "wiener-alpenbogen-rax-schneeberg",
+   "indexed": false,
+   "name": "Wiener Alpenbogen: Rax und Schneeberg",
+   "name_en": "Vienna Alps Arc: Rax and Schneeberg",
+   "spellings": [
+    "Wiener Alpenbogen Rax Schneeberg",
+    "WAB Rax Schneeberg",
+    "Vienna Alps Arc",
+    "Viennese Alps Arc Rax Schneeberg",
+    "Wiener Alpenbogen Etappe 11 bis 16"
+   ],
+   "region": "Niederösterreich",
+   "rank": 3,
+   "range": {
+    "en": "Rax and Schneeberg",
+    "de": "Rax und Schneeberg"
+   },
+   "range_in": {
+    "en": "the Rax and the Schneeberg",
+    "de": "Rax und Schneeberg"
+   },
+   "from": {
+    "en": "from Prein an der Rax",
+    "de": "von Prein an der Rax"
+   },
+   "to": {
+    "en": "to Pernitz",
+    "de": "nach Pernitz"
+   },
+   "photo_hut": "w132613067",
+   "huts": [
+    "w135297091",
+    "village:reichenau",
+    "w235955367",
+    "w132613067",
+    "w159456443"
+   ],
+   "villages": {
+    "reichenau": {
+     "name": "Reichenau an der Rax",
+     "elevation": 487,
+     "lat": 47.69755,
+     "lng": 15.83827,
+     "stay": {
+      "de": "https://www.wieneralpen.at/semmering-rax/reichenau-unterkuenfte"
+     }
+    }
+   },
+   "stages": [
+    {
+     "km": 11.9,
+     "time": "5:30",
+     "up": 1249,
+     "down": 116,
+     "from_place": "Prein an der Rax",
+     "to_hut": "w135297091",
+     "grade": "red"
+    },
+    {
+     "km": 15.6,
+     "time": "7:00",
+     "up": 298,
+     "down": 1589,
+     "from_hut": "w135297091",
+     "to_hut": "village:reichenau",
+     "grade": "black"
+    },
+    {
+     "km": 12.1,
+     "time": "5:45",
+     "up": 879,
+     "down": 104,
+     "from_hut": "village:reichenau",
+     "to_hut": "w235955367",
+     "grade": "red"
+    },
+    {
+     "km": 15,
+     "time": "7:45",
+     "up": 1096,
+     "down": 1125,
+     "from_hut": "w235955367",
+     "to_hut": "w132613067",
+     "grade": "red"
+    },
+    {
+     "km": 7.5,
+     "time": "4:15",
+     "up": 243,
+     "down": 454,
+     "from_hut": "w132613067",
+     "to_hut": "w159456443",
+     "grade": "red"
+    },
+    {
+     "km": 14.6,
+     "time": "5:00",
+     "up": 337,
+     "down": 931,
+     "from_hut": "w159456443",
+     "to_place": "Pernitz",
+     "grade": "red"
+    }
+   ],
+   "_note": "Rank 3 in Lower Austria: stages 11 to 16 of the Wiener Alpenbogen, the Vienna Alps' long-distance trail, over the Rax and the Schneeberg. Reichenau an der Rax is a village night; its card links to the Vienna Alps' places to stay in Reichenau. Its height is EU-DEM's at the point where the line reaches it.",
+   "stages_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/t/w/9979",
+    "checked": "2026-12-16",
+    "note": "Bergwelten's stages 11 to 16 of the Wiener Alpenbogen, each \"Eine Tour von Wiener Alpen\": from the Raxalpenhof in Prein up past the Karl-Ludwig-Haus to the Habsburghaus; across the Rax plateau past the Ottohaus down to Reichenau; up to the Naturfreundehaus Knofeleben; over the Schneeberg to the Edelweißhütte; past the Mamauwiese and the Schober to the Öhlerschutzhaus; over the Dürre Wand to Pernitz. The map's lines for stages 13 and 14 run about 5 km shorter each, and stage 16's about 3 km longer, than Bergwelten's: they follow OpenStreetMap's waymarked paths, which don't take every turn of the published route.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/9979",
+     "https://www.bergwelten.com/t/w/9980",
+     "https://www.bergwelten.com/t/w/10009",
+     "https://www.bergwelten.com/t/w/10010",
+     "https://www.bergwelten.com/t/w/10224",
+     "https://www.bergwelten.com/t/w/10250"
+    ]
+   },
+   "grades_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/t/w/9979",
+    "checked": "2026-12-16",
+    "note": "Austria's trail colours: blue easy, red intermediate, black difficult. Bergwelten rates stage 12 schwer, so black, and the other five mittel (T2), so red.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/9979",
+     "https://www.bergwelten.com/t/w/9980",
+     "https://www.bergwelten.com/t/w/10009",
+     "https://www.bergwelten.com/t/w/10010",
+     "https://www.bergwelten.com/t/w/10224",
+     "https://www.bergwelten.com/t/w/10250"
+    ]
+   }
   }
  ]
 }
