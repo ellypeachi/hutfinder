@@ -374,7 +374,7 @@ export const en = {
   "page.trail.kind": "Hut-to-hut hike",
   "page.trail.stages": { one: "{n} stage", other: "{n} stages" },
   "page.trail.nights": { one: "{n} night in a hut", other: "{n} nights in huts" },
-  "page.trail.route": "A hut-to-hut route through the {range}, from {start} to {end}, sleeping in a different hut each night.",
+  "page.trail.route": "A hut-to-hut route through {range}, {from} {to}, sleeping in a different hut each night.",
   "page.trail.bookAll": "All {n} huts take bookings on hut-reservation.org.",
   "page.trail.bookSome": "{k} of the {n} huts take bookings on hut-reservation.org. The others you book with the hut by phone or email.",
   "page.trail.bookNone": "None of the huts take online bookings, so you book each night with the hut by phone or email: how to reach each one is below.",

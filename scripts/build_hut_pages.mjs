@@ -1480,7 +1480,7 @@ function trailPage(L, t, assets) {
   // name and the kind of hike stay in the title and the structured data.
   const meta = [`${t.range[L.lang]}, ${region}`, stages].join(' · ')
   const summary = [
-    L.t('page.trail.route', { range: t.range[L.lang], start: t.start[L.lang], end: t.end[L.lang] }),
+    L.t('page.trail.route', { range: t.range_in[L.lang], from: t.from[L.lang], to: t.to[L.lang] }),
     d.book === n ? L.t('page.trail.bookAll', { n: L.nf(n) }) : d.book ? L.t('page.trail.bookSome', { k: L.nf(d.book), n: L.nf(n) }) : L.t('page.trail.bookNone'),
   ].join(' ')
 

@@ -67,5 +67,26 @@
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
   }
+ },
+ "schladminger-tauern-hoehenweg": {
+  "line": "cz``Hk`grAh@NRa@R|@f@cAdEwA?i@\\HJt@R_AZp@@}@dAb@v@]@c@pAIw@_AfGcA|JzGItAl@Gj@{A@r@`As@Wr@@`@NMOr@[^X|An@iAJn@La@ZbCFiBj@zApBf@VEcA}@KaAlAVMkAdA|@WeANc@pDaA~F}FrBb@vGBpDs@V`@xACzDzBvBRnUwBhFcJv@a@\\cAAiAt@}@J{BbC_D_@q@dCcA`ByBPwA|BiFNuB`BpDdDdD^tA~BnBrLnEzAyAlAb@pGFjAl@bG?fEp@h@q@vC}@`BANm@zALhA[f@Z\\k@tBST^lAH~B{DdEQnCaAp@sC|C{FpAcFnCsCj@BxDcCVb@zABRfApAXPd@jEM?jCdEdFdNrF|Cl@|CWPr@nBD~@zBx@`@hAGtGrEpB@pB_A~@@BqB|@YH}@|GgC~@EhDdAlA[zAbACXj@D^m@hBa@j@`AVW\\ZnBhItC|Dx@JfAw@X`@vALl@i@JRr@qD|AqBpAg@lAyAlCKjBwGzCmDtC}@r@h@bCkD~CqAl@f@dDsBhCf@TvBvAhETfB`@f@n@KnB~DjBx@Ak@hAw@bB|AhCdACqDr@n@E}@tAjABoE~@u@Sk@Hc@w@iBIgDgB}F_AmEBs@g@qAy@Qg@}@MmDR{BbAwBj@aEo@kF^}CbAGhAu@xA?tDx@zL@dA}AG}@pEyAtA_Dd@_CCeEe@}ArAiAd@sAFqC`A}ApAmETqCz@gA`AsDJaC[KBk@SO^SuAy@kC~@SIHk@gAIFYoFm@HU{AuAfAm@U[PgAm@Jp@iCe@b@NeBi@_@p@oAq@MX_@Wk@lFiAx@yBj@aG[_Px@wEu@aLNaAd@KJqBx@c@@aIe@aBvAn@bBaAj@iCSuCr@kB{@oCb@m@NsAaAeDOwCkAkDRaDe@eG^wD[eDD_Gh@_AXpClA|Ap@rBZs@?gCh@~@NwBdBvCR~A`AnA~@cAdBGrCzCJ[i@g@y@cG|@eECwERu@l@g@z@RnCsBbE}@|EaExE{GzBkGT_Bi@kFsA{EoC}E_D_Du@{ByC_DSoAgAHkEaBG{@_CsBuAY{CoDm@EwAt@aCeByAiCSyCe@{@b@aAw@yC`@eEK_IT{An@m@ToALqLv@kDxAbDzA{CUyCXiAo@cGjAaB|By@~BiFh@Af@y@E_ATe@`@HAw@f@^VyAz@JxAcD\\Dy@yHi@{@}@eO}BqFmA}HoCaFn@gFyAwFNgERc@U_CZkG`B_GL_C`AaCj@MhAiE^eCW}BNcDn@s@LgAdD_DG}Kc@o@v@eVo@yHOJ?q@c@REiBs@j@RiFmCuBaBoCk@IiBkDs@gFq@uAOuBcBsFXBIg@h@g@sA{EXuCIkBeD}FgGkCmE_AgCaCuBq@_E{C}DqAuDiCiB^c@x@mFLoBv@V?`@yAcCyG}C_EuGgB_@i@i@iGaFyC~@e@iCqDf@WjCh@cCsEBe@\\XTe@\\`@Z_AdAXv@_@nI|C]{AhBQWi@dCk@Q_B\\Ya@Uh@_@i@c@r@w@KOj@_AZ{BxAoAdAeFOWj@sC{Aa@Ts@_@wAb@aF`AyBlD{DB_Au@}@kAQoAaBUoByAu@aACSb@o@_@m@vCmArA{Cq@yBZsAgJ`Ao@JyA~@eAq@wBBa@VASsA]WKwAk@NkA_@Qi@^qC]QUiA}@q@QaIU_@Yc@o@BcBiCiBwA}BNcDcGiBwAsD_JoB?s@`@yAScC`EEjA}EtAc@lAoAXCb@gDTYvBo@d@e@FmDeEuAs@oFjAsBIOiBeHwHkAuDkCe@i@gB_BWeCyB~@}BuAyCGsBJa@p@A^cAv@HQoB^_@_@y@VKRcCZc@c@uA{@IEi@sAPGh@_CuB}D@s@iAqHwBq@i@iAiDi@tA_AaC_@_JUiB{@qADsBaBkAq@L[}@g@VGq@m@`@",
+  "line_source": {
+   "name": "OpenStreetMap",
+   "credit": "© OpenStreetMap contributors",
+   "license": "ODbL",
+   "url": "https://www.openstreetmap.org/relation/193066",
+   "via": "OpenStreetMap's waymarked hiking routes in the Schladminger Tauern (Wanderweg 702 and its neighbours) via Waymarked Trails, joined from the Hochwurzen through each hut",
+   "fetched": "2026-12-16"
+  },
+  "heights_step_m": 100,
+  "heights": [1811, 1804, 1799, 1793, 1783, 1776, 1763, 1747, 1739, 1755, 1767, 1779, 1785, 1800, 1808, 1832, 1846, 1857, 1888, 1903, 1903, 1888, 1877, 1873, 1864, 1854, 1841, 1818, 1797, 1785, 1790, 1812, 1831, 1848, 1870, 1888, 1928, 1953, 1965, 1971, 1972, 1944, 1914, 1927, 1953, 1967, 1951, 1942, 1948, 1953, 1965, 1987, 2016, 2047, 2070, 2092, 2103, 2113, 2124, 2124, 2116, 2122, 2124, 2130, 2149, 2169, 2182, 2187, 2203, 2213, 2221, 2225, 2205, 2181, 2203, 2197, 2182, 2174, 2174, 2180, 2186, 2199, 2219, 2233, 2223, 2208, 2188, 2185, 2215, 2238, 2245, 2225, 2196, 2176, 2163, 2159, 2147, 2142, 2150, 2149, 2170, 2184, 2161, 2141, 2105, 2079, 2046, 2026, 1999, 1991, 1969, 1954, 1938, 1939, 1908, 1924, 1930, 1939, 1958, 1971, 1987, 2012, 2030, 2034, 2042, 2052, 2058, 2078, 2099, 2115, 2135, 2161, 2178, 2191, 2219, 2251, 2298, 2332, 2356, 2389, 2403, 2385, 2399, 2400, 2361, 2319, 2304, 2279, 2280, 2273, 2255, 2230, 2196, 2169, 2128, 2117, 2120, 2085, 2045, 2001, 1979, 1963, 1939, 1916, 1888, 1865, 1844, 1856, 1858, 1847, 1839, 1826, 1824, 1821, 1823, 1831, 1837, 1830, 1821, 1813, 1825, 1841, 1855, 1870, 1878, 1870, 1890, 1876, 1883, 1871, 1884, 1927, 1948, 1962, 1988, 2022, 2066, 2082, 2150, 2184, 2213, 2216, 2188, 2138, 2112, 2083, 2056, 2024, 2026, 2045, 2067, 2087, 2117, 2119, 2149, 2142, 2175, 2192, 2197, 2165, 2115, 2105, 2100, 2110, 2139, 2149, 2186, 2236, 2272, 2314, 2348, 2317, 2257, 2223, 2148, 2076, 2041, 2001, 1959, 1925, 1877, 1820, 1752, 1711, 1720, 1724, 1720, 1709, 1707, 1694, 1697, 1691, 1662, 1620, 1613, 1627, 1676, 1692, 1687, 1720, 1754, 1803, 1812, 1850, 1874, 1916, 1953, 1979, 1996, 2044, 2081, 2127, 2163, 2207, 2241, 2281, 2319, 2365, 2403, 2442, 2445, 2441, 2478, 2509, 2545, 2569, 2583, 2566, 2521, 2480, 2449, 2414, 2369, 2339, 2328, 2331, 2330, 2331, 2331, 2317, 2314, 2314, 2300, 2289, 2286, 2275, 2251, 2269, 2272, 2254, 2217, 2170, 2146, 2108, 2097, 2053, 2006, 1960, 1917, 1887, 1863, 1842, 1819, 1796, 1791, 1787, 1762, 1728, 1696, 1684, 1676, 1665, 1646],
+  "heights_source": {
+   "name": "EU-DEM v1.1",
+   "credit": "Copernicus EU-DEM",
+   "note": "Produced using Copernicus data and information funded by the European Union - EU-DEM layers.",
+   "url": "https://www.opentopodata.org/datasets/eudem/",
+   "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
+   "fetched": "2026-12-16"
+  }
  }
 }

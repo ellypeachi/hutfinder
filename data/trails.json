@@ -5,7 +5,9 @@
   "Unknown stays out: leave a field away rather than guess it. Every number names its source.",
   "\"indexed\": true puts a trail page in the sitemap and lets search engines index it; until then it is live at its address but noindex and unlinked.",
   "\"rank\" orders a region's trails on Plan a hike (/en/hikes/): 1 is its most popular. With no region picked the page shows the top trail of Salzburg, Tyrol, Upper Austria and Styria.",
-  "\"stages_source\".\"also\": [{ \"name\", \"url\" }] lists a second source when some stages come from elsewhere; the trail page names both."
+  "\"stages_source\".\"also\": [{ \"name\", \"url\" }] lists a second source when some stages come from elsewhere; the trail page names both.",
+  "\"range\" names the mountains in the meta line (\"Karwendel, Tyrol\"); \"range_in\" is the same with its article, for \"A hut-to-hut route through {range_in}\" (\"the Karwendel\", \"das Karwendel\").",
+  "\"from\" and \"to\" carry their own preposition (\"from Scharnitz\", \"von der Hochwurzen\", \"zum Steirischen Bodensee\"), since German needs a different one per place."
  ],
  "trails": [
   {
@@ -24,13 +26,17 @@
     "en": "Stubai Alps",
     "de": "Stubaier Alpen"
    },
-   "start": {
-    "en": "the Kreuzjoch lift above Fulpmes",
-    "de": "der Bergstation Kreuzjoch oberhalb von Fulpmes"
+   "range_in": {
+    "en": "the Stubai Alps",
+    "de": "die Stubaier Alpen"
    },
-   "end": {
-    "en": "Neustift",
-    "de": "Neustift"
+   "from": {
+    "en": "from the Kreuzjoch lift above Fulpmes",
+    "de": "von der Bergstation Kreuzjoch oberhalb von Fulpmes"
+   },
+   "to": {
+    "en": "to Neustift",
+    "de": "nach Neustift"
    },
    "photo_hut": "w168890140",
    "huts": [
@@ -362,13 +368,17 @@
     "en": "Zillertal Alps",
     "de": "Zillertaler Alpen"
    },
-   "start": {
-    "en": "Finkenberg",
-    "de": "Finkenberg"
+   "range_in": {
+    "en": "the Zillertal Alps",
+    "de": "die Zillertaler Alpen"
    },
-   "end": {
-    "en": "the Ahornbahn lift above Mayrhofen",
-    "de": "der Bergstation der Ahornbahn oberhalb von Mayrhofen"
+   "from": {
+    "en": "from Finkenberg",
+    "de": "von Finkenberg"
+   },
+   "to": {
+    "en": "to Mayrhofen (down by the Ahornbahn lift)",
+    "de": "nach Mayrhofen (mit der Ahornbahn ins Tal)"
    },
    "photo_hut": "n7884886401",
    "huts": [
@@ -503,13 +513,17 @@
     "en": "Karwendel",
     "de": "Karwendel"
    },
-   "start": {
-    "en": "Scharnitz",
-    "de": "Scharnitz"
+   "range_in": {
+    "en": "the Karwendel",
+    "de": "das Karwendel"
    },
-   "end": {
-    "en": "Pertisau on Lake Achensee",
-    "de": "Pertisau am Achensee"
+   "from": {
+    "en": "from Scharnitz",
+    "de": "von Scharnitz"
+   },
+   "to": {
+    "en": "to Pertisau on Lake Achensee",
+    "de": "nach Pertisau am Achensee"
    },
    "photo_hut": "w26960869",
    "huts": [
@@ -582,6 +596,115 @@
      "https://www.bergwelten.com/t/w/39305",
      "https://www.bergwelten.com/t/w/39306",
      "https://www.bergwelten.com/t/w/39307"
+    ]
+   }
+  },
+  {
+   "slug": "schladminger-tauern-hoehenweg",
+   "indexed": false,
+   "name": "Schladminger Tauern Höhenweg",
+   "name_en": "Schladminger Tauern High Trail",
+   "spellings": [
+    "Schladminger Tauern Hohenweg",
+    "Schladminger-Tauern-Höhenweg",
+    "Schladminger Tauern Hoehenweg"
+   ],
+   "region": "Steiermark",
+   "rank": 1,
+   "range": {
+    "en": "Schladminger Tauern",
+    "de": "Schladminger Tauern"
+   },
+   "range_in": {
+    "en": "the Schladminger Tauern",
+    "de": "die Schladminger Tauern"
+   },
+   "from": {
+    "en": "from the Hochwurzen above Schladming",
+    "de": "von der Hochwurzen oberhalb von Schladming"
+   },
+   "to": {
+    "en": "to the Steirischer Bodensee in the Seewigtal",
+    "de": "zum Steirischen Bodensee im Seewigtal"
+   },
+   "photo_hut": "n460361180",
+   "huts": [
+    "n417326836",
+    "n960531683",
+    "n460361180",
+    "n460355329"
+   ],
+   "stages": [
+    {
+     "km": 11.3,
+     "time": "6:30",
+     "up": 831,
+     "down": 722,
+     "from_place": "Hochwurzen",
+     "to_hut": "n417326836",
+     "grade": "red"
+    },
+    {
+     "km": 6,
+     "time": "4:00",
+     "up": 531,
+     "down": 595,
+     "from_hut": "n417326836",
+     "to_hut": "n960531683",
+     "grade": "black"
+    },
+    {
+     "km": 9,
+     "time": "5:30",
+     "up": 974,
+     "down": 1179,
+     "from_hut": "n960531683",
+     "to_hut": "n460361180",
+     "grade": "black"
+    },
+    {
+     "km": 7.7,
+     "time": "5:30",
+     "up": 1032,
+     "down": 1024,
+     "from_hut": "n460361180",
+     "to_hut": "n460355329",
+     "grade": "black"
+    },
+    {
+     "km": 11.9,
+     "time": "6:45",
+     "up": 1125,
+     "down": 973,
+     "from_hut": "n460355329",
+     "to_place": "Steirischer Bodensee",
+     "grade": "black"
+    }
+   ],
+   "stages_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/der-schladminger-tauern-hoehenweg",
+    "checked": "2026-12-16",
+    "note": "Bergwelten's 5 stages. Stage 1 ends at the Giglachseen, where Bergwelten names both the Ignaz-Mattis-Hütte and the Giglachseehütte; only the Ignaz-Mattis-Hütte books online. Stage 5 passes the Hans-Wödl-Hütte and ends at the Seewigtal car park, with the bus back to Schladming.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/18592",
+     "https://www.bergwelten.com/t/w/18630",
+     "https://www.bergwelten.com/t/w/18666",
+     "https://www.bergwelten.com/t/w/18667",
+     "https://www.bergwelten.com/t/w/18705"
+    ]
+   },
+   "grades_source": {
+    "name": "Bergwelten",
+    "url": "https://www.bergwelten.com/a/der-schladminger-tauern-hoehenweg",
+    "checked": "2026-12-16",
+    "note": "Austria's trail colours: blue easy, red intermediate, black difficult. Bergwelten rates stage 1 mittel (T2), so red; stages 2 to 5 schwer (T3 to T4, the Klafferkessel on stage 4), so black.",
+    "pages": [
+     "https://www.bergwelten.com/t/w/18592",
+     "https://www.bergwelten.com/t/w/18630",
+     "https://www.bergwelten.com/t/w/18666",
+     "https://www.bergwelten.com/t/w/18667",
+     "https://www.bergwelten.com/t/w/18705"
     ]
    }
   }
