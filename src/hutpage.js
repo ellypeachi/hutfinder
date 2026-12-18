@@ -85,6 +85,14 @@ if (trail) import('./trailpage.js').then((m) => m.init(trail))
 const hikes = document.querySelector('[data-hikes]')
 if (hikes) import('./hikespage.js').then((m) => m.init(hikes))
 
+// Plan a trip (/en/plan/): the planner, then its map.
+const plan = document.querySelector('[data-plan]')
+if (plan) {
+  import('./planpage.js').then((m) => m.init(plan))
+  const pbox = document.querySelector('[data-planmap]')
+  if (pbox) import('./planmap.js').then((m) => m.init(pbox))
+}
+
 // The booking page (/en/plan/book/): the nights picked on a trail page.
 const book = document.querySelector('[data-book]')
 if (book) import('./bookpage.js').then((m) => m.init(book))

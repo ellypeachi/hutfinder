@@ -1437,6 +1437,141 @@ function trailGeo(t) {
 }
 for (const t of TRAILS) t.geo = trailGeo(t)
 
+/* Plan a trip (/en/plan/, B3 on the design canvas): the walks between huts it can offer,
+   written to dist/plan.json for src/planpage.js. Two kinds:
+   - the trails' own stages between two huts (data/trails.json, the line and heights from
+     data/trail_geo.json), with their published km, time, up and down in the trail's
+     direction; the other way the time is worked out (DIN 33466) and marked as an estimate;
+   - walks routed along OpenStreetMap's paths between a trail's hut and a hut with beds
+     near it (data/hut_links.json, fetched once by hand): km, up and down from the route
+     and EU-DEM, the time worked out, so always "about". Where a trail's alternatives
+     publish that walk's time (data/trails.json), that time is used instead.
+   A walk over 8 hours one way isn't offered that way. Huts on the same trail aren't
+   linked past each other: the planner joins their stages, as the trail page does. */
+const PLAN_LINKS = exists('data/hut_links.json') ? readJSON('data/hut_links.json') : null
+const MAX_WALK_MIN = 480
+// DIN 33466: 4 km an hour on the flat, 300 m an hour up, 500 m down; half the smaller
+// of the two added to the larger. Rounded to 5 minutes.
+const dinMin = (km, up, down) => {
+  const h = km / 4
+  const v = up / 300 + down / 500
+  return Math.round(((Math.max(h, v) + Math.min(h, v) / 2) * 60) / 5) * 5
+}
+const nearestIdx = (pts, ll) => {
+  let best = 0
+  let bd = Infinity
+  pts.forEach((p, i) => {
+    const d = metresBetween(p, ll)
+    if (d < bd) {
+      bd = d
+      best = i
+    }
+  })
+  return best
+}
+function planData() {
+  if (!TRAILS.length) return null
+  const links = []
+  const seen = new Set()
+  const pairKey = (a, b) => [a, b].sort().join('|')
+  // The trails' alternatives with a published walk: hut → hut → minutes (and km).
+  const published = new Map()
+  for (const t of TRAILS) {
+    for (const a of t.alternatives || []) {
+      published.set(`${a.in.from}>${a.hut}`, { min: minutesOf(a.in.time), km: a.in.km ?? null })
+      if (a.out.to) published.set(`${a.hut}>${a.out.to}`, { min: minutesOf(a.out.time), km: a.out.km ?? null })
+    }
+  }
+  for (const t of TRAILS) {
+    const g = TRAIL_GEO[t.slug]
+    const pts = g ? decodeLine(g.line) : null
+    const cum = [0]
+    if (pts) for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + metresBetween(pts[i - 1], pts[i]))
+    t.stages.forEach((s, i) => {
+      if (!s.from_hut || !s.to_hut) return
+      const A = hutById.get(s.from_hut)
+      const B = hutById.get(s.to_hut)
+      if (A.village || B.village) return
+      const key = pairKey(A.id, B.id)
+      if (seen.has(key)) return
+      seen.add(key)
+      let line = null
+      let hs = null
+      if (pts) {
+        const ia = nearestIdx(pts, [A.lat, A.lng])
+        const ib = nearestIdx(pts, [B.lat, B.lng])
+        if (ib > ia) {
+          line = encodeLine(pts.slice(ia, ib + 1))
+          hs = g.heights.slice(Math.floor(cum[ia] / g.heights_step_m), Math.floor(cum[ib] / g.heights_step_m) + 1)
+        }
+      }
+      const back = dinMin(s.km, s.down, s.up)
+      links.push({
+        a: A.id,
+        b: B.id,
+        km: s.km,
+        f: [minutesOf(s.time), s.up, s.down, 0],
+        r: back <= MAX_WALK_MIN ? [back, s.down, s.up, 1] : null,
+        g: s.grade || null,
+        t: t.slug,
+        n: i + 1,
+        line,
+        hs,
+      })
+    })
+  }
+  const onTrail = new Map()
+  for (const t of TRAILS) for (const id of t.huts) onTrail.set(id, [...(onTrail.get(id) || []), t.slug])
+  for (const l of PLAN_LINKS ? PLAN_LINKS.links : []) {
+    if (!hutById.has(l.a) || !hutById.has(l.b)) throw new Error(`data/hut_links.json: no hut ${hutById.has(l.a) ? l.b : l.a} in public/huts.json`)
+    const key = pairKey(l.a, l.b)
+    if (seen.has(key)) continue
+    const ta = onTrail.get(l.a) || []
+    if ((onTrail.get(l.b) || []).some((s) => ta.includes(s))) continue
+    seen.add(key)
+    const dir = (from, to, up, down) => {
+      const p = published.get(`${from}>${to}`)
+      const min = p ? p.min : dinMin(l.km, up, down)
+      return min <= MAX_WALK_MIN ? [min, up, down, p ? 0 : 1] : null
+    }
+    const f = dir(l.a, l.b, l.up, l.down)
+    const r = dir(l.b, l.a, l.down, l.up)
+    if (!f && !r) continue
+    links.push({ a: l.a, b: l.b, km: l.km, f, r, g: null, t: null, n: null, line: l.line, hs: l.heights })
+  }
+  const ids = new Set(links.flatMap((l) => [l.a, l.b]))
+  const hutsOut = {}
+  for (const id of ids) {
+    const h = hutById.get(id)
+    const ph = photos[h.id]
+    const closed = closedOf(h)
+    hutsOut[id] = {
+      n: h.name,
+      s: shortName(h.name),
+      m: isNum(h.elevation) ? Math.round(h.elevation) : null,
+      me: !!h.elevation_estimated,
+      c: h.club ? CLUB_LABEL[h.club] || h.club : null,
+      la: h.lat,
+      lo: h.lng,
+      hr: isBookable(h) && h.hr_hut_id != null ? String(h.hr_hut_id) : null,
+      u: builtIds.has(h.id) ? slugs.get(h.id) : null,
+      ph: ph && ph.card ? `/${ph.card}` : null,
+      w: h.website ? webHref(h.website) : null,
+      tel: h.phone || null,
+      book: isBookable(h) ? h.hr_booking_url : null,
+      cl: closed,
+      reno: h.closed_reason === 'renovation' && closed ? h.closed : null,
+      tr: onTrail.get(id) || null,
+    }
+  }
+  return {
+    _note: 'Built by scripts/build_hut_pages.mjs for Plan a trip (src/planpage.js). Walks: f is a to b, r is b to a: [minutes, up, down, 1 when the time is worked out]. null: over 8 hours that way.',
+    huts: hutsOut,
+    links,
+    sources: PLAN_LINKS ? PLAN_LINKS.sources : null,
+  }
+}
+
 /* The elevation profile, drawn at build time so it is there without
    JavaScript: day by day as A2's "Rough elevation profile", one slot per
    night (src/profile.js draws it, here and again in src/trailpage.js as the
@@ -1885,11 +2020,12 @@ function hikesPage(L, assets) {
   })
   const CLIENT = Object.keys(en).filter((k) => k.startsWith('page.hikes.')).concat(['page.trail.highest', 'date.add', 'date.dayAria', 'date.prevMonth', 'date.nextMonth', 'page.trail.and'])
   /* Plan a custom trail (A1): the huts it can start from, for the suggestions as you type
-     and the huts with beds on the first night: every hut with beds or online booking.
-     [name, region, height, online booking (1/0), its page, hut-reservation.org id, photo (1/0), beds] */
+     and the huts with beds on the first night: the huts Plan a trip has walks from (the
+     trails' huts and the huts with beds near them), each opening Plan a trip from there.
+     [name, region, height, online booking (1/0), Plan a trip from it, hut-reservation.org id, photo (1/0), beds] */
   const startHuts = huts
-    .filter((h) => (bedsOf(h) || 0) > 0 || isBookable(h))
-    .map((h) => [h.name, regionOf(h) || '', isNum(h.elevation) ? Math.round(h.elevation) : 0, isBookable(h) ? 1 : 0, builtIds.has(h.id) ? pagePath(L.lang, h) : '', isBookable(h) ? String(h.hr_hut_id) : '', hasPhoto(h) ? 1 : 0, bedsOf(h) || 0])
+    .filter((h) => planIds.has(h.id))
+    .map((h) => [h.name, regionOf(h) || '', isNum(h.elevation) ? Math.round(h.elevation) : 0, isBookable(h) ? 1 : 0, planStart(L.lang, h.id), isBookable(h) ? String(h.hr_hut_id) : '', hasPhoto(h) ? 1 : 0, bedsOf(h) || 0])
   const cfg = {
     locale: L.locale,
     numLocale: NUMBER_LOCALES[L.lang] || L.locale,
@@ -2043,6 +2179,122 @@ function hikesPage(L, assets) {
   )
 }
 
+/* Plan a trip (/en/plan/), as B3 on the design canvas: start at a hut, then pick where
+   to sleep each night from the huts a day's walk away (dist/plan.json, from planData()).
+   The trip lives in the address (#huts=…&start=…), so the page is the same for every trip
+   and not for search engines. src/planpage.js does the planning, src/planmap.js the map. */
+const planPath = (lang) => `/${lang}/plan/`
+const PLAN = planData()
+// The huts Plan a trip can start from, for "Start trail from here" elsewhere.
+const planIds = new Set(PLAN ? Object.keys(PLAN.huts) : [])
+const planStart = (lang, id) => `${planPath(lang)}#huts=${id}`
+function planPage(L, assets) {
+  const other = PAGE_LANGS.find((c) => c !== L.lang)
+  const PLAN_CLIENT = Object.keys(en).filter((k) => k.startsWith('page.plan.')).concat(['page.trail.start', 'page.trail.end', 'page.trail.pickStart', 'page.trail.pickEnd',
+    'page.trail.spots', 'page.trail.only', 'page.trail.winterSpots', 'page.trail.noneInRooms', 'page.trail.closed', 'page.trail.notYet', 'page.trail.notOnline',
+    'page.trail.notYetNote', 'page.trail.checked', 'page.trail.sum', 'page.trail.fromTo', 'page.trail.startAt', 'page.trail.stageFacts', 'page.trail.hours',
+    'page.trail.inDorms', 'page.trail.inShared', 'page.trail.inPriv', 'page.trail.bookN', 'page.trail.kmPoint', 'page.trail.metres', 'page.trail.km',
+    'page.trail.takeOut', 'page.trail.afterEnd', 'page.trail.noTrail', 'page.trail.undoPut', 'page.trail.fixClosed', 'page.trail.fixFull', 'page.trail.fixRooms',
+    'page.trail.fixShort', 'page.trail.startInstead', 'page.trail.sameHuts', 'page.trail.sameHutsTight', 'page.trail.skipTo', 'page.trail.grade.blue',
+    'page.trail.grade.red', 'page.trail.grade.black', 'page.trail.sleepAt', 'page.trail.hutPage', 'page.trail.website', 'page.trail.call', 'page.trail.and',
+    'page.hikes.match', 'page.hikes.askHut', 'avail.renovation', 'date.prevMonth', 'date.nextMonth', 'date.dayAria', 'date.nights', 'avail.full'])
+  const cfg = {
+    lang: L.lang,
+    locale: L.locale,
+    numLocale: NUMBER_LOCALES[L.lang] || L.locale,
+    avail: '/availability.json',
+    plan: '/plan.json',
+    book: bookPath(L.lang),
+    people: 2,
+    maxPeople: 12,
+    // German names huts in full in the boxes, as the trail page does.
+    fullNames: L.lang === 'de',
+    trails: Object.fromEntries(TRAILS.map((t) => [t.slug, t.name])),
+    strings: Object.fromEntries(PLAN_CLIENT.map((k) => [k, DICTS[L.lang][k] ?? en[k]])),
+  }
+  const roomPill = (v, label, on, short = label) =>
+    `<button type="button" class="hf-tap hf-pill hp-pill" data-room="${v}" aria-pressed="${on}">` +
+    (short === label ? esc(label) : `<span class="hp-long">${esc(label)}</span><span class="hp-short">${esc(short)}</span>`) +
+    `</button>`
+  const tripBar =
+    `<section class="hp-tripbar" aria-label="${esc(L.t('page.trail.barAria'))}" data-plan>` +
+    `<div class="hp-tripbar-row">` +
+    `<div class="hp-tripdates">` +
+    `<button type="button" class="hp-dfield hf-tap-min" data-start aria-expanded="false" aria-haspopup="dialog"><span class="hp-dcap">${esc(L.t('page.trail.start'))}</span><span class="hp-dval">${esc(L.t('date.add'))}</span></button>` +
+    `<button type="button" class="hp-dfield hf-tap-min" data-end aria-expanded="false" aria-haspopup="dialog"><span class="hp-dcap">${esc(L.t('page.trail.end'))}</span><span class="hp-dval">${esc(L.t('date.add'))}</span></button>` +
+    `</div>` +
+    `<div class="hp-people"><span class="hp-flabel" id="people-l">${esc(L.t('page.trail.people'))}</span>` +
+    `<div class="hp-stepper" role="group" aria-labelledby="people-l"><button type="button" data-people="-1" aria-label="${esc(L.t('page.trail.peopleLess'))}">−</button>` +
+    `<output aria-live="polite">${L.nf(cfg.people)}</output>` +
+    `<button type="button" data-people="1" aria-label="${esc(L.t('page.trail.peopleMore'))}">+</button></div></div>` +
+    `<div class="hp-rooms"><span class="hp-flabel" id="rooms-l">${esc(L.t('filter.roomType'))}</span>` +
+    `<div class="hp-pills" role="group" aria-labelledby="rooms-l">` +
+    roomPill('', L.t('pill.any'), true) +
+    roomPill('0', L.t('bucket.dorm'), false, L.t('page.short.dorm')) +
+    roomPill('1', L.t('bucket.shared'), false, L.t('page.short.shared')) +
+    roomPill('2', L.t('bucket.priv'), false, L.t('page.short.priv')) +
+    `</div></div>` +
+    `<button type="button" class="hp-linkbtn hp-barclear hf-tap-min" data-clear hidden>${esc(L.t('date.clear'))}</button></div>` +
+    `<label class="hp-offline"><input type="checkbox" data-offline checked> ${esc(L.t('page.trail.inclOffline'))}</label>` +
+    `<div class="hp-pick" role="dialog" aria-label="${esc(L.t('page.trail.pickStart'))}" data-cal hidden></div>` +
+    `<script type="application/json">${JSON.stringify(cfg).replace(/</g, '\\u003c')}</script></section>`
+  const mapCol =
+    `<div class="hp-trailmap"><div class="hp-mapbox hp-planmap" data-planmap role="region" aria-label="${esc(L.t('page.plan.mapAria'))}">` +
+    `<div class="hp-map"></div>` +
+    `<script type="application/json">${JSON.stringify({ lang: L.lang, hutPage: L.t('page.trail.hutPage') })}</script></div>` +
+    `<div class="hp-map-foot"><span>${esc(L.t('page.plan.mapNote'))}</span><button type="button" class="hf-tap-min" data-fitall><span class="hp-u">${esc(L.t('page.plan.showAll'))}</span></button></div>` +
+    `<section class="hp-profile-box" aria-labelledby="profile-h" data-profile-box hidden><h2 class="hp-h3" id="profile-h">${esc(L.t('page.trail.profileHeading'))}</h2>` +
+    `<div class="hp-pf" data-profile aria-hidden="true"><div class="hp-pf-in"></div></div>` +
+    `<p class="hp-trail-source">${esc(L.t('page.trail.profileSource'))} <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · ${esc(L.t('page.trail.heightsFrom'))} <a href="https://land.copernicus.eu/en/products/products-that-are-no-longer-disseminated-on-the-clms-website">Copernicus EU-DEM</a></p></section>` +
+    `</div>`
+  const startBox =
+    `<div class="hp-planstart" data-plan-start hidden><h2 class="hp-h2" id="start-h">${esc(L.t('page.plan.startHeading'))}</h2>` +
+    `<p class="hp-planstart-note">${esc(L.t('page.plan.startNote'))}</p>` +
+    `<label class="hf-vh" for="plan-hut">${esc(L.t('page.plan.startLabel'))}</label>` +
+    `<div class="hp-custom-find hp-plan-find"><input id="plan-hut" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(L.t('page.hikes.customPh'))}" aria-describedby="sug-n" aria-controls="sug-list" aria-expanded="false" data-hutq>` +
+    `<div class="hp-sug" data-sug hidden><p class="hp-sug-t" id="sug-n" role="status"></p><ul id="sug-list" data-sug-list></ul></div></div></div>`
+  const trip =
+    `<section class="hp-section hp-trip" aria-labelledby="trip-h">` +
+    `<p class="hp-plan-loading" data-plan-loading>${esc(L.t('page.plan.loading'))}</p>` +
+    startBox +
+    `<div data-plan-trip hidden><div class="hp-trip-head"><h2 class="hp-h2" id="trip-h">${esc(L.t('page.trail.stagesHeading'))}</h2>` +
+    `<span class="hp-trip-sum" data-tripsum></span></div>` +
+    `<p class="hp-trip-note" data-tripnote hidden></p>` +
+    `<ol class="hp-nights hp-plannights" data-plan-nights></ol>` +
+    `<button type="button" class="hp-addnight" data-extend hidden></button>` +
+    `<a class="hp-btn hp-bookall" data-bookall href="#"></a>` +
+    `<p class="hp-trip-asof" data-asof hidden></p>` +
+    `<button type="button" class="hp-linkbtn hp-restart hf-tap-min" data-restart>${esc(L.t('page.plan.restart'))}</button>` +
+    `<p class="hp-trail-source">${esc(L.t('page.plan.sources'))} <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · ${esc(L.t('page.trail.heightsFrom'))} <a href="https://land.copernicus.eu/">Copernicus EU-DEM</a>. ${esc(L.t('page.trail.srcNote'))}</p>` +
+    `</div></section>`
+  const crumbs =
+    `<nav class="hp-crumbs" aria-label="${esc(L.t('page.crumbs'))}"><ol>` +
+    `<li><a href="${hikesPath(L.lang)}">${esc(L.t('page.nav.planHike'))}</a></li>` +
+    `<li aria-current="page">${esc(L.t('page.plan.crumb'))}</li></ol></nav>`
+  const head = [
+    '<meta charset="utf-8">',
+    "<script>document.documentElement.classList.add('hp-js')</script>",
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    `<title>${esc(L.t('page.plan.title'))} · Hüttenfinder</title>`,
+    `<meta name="description" content="${esc(L.t('page.plan.lead'))}">`,
+    '<meta name="robots" content="noindex, follow">',
+    '<meta name="theme-color" content="#3A2A20">',
+    '<link rel="icon" type="image/svg+xml" href="/favicon.svg">',
+    ...assets,
+  ].join('\n')
+  return (
+    `<!doctype html>\n<html lang="${L.lang}">\n<head>\n${head}\n</head>\n<body>\n<div class="hp hp-trailpage hp-planpage">` +
+    siteHeader(L, other, planPath(other), hikesPath(L.lang)) +
+    `<main class="hp-wrap hp-main" data-planpage>${crumbs}` +
+    `<div class="hp-plan-top"><h1 class="hp-name">${esc(L.t('page.plan.h1'))}</h1><p class="hp-summary">${esc(L.t('page.plan.lead'))}</p></div>` +
+    tripBar +
+    `<div class="hp-trailgrid">${mapCol}${trip}</div>` +
+    `</main>` +
+    siteFooter(L, L.t('page.plan.crumb'), 'page.footer.wrongPage') +
+    `</div>\n</body>\n</html>\n`
+  )
+}
+
 /* The booking page (/en/plan/book/): the nights picked on a trail page, one
    to book at a time on hut-reservation.org. The trip comes in the address
    (#t=<trail>&start=…&people=…), so nothing is stored anywhere; ticking a
@@ -2101,12 +2353,17 @@ function bookPage(L, assets) {
   )
   const BOOK_CLIENT = Object.keys(en).filter((k) => k.startsWith('page.book.')).concat(['page.trail.spots', 'page.trail.only', 'page.trail.winterSpots',
     'page.trail.noneInRooms', 'page.trail.closed', 'page.trail.notYet', 'page.trail.notOnline', 'avail.full', 'date.nights', 'bucket.dorm', 'bucket.shared',
-    'bucket.priv', 'page.trail.and', 'page.trail.checked'])
+    'bucket.priv', 'page.trail.and', 'page.trail.checked', 'page.trail.fromTo'])
   const cfg = {
     locale: L.locale,
     numLocale: NUMBER_LOCALES[L.lang] || L.locale,
     avail: '/availability.json',
     trails,
+    // A trip from Plan a trip (#huts=…): its huts come from dist/plan.json.
+    lang: L.lang,
+    plan: '/plan.json',
+    planPage: planPath(L.lang),
+    planName: L.t('page.plan.crumb'),
     strings: Object.fromEntries(BOOK_CLIENT.map((k) => [k, DICTS[L.lang][k] ?? en[k]])),
   }
   const head = [
@@ -2369,7 +2626,7 @@ if (CHECK) {
       fs.writeFileSync(path.join(dir, 'index.html'), page(i18n(c), h, assets))
     }
   }
-  const lists = [...REGIONS.map((r) => [(c) => regionPath(c, r), (L) => regionPage(L, r, assets)]), [dogsPath, (L) => dogsPage(L, assets)], [privPath, (L) => privPage(L, assets)], [weekendPath, (L) => weekendPage(L, assets)], ...TRAILS.map((t) => [(c) => trailPath(c, t), (L) => trailPage(L, t, assets)]), ...(TRAILS.length ? [[hikesPath, (L) => hikesPage(L, assets)], [bookPath, (L) => bookPage(L, assets)]] : [])]
+  const lists = [...REGIONS.map((r) => [(c) => regionPath(c, r), (L) => regionPage(L, r, assets)]), [dogsPath, (L) => dogsPage(L, assets)], [privPath, (L) => privPage(L, assets)], [weekendPath, (L) => weekendPage(L, assets)], ...TRAILS.map((t) => [(c) => trailPath(c, t), (L) => trailPage(L, t, assets)]), ...(TRAILS.length ? [[hikesPath, (L) => hikesPage(L, assets)], [bookPath, (L) => bookPage(L, assets)]] : []), ...(PLAN ? [[planPath, (L) => planPage(L, assets)]] : [])]
   for (const [where, make] of lists) {
     for (const c of PAGE_LANGS) {
       const dir = path.join(DIST, where(c))
@@ -2378,6 +2635,8 @@ if (CHECK) {
     }
   }
   fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap())
+  // Plan a trip's huts and walks (src/planpage.js).
+  if (PLAN) fs.writeFileSync(path.join(DIST, 'plan.json'), JSON.stringify(PLAN))
   fs.rmSync(path.join(DIST, 'hut-template'), { recursive: true, force: true })
   console.log(`Wrote ${pages} hut pages (${built.length} huts × ${PAGE_LANGS.length} languages), ${REGIONS.length * PAGE_LANGS.length} region pages, 3 list pages (dogs, private rooms, this weekend), ${TRAILS.length} trail page${TRAILS.length === 1 ? '' : 's'} and the booking page in ${PAGE_LANGS.length} languages, the homepage in ${HOME_LANGS.length} and sitemap.xml.`)
 }

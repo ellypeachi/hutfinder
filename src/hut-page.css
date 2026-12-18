@@ -1319,6 +1319,70 @@ html.hp-locked { overflow: hidden; }
 /* Under the list, Add night, Review and book and the lines below them start where the cards do. */
 .hp-trip > .hp-addnight, .hp .hp-trip > .hp-bookall, .hp-trip > .hp-trip-asof, .hp-trip > .hp-trail-source { margin-left: 36px; }
 
+/* ---- Plan a trip (/en/plan/, B3): the trail page's parts, plus the first hut and the next night's huts ---- */
+.hp-plan-top { display: flex; flex-direction: column; gap: 6px; max-width: 720px; }
+.hp-plan-top .hp-summary { margin: 0; }
+.hp-plan-loading { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.hp-planstart { display: flex; flex-direction: column; gap: 10px; }
+.hp-planstart .hp-h2 { font-size: 19px; }
+.hp-planstart-note { margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.4; }
+.hp-plan-find input { border: 1px solid var(--line-control); }
+.hp-plan-find .hp-sug { top: 54px; border: 1px solid var(--hair); box-shadow: 0 10px 30px rgba(58, 42, 32, 0.18); }
+/* The night still to plan: the line above it stays, and it has no line below. */
+.hp-night-open .hp-num, .hp-night-later .hp-num { background: #fff; color: var(--ink); }
+.hp-night-later .hp-stage-name { color: var(--ink-soft); font-weight: 500; }
+.hp-night-open ~ .hp-night::after, .hp-night-open::after { background: var(--line-control); }
+.hp-opts { list-style: none; margin: 0 0 0 36px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.hp-opt { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: #fff; border: 1px solid var(--hair); border-radius: 8px; transition: border-color var(--dur) var(--ease); }
+.hp-opt:hover { border-color: var(--blue); }
+.hp-opt-img { flex: none; width: 56px; height: 42px; border-radius: 4px; object-fit: cover; background: #EFE9DD; }
+.hp-opt-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; font-size: 13px; line-height: 1.35; }
+.hp-opt-name { font-size: 14.5px; font-weight: 600; }
+.hp-opt-meta { color: var(--ink-soft); }
+.hp-opt-tag { color: var(--ink-soft); font-size: 12px; }
+.hp-opt-free { display: inline-flex; align-items: center; gap: 6px; }
+.hp-opt-go {
+  flex: none;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--blue);
+  border-radius: 4px;
+  background: var(--blue);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.hp-opt-go:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
+.hp-opt-go.is-off { display: inline-flex; align-items: center; border-color: var(--hair); background: transparent; color: var(--ink-soft); font-weight: 600; cursor: default; }
+.hp-opt.is-off .hp-opt-free { color: var(--burgundy); font-weight: 700; }
+.hp-opts-none { margin: 0 0 0 36px; font-size: 13.5px; color: var(--ink-soft); }
+.hp .hp-restart { align-self: flex-start; margin-left: 36px; font-size: 13.5px; }
+.hp-maptip-add {
+  margin-top: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--blue);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hp-maptip-add:hover { background: var(--blue-deep); }
+.hp-planmap .hp-maptip { pointer-events: auto; }
+.hp-map-foot [data-fitall] { margin-left: auto; }
+@media (max-width: 520px) {
+  .hp-opt { flex-wrap: wrap; }
+  .hp-opt-text { flex-basis: calc(100% - 66px); }
+  .hp-opt-go { flex: 1 1 100%; min-height: 44px; }
+}
+@media (pointer: coarse) { .hp-opt-go, .hp-maptip-add { min-height: 44px; } }
+
 .hp-trail-src, .hp-trail-source { color: var(--ink-soft); }
 .hp-trail-source { margin: 0; font-size: 11.5px; line-height: 1.45; }
 .hp .hp-trail-src a, .hp .hp-trail-source a { color: inherit; }

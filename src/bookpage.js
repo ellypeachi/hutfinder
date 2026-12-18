@@ -34,10 +34,43 @@ export function init(root) {
   const $ = (sel) => root.querySelector(sel)
   const list = $('[data-book-nights]')
 
+  /* A trip from Plan a trip (#huts=w1,w2,…): its huts from dist/plan.json, loaded only
+     for such a trip, as a trail of its own. */
+  let plan = null
+  const custom = (p) => {
+    const ids = (p.get('huts') || '').split(',').filter((x) => plan && plan.huts[x])
+    if (!ids.length) return null
+    const back = new URLSearchParams(p)
+    back.delete('booked')
+    const nights = ids.map((id) => {
+      const h = plan.huts[id]
+      return { name: h.n, hr: h.hr, url: h.book, page: h.u ? `/${cfg.lang}/hut/${h.u}/` : null, phone: h.tel, website: h.w }
+    })
+    const a = nights[0].name
+    const b = nights[nights.length - 1].name
+    return {
+      name: a === b ? a : t('page.trail.fromTo', { from: a, to: b }),
+      crumb: cfg.planName,
+      path: `${cfg.planPage}#${back.toString().replace(/%2C/g, ',')}`,
+      nights,
+      last: { to: null },
+      alts: [],
+    }
+  }
+  if (/(^|[#&])huts=/.test(location.hash)) {
+    fetch(cfg.plan)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        plan = d
+        draw()
+      })
+      .catch(() => {})
+  }
+
   // The trip, from the address. Anything that doesn't add up leaves the page's own text.
   const read = () => {
     const p = new URLSearchParams(location.hash.slice(1))
-    const tr = cfg.trails[p.get('t')]
+    const tr = p.get('huts') ? custom(p) : cfg.trails[p.get('t')]
     const start = /^\d{4}-\d{2}-\d{2}$/.test(p.get('start') || '') ? p.get('start') : ''
     if (!tr || !start) return null
     const people = Math.min(12, Math.max(1, Number(p.get('people')) || 2))
@@ -92,7 +125,7 @@ export function init(root) {
     const start = parseISO(trip.start)
     const crumb = $('[data-book-crumb]')
     crumb.hidden = false
-    crumb.innerHTML = `<a href="${esc(tr.path)}">${esc(tr.name)}</a>`
+    crumb.innerHTML = `<a href="${esc(tr.path)}">${esc(tr.crumb || tr.name)}</a>`
     $('[data-book-h1]').textContent = t('page.book.h1', { name: tr.name })
     const peopleText = t('page.book.people', { count: trip.people, n: nf(trip.people) })
     $('[data-book-meta]').textContent = t('page.book.meta', {
@@ -163,7 +196,7 @@ export function init(root) {
     else trip.booked.delete(i)
     if (trip.booked.size) trip.p.set('booked', [...trip.booked].sort((a, b) => a - b).join(','))
     else trip.p.delete('booked')
-    history.replaceState(null, '', `${location.pathname}#${trip.p.toString()}`)
+    history.replaceState(null, '', `${location.pathname}#${trip.p.toString().replace(/%2C/g, ',')}`)
     draw()
     list.querySelector(`[data-booked="${i}"]`)?.focus()
   })

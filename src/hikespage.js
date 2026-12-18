@@ -22,8 +22,9 @@
    suggestions as you type (accents, hyphens and spaces ignored; "ue" finds
    "ü"; names starting with it first; only the regions picked; picking one fills
    the field, and "Start trail from here" goes from that hut), and up to five
-   huts with beds for the group on the first night. Until the custom-trip
-   planner (B3) exists, a hut leads to its own page. Loaded by src/hutpage.js. */
+   huts with beds for the group on the first night. A hut opens Plan a trip
+   (/en/plan/, B3) from there, with the first night, group and room types
+   picked here. Loaded by src/hutpage.js. */
 import { bedsOn, inClosure, totalOf } from './avail.js'
 
 const pad = (n) => String(n).padStart(2, '0')
@@ -349,6 +350,15 @@ export function init(root) {
     return { key, at }
   }
   const keys = H.map((h) => keyOf(h.name))
+  // Plan a trip from a hut carries on with the first night, the group and the room types.
+  const withTrip = (path) => {
+    const p = new URLSearchParams()
+    if (st.start) p.set('start', st.start)
+    if (st.people !== cfg.people) p.set('people', String(st.people))
+    if (st.rooms.size) p.set('rooms', [...st.rooms].sort().join(','))
+    const qs = p.toString().replace(/%2C/g, ',')
+    return qs && path.includes('#huts=') ? `${path}&${qs}` : path
+  }
   const qIn = document.querySelector('[data-hutq]')
   const goBtn = document.querySelector('[data-hutgo]')
   const sugBox = document.querySelector('[data-sug]')
@@ -388,7 +398,7 @@ export function init(root) {
     const top = found.slice(0, 6)
     // "Start trail from here": the hut picked, else the best match for what's typed.
     const from = picked && picked.name === raw ? picked : top.length ? top[0].h : null
-    goBtn.href = from && from.path ? from.path : '#start-hut'
+    goBtn.href = from && from.path ? withTrip(from.path) : '#start-hut'
     shownSugs = top.map((x) => x.h)
     if (!open) return
     const n = found.length
@@ -426,7 +436,7 @@ export function init(root) {
       ? t('page.hikes.starts', { people: nf(st.people), rooms: roomWords(), date: day(s) })
       : t('page.hikes.startsAny')
     starts.querySelector('[data-starts-list]').innerHTML = list
-      .map(({ h }) => `<a class="hp-start" href="${esc(h.path)}"><span class="hp-start-n">${esc(h.name)}</span>${h.m ? `<span>${esc(metres(h.m))}</span>` : ''}</a>`)
+      .map(({ h }) => `<a class="hp-start" href="${esc(withTrip(h.path))}"><span class="hp-start-n">${esc(h.name)}</span>${h.m ? `<span>${esc(metres(h.m))}</span>` : ''}</a>`)
       .join('')
   }
   if (qIn) {
