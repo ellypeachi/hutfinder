@@ -1857,9 +1857,12 @@ function trailPage(L, t, assets) {
       // A trail whose stages come from two places lists both ("also": [{ name, url }]).
       `${esc(L.t('page.trail.srcStages'))} ${[t.stages_source, ...(t.stages_source.also || [])].map((s) => src(s.name, s.url)).join(', ')}`,
       waySources.length ? `${esc(L.t('page.trail.srcWays'))} ${waySources.map(([nm, u]) => src(nm, u)).join(', ')}` : '',
-      t.grades_source ? `${esc(L.t('page.trail.srcGrades'))} ${src(t.grades_source.name, t.grades_source.url)}` : '',
+      // Difficulty: each stage's own grade_source where it has one, else the trail's (one link per source name).
+      t.grades_source || t.stages.some((st) => st.grade_source)
+        ? `${esc(L.t('page.trail.srcGrades'))} ${[...new Map([...t.stages.filter((st) => st.grade_source).map((st) => st.grade_source), ...(t.grades_source && t.stages.some((st) => st.grade && !st.grade_source) ? [t.grades_source] : [])].map((g) => [g.name, g.url])).entries()].map(([nm, u]) => src(nm, u)).join(', ')}`
+        : '',
       t.stages.some((st) => st.alpine)
-        ? `${esc(L.t('page.trail.srcAlpine'))} ${[...new Map(t.stages.filter((st) => st.alpine).map((st) => [st.alpine_source.url, st.alpine_source.name])).entries()].map(([u, nm]) => src(nm, u)).join(', ')}`
+        ? `${esc(L.t('page.trail.srcAlpine'))} ${[...new Map(t.stages.filter((st) => st.alpine).map((st) => [st.alpine_source.name, st.alpine_source.url])).entries()].map(([nm, u]) => src(nm, u)).join(', ')}`
         : '',
       (t.alternatives || []).length
         ? `${esc(L.t('page.trail.srcAlts'))} ${[...new Map(t.alternatives.flatMap((a) => [a.in, a.out]).map((w) => [w.src, w.url])).entries()].map(([nm, u]) => src(nm, u)).join(', ')}`

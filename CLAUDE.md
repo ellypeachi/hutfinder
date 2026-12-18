@@ -215,6 +215,11 @@ Before styling anything new there, find the nearest thing on those boards and co
   guide offers two ways) on the stage in data/trails.json, `alpine` on a routed walk in data/hut_links.json. The
   sources line names them ("rope and glacier sections"). No guide, no words: never infer it from OSM tags.
 
+- Stage colours (Elly, 19 Dec): Austria's own rating first — the regional tourist board or alpenvereinaktiv.com
+  (leicht blue, mittel red, schwer black) — and only where none rates the stage, Bergwelten's T-scale: T1 blue, T2–T3 red,
+  T4+ black. Bergwelten's "schwer" alone is T3, not black. Each stage keeps its `grade_source` (name, url, what it says);
+  the sources line lists them. Routed walks (data/hut_links.json): OSM sac_scale the same way, a guide's rating where known.
+
 ## Plan a hike (`/en/hikes/`, src/hikespage.js) follows the A1 board (Treks.dc.html)
 
 - Every trail in data/trails.json gets a card; adding a trail is data, not code. All trails launch together
@@ -263,7 +268,7 @@ Before styling anything new there, find the nearest thing on those boards and co
   published yet" (too vague out of context). Without the window, "Availability not published yet". A hut that
   doesn't publish: "Ask the hut about availability".
 - **Avoid "free beds" in new copy** (Elly, 18 Dec: it sounds weird). Say "availability", or "spots free" for a
-  count. Existing strings still use it (36 in en.js, many in page titles); change those only when asked.
+  count. The Plan a hike pages' visible copy no longer uses it (19 Dec); page titles, meta descriptions and the hut pages still do, and change only when Elly decides (they're search phrases).
 - A trail's heads-up (a closed section, a detour) goes under its description only from an official source
   (`notices` in data/trails.json, with source, date checked and `recheck`); none from forums or hearsay.
 

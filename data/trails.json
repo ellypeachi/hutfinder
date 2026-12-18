@@ -9,7 +9,8 @@
   "\"range\" names the mountains in the meta line (\"Karwendel, Tyrol\"); \"range_in\" is the same with its article, for \"A hut-to-hut route through {range_in}\" (\"the Karwendel\", \"das Karwendel\").",
   "\"from\" and \"to\" carry their own preposition (\"from Scharnitz\", \"von der Hochwurzen\", \"zum Steirischen Bodensee\"), since German needs a different one per place.",
   "A stage's \"alpine\" lists what the guides say the walk has: \"rope\" (rope-secured sections) and/or \"glacier\" (crosses a glacier), with \"alpine_source\"; \"alpine_note\" replaces the words when the guide gives a choice of ways. Left out when no guide we read says so.",
-  "A trail's \"notices\" are heads-ups from an official source (a closed section, a detour), shown under the trail's description with the source; \"recheck\" is when the build starts warning that it needs checking again."
+  "A trail's \"notices\" are heads-ups from an official source (a closed section, a detour), shown under the trail's description with the source; \"recheck\" is when the build starts warning that it needs checking again.",
+  "Grades (Elly, 19 Dec): a stage's colour comes from a source that gives Austria's own rating — the regional tourist board or alpenvereinaktiv.com (leicht blue, mittel red, schwer black) — and only where none rates the stage from Bergwelten's T-scale: T1 blue, T2 and T3 red, T4 and up black. Bergwelten's 'schwer' alone is T3 and is not black. A stage's own grade_source names what decided it."
  ],
  "trails": [
   {
@@ -441,7 +442,13 @@
      "down": 865,
      "from_hut": "w39727697",
      "to_hut": "w178754385",
-     "grade": "black"
+     "grade": "red",
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/zillertaler-runde-berliner-hoehenweg-gegen-uhrzeigersinn-gesamtweg/810821621/",
+      "says": "T1–T3 mittel",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 13.8,
@@ -450,7 +457,13 @@
      "down": 911,
      "from_hut": "w178754385",
      "to_hut": "w149548194",
-     "grade": "black"
+     "grade": "red",
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/zillertaler-runde-berliner-hoehenweg-gegen-uhrzeigersinn-gesamtweg/810821621/",
+      "says": "T1–T3 mittel",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 8,
@@ -459,7 +472,7 @@
      "down": 1164,
      "from_hut": "w149548194",
      "to_hut": "n7884886401",
-     "grade": "black",
+     "grade": "red",
      "alpine": [
       "rope"
      ],
@@ -467,6 +480,12 @@
       "name": "tyrol.com",
       "url": "https://www.tyrol.com/activities/sport/hiking/hiking-tours/stage-of-the-berliner-hoehenweg-zillertal-runde-furtschaglhaus-berliner-huette",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/zillertaler-runde-berliner-hoehenweg-gegen-uhrzeigersinn-gesamtweg/810821621/",
+      "says": "T1–T3 mittel",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -476,7 +495,7 @@
      "down": 1030,
      "from_hut": "n7884886401",
      "to_hut": "w124262161",
-     "grade": "black",
+     "grade": "red",
      "alpine": [
       "rope"
      ],
@@ -484,6 +503,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/a/berliner-hoehenweg-in-8-etappen-durch-die-zillertaler-alpen",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/zillertaler-runde-berliner-hoehenweg-gegen-uhrzeigersinn-gesamtweg/810821621/",
+      "says": "T1–T3 mittel",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -493,7 +518,7 @@
      "down": 1088,
      "from_hut": "w124262161",
      "to_hut": "w59484532",
-     "grade": "black",
+     "grade": "red",
      "alpine": [
       "rope"
      ],
@@ -501,6 +526,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/a/berliner-hoehenweg-in-8-etappen-durch-die-zillertaler-alpen",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/zillertaler-runde-berliner-hoehenweg-gegen-uhrzeigersinn-gesamtweg/810821621/",
+      "says": "T1–T3 mittel",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -510,7 +541,13 @@
      "down": 1072,
      "from_hut": "w59484532",
      "to_hut": "w141323531",
-     "grade": "black"
+     "grade": "red",
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/zillertaler-runde-berliner-hoehenweg-gegen-uhrzeigersinn-gesamtweg/810821621/",
+      "says": "T1–T3 mittel",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 3,
@@ -709,7 +746,7 @@
      "down": 595,
      "from_hut": "n417326836",
      "to_hut": "n960531683",
-     "grade": "black",
+     "grade": "red",
      "alpine": [
       "rope"
      ],
@@ -717,6 +754,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/18630",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/keinprecht-huette/6938235/",
+      "says": "mittel (Schladminger Tauern Höhenweg: Etappe 02)",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -726,7 +769,13 @@
      "down": 1179,
      "from_hut": "n960531683",
      "to_hut": "n460361180",
-     "grade": "black"
+     "grade": "black",
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/keinprecht-huette/6938235/",
+      "says": "schwer (Schladminger Tauern Höhenweg: Etappe 03)",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 7.7,
@@ -735,7 +784,7 @@
      "down": 1024,
      "from_hut": "n460361180",
      "to_hut": "n460355329",
-     "grade": "black",
+     "grade": "red",
      "alpine": [
       "rope"
      ],
@@ -743,6 +792,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/18667",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/02-zentralalpenweg-ost-e25-preintalerhuette-gollinghuette/16407444/",
+      "says": "T4 mittel",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -752,7 +807,13 @@
      "down": 973,
      "from_hut": "n460355329",
      "to_place": "Steirischer Bodensee",
-     "grade": "black"
+     "grade": "black",
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/punkt/hochwildstelle-2747-m/9889278/",
+      "says": "schwer (Schladminger Tauern Höhenweg: Etappe 05)",
+      "checked": "2026-12-19"
+     }
     }
    ],
    "stages_source": {
@@ -841,6 +902,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/36324",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/36324",
+      "says": "T4 (no Austrian rating found)",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -931,7 +998,13 @@
      "down": 679,
      "from_hut": "w378887261",
      "to_hut": "w178691836",
-     "grade": "black"
+     "grade": "red",
+     "grade_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/42559",
+      "says": "T3 (no Austrian rating found)",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 10.6,
@@ -1067,6 +1140,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-2-von-der-stuttgarter-huette-zur-leutkircher-huette",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "tirol.at",
+      "url": "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/lechtaler-hoehenweg-gesamtverlauf",
+      "says": "whole route on black mountain paths",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -1084,6 +1163,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-3-von-leutkircher-huette-zur-ansbacher-huette",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "tirol.at",
+      "url": "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/lechtaler-hoehenweg-gesamtverlauf",
+      "says": "whole route on black mountain paths",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -1101,6 +1186,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-4-von-der-ansbacher-huette-zur-memminger-huette",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "tirol.at",
+      "url": "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/lechtaler-hoehenweg-gesamtverlauf",
+      "says": "whole route on black mountain paths",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -1118,6 +1209,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-5-von-der-memminger-huette-zur-steinseehuette",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "tirol.at",
+      "url": "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/lechtaler-hoehenweg-gesamtverlauf",
+      "says": "whole route on black mountain paths",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -1135,6 +1232,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-6-von-der-steinseehuette-zur-muttekopfhuette",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "tirol.at",
+      "url": "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/lechtaler-hoehenweg-gesamtverlauf",
+      "says": "whole route on black mountain paths",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -1230,6 +1333,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/lp/6-tage-im-groessten-naturpark-oesterreichs",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/karwendel-hoehenweg/256769252/",
+      "says": "schwarz (whole route)",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -1247,6 +1356,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/35106",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/karwendel-hoehenweg/256769252/",
+      "says": "schwarz (whole route)",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -1256,7 +1371,13 @@
      "down": 390,
      "from_hut": "w117889584",
      "to_hut": "w148049142",
-     "grade": "black"
+     "grade": "black",
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/karwendel-hoehenweg/256769252/",
+      "says": "schwarz (whole route)",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 9,
@@ -1273,6 +1394,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/35108",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/karwendel-hoehenweg/256769252/",
+      "says": "schwarz (whole route)",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -1357,7 +1484,13 @@
      "down": 8,
      "from_place": "Jagersimmerl",
      "to_hut": "w174282665",
-     "grade": "black"
+     "grade": "red",
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/welser-huette/6938461/",
+      "says": "mittel (Aufstieg über das Almtaler Haus)",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 9.1,
@@ -1366,7 +1499,13 @@
      "down": 662,
      "from_hut": "w174282665",
      "to_hut": "w232521425",
-     "grade": "black"
+     "grade": "red",
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/welser-huette/6938461/",
+      "says": "T3 mittel",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 10.3,
@@ -1384,7 +1523,13 @@
      "down": 988,
      "from_hut": "w141809448",
      "to_hut": "w169882694",
-     "grade": "black"
+     "grade": "black",
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/welser-hoehenweg-etappe-4.-vom-albert-appelhaus-ueber-den-schoenberg-zur/44798423/",
+      "says": "schwer",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 14.3,
@@ -1609,7 +1754,13 @@
      "down": 520,
      "from_place": "Etmißl",
      "to_hut": "w86141335",
-     "grade": "black"
+     "grade": "red",
+     "grade_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/18062",
+      "says": "T3 (no Austrian rating found)",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 11.3,
@@ -1706,7 +1857,7 @@
      "down": 497,
      "from_place": "Loserhütte",
      "to_hut": "w141809448",
-     "grade": "black",
+     "grade": "red",
      "alpine": [
       "rope"
      ],
@@ -1714,6 +1865,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/a/totes-gebirge",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/36700",
+      "says": "T3 (no Austrian rating found)",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -2032,6 +2189,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/7243",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/karnischer-hoehenweg-4.etappe-von-der-porzehuette-zum-hochweisssteinhaus/805522691/",
+      "says": "schwer",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -2050,7 +2213,13 @@
      "down": 1770,
      "from_hut": "w86101191",
      "to_hut": "w136126326",
-     "grade": "black"
+     "grade": "black",
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://alpenvereinaktiv.com/de/bewirtschaftete-huette/oeav-zollnersee-huette/6938044",
+      "says": "T2 schwer",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 23.6,
@@ -2145,7 +2314,7 @@
      "down": 290,
      "from_hut": "n389786192",
      "to_hut": "w32499717",
-     "grade": "black",
+     "grade": "red",
      "alpine": [
       "rope"
      ],
@@ -2153,6 +2322,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/38599",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/uebergang-von-der-peter-wiechenthaler-huette-zum-ingolstaedter-haus/27379053/",
+      "says": "T3 mittel",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -2252,7 +2427,13 @@
      "down": 522,
      "from_place": "Ternitz",
      "to_hut": "w159456443",
-     "grade": "black"
+     "grade": "black",
+     "grade_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/46847",
+      "says": "T4 (no Austrian rating found)",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 18.5,
@@ -2269,6 +2450,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/46848",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/punkt/kaiserstein-2061m/5536494/",
+      "says": "schwer (Haute Route 2. Etappe)",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -2278,7 +2465,13 @@
      "down": 361,
      "from_hut": "w87608952",
      "to_hut": "w135297091",
-     "grade": "black"
+     "grade": "black",
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/habsburg-haus/6938136/",
+      "says": "schwer (Haute Route 3. Etappe)",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 25.7,
@@ -2295,6 +2488,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/46850",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/46850",
+      "says": "T4 (no Austrian rating found)",
+      "checked": "2026-12-19"
      }
     }
    ],
@@ -2408,7 +2607,13 @@
      "down": 952,
      "from_place": "Frein an der Mürz",
      "to_hut": "village:kernhofer-gscheid",
-     "grade": "black"
+     "grade": "black",
+     "grade_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/46851",
+      "says": "T4 (no Austrian rating found)",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 26.7,
@@ -2417,7 +2622,13 @@
      "down": 467,
      "from_hut": "village:kernhofer-gscheid",
      "to_hut": "w72490875",
-     "grade": "black"
+     "grade": "black",
+     "grade_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/46852",
+      "says": "T4 (no Austrian rating found)",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 12.7,
@@ -2426,7 +2637,13 @@
      "down": 1440,
      "from_hut": "w72490875",
      "to_hut": "village:langau",
-     "grade": "black"
+     "grade": "black",
+     "grade_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/46853",
+      "says": "T4 (no Austrian rating found)",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 14.9,
@@ -2435,7 +2652,13 @@
      "down": 465,
      "from_hut": "village:langau",
      "to_hut": "w129263669",
-     "grade": "black"
+     "grade": "black",
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/ybbstaler-huette/6938479/",
+      "says": "schwer (Haute Route 8. Etappe)",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 20.4,
@@ -2444,7 +2667,13 @@
      "down": 1170,
      "from_hut": "w129263669",
      "to_hut": "w135330195",
-     "grade": "black"
+     "grade": "black",
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/punkt/ringkogel/51697842/",
+      "says": "schwer (Haute Route 9. Etappe)",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 21.5,
@@ -2453,7 +2682,13 @@
      "down": 1685,
      "from_hut": "w135330195",
      "to_hut": "village:goestling",
-     "grade": "black"
+     "grade": "black",
+     "grade_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/46856",
+      "says": "T4 (no Austrian rating found)",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 21.9,
@@ -2462,7 +2697,13 @@
      "down": 1050,
      "from_hut": "village:goestling",
      "to_hut": "village:hollenstein",
-     "grade": "black"
+     "grade": "black",
+     "grade_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/46857",
+      "says": "T4 (no Austrian rating found)",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 21.6,
@@ -2479,6 +2720,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/46858",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/punkt/bahnhof-weissenbach-st.-gallen/804498941/",
+      "says": "schwer (Haute Route 12. Etappe)",
+      "checked": "2026-12-19"
      }
     }
    ],
@@ -2582,7 +2829,13 @@
      "down": 1589,
      "from_hut": "w135297091",
      "to_hut": "village:reichenau",
-     "grade": "black"
+     "grade": "red",
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/otto-haus/6938314/",
+      "says": "mittel (WAB Etappe 12)",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 12.1,
@@ -2883,7 +3136,13 @@
      "down": 815,
      "from_hut": "w94208773",
      "to_hut": "n1567490026",
-     "grade": "black"
+     "grade": "red",
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/osttirol-360-etappe-25a-berghotel-rudolfshuette-sudetendeutsche/23063472/",
+      "says": "mittel",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 11.4,
@@ -2892,7 +3151,13 @@
      "down": 1535,
      "from_hut": "n1567490026",
      "to_hut": "village:kals",
-     "grade": "black"
+     "grade": "red",
+     "grade_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/36608",
+      "says": "T3 (no Austrian rating found)",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 14,
@@ -2901,7 +3166,7 @@
      "down": 210,
      "from_hut": "village:kals",
      "to_hut": "w724669146",
-     "grade": "black",
+     "grade": "red",
      "alpine": [
       "rope"
      ],
@@ -2913,6 +3178,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/36613",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/salm-huette/7025975/",
+      "says": "mittel (vom Lucknerhaus über die Glorerhütte)",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -2922,7 +3193,7 @@
      "down": 732,
      "from_hut": "w724669146",
      "to_hut": "w114133557",
-     "grade": "black",
+     "grade": "red",
      "alpine": [
       "rope"
      ],
@@ -2930,6 +3201,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/36615",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/salm-huette/7025975/",
+      "says": "mittel (über den Wiener Höhenweg vom Glocknerhaus)",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -2948,7 +3225,13 @@
      "down": 1461,
      "from_hut": "village:fusch",
      "to_place": "Kaprun",
-     "grade": "black"
+     "grade": "red",
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/rundtour-um-kaprun/16519608/",
+      "says": "mittel (Gleiwitzer Hütte – Kaprun; Fusch – Gleiwitzer Hütte T2 mittel)",
+      "checked": "2026-12-19"
+     }
     }
    ],
    "_note": "Rank 4 in Salzburg: the Glocknerrunde, round the Großglockner through Salzburg, East Tyrol and Carinthia. It starts and ends in Kaprun's valley (Mooserboden is reached by bus and lifts from Kaprun). Kals am Großglockner and Fusch an der Großglocknerstraße are village nights; no tourist board page of places to stay turned up for either, so their cards have no link. A village's height is EU-DEM's at the point where the line reaches it. The Berghotel Rudolfshütte was added to the hut list for this trail.",
@@ -3036,6 +3319,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/37019",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/glockner-haus/6938101/",
+      "says": "T4 I schwer (02 Zentralalpenweg, E08)",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -3054,6 +3343,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/37020",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/zittel-haus/6938487/",
+      "says": "WS II T5 schwer (02 Zentralalpenweg, E07)",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -3063,7 +3358,7 @@
      "down": 976,
      "from_hut": "w85718959",
      "to_hut": "w209732086",
-     "grade": "black",
+     "grade": "red",
      "alpine": [
       "rope",
       "glacier"
@@ -3072,6 +3367,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/37021",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/duisburger-huette/6938549/",
+      "says": "mittel (Zittelhaus von der Duisburger Hütte)",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -3090,7 +3391,13 @@
      "down": 475,
      "from_hut": "w209723442",
      "to_hut": "w453515563",
-     "grade": "black"
+     "grade": "red",
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/tauernhoehenweg-etappe-4-hagener-huette-hannoverhaus/12904176/",
+      "says": "T3 mittel",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 14.9,
@@ -3099,7 +3406,7 @@
      "down": 1006,
      "from_hut": "w453515563",
      "to_place": "Kölnbreinsperre",
-     "grade": "black",
+     "grade": "red",
      "alpine": [
       "rope"
      ],
@@ -3107,6 +3414,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/37024",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/hannoverhaus/6938591/",
+      "says": "T3 mittel (Etappe 5)",
+      "checked": "2026-12-19"
      }
     }
    ],
@@ -3203,7 +3516,7 @@
      "down": 702,
      "from_hut": "w92957930",
      "to_hut": "n389785661",
-     "grade": "black",
+     "grade": "red",
      "alpine": [
       "rope"
      ],
@@ -3211,6 +3524,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/a/wiener-hoehenweg-in-6-etappen-durch-die-schobergruppe",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/wiener-hoehenweg/12155254/",
+      "says": "mittel",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -3220,7 +3539,7 @@
      "down": 862,
      "from_hut": "n389785661",
      "to_hut": "n301262877",
-     "grade": "black",
+     "grade": "red",
      "alpine": [
       "rope",
       "glacier"
@@ -3233,6 +3552,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/a/wiener-hoehenweg-in-6-etappen-durch-die-schobergruppe",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/wiener-hoehenweg/12155254/",
+      "says": "mittel",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -3242,7 +3567,7 @@
      "down": 540,
      "from_hut": "n301262877",
      "to_hut": "w126087678",
-     "grade": "black",
+     "grade": "red",
      "alpine": [
       "rope"
      ],
@@ -3250,6 +3575,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/37076",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/wiener-hoehenweg/12155254/",
+      "says": "mittel",
+      "checked": "2026-12-19"
      }
     },
     {
@@ -3259,7 +3590,7 @@
      "down": 1123,
      "from_hut": "w126087678",
      "to_place": "Glocknerhaus",
-     "grade": "black",
+     "grade": "red",
      "alpine": [
       "rope"
      ],
@@ -3267,6 +3598,12 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/a/wiener-hoehenweg-in-6-etappen-durch-die-schobergruppe",
       "checked": "2026-12-18"
+     },
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/wiener-hoehenweg/12155254/",
+      "says": "mittel",
+      "checked": "2026-12-19"
      }
     }
    ],
@@ -3352,7 +3689,13 @@
      "down": 854,
      "from_hut": "w93710626",
      "to_hut": "w87676412",
-     "grade": "black"
+     "grade": "red",
+     "grade_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/35859",
+      "says": "T3 (no Austrian rating found)",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 11.6,
@@ -3542,7 +3885,13 @@
      "down": 1341,
      "from_hut": "w50302011",
      "to_hut": "w85801026",
-     "grade": "black"
+     "grade": "black",
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/montafoner-huettenrunde-etappe-1-2-schruns-wormser-huette-neue/16839869/",
+      "says": "schwer",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 18.3,
@@ -3551,7 +3900,13 @@
      "down": 1192,
      "from_hut": "w85801026",
      "to_hut": "w85800333",
-     "grade": "black"
+     "grade": "black",
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/punkt/valschavilsee/30142706/",
+      "says": "schwer (Montafoner Hüttenrunde, Etappe 3)",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 7.7,
@@ -3569,7 +3924,13 @@
      "down": 706,
      "from_hut": "w85800219",
      "to_hut": "w85800043",
-     "grade": "black"
+     "grade": "black",
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/saarbruecker-huette/6938691/",
+      "says": "T3 schwer (Montafoner Hüttenrunde, Etappe 4)",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 4.6,
