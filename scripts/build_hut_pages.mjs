@@ -589,7 +589,8 @@ function bedsSection(L, h) {
     const why = season && !laterOf(recOf(h)) && !renovationOf(h, TODAY) ? `<p class="hp-summary hp-season">${seasonHTML(season)}</p>` : `<p class="hp-summary">${esc(noneText(L, h))}</p>`
     return `<section class="hp-section" aria-labelledby="beds-h">${head}<div class="hp-cal">${why}${hutNoteHTML(L, h)}<div>${bookButton(L, h)}</div></div></section>`
   }
-  const seasonLine = (from !== TODAY ? `<p class="hp-summary">${esc(noneText(L, h))}</p>` : '') + (season ? `<p class="hp-season">${seasonHTML(season)}</p>` : '') + hutNoteHTML(L, h)
+  // The later date sits where the season line usually does, in the same style.
+  const seasonLine = (from !== TODAY ? `<p class="hp-season"><b>${esc(noneText(L, h))}</b></p>` : '') + (season ? `<p class="hp-season">${seasonHTML(season)}</p>` : '') + hutNoteHTML(L, h)
   // Winter-room nights have no host: say what that means under the calendar.
   const winterNote = days.some((d) => isWinterNight(rec, d)) ? `<p class="hp-note hp-wr-note">${esc(L.t('avail.winterNote'))}</p>` : ''
 
