@@ -37,7 +37,11 @@ window with free beds ("2027-06-12"), and "later_beds", that night's [dorm,
 shared, private], when the calendar feed already shows one (hut-reservation.org
 opens some huts' summer early). The pages then say "Available from 12.06.2027"
 instead of "No open dates in the next months". Closures checked by hand apply
-to it too.
+to it too. Such a hut's nights around that date (from the start of its month
+or week to six weeks on, full ones as [0,0,0], absent = closed) go in
+public/availability_later.json, which only the hut pages' build reads, so the
+hut page can show its calendar from then (Elly, 19 Dec). The app never loads
+it, so availability.json stays small.
 
 The booking form's own word on each hut, read for its next open night (or
 tomorrow when nothing is open) from hutStatus, the call the form makes once
@@ -61,12 +65,15 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HUTS = ROOT / "public" / "huts.json"
 OUT = ROOT / "public" / "availability.json"
+OUT_LATER = ROOT / "public" / "availability_later.json"
+# How far past a hut's first free night after the window to keep its nights (public/availability_later.json).
+LATER_SPAN_DAYS = 42
 BASE = "https://www.hut-reservation.org/api/v1/reservation/getHutAvailability"
 API = "https://www.hut-reservation.org/api/v1"
 HEADERS = {"User-Agent": "hutfinder/0.1 (mountain-hut finder)", "Accept": "application/json"}
@@ -194,6 +201,7 @@ def main():
     today = date.today()
     cutoff = today.toordinal() + WINDOW_DAYS
     out = {}
+    out_later = {}  # huts with nothing free in the window: their nights after it
     ok = fail = 0
 
     for hid in ids:
@@ -207,7 +215,7 @@ def main():
 
         cm = catmap.get(hid, {})
         days, cap, wr, wrcap = {}, None, {}, 0
-        later = {}  # serviced nights after the window with free beds
+        beyond = {}  # serviced nights after the window, full ones included
         for d in data if isinstance(data, list) else []:
             status = d.get("hutStatus")
             if status not in ("SERVICED", "UNSERVICED"):
@@ -231,8 +239,7 @@ def main():
                 idx = cm.get(str(cid), SHARED)  # unknown category -> shared
                 buckets[idx] += free or 0
             if dd.toordinal() > cutoff:
-                if sum(buckets) > 0:
-                    later[ds] = buckets
+                beyond[ds] = buckets
                 continue
             days[ds] = buckets
             cap = cap or d.get("totalSleepingPlaces")
@@ -244,7 +251,8 @@ def main():
         inside = lambda d: any(a <= d <= b for a, b in shut) or date.fromisoformat(d).weekday() in rest
         days = {d: v for d, v in days.items() if not inside(d)}
         wr = {d: v for d, v in wr.items() if not inside(d)}
-        later = {d: v for d, v in later.items() if not inside(d)}
+        beyond = {d: v for d, v in beyond.items() if not inside(d)}
+        later = {d: v for d, v in beyond.items() if sum(v) > 0}
 
         # The booking form's word for the next open night, or tomorrow.
         note = {}
@@ -254,7 +262,7 @@ def main():
                 answer, refused = form.status(hid, nights[0] if nights else date.fromordinal(today.toordinal() + 1).isoformat())
                 note = note_of(answer)
                 if refused == 113:  # "The hut is not open to reservations"
-                    days, wr, later = {}, {}, {}
+                    days, wr, later, beyond = {}, {}, {}, {}
                     locked += 1
                     print(f"  - {hid}: not open to reservations")
             except Exception as e:
@@ -268,6 +276,12 @@ def main():
         if later and not any(sum(v) > 0 for v in days.values()) and not any(v > 0 for v in wr.values()):
             first = min(later)
             out[str(hid)].update(later=first, later_beds=later[first])
+            # Its nights around then, for the hut page's calendar: from the start of that month (or
+            # week, if earlier) to six weeks on. Nights still inside the window are in "days".
+            f = date.fromisoformat(first)
+            lo = min(f.replace(day=1), f - timedelta(days=f.weekday())).isoformat()
+            hi = (f + timedelta(days=LATER_SPAN_DAYS)).isoformat()
+            out_later[str(hid)] = {"days": {d: v for d, v in sorted(beyond.items()) if lo <= d <= hi}}
         if note:
             out[str(hid)]["note"] = note
             notes += 1
@@ -287,6 +301,7 @@ def main():
         "huts": out,
     }
     OUT.write_text(json.dumps(snap, ensure_ascii=False), encoding="utf-8")
+    OUT_LATER.write_text(json.dumps({"generated": snap["generated"], "span_days": LATER_SPAN_DAYS, "huts": out_later}, ensure_ascii=False), encoding="utf-8")
     print(f"\nfetched {ok}, failed {fail}; {notes} notes from the huts, {locked} not open to reservations. Wrote {OUT} ({OUT.stat().st_size // 1024} KB)")
 
 

@@ -81,6 +81,8 @@ const exists = (p) => fs.existsSync(path.join(ROOT, p))
 
 const huts = readJSON('public/huts.json')
 const avail = readJSON('public/availability.json')
+// Huts with nothing free in the window: their nights after it (scripts/fetch_availability.py), for the hut page calendar only.
+const availLater = exists('public/availability_later.json') ? readJSON('public/availability_later.json') : { huts: {} }
 const photos = readJSON('public/photos.json').photos
 const texts = readJSON('public/hut_texts.json').texts
 const collages = exists('data/collages.json') ? readJSON('data/collages.json') : {}
@@ -536,12 +538,12 @@ function cellRows(L, rec, iso, phone) {
   }).join('')
 }
 
-function dayCell(L, rec, iso, { phone = false, inMonth = true } = {}) {
+function dayCell(L, rec, iso, { phone = false, inMonth = true, limit = WINDOW_END } = {}) {
   if (!inMonth) return '<div class="hp-day" aria-hidden="true"></div>'
   const dnum = Number(iso.slice(8))
   const num = !phone && dnum === 1 ? L.date(iso, { day: 'numeric', month: 'short' }) : String(dnum)
   if (iso < TODAY) return `<div class="hp-day hp-day-past"><span class="hp-num">${esc(num)}</span></div>`
-  if (iso >= WINDOW_END) return `<div class="hp-day hp-day-past"><span class="hp-num">${esc(num)}</span></div>`
+  if (iso >= limit) return `<div class="hp-day hp-day-past"><span class="hp-num">${esc(num)}</span></div>`
   if (bedsOn(rec, iso)) return `<div class="hp-day hp-day-open"><span class="hp-num">${esc(num)}</span>${cellRows(L, rec, iso, phone)}</div>`
   return `<div class="hp-day hp-day-closed"><span class="hp-num">${esc(num)}</span>${phone ? `<span class="hf-vh">${esc(L.t('page.closed'))}</span>` : `<span>${esc(L.t('page.closed'))}</span>`}</div>`
 }
@@ -566,8 +568,20 @@ function bedsSection(L, h) {
       ? `<section class="hp-section" aria-labelledby="season-h"><h2 class="hp-h2" id="season-h">${esc(L.t('season.heading'))}</h2><p class="hp-season">${seasonHTML(season)}</p></section>`
       : ''
   }
-  const rec = recOf(h)
-  const days = openDays(rec)
+  let rec = recOf(h)
+  let days = openDays(rec)
+  /* Nothing open in the window but a later date with free beds ("Available from 29.04.2027", Elly, 19 Dec):
+     the calendar starts at that date's week and month, from the nights after the window, and says so on top. */
+  const later = !days.length && !renovationOf(h, TODAY) ? laterOf(rec) : null
+  const after = later && availLater.huts && availLater.huts[String(h.hr_hut_id)]
+  let from = TODAY
+  let limit = WINDOW_END
+  if (after && Object.keys(after.days).length) {
+    rec = { ...rec, days: { ...rec.days, ...after.days } }
+    from = later.date
+    limit = addDays(Object.keys(after.days).sort().pop(), 1)
+    days = openNights(rec).filter((d) => d >= TODAY && d < limit)
+  }
   const head = `<div class="hp-section-head"><h2 class="hp-h2" id="beds-h">${esc(L.t('page.beds'))}</h2>${avail.generated ? `<p class="hp-note">${esc(L.t('avail.asOf', { time: generatedLabel(L) }))}</p>` : ''}</div>`
   if (!days.length) {
     /* Nothing open in the next months. Where we know the season, it says why
@@ -575,24 +589,24 @@ function bedsSection(L, h) {
     const why = season && !laterOf(recOf(h)) && !renovationOf(h, TODAY) ? `<p class="hp-summary hp-season">${seasonHTML(season)}</p>` : `<p class="hp-summary">${esc(noneText(L, h))}</p>`
     return `<section class="hp-section" aria-labelledby="beds-h">${head}<div class="hp-cal">${why}${hutNoteHTML(L, h)}<div>${bookButton(L, h)}</div></div></section>`
   }
-  const seasonLine = (season ? `<p class="hp-season">${seasonHTML(season)}</p>` : '') + hutNoteHTML(L, h)
+  const seasonLine = (from !== TODAY ? `<p class="hp-summary">${esc(noneText(L, h))}</p>` : '') + (season ? `<p class="hp-season">${seasonHTML(season)}</p>` : '') + hutNoteHTML(L, h)
   // Winter-room nights have no host: say what that means under the calendar.
   const winterNote = days.some((d) => isWinterNight(rec, d)) ? `<p class="hp-note hp-wr-note">${esc(L.t('avail.winterNote'))}</p>` : ''
 
-  // Wide screens: five weeks from this week's Monday.
-  const start = mondayOf(TODAY)
+  // Wide screens: five weeks from this week's Monday (or from the later date's week).
+  const start = mondayOf(from)
   const end = addDays(start, 34)
   const range = new Intl.DateTimeFormat(L.locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).formatRange(utc(start), utc(end))
   let weeks = ''
   for (let w = 0; w < 5; w++) {
     let row = ''
-    for (let i = 0; i < 7; i++) row += dayCell(L, rec, addDays(start, w * 7 + i))
+    for (let i = 0; i < 7; i++) row += dayCell(L, rec, addDays(start, w * 7 + i), { limit })
     weeks += `<div class="hp-week">${row}</div>`
   }
   const wide = `<div class="hp-weeks-view"><div class="hp-cal-top"><p class="hp-cal-range">${esc(range)}</p><p class="hp-note">${esc(L.t('page.perNight'))}</p></div><div style="margin-top:12px">${dowRow(L)}<div class="hp-weeks">${weeks}</div></div></div>`
 
-  // Phones: one month at a time, from this month to the last with an open night.
-  const first = TODAY.slice(0, 7)
+  // Phones: one month at a time, from this month (or the later date's) to the last with an open night.
+  const first = from.slice(0, 7)
   const last = days[days.length - 1].slice(0, 7)
   const monthKeys = []
   for (let m = first; m <= last; ) {
@@ -618,7 +632,7 @@ function bedsSection(L, h) {
       let rows = ''
       for (let d = gridStart; d <= lastDay; ) {
         let row = ''
-        for (let i = 0; i < 7; i++, d = addDays(d, 1)) row += dayCell(L, rec, d, { phone: true, inMonth: d.slice(0, 7) === m })
+        for (let i = 0; i < 7; i++, d = addDays(d, 1)) row += dayCell(L, rec, d, { phone: true, inMonth: d.slice(0, 7) === m, limit })
         rows += `<div class="hp-week">${row}</div>`
       }
       const prev = idx > 0 ? monthName(monthKeys[idx - 1]) : null
