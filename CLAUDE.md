@@ -256,8 +256,9 @@ Before styling anything new there, find the nearest thing on those boards and co
 - On the map the trip is the solid blue line with numbered pins; from the last night's hut a dashed line runs to
   each hut on offer, under the trip's line.
 
-- In "Where will you sleep?" the hut photo fills the option card's height on its left edge (80px wide), so it scales
-  with the text rather than making the card taller (Elly, 18 Dec). "Add night N" stays on the right on a phone too.
+- "Where will you sleep?" options are B3's cards exactly (MapPlanner.dc.html, MapPlannerPhone.dc.html): **no photo**;
+  name, facts, the trail as a light-blue pill, spots; "Add night 2" on the right ("Add" on a phone).
+
 - A night past the window we have says when it comes ("Availability will be published on 14 Mar"), never "Not
   published yet" (too vague out of context). Without the window, "Availability not published yet". A hut that
   doesn't publish: "Ask the hut about availability".

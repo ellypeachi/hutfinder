@@ -438,6 +438,8 @@ export function init(root) {
       }
       opts.sort((a, b) => (a.rest ? -1 : b.rest ? 1 : a.w.min - b.w.min))
       openOpts = opts
+      // B3's button words: "Add night 2" on desktop, "Add" on a phone (MapPlannerPhone.dc.html).
+      const both = (long, short, vars) => `<span class="hp-long">${escHTML(t(long, vars))}</span><span class="hp-short">${escHTML(t(short, vars))}</span>`
       const optHTML = opts
         .map((o, k) => {
           const h = H(o.id)
@@ -449,14 +451,13 @@ export function init(root) {
           if (!o.rest && o.w.pts) mapOpts.push({ id: o.id, pts: o.w.pts, bad: off, label: h.n, walk: t('page.plan.mapWalk', { t: timeOf(o.w), from: nm(lastId), km: km1(o.w.km) }), spots: date && avail ? o.v.text : beds, add: off ? '' : t('page.plan.add', { n: nf(n + 1) }) })
           return (
             `<li class="hp-opt${off ? ' is-off' : ''}" data-opt="${k}">` +
-            (h.ph ? `<img class="hp-opt-img" src="${escAttr(h.ph)}" width="64" height="48" alt="" loading="lazy" decoding="async"/>` : `<span class="hp-opt-img" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" focusable="false"><path d="M3 20h18M5 20v-8l7-6 7 6v8"/><path d="M10 20v-5h4v5"/></svg></span>`) +
             `<span class="hp-opt-text"><span class="hp-opt-name">${escHTML(o.rest ? t('page.plan.rest', { hut: h.n }) : h.n)}</span>` +
             `<span class="hp-opt-meta">${escHTML(meta)}</span>${tag}` +
             (free ? `<span class="hp-opt-free">${free}</span>` : '') +
             `</span>` +
             (off
-              ? `<span class="hp-opt-go is-off">${escHTML(o.v.kind === 'closed' ? t('page.plan.closedBtn') : t('page.plan.fullBtn'))}</span>`
-              : `<button type="button" class="hp-opt-go hf-tap-min" data-add="${o.id}" aria-label="${escAttr(t(o.rest ? 'page.plan.addRestAria' : 'page.plan.addAria', { hut: h.n, n: nf(n + 1) }))}">${escHTML(t('page.plan.add', { n: nf(n + 1) }))}</button>`) +
+              ? `<span class="hp-opt-go is-off">${o.v.kind === 'closed' ? both('page.plan.closedBtn', 'page.plan.closedShort') : both('page.plan.fullBtn', 'page.plan.fullShort')}</span>`
+              : `<button type="button" class="hp-opt-go hf-tap-min" data-add="${o.id}" aria-label="${escAttr(t(o.rest ? 'page.plan.addRestAria' : 'page.plan.addAria', { hut: h.n, n: nf(n + 1) }))}">${both('page.plan.add', 'page.plan.addShort', { n: nf(n + 1) })}</button>`) +
             `</li>`
           )
         })
