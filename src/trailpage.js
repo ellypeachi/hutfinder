@@ -225,7 +225,7 @@ export function init(root) {
     const name = nt[i].name
     if (p < 0 && i === 0) {
       const s = nt[0].stage
-      return { stage: t('page.trail.stage', { n: nf(1) }), route: t('page.trail.fromTo', { from: trip.start, to: name }), facts: t('page.trail.stageFacts', { km: km1(s.km), t: s.t, up: nf(s.up), down: nf(s.down) }), time: s.t, min: minutesOf(s.t), g: s.g, from: trip.start, km: km1(s.km) }
+      return { stage: t('page.trail.stage', { n: nf(1) }), route: t('page.trail.fromTo', { from: trip.start, to: name }), facts: t('page.trail.stageFacts', { km: km1(s.km), t: s.t, up: nf(s.up), down: nf(s.down) }), time: s.t, min: minutesOf(s.t), g: s.g, from: trip.start, km: km1(s.km), al: s.al }
     }
     if (p < 0) {
       const w = nt[i].way
@@ -248,6 +248,8 @@ export function init(root) {
       km: km1(kmSum),
       // The hardest of the stages walked.
       g: legs.reduce((g, s) => (GRADES.indexOf(s.g) > GRADES.indexOf(g) ? s.g : g), null),
+      // What the guides say about the stages walked: rope-secured sections, a glacier.
+      al: [...new Set(legs.map((s) => s.al).filter(Boolean))].join(' · '),
     }
   }
 
@@ -353,7 +355,7 @@ export function init(root) {
       r.label.textContent = [date ? day(date) : '', w.stage, past ? t('page.trail.afterEnd') : ''].filter(Boolean).join(' · ')
       r.label.hidden = !r.label.textContent
       r.name.textContent = w.route
-      const factsHTML = gradeHTML(w.g) + escHTML(w.facts)
+      const factsHTML = gradeHTML(w.g) + (w.al ? `${escHTML(w.al)} · ` : '') + escHTML(w.facts)
       if (r.facts.innerHTML !== factsHTML) r.facts.innerHTML = factsHTML
       r.facts.hidden = !w.facts
 

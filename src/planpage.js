@@ -188,6 +188,8 @@ export function init(root) {
       est: !!est,
       km: l.km,
       g: l.g,
+      // What the guides say the walk has (rope-secured sections, a glacier), in words.
+      al: l.an ? l.an[cfg.lang] || l.an.en : l.al ? l.al.map((k) => t(`page.trail.${k}`)).join(' · ') : '',
       trail: l.t && !e.rev ? l.t : null,
       trailAny: l.t,
       stage: l.n,
@@ -360,7 +362,7 @@ export function init(root) {
         facts = escHTML(t('page.plan.restSub'))
       } else if (w) {
         name = t('page.trail.fromTo', { from: H(p).n, to: H(id).n })
-        facts = gradeHTML(w.g) + escHTML(factsOf(w))
+        facts = gradeHTML(w.g) + (w.al ? `${escHTML(w.al)} · ` : '') + escHTML(factsOf(w))
         label = w.trail ? t('page.plan.stageOf', { trail: trailName(w.trail), n: nf(w.stage) }) : ''
         if (w.pts) route.push(w.pts)
       } else {
@@ -435,7 +437,7 @@ export function init(root) {
         .map((o, k) => {
           const h = H(o.id)
           const off = !!o.v.bad
-          const meta = o.rest ? t('page.plan.restSub') : [elevOf(o.id), timeOf(o.w), t('page.trail.km', { n: km1(o.w.km) })].filter(Boolean).join(' · ')
+          const meta = o.rest ? t('page.plan.restSub') : [elevOf(o.id), timeOf(o.w), t('page.trail.km', { n: km1(o.w.km) }), o.w.al].filter(Boolean).join(' · ')
           const tag = !o.rest && o.w.trailAny ? `<span class="hp-opt-tag">${escHTML(o.w.trail ? t('page.plan.stageOf', { trail: trailName(o.w.trail), n: nf(o.w.stage) }) : trailName(o.w.trailAny))}</span>` : ''
           const beds = o.v.ask ? (h.tel ? t('page.plan.askTel', { phone: h.tel }) : t('page.plan.ask')) : ''
           const free = date && avail ? o.v.html : beds ? escHTML(beds) : ''

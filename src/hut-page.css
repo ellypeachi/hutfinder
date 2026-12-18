@@ -59,7 +59,12 @@ a:hover > .hp-u { border-bottom-color: currentColor; }
   font-weight: 600;
   text-decoration: none;
 }
-.hp-lang { color: var(--ink) !important; }
+/* The language: a squarish pill (control border, 4px corners), so it stands apart from
+   the menu's links. The app's LanguageMenu trigger matches it (.hf-langbtn).
+   The box is drawn 32px tall whatever the tap area is (44px on a touch screen). */
+.hp .hp-head-links .hp-lang { position: relative; isolation: isolate; color: var(--ink); gap: 6px; padding: 0 9px; letter-spacing: .04em; }
+.hp-lang::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 32px; transform: translateY(-50%); box-sizing: border-box; border: 1px solid var(--line-control); border-radius: var(--radius); pointer-events: none; }
+.hp-lang:hover::before { background: var(--card); z-index: -1; }
 .hp-short { display: none; }
 /* The trail and booking pages' menu: where you are, in ink with a blue rule under it (A2). */
 .hp .hp-navnow { color: var(--ink); }
@@ -914,8 +919,8 @@ html.hp-locked { overflow: hidden; }
   .hp-head-links a { min-height: 44px; min-width: 44px; justify-content: center; }
   .hp-long { display: none; }
   .hp-short { display: inline; }
-  /* The trail pages' longer menu: the language without its globe, so it stays on the logo's line. */
-  nav.hp-head-links .hp-lang svg { display: none; }
+  /* The language keeps its globe, as in the app. */
+  nav.hp-head-links .hp-lang { min-width: 0; }
 
   .hp-main { gap: 34px; padding-top: 0; padding-bottom: 40px; }
   .hp-crumbs { margin: 0; padding: 10px 0; font-size: 13px; }
@@ -1454,34 +1459,66 @@ html.hp-locked { overflow: hidden; }
 }
 .hp-profile-box .hp-trail-source { font-size: 12px; }
 
-/* ---- the booking page (/en/plan/book/) ------------------------------------ */
+/* ---- the booking page (/en/plan/book/), as C and C2 on the canvas (Trip.dc.html,
+   TripPhone.dc.html, TripContact.dc.html): a card per night on the left, the progress
+   and "Before you book" on the right. ---------------------------------------- */
 
-.hp-bookpage .hp-trip, .hp-book-tips { max-width: 720px; }
-.hp-book-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 16px; max-width: 720px; }
-.hp-book-empty { max-width: 720px; }
+.hp-bookpage { display: flex; flex-direction: column; gap: 28px; }
+.hp-bookpage .hp-crumbs { margin-bottom: -14px; }
 .hp-js .hp-book-empty[hidden], .hp-bookpage [hidden] { display: none !important; }
-.hp-bookcard {
-  margin-left: 36px;
-  padding: 12px;
-  background: #fff;
-  border: 1px solid var(--hair);
-  border-radius: 8px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 12px;
-}
-.hp-book-enter, .hp-book-short, .hp-booked-line { margin: 0; flex: 1 1 100%; font-size: 14px; }
-.hp-book-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-.hp-book-contact { margin: 0; flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 13.5px; color: var(--ink-soft); }
+.hp-book-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; }
+.hp-book-head .hp-name { margin: 0; font-size: 34px; line-height: 1.1; font-variation-settings: var(--fr-head); }
+.hp-book-head .hp-meta { margin: 6px 0 0; font-size: 15px; color: var(--ink-soft); }
+.hp-book-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.hp .hp-book-actions .hp-btn-line { background: var(--card); gap: 8px; font-size: 15px; }
+.hp-book-empty { max-width: 720px; margin: 0; }
+.hp-book-cols { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
+.hp-booklist { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.hp-booklist .hp-h2 { margin: 0; font-family: var(--font-ui); font-size: 19px; font-weight: 600; line-height: 1.3; }
+.hp-bnights { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.hp-bnight { display: flex; flex-direction: column; gap: 10px; padding: 14px; background: var(--card); border: 1px solid var(--hair); border-radius: 8px; }
+.hp-bnight.is-problem { border: 2px solid var(--burgundy); padding: 13px; }
+.hp-bnight-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.hp-bnight-img { width: 72px; height: 54px; object-fit: cover; border-radius: 4px; flex: none; }
+.hp-bnight-img.is-none { display: inline-flex; align-items: center; justify-content: center; background: var(--cream); border: 1px solid var(--hair); color: var(--ink-soft); box-sizing: border-box; }
+.hp-bnight-text { flex: 1 1 200px; min-width: 0; }
+.hp-bnight-when { margin: 0; font-size: 13px; line-height: 1.3; color: var(--ink-soft); }
+.hp-bnight-hut { margin: 0; font-family: var(--font-ui); font-size: 16px; font-weight: 600; line-height: 1.3; }
+.hp-bnight-hut a { color: inherit; text-decoration: none; }
+.hp-bnight-hut a:hover { text-decoration: underline; }
+.hp-bnight-meta { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font-size: 13.5px; color: var(--ink-soft); }
+.hp-bnight-meta a { color: var(--ink-soft); }
+.hp-bnight-beds { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
+.hp-bdot { display: inline-block; width: 11px; height: 11px; box-sizing: border-box; border-radius: 50%; border: 2px dashed var(--line-control); }
+.hp-bnight-act { display: flex; flex-wrap: wrap; gap: 8px; }
+.hp .hp-bbtn { min-height: 40px; padding: 0 14px; font-size: 14px; gap: 8px; white-space: nowrap; }
+@media (pointer: coarse) { .hp .hp-bbtn { min-height: 44px; } }
+.hp-bpill { display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; min-height: 36px; border-radius: var(--radius-pill); background: var(--powder-lt); color: var(--blue-deep); font-size: 14px; font-weight: 700; }
+.hp-bnight-enter, .hp-bnight-how p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+.hp-bnight-enter b, .hp-bnight-how b { color: var(--ink); font-weight: 600; }
+.hp-bnight-how { display: flex; flex-direction: column; gap: 4px; }
+.hp-book-contact { display: flex; flex-wrap: wrap; gap: 2px 16px; }
 .hp-book-contact a { font-weight: 600; }
-.hp-book-short { font-weight: 600; }
-.hp-booked-line { font-weight: 600; }
-.hp-booknight.is-booked .hp-bookcard { background: transparent; }
-.hp-bookmark { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.hp-bproblem { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; border-radius: 4px; background: var(--cream); border: 1px solid var(--hair); }
+.hp-bproblem p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+.hp-bproblem .hp-bproblem-h { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.hp-bproblem p a { color: var(--ink); font-weight: 600; }
+.hp .hp-bproblem .hp-btn-line { background: var(--card); min-height: 40px; padding: 0 14px; font-size: 14px; }
+@media (pointer: coarse) { .hp .hp-bproblem .hp-btn-line { min-height: 44px; } }
+.hp-bookmark { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: -6px 0; font-size: 14px; cursor: pointer; align-self: flex-start; }
 .hp-bookmark input { width: 18px; height: 18px; margin: 0; accent-color: var(--blue); }
-.hp-book-out { margin: 12px 0 0 36px; font-size: 14px; color: var(--ink-soft); }
-.hp-book-tips ul { margin: 8px 0 12px; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+.hp-book-out { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.hp-book-side { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.hp-bprog { padding: 16px; background: var(--card); border: 1px solid var(--hair); border-radius: 8px; box-shadow: 0 1px 2px rgba(58, 42, 32, .07), 0 3px 10px rgba(58, 42, 32, .06); display: flex; flex-direction: column; gap: 10px; }
+.hp-bprog-h { margin: 0; font-family: var(--font-ui); font-size: 19px; font-weight: 600; line-height: 1.3; }
+.hp-bprog p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.hp-bbar { display: grid; gap: 4px; }
+.hp-bbar span { height: 10px; border-radius: 2px; border: 1px solid var(--line-control); box-sizing: border-box; }
+.hp-bbar span.is-on { background: var(--blue); border-color: var(--blue); }
+.hp-book-tips { padding: 16px; border: 1px solid var(--hair); border-radius: 8px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.hp-book-tips p { margin: 0; }
+.hp-book-tips-h { margin: 0; font-family: var(--font-ui); font-size: 15px; font-weight: 600; }
+.hp-book-asof { margin: 0; font-size: 13px; color: var(--ink-soft); }
 
 
 /* ---------------------------------------------------------------- Plan a hike (/en/hikes/), as A1 */
@@ -1636,3 +1673,4 @@ html.hp-locked { overflow: hidden; }
 .hp-sug .hf-vh { padding: 0; }
 /* Room type sits in the row with the fields: its pills centred on their 40px, so the labels line up. */
 .hp-hikef-row .hp-pills { min-height: 40px; }
+@media (max-width: 560px) { .hp-book-head .hp-name { font-size: 28px; line-height: 1.12; } }

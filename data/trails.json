@@ -7,7 +7,8 @@
   "\"rank\" orders a region's trails on Plan a hike (/en/hikes/): 1 is its most popular. With no region picked the page shows the top trail of Salzburg, Tyrol, Upper Austria and Styria.",
   "\"stages_source\".\"also\": [{ \"name\", \"url\" }] lists a second source when some stages come from elsewhere; the trail page names both.",
   "\"range\" names the mountains in the meta line (\"Karwendel, Tyrol\"); \"range_in\" is the same with its article, for \"A hut-to-hut route through {range_in}\" (\"the Karwendel\", \"das Karwendel\").",
-  "\"from\" and \"to\" carry their own preposition (\"from Scharnitz\", \"von der Hochwurzen\", \"zum Steirischen Bodensee\"), since German needs a different one per place."
+  "\"from\" and \"to\" carry their own preposition (\"from Scharnitz\", \"von der Hochwurzen\", \"zum Steirischen Bodensee\"), since German needs a different one per place.",
+  "A stage's \"alpine\" lists what the guides say the walk has: \"rope\" (rope-secured sections) and/or \"glacier\" (crosses a glacier), with \"alpine_source\"; \"alpine_note\" replaces the words when the guide gives a choice of ways. Left out when no guide we read says so."
  ],
  "trails": [
   {
@@ -66,7 +67,15 @@
      "down": 959,
      "from_hut": "w84674198",
      "to_hut": "w84547654",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/12857",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 8.69,
@@ -93,7 +102,15 @@
      "down": 547,
      "from_hut": "w103209591",
      "to_hut": "w117966153",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "almenrausch.at",
+      "url": "https://www.almenrausch.at/touren/detail/tag-5-dresdner-huette-sulzenauhuette/",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 4.71,
@@ -102,7 +119,15 @@
      "down": 415,
      "from_hut": "w117966153",
      "to_hut": "w172609525",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/13257",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 5.85,
@@ -120,7 +145,15 @@
      "down": 970,
      "from_hut": "w477497580",
      "to_hut": "w27028455",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/13271",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 11.78,
@@ -425,7 +458,15 @@
      "down": 1164,
      "from_hut": "w149548194",
      "to_hut": "n7884886401",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "tyrol.com",
+      "url": "https://www.tyrol.com/activities/sport/hiking/hiking-tours/stage-of-the-berliner-hoehenweg-zillertal-runde-furtschaglhaus-berliner-huette",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 8.8,
@@ -434,7 +475,15 @@
      "down": 1030,
      "from_hut": "n7884886401",
      "to_hut": "w124262161",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/a/berliner-hoehenweg-in-8-etappen-durch-die-zillertaler-alpen",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 9.7,
@@ -443,7 +492,15 @@
      "down": 1088,
      "from_hut": "w124262161",
      "to_hut": "w59484532",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/a/berliner-hoehenweg-in-8-etappen-durch-die-zillertaler-alpen",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 12.6,
@@ -651,7 +708,15 @@
      "down": 595,
      "from_hut": "n417326836",
      "to_hut": "n960531683",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/18630",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 9,
@@ -669,7 +734,15 @@
      "down": 1024,
      "from_hut": "n460361180",
      "to_hut": "n460355329",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/18667",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 11.9,
@@ -759,7 +832,15 @@
      "down": 382,
      "from_hut": "w84131551",
      "to_hut": "w84131545",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/36324",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 10.7,
@@ -977,7 +1058,15 @@
      "down": 663,
      "from_hut": "w297173189",
      "to_hut": "w163539999",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-2-von-der-stuttgarter-huette-zur-leutkircher-huette",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 12.7,
@@ -986,7 +1075,15 @@
      "down": 871,
      "from_hut": "w163539999",
      "to_hut": "w194341853",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-3-von-leutkircher-huette-zur-ansbacher-huette",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 10.2,
@@ -995,7 +1092,15 @@
      "down": 1051,
      "from_hut": "w194341853",
      "to_hut": "w132681267",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-4-von-der-ansbacher-huette-zur-memminger-huette",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 13.7,
@@ -1004,7 +1109,15 @@
      "down": 1283,
      "from_hut": "w132681267",
      "to_hut": "w104676616",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-5-von-der-memminger-huette-zur-steinseehuette",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 13.3,
@@ -1013,7 +1126,15 @@
      "down": 1560,
      "from_hut": "w104676616",
      "to_hut": "w232173119",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-6-von-der-steinseehuette-zur-muttekopfhuette",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 3.5,
@@ -1100,7 +1221,15 @@
      "down": 795,
      "from_hut": "w166643728",
      "to_hut": "w26716681",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/lp/6-tage-im-groessten-naturpark-oesterreichs",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 16.5,
@@ -1109,7 +1238,15 @@
      "down": 1400,
      "from_hut": "w26716681",
      "to_hut": "w117889584",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/35106",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 8.9,
@@ -1127,7 +1264,15 @@
      "down": 1100,
      "from_hut": "w148049142",
      "to_hut": "w119196451",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/35108",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 19.3,
@@ -1480,7 +1625,15 @@
      "down": 1451,
      "from_hut": "w83204281",
      "to_place": "Seewiesen",
-     "grade": "red"
+     "grade": "red",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/39586",
+      "checked": "2026-12-18"
+     }
     }
    ],
    "stages_source": {
@@ -1552,7 +1705,15 @@
      "down": 497,
      "from_place": "Loserhütte",
      "to_hut": "w141809448",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/a/totes-gebirge",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 9.9,
@@ -1692,7 +1853,15 @@
      "down": 925,
      "from_hut": "w233382674",
      "to_hut": "w179362547",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "glacier"
+     ],
+     "alpine_source": {
+      "name": "schladming-dachstein.at",
+      "url": "https://www.schladming-dachstein.at/en/activities/tours/S-C3-BCdwandh-C3-BCtte-Guttenberghaus-7C-Dachstein-Circular-Hiking-Trail-3A-Stage-03_tour_9819",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 14.3,
@@ -1840,7 +2009,15 @@
      "down": 1245,
      "from_hut": "w205397977",
      "to_hut": "w233647338",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/7243",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 14.5,
@@ -1953,7 +2130,15 @@
      "down": 290,
      "from_hut": "n389786192",
      "to_hut": "w32499717",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/38599",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 6.5,
@@ -2061,7 +2246,15 @@
      "down": 1974,
      "from_hut": "w159456443",
      "to_hut": "w87608952",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/46848",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 12.6,
@@ -2079,7 +2272,15 @@
      "down": 1831,
      "from_hut": "w135297091",
      "to_place": "Frein an der Mürz",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/46850",
+      "checked": "2026-12-18"
+     }
     }
    ],
    "_note": "Rank 1 in Lower Austria, its first trail: the hut part of the Haute Route Niederösterreich. Its stages 5 to 12 sleep mostly at inns and in villages (Kernhofer Gscheid, Langau, Göstling, Hollenstein), and the Hochkarschutzhaus isn't in our hut list yet.",
@@ -2255,7 +2456,15 @@
      "down": 1607,
      "from_hut": "village:hollenstein",
      "to_place": "Altenmarkt bei St. Gallen",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/46858",
+      "checked": "2026-12-18"
+     }
     }
    ],
    "_note": "Rank 2 in Lower Austria: the second half of the Haute Route Niederösterreich, after its Schneeberg and Rax part. Kernhofer Gscheid is a pass with two inns (Gschoadwirt, Wirtshaus Göllerblick), shown as a village night; it has no tourist board page of places to stay, so its card has no link. The other villages link to the Ybbstal Alps' places to stay. A village's height is EU-DEM's at the point where the line reaches it (Kernhofer Gscheid: OpenStreetMap's 970 m for the pass).",
@@ -2677,7 +2886,19 @@
      "down": 210,
      "from_hut": "village:kals",
      "to_hut": "w724669146",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_note": {
+      "en": "Rope-secured sections on the shorter way",
+      "de": "Seilversicherte Stellen auf dem kürzeren Weg"
+     },
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/36613",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 7,
@@ -2686,7 +2907,15 @@
      "down": 732,
      "from_hut": "w724669146",
      "to_hut": "w114133557",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/36615",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 22,
@@ -2784,7 +3013,15 @@
      "down": 732,
      "from_place": "Glocknerhaus",
      "to_hut": "n665645393",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/37019",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 14.1,
@@ -2793,7 +3030,16 @@
      "down": 1036,
      "from_hut": "n665645393",
      "to_hut": "w85718959",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope",
+      "glacier"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/37020",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 6.7,
@@ -2802,7 +3048,16 @@
      "down": 976,
      "from_hut": "w85718959",
      "to_hut": "w209732086",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope",
+      "glacier"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/37021",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 10,
@@ -2829,7 +3084,15 @@
      "down": 1006,
      "from_hut": "w453515563",
      "to_place": "Kölnbreinsperre",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/37024",
+      "checked": "2026-12-18"
+     }
     }
    ],
    "_note": "Rank 2 in Carinthia: the Tauernhöhenweg from the Glocknerhaus over the Hocharn and the Sonnblick to the Ankogel group, mostly on the Carinthian side of the main ridge. The Berggasthof Wallackhaus on the Großglockner Hochalpenstraße was added to the hut list for this trail. Stages 2 and 3 are high alpine, over 3,000 m, with fixed ropes and glacier remnants.",
@@ -2925,7 +3188,15 @@
      "down": 702,
      "from_hut": "w92957930",
      "to_hut": "n389785661",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/a/wiener-hoehenweg-in-6-etappen-durch-die-schobergruppe",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 5.4,
@@ -2934,7 +3205,20 @@
      "down": 862,
      "from_hut": "n389785661",
      "to_hut": "n301262877",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope",
+      "glacier"
+     ],
+     "alpine_note": {
+      "en": "Rope-secured sections over the Hornscharte; the other way crosses the Gößnitzkees glacier",
+      "de": "Seilversicherte Stellen über die Hornscharte; der andere Weg quert das Gößnitzkees"
+     },
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/a/wiener-hoehenweg-in-6-etappen-durch-die-schobergruppe",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 9.3,
@@ -2943,7 +3227,15 @@
      "down": 540,
      "from_hut": "n301262877",
      "to_hut": "w126087678",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/37076",
+      "checked": "2026-12-18"
+     }
     },
     {
      "km": 10.8,
@@ -2952,7 +3244,15 @@
      "down": 1123,
      "from_hut": "w126087678",
      "to_place": "Glocknerhaus",
-     "grade": "black"
+     "grade": "black",
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/a/wiener-hoehenweg-in-6-etappen-durch-die-schobergruppe",
+      "checked": "2026-12-18"
+     }
     }
    ],
    "_note": "Rank 3 in Carinthia: the Wiener Höhenweg through the Schober group in the Hohe Tauern National Park, from the Iselsberg pass on the Carinthia–East Tyrol border to the Glocknerhaus, where the Tauernhöhenweg starts. The Glorer Hütte stands just across the border in East Tyrol.",

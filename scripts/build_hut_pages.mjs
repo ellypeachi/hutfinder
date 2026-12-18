@@ -205,6 +205,10 @@ function i18n(lang) {
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 const pct = (v) => `${+v.toFixed(2)}%`
+/* What the guides say a stage has, in words: "Rope-secured sections · Glacier crossing", or the stage's
+   own alpine_note when the guide gives a choice of ways. Empty when no guide says either. */
+const alpineText = (L, st) =>
+  !st || !st.alpine ? '' : st.alpine_note ? st.alpine_note[L.lang] || st.alpine_note.en : st.alpine.map((k) => L.t(`page.trail.${k}`)).join(' · ')
 
 const ICON = {
   phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
@@ -215,6 +219,7 @@ const ICON = {
   expand: '<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  link: '<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
 }
 const icon = (name, size = 15, sw = 1.9) =>
   `<svg class="hp-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON[name]}</svg>`
@@ -1570,6 +1575,7 @@ function planData() {
         n: i + 1,
         line,
         hs,
+        ...(s.alpine ? { al: s.alpine, ...(s.alpine_note ? { an: s.alpine_note } : {}) } : {}),
       })
     })
   }
@@ -1591,7 +1597,7 @@ function planData() {
     const f = dir(l.a, l.b, l.up, l.down, l.time_ab)
     const r = dir(l.b, l.a, l.down, l.up, l.time_ba)
     if (!f && !r) continue
-    links.push({ a: l.a, b: l.b, km: l.km, f, r, g: l.grade || null, t: null, n: null, line: l.line, hs: l.heights })
+    links.push({ a: l.a, b: l.b, km: l.km, f, r, g: l.grade || null, t: null, n: null, line: l.line, hs: l.heights, ...(l.alpine ? { al: l.alpine } : {}) })
   }
   const ids = new Set(links.flatMap((l) => [l.a, l.b]))
   const hutsOut = {}
@@ -1747,6 +1753,9 @@ function trailPage(L, t, assets) {
   // A stage's difficulty in Austria's trail colours (data/trails.json, from tirol.at): a dot in
   // the colour and the word.
   const grade = (g) => (g ? `<span class="hp-grade is-${g}"><i aria-hidden="true"></i>${esc(L.t(`page.trail.grade.${g}`))}</span> · ` : '')
+  // What the guides say a stage has: rope-secured sections, a glacier (alpine_source in data/trails.json).
+  const alpine = (st) => alpineText(L, st)
+
   // What the hut's card opens to, besides that night's free spots by room type: the hut's
   // page and its website, where it has them. The rest is on the hut page.
   const cardMore = (h) => {
@@ -1800,7 +1809,7 @@ function trailPage(L, t, assets) {
         `<li class="hp-night" data-night data-i="${i}"${h.hr_hut_id != null && isBookable(h) ? ` data-hr="${esc(h.hr_hut_id)}"` : ''}><span class="hp-num" aria-hidden="true">${L.nf(i + 1)}</span>` +
         `<div class="hp-night-text"><p class="hp-stage-n">${esc(L.t('page.trail.stage', { n: L.nf(i + 1) }))}</p>` +
         `<h3 class="hp-stage-name">${esc(L.t('page.trail.fromTo', { from: placeName(s, 'from'), to: placeName(s, 'to') }))}</h3>` +
-        `<p class="hp-stage-facts">${grade(s.grade)}${esc(stageFacts)}</p></div>` +
+        `<p class="hp-stage-facts">${grade(s.grade)}${alpine(s) ? `${esc(alpine(s))} · ` : ''}${esc(stageFacts)}</p></div>` +
         stopCard(h) +
         altCards +
         `<button type="button" class="hp-night-x" data-out aria-label="${esc(L.t('page.trail.takeOut', { n: L.nf(i + 1), hut: h.name }))}"><span aria-hidden="true">×</span></button>` +
@@ -1826,6 +1835,9 @@ function trailPage(L, t, assets) {
       `${esc(L.t('page.trail.srcStages'))} ${[t.stages_source, ...(t.stages_source.also || [])].map((s) => src(s.name, s.url)).join(', ')}`,
       waySources.length ? `${esc(L.t('page.trail.srcWays'))} ${waySources.map(([nm, u]) => src(nm, u)).join(', ')}` : '',
       t.grades_source ? `${esc(L.t('page.trail.srcGrades'))} ${src(t.grades_source.name, t.grades_source.url)}` : '',
+      t.stages.some((st) => st.alpine)
+        ? `${esc(L.t('page.trail.srcAlpine'))} ${[...new Map(t.stages.filter((st) => st.alpine).map((st) => [st.alpine_source.url, st.alpine_source.name])).entries()].map(([u, nm]) => src(nm, u)).join(', ')}`
+        : '',
       (t.alternatives || []).length
         ? `${esc(L.t('page.trail.srcAlts'))} ${[...new Map(t.alternatives.flatMap((a) => [a.in, a.out]).map((w) => [w.src, w.url])).entries()].map(([nm, u]) => src(nm, u)).join(', ')}`
         : '',
@@ -1850,7 +1862,7 @@ function trailPage(L, t, assets) {
         closed: closedOf(h),
         reno: h.closed_reason === 'renovation' && closedOf(h) ? { range: (h.closed || []).find(([, b]) => b >= TODAY) || null, text: renovationText(L, h, ((h.closed || []).find(([, b]) => b >= TODAY) || [])[0] || TODAY) } : null,
         way: w ? { km: km1(w.km), t: w.time, from: w.from[L.lang] } : null,
-        stage: { km: t.stages[i].km, t: t.stages[i].time, up: t.stages[i].up, down: t.stages[i].down, g: t.stages[i].grade || null },
+        stage: { km: t.stages[i].km, t: t.stages[i].time, up: t.stages[i].up, down: t.stages[i].down, g: t.stages[i].grade || null, al: alpineText(L, t.stages[i]) || null },
       }
     }),
     // Huts off the trail to sleep at instead of a night (data/trails.json), suggested when that night is full.
@@ -1884,7 +1896,7 @@ function trailPage(L, t, assets) {
     'page.trail.inDorms', 'page.trail.inShared', 'page.trail.inPriv', 'page.trail.bookN', 'page.trail.maxNights', 'page.trail.kmPoint', 'page.trail.metres',
     'page.trail.takeOut', 'page.trail.nights', 'page.trail.afterEnd', 'page.trail.noTrail', 'page.trail.addBetween', 'page.trail.twoStages', 'page.trail.nStages',
     'page.trail.undoPut', 'page.trail.fixClosed', 'page.trail.fixFull', 'page.trail.fixRooms', 'page.trail.fixShort', 'page.trail.startInstead',
-    'page.trail.sameHuts', 'page.trail.sameHutsTight', 'page.trail.skipTo', 'page.trail.skipSub', 'page.trail.grade.blue', 'page.trail.grade.red', 'page.trail.grade.black',
+    'page.trail.sameHuts', 'page.trail.sameHutsTight', 'page.trail.skipTo', 'page.trail.skipSub', 'page.trail.grade.blue', 'page.trail.grade.red', 'page.trail.grade.black', 'page.trail.rope', 'page.trail.glacier',
     'page.trail.mapWalk', 'page.trail.mapOut', 'page.trail.sleepAt', 'page.trail.altSub', 'page.trail.altSubEnd', 'page.trail.altAsk', 'page.trail.altFor', 'page.trail.altVia',
     'page.trail.altOn', 'page.trail.walkFrom', 'page.trail.swapNote', 'page.trail.swapEnd', 'page.trail.profileOff',
     'date.add', 'date.prevMonth', 'date.nextMonth', 'date.dayAria', 'date.nights', 'avail.full', 'page.trail.and']
@@ -2251,7 +2263,7 @@ function planPage(L, assets) {
     'page.trail.inDorms', 'page.trail.inShared', 'page.trail.inPriv', 'page.trail.bookN', 'page.trail.kmPoint', 'page.trail.metres', 'page.trail.km',
     'page.trail.takeOut', 'page.trail.afterEnd', 'page.trail.noTrail', 'page.trail.undoPut', 'page.trail.fixClosed', 'page.trail.fixFull', 'page.trail.fixRooms',
     'page.trail.fixShort', 'page.trail.startInstead', 'page.trail.sameHuts', 'page.trail.sameHutsTight', 'page.trail.skipTo', 'page.trail.grade.blue',
-    'page.trail.grade.red', 'page.trail.grade.black', 'page.trail.sleepAt', 'page.trail.hutPage', 'page.trail.website', 'page.trail.call', 'page.trail.and',
+    'page.trail.grade.red', 'page.trail.grade.black', 'page.trail.rope', 'page.trail.glacier', 'page.trail.sleepAt', 'page.trail.hutPage', 'page.trail.website', 'page.trail.call', 'page.trail.and',
     'page.hikes.match', 'page.hikes.askHut', 'avail.renovation', 'date.prevMonth', 'date.nextMonth', 'date.dayAria', 'date.nights', 'avail.full'])
   const cfg = {
     lang: L.lang,
@@ -2397,6 +2409,7 @@ function bookPage(L, assets) {
               hr: isBookable(h) && h.hr_hut_id != null ? String(h.hr_hut_id) : null,
               url: isBookable(h) ? h.hr_booking_url : null,
               page: builtIds.has(h.id) ? pagePath(L.lang, h) : null,
+              photo: photos[h.id] && photos[h.id].card ? `/${photos[h.id].card}` : null,
               phone: h.phone || null,
               email: h.email || null,
               website: h.website || null,
@@ -2433,21 +2446,25 @@ function bookPage(L, assets) {
     '<link rel="icon" type="image/svg+xml" href="/favicon.svg">',
     ...assets,
   ].join('\n')
-  const tips = ['page.book.tip1', 'page.book.tip2', 'page.book.tip3'].map((k) => `<li>${esc(L.t(k))}</li>`).join('')
+  const tips = ['page.book.tip1', 'page.book.tip2', 'page.book.tip3'].map((k) => `<p>${esc(L.t(k))}</p>`).join('')
   return (
     `<!doctype html>\n<html lang="${L.lang}">\n<head>\n${head}\n</head>\n<body>\n<div class="hp">` +
     siteHeader(L, other, bookPath(other), hikesHome(L.lang)) +
     `<main class="hp-wrap hp-main hp-bookpage" data-book>` +
     `<nav class="hp-crumbs" aria-label="${esc(L.t('page.crumbs'))}"><ol><li><a href="${homePath(L.lang)}">${esc(L.t('page.huts'))}</a></li>` +
     `<li data-book-crumb hidden></li><li aria-current="page">${esc(L.t('page.book.title'))}</li></ol></nav>` +
-    `<div class="hp-book-head"><h1 class="hp-name" data-book-h1>${esc(L.t('page.book.title'))}</h1><p class="hp-meta" data-book-meta></p>` +
-    `<button type="button" class="hp-btn-line hf-tap-min" data-copy hidden>${esc(L.t('page.book.copy'))}</button></div>` +
+    `<div class="hp-book-head"><div><h1 class="hp-name" data-book-h1>${esc(L.t('page.book.title'))}</h1><p class="hp-meta" data-book-meta></p></div>` +
+    `<div class="hp-book-actions" data-book-actions hidden>` +
+    `<button type="button" class="hp-btn-line hf-tap-min" data-copy>${icon('link', 16, 1.8)}<span>${esc(L.t('page.book.copy'))}</span></button>` +
+    `<button type="button" class="hp-btn-line hf-tap-min" data-ics>${icon('calendar', 16, 1.8)}<span>${esc(L.t('page.book.calendar'))}</span></button></div></div>` +
     `<p class="hp-book-empty" data-book-empty>${esc(L.t('page.book.empty'))}</p>` +
-    `<section class="hp-section hp-trip hp-booklist" aria-labelledby="book-h" data-book-list hidden><div class="hp-trip-head"><h2 class="hp-h2" id="book-h">${esc(L.t('page.book.heading'))}</h2>` +
-    `<span class="hp-trip-sum" data-book-progress aria-live="polite"></span></div><ol class="hp-nights" data-book-nights></ol>` +
-    `<p class="hp-book-out" data-book-out hidden></p></section>` +
-    `<section class="hp-section hp-book-tips" aria-labelledby="tips-h"><h2 class="hp-h3" id="tips-h">${esc(L.t('page.book.tipsHeading'))}</h2><ul>${tips}</ul>` +
-    `<p class="hp-trail-source" data-book-asof>${esc(L.t('page.book.saved'))}</p></section>` +
+    `<div class="hp-book-cols" data-book-list hidden>` +
+    `<section class="hp-booklist" aria-labelledby="book-h"><h2 class="hp-h2" id="book-h">${esc(L.t('page.book.heading'))}</h2>` +
+    `<ol class="hp-bnights" data-book-nights></ol><p class="hp-book-out" data-book-out hidden></p></section>` +
+    `<aside class="hp-book-side" aria-labelledby="sum-h">` +
+    `<div class="hp-bprog"><h2 class="hp-bprog-h" id="sum-h" data-book-progress aria-live="polite"></h2><div class="hp-bbar" role="img" data-book-bar></div><p data-book-todo></p></div>` +
+    `<div class="hp-book-tips"><h3 class="hp-book-tips-h">${esc(L.t('page.book.tipsHeading'))}</h3>${tips}</div>` +
+    `<p class="hp-book-asof" data-book-asof>${esc(L.t('page.book.saved2'))}</p></aside></div>` +
     `<script type="application/json">${JSON.stringify(cfg).replace(/</g, '\\u003c')}</script>` +
     `</main>` +
     siteFooter(L, L.t('page.book.title'), 'page.footer.wrongPage') +

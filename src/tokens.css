@@ -580,16 +580,22 @@ h3 { font-size: var(--t-name);    line-height: var(--lh-name);    font-variation
 /* The menu in the app's header, as on every other page: All huts (here, a blue rule under it),
    Plan a hike, the language. On a phone "Huts" stands for "All huts" and the wordmark is smaller. */
 .hf-wordmark { height: 30px; }
+/* The language control (LanguageMenu): a squarish pill, drawn 32px tall whatever its tap
+   area, so it stands apart from the menu's links. Matches the static pages' .hp-lang. */
+.hf-langbtn { position: relative; isolation: isolate; min-height: 32px; }
+.hf-langbtn::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 32px; transform: translateY(-50%); box-sizing: border-box; border: 1px solid var(--line-control); border-radius: var(--radius); pointer-events: none; }
+.hf-langbtn:hover::before, .hf-langbtn.is-open::before { background: var(--card); z-index: -1; }
 .hf-headnav { display: flex; align-items: center; gap: 20px; font-size: var(--t-meta, 14px); }
-.hf-headnav > a { display: inline-flex; align-items: center; color: var(--blue-deep); font-weight: 600; text-decoration: none; }
+.hf-headnav > a { display: inline-flex; align-items: center; color: var(--blue-deep); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .hf-headnav > a > span { border-bottom: 1px solid transparent; }
 .hf-headnav > a:hover > span { border-bottom-color: currentColor; }
 .hf-headnav > a.hf-navnow { color: var(--ink); }
 .hf-headnav > a.hf-navnow > span { border-bottom: 2px solid var(--blue); }
 .hf-navshort { display: none; }
 @media (max-width: 560px) {
-  .hf-wordmark { height: 24px; }
-  .hf-headnav { gap: 14px; }
+  /* 22px like the static pages' logo, so "Tour planen" and the language pill stay on its line. */
+  .hf-wordmark { height: 22px; width: auto; }
+  .hf-headnav { gap: 12px; }
   .hf-navlong { display: none; }
   .hf-navshort { display: inline; }
 }

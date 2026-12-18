@@ -6,9 +6,9 @@ import { LANGS, useI18n } from "./i18n";
    five codes across the top is five things to read before the huts, and on a
    phone they don't fit beside the wordmark anyway.
 
-   The trigger has no border, unlike the other controls in the house style.
-   The globe is what marks it as a control; a bordered pill next to the
-   wordmark reads as a second logo. */
+   The trigger is a squarish pill (1px control border, 4px corners), so it
+   reads as a control and stands apart from the menu's links (All huts, Plan
+   a hike). The static pages' .hp-lang matches it. */
 
 function GlobeIcon() {
   return (
@@ -82,17 +82,16 @@ export default function LanguageMenu() {
         /* The code alone ("EN") says nothing out loud, so the label carries
            the language's name. */
         aria-label={t("lang.aria", { name: current.name })}
-        className="hf-tap"
+        className={`hf-tap hf-langbtn${open ? " is-open" : ""}`}
         style={{
           display: "inline-flex",
           alignItems: "center",
           justifyContent: "center",
           gap: "0.35rem",
-          padding: "0 0.35rem",
-          marginRight: "-0.35rem",
+          padding: "0 0.55rem",
           border: 0,
           background: "transparent",
-          color: open ? "var(--ink)" : "var(--ink-soft)",
+          color: "var(--ink)",
           fontFamily: "inherit",
           fontSize: "0.85rem",
           fontWeight: 600,
@@ -137,6 +136,8 @@ export default function LanguageMenu() {
                 style={{
                   display: "flex",
                   alignItems: "center",
+                  /* hf-tap centres its label on a touch screen; the rows line up on the left. */
+                  justifyContent: "flex-start",
                   gap: "0.75rem",
                   width: "100%",
                   minHeight: 38,

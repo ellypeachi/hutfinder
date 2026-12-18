@@ -73,6 +73,10 @@ basemap.at inside Austria and OpenStreetMap outside it.
   their own. The gauge shape (full / half / empty) and the number do the work.
 - Elly has rejected: large hero treatments ("vibe-coded and generic"), tabular
   figures, coloured tile backgrounds, and architecture beyond what's needed.
+- The menu, top right on every page: All huts · Plan a hike as links, then the language as a **squarish pill**
+  (1px `--line-control` border, 4px corners, drawn 32px tall whatever the tap area; globe + code). Elly, 18 Dec:
+  it should look different from the links. App: `.hf-langbtn` (LanguageMenu.jsx); static pages: `.hp-lang`.
+  The open list's rows line up on the left, under the pill's right edge.
 - No `font-variant-numeric: tabular-nums` anywhere (tokens.css explains why).
   `DateRange.jsx` still uses it in two places; those should come out.
 
@@ -206,6 +210,11 @@ Before styling anything new there, find the nearest thing on those boards and co
   page). It never counts as a hut: "2 of the 4 huts", a chip "3 nights in villages", "4 nights in huts, 3 in
   villages", and on the booking page "book a guesthouse or hotel there yourself".
 
+- "Rope-secured sections" and "Glacier crossing" follow the grade on a stage's line (trail page, planner rows and
+  options) only where a guide we read says so (Elly, 18 Dec): `alpine`, `alpine_source` (and `alpine_note` when the
+  guide offers two ways) on the stage in data/trails.json, `alpine` on a routed walk in data/hut_links.json. The
+  sources line names them ("rope and glacier sections"). No guide, no words: never infer it from OSM tags.
+
 ## Plan a hike (`/en/hikes/`, src/hikespage.js) follows the A1 board (Treks.dc.html)
 
 - Every trail in data/trails.json gets a card; adding a trail is data, not code. All trails launch together
@@ -246,6 +255,19 @@ Before styling anything new there, find the nearest thing on those boards and co
   in a day" and offers the huts that join them ("Sleep at X in between") and "Undo: put X back".
 - On the map the trip is the solid blue line with numbered pins; from the last night's hut a dashed line runs to
   each hut on offer, under the trip's line.
+
+## The booking page (`/en/plan/book/`, src/bookpage.js) follows C and C2 (Trip.dc.html, TripContact.dc.html)
+
+- H1 "Your trip: <trail>", the dates, nights and people under it; "Copy trip link" and "Add to calendar" (a .ics
+  made in the browser, one all-day event per night) on the right. Then two columns: "Book night by night" and
+  the aside (progress card with a bar per night, "Before you book", "This plan is saved in its link only").
+- Each night is its own card: photo (a house icon without one), "Night N · date", the hut, free spots now (or
+  "Free beds not online" with a dashed circle) and the price line, the action on the right: "Book on
+  hut-reservation.org", or for a hut not online "Call <number>" and/or "Email the hut" (blue when it's the only
+  one), or the "Booked" pill once ticked. Under it what to enter or ask for, then "Mark as booked".
+- A night that doesn't work (closed, full, too few spots) gets the burgundy 2px edge, the "!" on its line and a box
+  with what's wrong, the hut's number and "Change the plan" (back to the trail or planner). No made-up prices: the
+  line points to the hut's page or website.
 
 ## Decisions already made (don't reopen unless asked)
 
