@@ -1344,6 +1344,8 @@ html.hp-locked { overflow: hidden; }
 .hp-opt { display: flex; align-items: center; gap: 12px; padding: 0 10px 0 0; overflow: hidden; background: #fff; border: 1px solid var(--hair); border-radius: 8px; transition: border-color var(--dur) var(--ease); }
 .hp-opt:hover { border-color: var(--blue); }
 .hp-opt-img { flex: none; align-self: stretch; width: 80px; height: auto; min-height: 64px; object-fit: cover; background: #EFE9DD; }
+/* No photo: the small house, as on the booking page. */
+span.hp-opt-img { display: flex; align-items: center; justify-content: center; color: var(--ink-soft); }
 .hp-opt-text { flex: 1 1 auto; min-width: 0; padding: 8px 0; display: flex; flex-direction: column; gap: 1px; font-size: 13px; line-height: 1.35; }
 .hp-opt-name { font-size: 14.5px; font-weight: 600; }
 .hp-opt-meta { color: var(--ink-soft); }
@@ -1384,10 +1386,11 @@ html.hp-locked { overflow: hidden; }
 .hp-maptip-add:hover { background: var(--blue-deep); }
 .hp-planmap .hp-maptip { pointer-events: auto; }
 .hp-map-foot [data-fitall] { margin-left: auto; }
+/* On a phone the button stays on the right (Elly, 18 Dec): a narrower photo and button make room. */
 @media (max-width: 520px) {
-  .hp-opt { flex-wrap: wrap; }
-  .hp-opt-text { flex-basis: calc(100% - 92px); }
-  .hp-opt-go { flex: 1 1 100%; min-height: 44px; margin: 0 0 10px 10px; }
+  .hp-opt { gap: 10px; padding-right: 8px; }
+  .hp-opt-img { width: 64px; }
+  .hp-opt-go { padding: 0 10px; }
 }
 @media (pointer: coarse) { .hp-opt-go, .hp-maptip-add { min-height: 44px; } }
 

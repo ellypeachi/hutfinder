@@ -449,7 +449,7 @@ export function init(root) {
           if (!o.rest && o.w.pts) mapOpts.push({ id: o.id, pts: o.w.pts, bad: off, label: h.n, walk: t('page.plan.mapWalk', { t: timeOf(o.w), from: nm(lastId), km: km1(o.w.km) }), spots: date && avail ? o.v.text : beds, add: off ? '' : t('page.plan.add', { n: nf(n + 1) }) })
           return (
             `<li class="hp-opt${off ? ' is-off' : ''}" data-opt="${k}">` +
-            (h.ph ? `<img class="hp-opt-img" src="${escAttr(h.ph)}" width="64" height="48" alt="" loading="lazy" decoding="async"/>` : `<span class="hp-opt-img" aria-hidden="true"></span>`) +
+            (h.ph ? `<img class="hp-opt-img" src="${escAttr(h.ph)}" width="64" height="48" alt="" loading="lazy" decoding="async"/>` : `<span class="hp-opt-img" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" focusable="false"><path d="M3 20h18M5 20v-8l7-6 7 6v8"/><path d="M10 20v-5h4v5"/></svg></span>`) +
             `<span class="hp-opt-text"><span class="hp-opt-name">${escHTML(o.rest ? t('page.plan.rest', { hut: h.n }) : h.n)}</span>` +
             `<span class="hp-opt-meta">${escHTML(meta)}</span>${tag}` +
             (free ? `<span class="hp-opt-free">${free}</span>` : '') +

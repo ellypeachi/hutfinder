@@ -257,9 +257,12 @@ Before styling anything new there, find the nearest thing on those boards and co
   each hut on offer, under the trip's line.
 
 - In "Where will you sleep?" the hut photo fills the option card's height on its left edge (80px wide), so it scales
-  with the text rather than making the card taller (Elly, 18 Dec).
-- A night past the free beds we have says when they go live ("Free beds go live on 14 Mar"), never "Not published
-  yet" (too vague out of context). Without the window, "Free beds not live yet".
+  with the text rather than making the card taller (Elly, 18 Dec). "Add night N" stays on the right on a phone too.
+- A night past the window we have says when it comes ("Availability will be published on 14 Mar"), never "Not
+  published yet" (too vague out of context). Without the window, "Availability not published yet". A hut that
+  doesn't publish: "Ask the hut about availability".
+- **Avoid "free beds" in new copy** (Elly, 18 Dec: it sounds weird). Say "availability", or "spots free" for a
+  count. Existing strings still use it (36 in en.js, many in page titles); change those only when asked.
 - A trail's heads-up (a closed section, a detour) goes under its description only from an official source
   (`notices` in data/trails.json, with source, date checked and `recheck`); none from forums or hearsay.
 
