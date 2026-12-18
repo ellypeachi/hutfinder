@@ -1472,6 +1472,9 @@ html.hp-locked { overflow: hidden; }
   gap: 10px 12px;
 }
 .hp-book-enter, .hp-book-short, .hp-booked-line { margin: 0; flex: 1 1 100%; font-size: 14px; }
+.hp-book-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.hp-book-contact { margin: 0; flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 13.5px; color: var(--ink-soft); }
+.hp-book-contact a { font-weight: 600; }
 .hp-book-short { font-weight: 600; }
 .hp-booked-line { font-weight: 600; }
 .hp-booknight.is-booked .hp-bookcard { background: transparent; }
@@ -1554,6 +1557,22 @@ html.hp-locked { overflow: hidden; }
 .hp-hike-stops b { font-size: 14.5px; font-weight: 600; }
 .hp-hike-stops span { font-size: 13.5px; color: var(--ink-soft); }
 .hp-hike-note { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
+.hp-hike-legs { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.hp-hike-legs li { display: flex; flex-direction: column; line-height: 1.35; }
+.hp-hike-legs b { font-size: 14.5px; font-weight: 600; }
+.hp-hike-legs span { font-size: 13.5px; color: var(--ink-soft); }
+/* Hut page (B1): two trails at most, side by side, stacked on a phone; the whole card opens the trail. */
+.hp-hut-trails { display: flex; flex-direction: column; gap: 14px; }
+.hp-hut-trail-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 20px; }
+.hp-hut-trail-grid .hp-hike { position: relative; }
+.hp-hut-trail-grid .hp-hike-go::after { content: ''; position: absolute; inset: 0; }
+.hp-hutcustom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; padding: 28px 32px; border-radius: 10px; background: var(--blue); color: #fff; box-shadow: 0 1px 2px rgba(58, 42, 32, 0.07), 0 6px 18px rgba(58, 42, 32, 0.08); }
+.hp-hutcustom-text { flex: 1 1 420px; min-width: 0; }
+.hp-hutcustom-h { margin: 0; font-family: var(--font-display); font-size: 32px; font-weight: 500; line-height: 1.12; font-variation-settings: 'opsz' 36, 'SOFT' 75, 'WONK' 0; color: #fff; }
+.hp-hutcustom p { margin: 8px 0 0; max-width: 56ch; font-size: 15.5px; line-height: 1.55; color: #fff; }
+.hp .hp-hutcustom-go { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 6px; background: var(--cream); color: var(--blue-deep); font-weight: 700; font-size: 15.5px; text-decoration: none; white-space: nowrap; }
+.hp .hp-hutcustom-go:hover { background: #fff; }
+@media (max-width: 520px) { .hp-hutcustom { padding: 22px 20px; } .hp-hutcustom-h { font-size: 26px; } .hp .hp-hutcustom-go { width: 100%; } }
 .hp .hp-hike-go { margin-top: 4px; gap: 8px; }
 .hp-hike:hover .hp-hike-go { background: var(--blue-deep); }
 /* The whole card opens the trail. */

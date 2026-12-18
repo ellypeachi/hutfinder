@@ -18,6 +18,10 @@ export const nl = {
   "status.errorBefore": "huts.json kon niet geladen worden — staat het bestand in de map ",
   "status.errorAfter": "?",
   "skip.results": "Naar de hutten",
+  "nav.aria": "Hoofdmenu",
+  "nav.allHuts": "Alle hutten",
+  "nav.allHutsShort": "Hutten",
+  "nav.planHike": "Tocht plannen",
   "skip.map": "Naar de kaart",
   "landscape.title": "Decoratief landschap",
 

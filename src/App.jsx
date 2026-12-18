@@ -1695,11 +1695,24 @@ export default function App() {
           {/* The logo, not the page's heading: the heading is the line
               under it, which says what the site does. */}
           <img
+            className="hf-wordmark"
             src={`${import.meta.env.BASE_URL}h-line-600-light.svg`}
             alt="Hüttenfinder"
-            style={{ height: 30, display: "block" }}
+            style={{ display: "block" }}
           />
-          <LanguageMenu />
+          {/* The menu every page has: All huts (here) · Plan a hike · language.
+              Plan a hike has English and German pages; the other languages get
+              the English one. */}
+          <nav className="hf-headnav" aria-label={t("nav.aria")}>
+            <a className="hf-tap-min hf-navnow" aria-current="page" href={`${import.meta.env.BASE_URL}${lang === "en" ? "" : `${lang}/`}`}>
+              <span className="hf-navlong">{t("nav.allHuts")}</span>
+              <span className="hf-navshort">{t("nav.allHutsShort")}</span>
+            </a>
+            <a className="hf-tap-min" href={`${import.meta.env.BASE_URL}${lang === "de" ? "de" : "en"}/hikes/`}>
+              <span>{t("nav.planHike")}</span>
+            </a>
+            <LanguageMenu />
+          </nav>
         </div>
         {/* What the site is, in a line: Austria only, and what you do here.
             About 280px at 16px, so it stays on one line on a 360px phone.

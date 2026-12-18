@@ -19,6 +19,10 @@ export const fr = {
   "status.errorBefore": "Impossible de charger huts.json — vérifiez qu'il est dans le dossier ",
   "status.errorAfter": ".",
   "skip.results": "Aller aux refuges",
+  "nav.aria": "Menu principal",
+  "nav.allHuts": "Tous les refuges",
+  "nav.allHutsShort": "Refuges",
+  "nav.planHike": "Planifier une randonnée",
   "skip.map": "Aller à la carte",
   "landscape.title": "Paysage décoratif",
 

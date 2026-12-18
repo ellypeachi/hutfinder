@@ -829,6 +829,58 @@ function card(L, o, d, filterable = false, lineOf = null) {
   )
 }
 
+/* B1 on the design canvas (HutPage, HutPageWF): above Huts nearby, the trails through this
+   hut, as Plan a hike's cards (two at most, the top-ranked first): photo with the nights,
+   name, length and stages, the walks to and from this hut, See the trail. A hut on no trail
+   that Plan a trip has walks from gets "Plan a custom trail" instead, opening Plan a trip
+   there. Any other hut gets neither. */
+function hutTrailsSection(L, h) {
+  const on = TRAILS.filter((t) => t.huts.includes(h.id))
+    .sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name))
+    .slice(0, 2)
+  if (on.length) {
+    const placeName = (t, s, end) => {
+      const id = s[`${end}_hut`]
+      if (id && id.startsWith('village:')) return t.villages[id.slice(8)].name
+      if (id) return hutById.get(id).name
+      const pl = s[`${end}_place`]
+      return pl && typeof pl === 'object' ? pl[L.lang] || pl.en : pl
+    }
+    const cards = on.map((t) => {
+      const ph = photos[t.photo_hut]
+      const km = t.stages.reduce((a, s) => a + s.km, 0)
+      const meta = L.t('page.hut.trailMeta', { km: L.nf(km, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), stages: L.t('page.trail.stages', { count: t.stages.length, n: L.nf(t.stages.length) }) })
+      const legs = t.stages
+        .map((s, i) => ({ s, i }))
+        .filter(({ s }) => s.to_hut === h.id || s.from_hut === h.id)
+        .map(({ s, i }) =>
+          `<li><b>${esc(L.t('page.trail.fromTo', { from: placeName(t, s, 'from'), to: placeName(t, s, 'to') }))}</b>` +
+          `<span>${esc(L.t('page.hut.leg', { t: s.time, km: L.nf(Math.round(s.km)), n: L.nf(i + 1) }))}</span></li>`,
+        )
+        .join('')
+      const n = t.huts.length
+      return (
+        `<article class="hp-hike">` +
+        `<div class="hp-hike-img">` +
+        (ph && ph.full ? `<img src="/${esc(ph.full)}" alt="${esc(L.t('page.trail.photoOf', { hut: hutById.get(t.photo_hut).name, name: t.name }))}" loading="lazy" decoding="async">` : '') +
+        `<span class="hp-hike-tag">${esc(L.t('page.hikes.nightsTag', { count: n, n: L.nf(n) }))}</span></div>` +
+        `<div class="hp-hike-body"><div><h3 class="hp-hike-name">${esc(t.name)}</h3><p class="hp-hike-meta">${esc(meta)}</p></div>` +
+        (legs ? `<ul class="hp-hike-legs">${legs}</ul>` : '') +
+        `<a class="hp-btn hp-hike-go" href="${trailPath(L.lang, t)}" aria-label="${esc(L.t('page.hikes.seeAria', { name: t.name }))}">${esc(L.t('page.hikes.see'))}<span aria-hidden="true">→</span></a>` +
+        `</div></article>`
+      )
+    })
+    return `<section class="hp-section hp-hut-trails" aria-labelledby="trails-h"><h2 class="hp-h2" id="trails-h">${esc(L.t('page.hut.trails'))}</h2><div class="hp-hut-trail-grid">${cards.join('')}</div></section>`
+  }
+  if (!planIds.has(h.id)) return ''
+  return (
+    `<section class="hp-hutcustom" aria-labelledby="custom-h"><div class="hp-hutcustom-text">` +
+    `<h2 class="hp-hutcustom-h" id="custom-h">${esc(L.t('page.hikes.custom'))}</h2>` +
+    `<p>${esc(L.t('page.hut.customText', { hut: h.name }))}</p></div>` +
+    `<a class="hp-hutcustom-go" href="${planStart(L.lang, h.id)}">${esc(L.t('page.hikes.customGo'))}<span aria-hidden="true">→</span></a></section>`
+  )
+}
+
 function nearbySection(L, h) {
   const near = nearby(h)
   if (!near.length) return ''
@@ -1560,6 +1612,7 @@ function planData() {
       ph: ph && ph.card ? `/${ph.card}` : null,
       w: h.website ? webHref(h.website) : null,
       tel: h.phone || null,
+      em: h.email || null,
       book: isBookable(h) ? h.hr_booking_url : null,
       cl: closed,
       reno: h.closed_reason === 'renovation' && closed ? h.closed : null,
@@ -2326,6 +2379,7 @@ function bookPage(L, assets) {
               page: builtIds.has(h.id) ? pagePath(L.lang, h) : null,
               photo: ph && ph.card ? `/${ph.card}` : null,
               phone: h.phone || null,
+              email: h.email || null,
               website: h.website || null,
               // A night in a village: book a guesthouse or hotel there, from its places to stay.
               ...(h.village ? { village: L.t('page.trail.villageStay'), stay: stayOf(L, h) } : {}),
@@ -2344,6 +2398,7 @@ function bookPage(L, assets) {
               url: isBookable(h) ? h.hr_booking_url : null,
               page: builtIds.has(h.id) ? pagePath(L.lang, h) : null,
               phone: h.phone || null,
+              email: h.email || null,
               website: h.website || null,
               place: a.out.place || null,
               out: a.out.time,
@@ -2405,17 +2460,19 @@ function bookPage(L, assets) {
 // The header and footer every page shares: hut pages and region pages. The trail
 // and booking pages pass `hike` (where Plan a hike goes) and get A2's menu: All huts,
 // Plan a hike, language. Hut and region pages get it once trail pages are public.
+// The menu on every page: All huts · Plan a hike · the other language. `hike` marks a page
+// of Plan a hike's (trails, the planner, booking); every other page belongs to All huts.
 function siteHeader(L, other, otherPath, hike = null) {
   const O = i18n(other)
-  const huts = hike
-    ? `<a class="hf-tap-min" href="${homePath(L.lang)}"><span class="hp-u hp-long">${esc(L.t('page.nav.allHuts'))}</span><span class="hp-u hp-short">${esc(L.t('page.allHutsShort'))}</span></a>` +
-      `<a class="hf-tap-min hp-navnow" href="${hike}" aria-current="page"><span class="hp-u">${esc(L.t('page.nav.planHike'))}</span></a>`
-    : `<a class="hf-tap-min" href="${homePath(L.lang)}"><span class="hp-u hp-long">${esc(L.t('page.allHuts'))}</span><span class="hp-u hp-short">${esc(L.t('page.allHutsShort'))}</span></a>`
+  const now = (on) => (on ? ' hp-navnow" aria-current="true' : '')
+  const nav =
+    `<a class="hf-tap-min${now(!hike)}" href="${homePath(L.lang)}"><span class="hp-u hp-long">${esc(L.t('page.nav.allHuts'))}</span><span class="hp-u hp-short">${esc(L.t('page.allHutsShort'))}</span></a>` +
+    `<a class="hf-tap-min${now(!!hike)}" href="${hikesPath(L.lang)}"><span class="hp-u">${esc(L.t('page.nav.planHike'))}</span></a>`
   return (
     `<header class="hp-head"><div class="hp-wrap">` +
     `<a class="hp-mark" href="${homePath(L.lang)}" aria-label="${esc(L.t('page.home'))}"><img src="/h-line-600-light.svg" alt="Hüttenfinder" width="172" height="26"></a>` +
-    (hike ? `<nav class="hp-head-links" aria-label="${esc(L.t('page.nav.aria'))}">` : `<div class="hp-head-links">`) + huts +
-    `<a class="hp-lang hf-tap-min" href="${otherPath}" hreflang="${other}" lang="${other}" aria-label="${esc(O.t('page.thisPageIn'))}">${icon('globe', 16, 1.8)}${other.toUpperCase()}</a>${hike ? '</nav>' : '</div>'}` +
+    `<nav class="hp-head-links" aria-label="${esc(L.t('page.nav.aria'))}">` + nav +
+    `<a class="hp-lang hf-tap-min" href="${otherPath}" hreflang="${other}" lang="${other}" aria-label="${esc(O.t('page.thisPageIn'))}">${icon('globe', 16, 1.8)}${other.toUpperCase()}</a></nav>` +
     `</div></header>`
   )
 }
@@ -2519,6 +2576,7 @@ function page(L, h, assets) {
     header +
     `<main class="hp-wrap hp-main"><div>${crumbs}<div class="hp-top${fig ? '' : ' hp-top-solo'}">${facts}${fig}</div></div>` +
     bedsSection(L, h) +
+    hutTrailsSection(L, h) +
     nearbySection(L, h) +
     `</main>` +
     footer +

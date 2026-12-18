@@ -576,3 +576,20 @@ h3 { font-size: var(--t-name);    line-height: var(--lh-name);    font-variation
    the weight axis only, and every SOFT and WONK setting in this file
    would silently do nothing.
    ============================================================ */
+
+/* The menu in the app's header, as on every other page: All huts (here, a blue rule under it),
+   Plan a hike, the language. On a phone "Huts" stands for "All huts" and the wordmark is smaller. */
+.hf-wordmark { height: 30px; }
+.hf-headnav { display: flex; align-items: center; gap: 20px; font-size: var(--t-meta, 14px); }
+.hf-headnav > a { display: inline-flex; align-items: center; color: var(--blue-deep); font-weight: 600; text-decoration: none; }
+.hf-headnav > a > span { border-bottom: 1px solid transparent; }
+.hf-headnav > a:hover > span { border-bottom-color: currentColor; }
+.hf-headnav > a.hf-navnow { color: var(--ink); }
+.hf-headnav > a.hf-navnow > span { border-bottom: 2px solid var(--blue); }
+.hf-navshort { display: none; }
+@media (max-width: 560px) {
+  .hf-wordmark { height: 24px; }
+  .hf-headnav { gap: 14px; }
+  .hf-navlong { display: none; }
+  .hf-navshort { display: inline; }
+}

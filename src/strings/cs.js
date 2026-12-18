@@ -22,6 +22,10 @@ export const cs = {
   "status.errorBefore": "huts.json se nepodařilo načíst — je soubor ve složce ",
   "status.errorAfter": "?",
   "skip.results": "Přejít na seznam chat",
+  "nav.aria": "Hlavní nabídka",
+  "nav.allHuts": "Všechny chaty",
+  "nav.allHutsShort": "Chaty",
+  "nav.planHike": "Naplánovat túru",
   "skip.map": "Přejít na mapu",
   "landscape.title": "Dekorativní krajina",
 

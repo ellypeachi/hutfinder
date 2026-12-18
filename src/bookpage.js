@@ -44,7 +44,7 @@ export function init(root) {
     back.delete('booked')
     const nights = ids.map((id) => {
       const h = plan.huts[id]
-      return { name: h.n, hr: h.hr, url: h.book, page: h.u ? `/${cfg.lang}/hut/${h.u}/` : null, phone: h.tel, website: h.w }
+      return { name: h.n, hr: h.hr, url: h.book, page: h.u ? `/${cfg.lang}/hut/${h.u}/` : null, phone: h.tel, email: h.em, website: h.w }
     })
     const a = nights[0].name
     const b = nights[nights.length - 1].name
@@ -115,6 +115,28 @@ export function init(root) {
     return { html: `${gauge(k, 11)} ${esc(t(key, { count: k, n: nf(k) }))}`, short: k < trip.people, msg: 'page.book.short', free: k }
   }
 
+  /* A night at a hut that isn't on hut-reservation.org (C2 on the canvas): Call and/or
+     "Email the hut" (the email has the date and the group in it), what to ask for, its
+     email address and website. */
+  const longDate = (d) => new Intl.DateTimeFormat(cfg.locale, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(d)
+  function contactHTML(n, date, peopleText) {
+    const when = longDate(date)
+    const ask = t('page.book.ask', { date: when, people: peopleText })
+    const how = n.phone && n.email ? 'page.book.howBoth' : n.phone ? 'page.book.howCall' : n.email ? 'page.book.howEmail' : 'page.book.howWeb'
+    const mail = n.email
+      ? `mailto:${n.email}?subject=${encodeURIComponent(t('page.book.mailSubject', { date: when }))}&body=${encodeURIComponent(t('page.book.mailBody', { date: when, people: peopleText }))}`
+      : null
+    const btns =
+      (n.phone ? `<a class="hp-btn hf-tap-min" href="tel:${esc(n.phone.replace(/\s/g, ''))}">${esc(t('page.book.call', { phone: n.phone }))}</a>` : '') +
+      (mail ? `<a class="${n.phone ? 'hp-btn-line' : 'hp-btn'} hf-tap-min" href="${esc(mail)}">${esc(t('page.book.emailBtn'))}</a>` : '')
+    const extra = [n.email ? `<span>${esc(t('page.book.emailLine', { email: n.email }))}</span>` : '', n.website ? `<a href="${esc(n.website)}" target="_blank" rel="noopener">${esc(t('page.book.websiteLink'))}</a>` : ''].filter(Boolean).join('')
+    return (
+      (btns ? `<div class="hp-book-btns">${btns}</div>` : '') +
+      `<p class="hp-book-enter">${esc(t(how))} <b>${esc(ask)}</b></p>` +
+      (extra ? `<p class="hp-book-contact">${extra}</p>` : '')
+    )
+  }
+
   function draw() {
     const trip = read()
     $('[data-book-empty]').hidden = !!trip
@@ -157,10 +179,11 @@ export function init(root) {
             : n.url
               ? `<a class="hp-btn" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(t('page.book.bookOn'))}</a>` +
                 `<p class="hp-book-enter"><b>${esc(t('page.book.enter'))}</b> ${esc(enter)}</p>`
-              : `<p class="hp-book-enter">${esc(t(n.village ? 'page.book.village' : 'page.book.notOnline'))}</p>`) +
+              : n.village
+                ? `<p class="hp-book-enter">${esc(t('page.book.village'))}</p>`
+                : contactHTML(n, date, peopleText)) +
           (!done && f.short ? `<p class="hp-book-short">${esc(t(f.msg, { n: nf(f.free || 0), people: nf(trip.people) }))}</p>` : '') +
-          (!done && (f.short || !n.url) && n.phone ? `<a class="hp-btn-line hf-tap-min" href="tel:${esc(n.phone.replace(/\s/g, ''))}">${esc(t('page.book.call', { phone: n.phone }))}</a>` : '') +
-          (!done && !n.url && n.website ? ` <a class="hp-btn-line hf-tap-min" href="${esc(n.website)}" target="_blank" rel="noopener">${esc(t('page.book.website'))}</a>` : '') +
+          (!done && f.short && n.url && n.phone ? `<a class="hp-btn-line hf-tap-min" href="tel:${esc(n.phone.replace(/\s/g, ''))}">${esc(t('page.book.call', { phone: n.phone }))}</a>` : '') +
           (!done && n.stay ? ` <a class="hp-btn-line hf-tap-min" href="${esc(n.stay)}" target="_blank" rel="noopener">${esc(t('page.book.stay'))}</a>` : '') +
           `<label class="hp-bookmark"><input type="checkbox" data-booked="${i}"${done ? ' checked' : ''}> ${esc(t('page.book.mark'))}</label>` +
           `</div></li>`
