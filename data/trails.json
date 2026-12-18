@@ -8,7 +8,8 @@
   "\"stages_source\".\"also\": [{ \"name\", \"url\" }] lists a second source when some stages come from elsewhere; the trail page names both.",
   "\"range\" names the mountains in the meta line (\"Karwendel, Tyrol\"); \"range_in\" is the same with its article, for \"A hut-to-hut route through {range_in}\" (\"the Karwendel\", \"das Karwendel\").",
   "\"from\" and \"to\" carry their own preposition (\"from Scharnitz\", \"von der Hochwurzen\", \"zum Steirischen Bodensee\"), since German needs a different one per place.",
-  "A stage's \"alpine\" lists what the guides say the walk has: \"rope\" (rope-secured sections) and/or \"glacier\" (crosses a glacier), with \"alpine_source\"; \"alpine_note\" replaces the words when the guide gives a choice of ways. Left out when no guide we read says so."
+  "A stage's \"alpine\" lists what the guides say the walk has: \"rope\" (rope-secured sections) and/or \"glacier\" (crosses a glacier), with \"alpine_source\"; \"alpine_note\" replaces the words when the guide gives a choice of ways. Left out when no guide we read says so.",
+  "A trail's \"notices\" are heads-ups from an official source (a closed section, a detour), shown under the trail's description with the source; \"recheck\" is when the build starts warning that it needs checking again."
  ],
  "trails": [
   {
@@ -1942,7 +1943,21 @@
      "https://www.schladming-dachstein.at/de/aktivitaeten/touren/S-C3-BCdwandh-C3-BCtte-Guttenberghaus-7C-Dachstein-Rundwanderweg-3A-Etappe-03_tour_9819",
      "https://www.schladming-dachstein.at/de/aktivitaeten/touren/Hallstatt-Bad-Goisern-7C-Dachstein-Rundwanderweg-3A-Etappe-07_tour_9815"
     ]
-   }
+   },
+   "notices": [
+    {
+     "text": {
+      "en": "Near Gosau, the stream crossing on the panorama trail between Gosau and Bibergraben is closed until a new ford is built, planned for spring 2027. Follow the signposted detour via Kalvarienbergweg and Kirchenstraße.",
+      "de": "Bei Gosau ist der Bachübergang am Panoramaweg zwischen Gosau und Bibergraben gesperrt, bis eine neue Furt gebaut ist (geplant im Frühjahr 2027). Folge der markierten Umleitung über Kalvarienbergweg und Kirchenstraße."
+     },
+     "source": {
+      "name": "schladming-dachstein.at",
+      "url": "https://www.schladming-dachstein.at/en/activities/tours/Dachstein-Circular-Hiking-Trail_tour_6299",
+      "checked": "2026-12-18"
+     },
+     "recheck": "2027-05-01"
+    }
+   ]
   },
   {
    "slug": "karnischer-hoehenweg",

@@ -104,6 +104,11 @@ export function init(root) {
 
   /* Free beds that night for the group, as C on the canvas: "8 beds free now" with the
      gauge; a night that doesn't work is a problem to sort out (burgundy edge). */
+  // A night past the free beds we have: the day it goes live ("Free beds go live on 14 Mar").
+  const goesLive = (iso) =>
+    avail && avail.window_days
+      ? t('page.trail.liveFrom', { date: new Intl.DateTimeFormat(cfg.locale, { day: 'numeric', month: 'short' }).format(addDays(parseISO(iso), -(avail.window_days - 1))) })
+      : t('page.trail.notYet')
   const DASHED = '<span class="hp-bdot" aria-hidden="true"></span>'
   const WARN = '<span class="hp-warn" aria-hidden="true">!</span>'
   function freeLine(n, rec, iso, trip) {
@@ -111,7 +116,7 @@ export function init(root) {
     if (!n.hr || (avail && !rec)) return { html: `${DASHED}${esc(t('page.book.notOnlineBeds'))}`, offline: true }
     if (!avail) return { html: '' }
     const last = lastNight()
-    if (!last || iso > last) return { html: `${DASHED}${esc(t('page.book.notYet'))}` }
+    if (!last || iso > last) return { html: `${DASHED}${esc(goesLive(iso))}` }
     const a = bedsOn(rec, iso)
     if (!a) return { html: `${WARN}${esc(t('page.trail.closed'))}`, problem: t('page.book.closedMsg') }
     const all = totalOf(a)

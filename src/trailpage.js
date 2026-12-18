@@ -164,6 +164,11 @@ export function init(root) {
      burgundy), and the free spots by room type for the opened card. Unknown is
      never bad. A winter-room night counts as free beds, never as a room type. */
   // A night that doesn't work for the group: a burgundy "!" in front of its words on the card.
+  // A night past the free beds we have: the day it goes live ("Free beds go live on 14 Mar").
+  const goesLive = (iso) =>
+    avail && avail.window_days
+      ? t('page.trail.liveFrom', { date: new Intl.DateTimeFormat(cfg.locale, { day: 'numeric', month: 'short' }).format(addDays(parseISO(iso), -(avail.window_days - 1))) })
+      : t('page.trail.notYet')
   const WARN = '<span class="hp-warn" aria-hidden="true">!</span>'
   const night = (rec, iso, last, closed, reno) => {
     // A closure checked by hand (a renovation, a holiday) is closed, published or not;
@@ -171,7 +176,7 @@ export function init(root) {
     if (reno && reno.range && reno.text && reno.range[0] <= iso && iso <= reno.range[1]) return { html: `${WARN} ${escHTML(reno.text)}`, bad: true, kind: 'closed', n: 0 }
     if (inClosure(closed, iso)) return { html: `${WARN} ${escHTML(t('page.trail.closed'))}`, bad: true, kind: 'closed', n: 0 }
     if (!rec) return { html: escHTML(t('page.trail.notOnline')), n: null }
-    if (!last || iso > last) return { html: escHTML(t('page.trail.notYet')), n: null }
+    if (!last || iso > last) return { html: escHTML(goesLive(iso)), n: null }
     const a = bedsOn(rec, iso)
     if (!a) return { html: `${WARN} ${escHTML(t('page.trail.closed'))}`, bad: true, kind: 'closed', n: 0 }
     const all = totalOf(a)
@@ -426,7 +431,7 @@ export function init(root) {
             const rec = avail && avail.huts ? avail.huts[a.hr] || null : null
             const va = night(rec, toISO(date), last, a.closed)
             if (va.bad) return
-            spots = va.n == null ? t('page.trail.notYet') : t('page.trail.spots', { count: va.n, n: nf(va.n) })
+            spots = va.n == null ? va.html : t('page.trail.spots', { count: va.n, n: nf(va.n) })
           }
           const tw = walkTo(p, i)
           const t1 = hmOf((a.prev ? 0 : tw.min) + minutesOf(a.in))

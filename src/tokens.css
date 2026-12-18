@@ -580,11 +580,11 @@ h3 { font-size: var(--t-name);    line-height: var(--lh-name);    font-variation
 /* The menu in the app's header, as on every other page: All huts (here, a blue rule under it),
    Plan a hike, the language. On a phone "Huts" stands for "All huts" and the wordmark is smaller. */
 .hf-wordmark { height: 30px; }
-/* The language control (LanguageMenu): a squarish pill, drawn 32px tall whatever its tap
+/* The language control (LanguageMenu): a squarish white pill (no border), drawn 32px tall whatever its tap
    area, so it stands apart from the menu's links. Matches the static pages' .hp-lang. */
 .hf-langbtn { position: relative; isolation: isolate; min-height: 32px; }
-.hf-langbtn::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 32px; transform: translateY(-50%); box-sizing: border-box; border: 1px solid var(--line-control); border-radius: var(--radius); pointer-events: none; }
-.hf-langbtn:hover::before, .hf-langbtn.is-open::before { background: var(--card); z-index: -1; }
+.hf-langbtn::before { content: ''; position: absolute; z-index: -1; left: 0; right: 0; top: 50%; height: 32px; transform: translateY(-50%); background: #fff; border-radius: var(--radius); pointer-events: none; }
+.hf-langbtn:hover::before, .hf-langbtn.is-open::before { background: var(--powder-lt); }
 .hf-headnav { display: flex; align-items: center; gap: 20px; font-size: var(--t-meta, 14px); }
 .hf-headnav > a { display: inline-flex; align-items: center; color: var(--blue-deep); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .hf-headnav > a > span { border-bottom: 1px solid transparent; }

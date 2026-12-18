@@ -1735,6 +1735,14 @@ function trailPage(L, t, assets) {
     ].map(([k, v]) => `<div><dt>${esc(L.t(k))}</dt><dd>${esc(v)}</dd></div>`).join('') +
     `</dl>`
 
+  // Heads-ups from an official source (a closed section, a detour), each with its source.
+  const notices = (t.notices || [])
+    .map((nt) => {
+      if (nt.recheck && TODAY >= nt.recheck) console.warn(`data/trails.json: ${t.slug}: notice due a recheck since ${nt.recheck}`)
+      return `<p class="hp-summary hp-trail-notice"><b>${esc(L.t('page.trail.headsUp'))}</b> ${esc(nt.text[L.lang] || nt.text.en)} ${esc(L.t('page.trail.noticeSrc', { date: L.date(nt.source.checked, { day: 'numeric', month: 'long', year: 'numeric' }) }))} <a href="${esc(nt.source.url)}">${esc(nt.source.name)}</a>.</p>`
+    })
+    .join('')
+
   // Plan a hike › the trail: trails have their own folder, under the page of trails.
   const crumbs =
     `<nav class="hp-crumbs" aria-label="${esc(L.t('page.crumbs'))}"><ol>` +
@@ -1743,7 +1751,7 @@ function trailPage(L, t, assets) {
 
   const top =
     `<div class="hp-facts"><div><h1 class="hp-name">${esc(t.name)}</h1><p class="hp-meta">${esc(meta)}</p></div>` +
-    `<div><p class="hp-summary">${esc(summary)}</p></div>` +
+    `<div><p class="hp-summary">${esc(summary)}</p>${notices}</div>` +
     tagList(tags) + facts + `</div>`
 
   // A place at either end, or a hut: the hut's name.
@@ -1890,7 +1898,7 @@ function trailPage(L, t, assets) {
   // The first and last night, the group and the room types: each night then shows its
   // hut's free spots that night (src/trailpage.js). Needs JavaScript, so it only shows with it.
   const TRAIL_CLIENT = ['page.trail.start', 'page.trail.end', 'page.trail.pickStart', 'page.trail.pickEnd', 'page.trail.spots', 'page.trail.only',
-    'page.trail.winterSpots', 'page.trail.noneInRooms', 'page.trail.closed', 'page.trail.notYet', 'page.trail.notOnline', 'page.trail.notYetNote',
+    'page.trail.winterSpots', 'page.trail.noneInRooms', 'page.trail.closed', 'page.trail.notYet', 'page.trail.liveFrom', 'page.trail.notOnline', 'page.trail.notYetNote',
     'page.trail.checked', 'page.trail.sum', 'page.trail.stage', 'page.trail.stagesN', 'page.trail.fromTo', 'page.trail.upFrom', 'page.trail.startAt',
     'page.trail.stageFacts', 'page.trail.wayFacts', 'page.trail.leftOut', 'page.trail.addNight', 'page.trail.hours', 'page.trail.profileNotShown',
     'page.trail.inDorms', 'page.trail.inShared', 'page.trail.inPriv', 'page.trail.bookN', 'page.trail.maxNights', 'page.trail.kmPoint', 'page.trail.metres',
@@ -2258,7 +2266,7 @@ const planStart = (lang, id) => `${planPath(lang)}#huts=${id}`
 function planPage(L, assets) {
   const other = PAGE_LANGS.find((c) => c !== L.lang)
   const PLAN_CLIENT = Object.keys(en).filter((k) => k.startsWith('page.plan.')).concat(['page.trail.start', 'page.trail.end', 'page.trail.pickStart', 'page.trail.pickEnd',
-    'page.trail.spots', 'page.trail.only', 'page.trail.winterSpots', 'page.trail.noneInRooms', 'page.trail.closed', 'page.trail.notYet', 'page.trail.notOnline',
+    'page.trail.spots', 'page.trail.only', 'page.trail.winterSpots', 'page.trail.noneInRooms', 'page.trail.closed', 'page.trail.notYet', 'page.trail.liveFrom', 'page.trail.notOnline',
     'page.trail.notYetNote', 'page.trail.checked', 'page.trail.sum', 'page.trail.fromTo', 'page.trail.startAt', 'page.trail.stageFacts', 'page.trail.hours',
     'page.trail.inDorms', 'page.trail.inShared', 'page.trail.inPriv', 'page.trail.bookN', 'page.trail.kmPoint', 'page.trail.metres', 'page.trail.km',
     'page.trail.takeOut', 'page.trail.afterEnd', 'page.trail.noTrail', 'page.trail.undoPut', 'page.trail.fixClosed', 'page.trail.fixFull', 'page.trail.fixRooms',
@@ -2422,7 +2430,7 @@ function bookPage(L, assets) {
     }),
   )
   const BOOK_CLIENT = Object.keys(en).filter((k) => k.startsWith('page.book.')).concat(['page.trail.spots', 'page.trail.only', 'page.trail.winterSpots',
-    'page.trail.noneInRooms', 'page.trail.closed', 'page.trail.notYet', 'page.trail.notOnline', 'avail.full', 'date.nights', 'bucket.dorm', 'bucket.shared',
+    'page.trail.noneInRooms', 'page.trail.closed', 'page.trail.notYet', 'page.trail.liveFrom', 'page.trail.notOnline', 'avail.full', 'date.nights', 'bucket.dorm', 'bucket.shared',
     'bucket.priv', 'page.trail.and', 'page.trail.checked', 'page.trail.fromTo'])
   const cfg = {
     locale: L.locale,

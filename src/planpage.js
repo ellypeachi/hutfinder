@@ -207,6 +207,11 @@ export function init(root) {
   }
   const WARN = '<span class="hp-warn" aria-hidden="true">!</span>'
   // One hut's night for the group and the room types, as on the trail page.
+  // A night past the free beds we have: the day it goes live ("Free beds go live on 14 Mar").
+  const goesLive = (iso) =>
+    avail && avail.window_days
+      ? t('page.trail.liveFrom', { date: new Intl.DateTimeFormat(cfg.locale, { day: 'numeric', month: 'short' }).format(addDays(parseISO(iso), -(avail.window_days - 1))) })
+      : t('page.trail.notYet')
   function nightOf(id, date) {
     const h = H(id)
     const iso = toISO(date)
@@ -219,7 +224,7 @@ export function init(root) {
     if (!h.hr) return { html: escHTML(t('page.plan.ask')), text: t('page.plan.ask'), n: null, ask: true }
     const rec = avail && avail.huts ? avail.huts[h.hr] || null : null
     if (!rec) return { html: escHTML(t('page.trail.notOnline')), text: t('page.trail.notOnline'), n: null }
-    if (!last || iso > last) return { html: escHTML(t('page.trail.notYet')), text: t('page.trail.notYet'), n: null, later: true }
+    if (!last || iso > last) return { html: escHTML(goesLive(iso)), text: goesLive(iso), n: null, later: true }
     const a = bedsOn(rec, iso)
     if (!a) return { html: `${WARN} ${escHTML(t('page.trail.closed'))}`, text: t('page.trail.closed'), bad: true, kind: 'closed', n: 0 }
     const all = totalOf(a)

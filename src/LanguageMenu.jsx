@@ -6,7 +6,7 @@ import { LANGS, useI18n } from "./i18n";
    five codes across the top is five things to read before the huts, and on a
    phone they don't fit beside the wordmark anyway.
 
-   The trigger is a squarish pill (1px control border, 4px corners), so it
+   The trigger is a squarish white pill (no border, 4px corners), so it
    reads as a control and stands apart from the menu's links (All huts, Plan
    a hike). The static pages' .hp-lang matches it. */
 

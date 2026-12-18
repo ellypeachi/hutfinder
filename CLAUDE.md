@@ -73,9 +73,9 @@ basemap.at inside Austria and OpenStreetMap outside it.
   their own. The gauge shape (full / half / empty) and the number do the work.
 - Elly has rejected: large hero treatments ("vibe-coded and generic"), tabular
   figures, coloured tile backgrounds, and architecture beyond what's needed.
-- The menu, top right on every page: All huts · Plan a hike as links, then the language as a **squarish pill**
-  (1px `--line-control` border, 4px corners, drawn 32px tall whatever the tap area; globe + code). Elly, 18 Dec:
-  it should look different from the links. App: `.hf-langbtn` (LanguageMenu.jsx); static pages: `.hp-lang`.
+- The menu, top right on every page: All huts · Plan a hike as links, then the language as a **squarish white pill**
+  (white fill, no border, 4px corners, drawn 32px tall whatever the tap area; globe + code; light blue on hover).
+  Elly, 18 Dec: it should look different from the links, and a bordered box was too much. App: `.hf-langbtn` (LanguageMenu.jsx); static pages: `.hp-lang`.
   The open list's rows line up on the left, under the pill's right edge.
 - No `font-variant-numeric: tabular-nums` anywhere (tokens.css explains why).
   `DateRange.jsx` still uses it in two places; those should come out.
@@ -255,6 +255,13 @@ Before styling anything new there, find the nearest thing on those boards and co
   in a day" and offers the huts that join them ("Sleep at X in between") and "Undo: put X back".
 - On the map the trip is the solid blue line with numbered pins; from the last night's hut a dashed line runs to
   each hut on offer, under the trip's line.
+
+- In "Where will you sleep?" the hut photo fills the option card's height on its left edge (80px wide), so it scales
+  with the text rather than making the card taller (Elly, 18 Dec).
+- A night past the free beds we have says when they go live ("Free beds go live on 14 Mar"), never "Not published
+  yet" (too vague out of context). Without the window, "Free beds not live yet".
+- A trail's heads-up (a closed section, a detour) goes under its description only from an official source
+  (`notices` in data/trails.json, with source, date checked and `recheck`); none from forums or hearsay.
 
 ## The booking page (`/en/plan/book/`, src/bookpage.js) follows C and C2 (Trip.dc.html, TripContact.dc.html)
 

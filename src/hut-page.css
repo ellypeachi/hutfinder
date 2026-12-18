@@ -59,12 +59,12 @@ a:hover > .hp-u { border-bottom-color: currentColor; }
   font-weight: 600;
   text-decoration: none;
 }
-/* The language: a squarish pill (control border, 4px corners), so it stands apart from
+/* The language: a squarish white pill (no border, 4px corners), so it stands apart from
    the menu's links. The app's LanguageMenu trigger matches it (.hf-langbtn).
    The box is drawn 32px tall whatever the tap area is (44px on a touch screen). */
 .hp .hp-head-links .hp-lang { position: relative; isolation: isolate; color: var(--ink); gap: 6px; padding: 0 9px; letter-spacing: .04em; }
-.hp-lang::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 32px; transform: translateY(-50%); box-sizing: border-box; border: 1px solid var(--line-control); border-radius: var(--radius); pointer-events: none; }
-.hp-lang:hover::before { background: var(--card); z-index: -1; }
+.hp-lang::before { content: ''; position: absolute; z-index: -1; left: 0; right: 0; top: 50%; height: 32px; transform: translateY(-50%); background: #fff; border-radius: var(--radius); pointer-events: none; }
+.hp-lang:hover::before { background: var(--powder-lt); }
 .hp-short { display: none; }
 /* The trail and booking pages' menu: where you are, in ink with a blue rule under it (A2). */
 .hp .hp-navnow { color: var(--ink); }
@@ -1340,10 +1340,11 @@ html.hp-locked { overflow: hidden; }
 .hp-night-later .hp-stage-name { color: var(--ink-soft); font-weight: 500; }
 .hp-night-open ~ .hp-night::after, .hp-night-open::after { background: var(--line-control); }
 .hp-opts { list-style: none; margin: 0 0 0 36px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.hp-opt { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: #fff; border: 1px solid var(--hair); border-radius: 8px; transition: border-color var(--dur) var(--ease); }
+/* The photo fills the card's height on its left edge, so it grows with the text, not the card. */
+.hp-opt { display: flex; align-items: center; gap: 12px; padding: 0 10px 0 0; overflow: hidden; background: #fff; border: 1px solid var(--hair); border-radius: 8px; transition: border-color var(--dur) var(--ease); }
 .hp-opt:hover { border-color: var(--blue); }
-.hp-opt-img { flex: none; width: 56px; height: 42px; border-radius: 4px; object-fit: cover; background: #EFE9DD; }
-.hp-opt-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; font-size: 13px; line-height: 1.35; }
+.hp-opt-img { flex: none; align-self: stretch; width: 80px; height: auto; min-height: 64px; object-fit: cover; background: #EFE9DD; }
+.hp-opt-text { flex: 1 1 auto; min-width: 0; padding: 8px 0; display: flex; flex-direction: column; gap: 1px; font-size: 13px; line-height: 1.35; }
 .hp-opt-name { font-size: 14.5px; font-weight: 600; }
 .hp-opt-meta { color: var(--ink-soft); }
 .hp-opt-tag { color: var(--ink-soft); font-size: 12px; }
@@ -1385,8 +1386,8 @@ html.hp-locked { overflow: hidden; }
 .hp-map-foot [data-fitall] { margin-left: auto; }
 @media (max-width: 520px) {
   .hp-opt { flex-wrap: wrap; }
-  .hp-opt-text { flex-basis: calc(100% - 66px); }
-  .hp-opt-go { flex: 1 1 100%; min-height: 44px; }
+  .hp-opt-text { flex-basis: calc(100% - 92px); }
+  .hp-opt-go { flex: 1 1 100%; min-height: 44px; margin: 0 0 10px 10px; }
 }
 @media (pointer: coarse) { .hp-opt-go, .hp-maptip-add { min-height: 44px; } }
 
@@ -1674,3 +1675,5 @@ html.hp-locked { overflow: hidden; }
 /* Room type sits in the row with the fields: its pills centred on their 40px, so the labels line up. */
 .hp-hikef-row .hp-pills { min-height: 40px; }
 @media (max-width: 560px) { .hp-book-head .hp-name { font-size: 28px; line-height: 1.12; } }
+/* A trail's heads-up (data/trails.json "notices"): its own paragraph under the description. */
+.hp-summary.hp-trail-notice { margin-top: 10px; }
