@@ -1444,8 +1444,9 @@ for (const t of TRAILS) t.geo = trailGeo(t)
      direction; the other way the time is worked out (DIN 33466) and marked as an estimate;
    - walks routed along OpenStreetMap's paths between a trail's hut and a hut with beds
      near it (data/hut_links.json, fetched once by hand): km, up and down from the route
-     and EU-DEM, the time worked out, so always "about". Where a trail's alternatives
-     publish that walk's time (data/trails.json), that time is used instead.
+     and EU-DEM, the time worked out, so always "about", the grade from OSM's sac_scale
+     along it. Where a trail's alternatives publish that walk's time (data/trails.json),
+     that time is used instead.
    A walk over 8 hours one way isn't offered that way. Huts on the same trail aren't
    linked past each other: the planner joins their stages, as the trail page does. */
 const PLAN_LINKS = exists('data/hut_links.json') ? readJSON('data/hut_links.json') : null
@@ -1537,7 +1538,7 @@ function planData() {
     const f = dir(l.a, l.b, l.up, l.down)
     const r = dir(l.b, l.a, l.down, l.up)
     if (!f && !r) continue
-    links.push({ a: l.a, b: l.b, km: l.km, f, r, g: null, t: null, n: null, line: l.line, hs: l.heights })
+    links.push({ a: l.a, b: l.b, km: l.km, f, r, g: l.grade || null, t: null, n: null, line: l.line, hs: l.heights })
   }
   const ids = new Set(links.flatMap((l) => [l.a, l.b]))
   const hutsOut = {}

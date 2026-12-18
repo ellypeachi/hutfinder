@@ -223,10 +223,29 @@ Before styling anything new there, find the nearest thing on those boards and co
 - Plan a custom trail is A1's blue panel (on a phone: heading, framed photo, search). Picking a suggested hut
   fills the field with its name; "Start trail from here" then starts from it. The search shows no count
   ("4 huts with beds match"), only "No hut with beds matches …". "Or start from a hut with beds for 2 on …" and
-  five huts always show; with no published first night it's "Or start from one of these huts". Until the
-  custom-trip planner (B3) exists, a hut there leads to its own page.
+  five huts always show; with no published first night it's "Or start from one of these huts". The huts there
+  are the ones Plan a trip has walks from, and each opens Plan a trip from that hut with the first night, group
+  and room types picked here.
 - With nights picked, a longer trail is cut to that many (the stretch closest to the first night, then the most
   room); trails with huts that aren't online only show whole.
+
+## Plan a trip (`/en/plan/`, src/planpage.js + src/planmap.js) follows the B3 boards (MapPlanner.dc.html)
+
+- Start at a hut, then pick each night from "Where will you sleep?": a rest day first, then the huts a day's walk
+  away, nearest first, each with its free spots that night for the group and the room types. The list, cards,
+  boxes and buttons are the trail page's (A2), so the trail-page rules above hold here too.
+- The walks come from `dist/plan.json`, built by `planData()` in scripts/build_hut_pages.mjs: the trails' own stages
+  between two huts (published km, time, up, down in the trail's direction; the other way the time is DIN 33466 and
+  says "about"), and `data/hut_links.json`: walks routed along OpenStreetMap's paths between a trail's hut and a hut
+  with beds within 8 km (Elly, 16 Dec: bookable online or not, as long as it's a day's walk). Their km, up and down
+  come from the route and EU-DEM, their time is DIN 33466, so always "about". A walk over 8 hours one way isn't
+  offered that way. Huts on the same trail aren't linked past each other.
+- The whole trip lives in the address (`#huts=w1,w2,w2&start=…&end=…&people=…&rooms=…`); a hut twice in a row is a
+  rest day. "Review and book" opens the booking page with the same `#huts=`.
+- × takes a night out. When the huts either side have no walk between them, the row says "No trail from A to B
+  in a day" and offers the huts that join them ("Sleep at X in between") and "Undo: put X back".
+- On the map the trip is the solid blue line with numbered pins; from the last night's hut a dashed line runs to
+  each hut on offer, under the trip's line.
 
 ## Decisions already made (don't reopen unless asked)
 

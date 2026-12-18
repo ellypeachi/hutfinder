@@ -1320,6 +1320,8 @@ html.hp-locked { overflow: hidden; }
 .hp-trip > .hp-addnight, .hp .hp-trip > .hp-bookall, .hp-trip > .hp-trip-asof, .hp-trip > .hp-trail-source { margin-left: 36px; }
 
 /* ---- Plan a trip (/en/plan/, B3): the trail page's parts, plus the first hut and the next night's huts ---- */
+/* Its parts come and go with the trip: hidden means hidden, whatever their own display. */
+.hp-planpage [hidden] { display: none !important; }
 .hp-plan-top { display: flex; flex-direction: column; gap: 6px; max-width: 720px; }
 .hp-plan-top .hp-summary { margin: 0; }
 .hp-plan-loading { margin: 0; font-size: 14px; color: var(--ink-soft); }
@@ -1359,7 +1361,7 @@ html.hp-locked { overflow: hidden; }
 .hp-opt-go.is-off { display: inline-flex; align-items: center; border-color: var(--hair); background: transparent; color: var(--ink-soft); font-weight: 600; cursor: default; }
 .hp-opt.is-off .hp-opt-free { color: var(--burgundy); font-weight: 700; }
 .hp-opts-none { margin: 0 0 0 36px; font-size: 13.5px; color: var(--ink-soft); }
-.hp .hp-restart { align-self: flex-start; margin-left: 36px; font-size: 13.5px; }
+.hp .hp-restart { align-self: flex-start; font-size: 13.5px; }
 .hp-maptip-add {
   margin-top: 6px;
   min-height: 34px;

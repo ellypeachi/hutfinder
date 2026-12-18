@@ -37,8 +37,8 @@ export function init(box) {
   L.control.zoom({ position: 'topright' }).addTo(map)
   map.setView([47.25, 12.4], 8)
 
-  const lines = L.layerGroup().addTo(map)
   const dashes = L.layerGroup().addTo(map)
+  const lines = L.layerGroup().addTo(map)
   const pins = L.layerGroup().addTo(map)
   let marks = [] // { id, m, kind: 'night'|'opt', i }
   let dashOf = new Map()
@@ -120,16 +120,17 @@ export function init(box) {
     dashOf = new Map()
     marks = []
     const pts = []
-    for (const seg of s.route) {
-      L.polyline(seg, { ...casing, color: '#fff', weight: 9 }).addTo(lines)
-      L.polyline(seg, { ...casing, color: pin, weight: 4.5 }).addTo(lines)
-      pts.push(...seg.filter((_, i) => i % 10 === 0))
-    }
+    // Drawn in this order, so the trip's line lies over a dashed way that runs along it.
     for (const o of s.opts) {
       const a = L.polyline(o.pts, { ...casing, color: '#fff', weight: 7, opacity: 0.9 }).addTo(dashes)
       const b = L.polyline(o.pts, { ...casing, color: o.bad ? '#8C7C68' : pin, weight: 3, dashArray: '6 7' }).addTo(dashes)
       dashOf.set(o.id, [a, b])
       pts.push(...o.pts.filter((_, i) => i % 10 === 0))
+    }
+    for (const seg of s.route) {
+      L.polyline(seg, { ...casing, color: '#fff', weight: 9 }).addTo(lines)
+      L.polyline(seg, { ...casing, color: pin, weight: 4.5 }).addTo(lines)
+      pts.push(...seg.filter((_, i) => i % 10 === 0))
     }
     // The option huts first, so a hut that is both (a rest day) shows its night's pin on top.
     const nightIds = new Set(s.nights.map((n) => n.id))

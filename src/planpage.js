@@ -187,7 +187,7 @@ export function init(root) {
       down,
       est: !!est,
       km: l.km,
-      g: e.rev ? null : l.g,
+      g: l.g,
       trail: l.t && !e.rev ? l.t : null,
       trailAny: l.t,
       stage: l.n,
