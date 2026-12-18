@@ -1530,13 +1530,14 @@ function planData() {
     const ta = onTrail.get(l.a) || []
     if ((onTrail.get(l.b) || []).some((s) => ta.includes(s))) continue
     seen.add(key)
-    const dir = (from, to, up, down) => {
-      const p = published.get(`${from}>${to}`)
+    // A time the guides publish for that way (in the file, or a trail's alternative) wins.
+    const dir = (from, to, up, down, own) => {
+      const p = own != null ? { min: own } : published.get(`${from}>${to}`)
       const min = p ? p.min : dinMin(l.km, up, down)
       return min <= MAX_WALK_MIN ? [min, up, down, p ? 0 : 1] : null
     }
-    const f = dir(l.a, l.b, l.up, l.down)
-    const r = dir(l.b, l.a, l.down, l.up)
+    const f = dir(l.a, l.b, l.up, l.down, l.time_ab)
+    const r = dir(l.b, l.a, l.down, l.up, l.time_ba)
     if (!f && !r) continue
     links.push({ a: l.a, b: l.b, km: l.km, f, r, g: l.grade || null, t: null, n: null, line: l.line, hs: l.heights })
   }
