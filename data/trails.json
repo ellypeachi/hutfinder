@@ -1399,10 +1399,10 @@
      }
     },
     {
-     "km": 5.8,
-     "time": "2:55",
-     "up": 300,
-     "down": 600,
+     "km": 9.1,
+     "time": "6:05",
+     "up": 810,
+     "down": 1120,
      "from_hut": "w148049142",
      "to_hut": "w119196451",
      "grade": "black",
@@ -2059,29 +2059,28 @@
      "grade": "black"
     },
     {
-     "km": 31.4,
-     "time": "8:00",
-     "up": 252,
-     "down": 533,
+     "km": 27.9,
+     "time": "8:10",
+     "up": 330,
+     "down": 630,
      "from_hut": "village:bad-mitterndorf",
      "to_hut": "village:hallstatt",
-     "grade": "red",
-     "numbers": "pending"
+     "grade": "red"
     },
     {
      "km": 11.2,
-     "time": "3:00",
-     "up": 70,
-     "down": 70,
+     "time": "2:55",
+     "up": 50,
+     "down": 50,
      "from_hut": "village:hallstatt",
      "to_hut": "village:bad-goisern",
      "grade": "blue"
     },
     {
      "km": 19.8,
-     "time": "9:15",
-     "up": 1400,
-     "down": 1050,
+     "time": "8:55",
+     "up": 1340,
+     "down": 990,
      "from_hut": "village:bad-goisern",
      "to_place": "Gosausee",
      "grade": "red"
@@ -2866,19 +2865,19 @@
      }
     },
     {
-     "km": 6.9,
-     "time": "3:30",
-     "up": 780,
-     "down": 10,
+     "km": 11.4,
+     "time": "4:40",
+     "up": 900,
+     "down": 130,
      "from_hut": "village:reichenau",
      "to_hut": "w235955367",
      "grade": "red"
     },
     {
-     "km": 10.1,
-     "time": "6:40",
-     "up": 1000,
-     "down": 1030,
+     "km": 12.7,
+     "time": "6:30",
+     "up": 910,
+     "down": 940,
      "from_hut": "w235955367",
      "to_hut": "w132613067",
      "grade": "red"
@@ -2894,9 +2893,9 @@
     },
     {
      "km": 15.0,
-     "time": "5:30",
-     "up": 420,
-     "down": 1020,
+     "time": "5:25",
+     "up": 400,
+     "down": 990,
      "from_hut": "w159456443",
      "to_place": "Pernitz",
      "grade": "red"
@@ -3827,12 +3826,18 @@
     },
     {
      "km": 9.4,
-     "time": "6:40",
+     "time": "5:30",
      "up": 1170,
      "down": 790,
      "from_hut": "w163922893",
      "to_hut": "w130176573",
-     "grade": "red"
+     "grade": "red",
+     "time_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/uebergang-von-der-konstanzer-huette-zur-kaltenberghuette-ueber-das-gstanzjoch/20045206/",
+      "says": "Übergang von der Konstanzer Hütte zur Kaltenberghütte über das Gstanzjoch, 5:30 h",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 6.2,
