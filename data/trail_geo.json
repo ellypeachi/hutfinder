@@ -26,7 +26,55 @@
    "url": "https://www.opentopodata.org/datasets/eudem/",
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-14"
-  }
+  },
+  "terrain": [
+   {
+    "T2": 0.55,
+    "T3": 3.07
+   },
+   {
+    "T1": 0.05,
+    "T2": 0.98,
+    "T3": 13.63,
+    "other": 0.27
+   },
+   {
+    "T1": 0.03,
+    "T2": 0.03,
+    "T3": 8.65
+   },
+   {
+    "T2": 5.98,
+    "T3": 5.6,
+    "other": 0.93
+   },
+   {
+    "T2": 2.97,
+    "T3": 1.8
+   },
+   {
+    "T2": 3.0,
+    "T3": 0.98,
+    "T4": 0.17
+   },
+   {
+    "T2": 1.32,
+    "T3": 3.97,
+    "T4": 0.12
+   },
+   {
+    "T2": 0.2,
+    "T3": 8.4,
+    "T4": 1.15
+   },
+   {
+    "T1": 0.75,
+    "T2": 2.52,
+    "T3": 0.73,
+    "other": 8.1
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  },
  "berliner-hoehenweg": {
   "line": "awx~GendgAvCxDY^}Bo@Ov@vBhAdAnD|@hGtBrB^~BnBhAbEqCb@z@\\dFhBhI|AdEhAfJz@e@`BLvB{@GlBd@`DTa@Hh@L]Dp@HWJVrA{AEv@ZYLdFf@m@At@b@k@GtAp@u@Jl@Xo@E|@h@w@Q`Ej@SrBeFJ~AXaB|@qAA~CrAwDKpCRZReAHjAN{@^rDjAyJ|CwIPyAdB_B]bBhAq@?n@PCMbBr@k@M~Ab@k@Gv@h@e@xCEsAxBpDo@gAtBt@[c@bArAm@sCzDg@jBvAy@WlADjBhA}AKz@j@k@Fr@VGEz@^e@\\nIhAcBb@d@nAGI~@xADXrBZOAvAjGnHc@KG|BVrE\\pAD|I|@jGyBtBw@zACxAtBv@n@jAtC`BrA\\NxBnA~@p@tA`C}Db@\\j@MHp@jC^Or@hA|FRnFZV`A_@Lh@i@PIx@z@hAT]HVViAXfAb@_APp@bAc@|@Z_@dBhAQGVXDQ`@d@AERn@j@gA`Bz@^a@`ATDKpA~CUKTRR|BhAxAxD|@jAbAFpA`DhCbClCs@tE~CpDH\\n@bAq@bAPT[p@Dj@s@|AIXuAjAHbAbDzA~JjAp@rAjMpAxDpCxEzDpEfFjD`A~AdGv@dHgBpFcFdCwAjB}Db@JCX^Dd@lAXQh@tGb@fA`AAf@fAh@Fb@bBx@T\\~B`EbHNSZh@ZITt@hAa@x@h@Ln@RO`@|ARo@f@@tAfAXqAXDpA~DnEhDj@IGtBZnEhAbCf@C^wCb@{@XDPx@VIFj@~@p@FrClF|GnB^dAo@BbCz@\\d@xBp@`At@@Rv@pAl@TfAxCfAl@vApAh@XhAhFnDxBbCh@dBZrF_@vBGzFi@tC_AnACbAtCtB`@OApAhB\\v@}@M`Cs@\\HP{@~@^Bm@jAt@C_@`Av@RU`@hBy@rA?dAqAhB{@hBNhCrCfAjGoAdFGfKz@t@^jAfCrAz@fBt@b@|@lD|EZjDvEzApFQjDRlAF~MYtCb@tHr@fATYt@pBl@g@Nr@fAC\\rAEhC^hAlAJRbAXWjANXd@k@Vb@|AQ^h@NdAdClBh@EZ`AdA~@NLNUTn@b@|AYt@XfAa@d@`@?e@\\d@l@Q[Y~@GMW`Eo@Tg@UUj@gAIYnAcAg@Ir@Q@eA`ACHVnBs@Rj@\\Op@hA^KHj@n@JnBrE?|BhAtCJtC`CvAtA~DhB`@i@VXVlB?_@NRl@w@bAh@Hp@|@~AzHa@lGj@zBj@RTzBMfCq@zCxAvSl@bCMz@lAlCt@h@N|Cb@v@F~Ct@rFKTdAp@YXpEdG`Af@?x@|BxCt@jChAhAj@EMj@VV@jDxC|C|@jBZ`C[zDo@rA}Cz@aDpFcCtMr@tGlB|FBnEVIGpA_@l@\\|@Ul@G|Bh@zJiCvBt@bCRgAV~@T@I`@p@XOd@`@PEjBt@^@fDt@`Ah@KH{@tHTzBqA\\Hj@u@ZT`@cAbFu@|@s@`ADrBmBrC`AzE`FbBf@pCmBvAwDxA|AR_@z@fAlAJfAbBr@Zp@pARpCzBpElBGfAj@bEPfFlCnAlBxCs@t@kAdAX^mBdAl@fBMhCmBvBU|B~FbBn@jAnAXvBfDUdB^t@jAlDrArB~DvAp@^xAn@XJe@p@I\\iAd@V?aCR{@bB|@DeAv@J|@nAf@MpA|BtBtE\\|C`JbAIYXk@SInBo@l@qAa@Ih@i@{@BV}@}@Q^y@tBmAp@sBYKj@s@YCPYa@EHQo@LT]SCn@c@i@I\\[y@c@dDqBfCiEBW[EGkEY_AVYSa@z@s@y@q@f@aBi@}@bA[O_@nAKWUrAA]Y\\IM_@nAGOUdAq@_@iAj@C]m@d@IrGfAQs@`CQ|D`DxB`EbBJR_AGuAkBiDyB_CYuA\\y@[{CDgEv@wBfF}FjCy@f@P`BeB|BBrDkBbFqDxBkChFoCnBwCrA_@xEwErAuBZ{Fl@qAvCeC`DKb@]hM{RbFmJ~BgBRyDx@sBxFoBlAeEt@aAWiI^uCxA{CfBgBjF_AvAw@nBcBfE}Gf@gBhBqCgAaIbAoDdCwCxCq@rB{CjDoApA_E~AR`EcC|CyCbAsBfBa@dByAx@_DrCiCKYt@cBAgAtB_IZWQIJY]EPu@c@HPm@a@FTq@a@DH]m@WFi@OJ^sAQ[Lc@{@H\\c@JiAz@DZe@[]Ve@y@CGo@vBqB[Ib@o@o@@kBqAb@Yc@S|@SQg@XOw@c@\\Oy@]GuAi@h@Iu@_@n@EU{@FAkAoAmB?q@e@JKkBu@ZFcCc@mCi@mAgBy@a@s@y@dLy@iBeA}IkBcJHkAW_AXOImB[^IkAWHIyAYTM{CTuA{@aJYOOsA]R_BcSc@_@Q{Bo@s@[}Bo@eIj@aE]QWqBL_@cC{DM~Ac@mABjBi@~Aa@s@aB}IHcAW_ARoCcB}INwAOyCVg@MgDu@qBJqE{CqAiDgIs@{DeBuE@cBeAwIu@u@aFiKuC}JgBmD_@_Dl@DpBzCaCeKxA\\Lq@j@_@?mBaBqBKcAu@qA`@yAUaBaFsFyBeE`@EqBaDjDkBh@_C{AwAaCo@ZyBxBsB}BsCb@aAzAYr@_@GQxBW[iC}DoFmBq@Im@iGgFoI_DUEEb@sAeAhAwAo@kC~BoBj@{CgC{HLk@YuDfA{AeB}@eB_JsAuD{A}@{@uAIsCS_@e@GW`@s@i@cBkHy@GMy@i@r@_CDaA`BgAOG`Ck@v@uAkE_Aq@MjEoB{FUgBg@{@Gf@MUm@eDuBmE]aBiAo@wBgGUJObCkAqAe@d@s@eCi@[mBiIeCgD}BmBaAoC_B}@eFAwBwBiBsFy@uKaA}DCbA]s@gCsAkA_C_@MPx@oAUe@gA[wCgBa@w@}CKnBo@}@BlCSSwAhB}A[aAuC_@gDVs@[IRkA}@Bt@{CYg@_@f@LcFt@e@[m@@y@gDaIMqCqAqGiA}BWDGwAu@cBi@QcBwEBmAeAeEa@wD?sAXo@k@uA~@_Mw@kBR}B[oDv@gAe@qFi@sAVoC_@eBdAs@PkCWkA\\cAm@]r@a@iC{Ce@{CHqEnBuCC}CR{@[]X[UOPk@YIPSc@@n@kA{@Mp@{@e@SPUc@Cf@oAq@Kx@{@QKj@S_@QRG[m@Ru@_@u@Xq@_@m@`@e@[oAPEeBwCNIe@kBb@a@MiCRACeAVB[qAVSo@KdAu@s@_AAy@gAaAZqAe@eCSD?eAc@CLcAe@LPWQCFg@a@Tr@gAe@o@^[Oc@\\HEeBd@^e@_BHWSBDy@_@d@Gc@l@iAKcBRHFiBfA~BBeBo@gCLcCgAMs@\\Ci@cBHwAhAI_@Li@MmAn@m@O]Vm@ZuEGcBk@sBPi@e@uArAa@Ja@w@cA|Aw@o@g@zA_AeAUp@u@eDYjBgAw@S|@g@e@Cv@{@QG~@sBz@s@V_AWWr@][GRQaACPUgAi@tBw@jBoC{ATb@a@iCHJYi@@l@aAuAWdAaAq@ShF{BiAmAj@Sw@k@vB_@wFiBcEk@o@iAw@Q_Aj@RaAuFh@Ak@q@Aw@w@qJp@e@nAg@uAqDf@m@g@k@tA?_@g@ZD{A[sBYv@y@gF_AtAqAgJ_@b@_@gCUTEk@Y`@Eo@[b@c@}Ei@~A_AmFHeESN?eA]CHwHeA_AqG}Mk@uGr@?NiDvAgCGcAaBuDJu@_@yCi@NCWnAgJSEFkBy@qAk@@oA`Am@KK`@Ya@[j@WgB]CMu@NeAmBa@CiF|AyIc@BFqCSo@x@uFH}Fn@kDGi@`AeAnByJ@gChAyFIqBb@DTp@|ASbDeFGaAt@QA_Bf@]m@GxE_MvAqJl@q@Lz@n@y@nAhAhAIzB|ApFkA|@u@xFeBp@r@d@{@FX|Bc@zCcFhBqAn@uB`B{AXcH~BuAd@eA\\qCNyDMmAn@sBg@cNw@kCm@i@aCiKy@_EBqCiC_AiH_TgAaBaCu@e@w@uDoQuDsJoCcB]XyFcEmA@mBsAiB?}AsCkDg@oAy@_F~@sAbDoB`KwApDw@VAn@cBDq@j@yFuDWXDtAq@OTdAwBSJP[DTZm@G\\l@{@ULd@k@oAIiB}BmCiAQa@TQg@aASm@d@s@k@c@fA{BhBCc@Yx@A}Bo@bAm@vEQdMoApGo@x@CnDaAfD_@vI{BvDk@lCWfDjAdLQx@y@h@eGgAqBV_Cg@iAdBi@dEeBh@_By@mBAy@f@u@lDcD_FcGYeEhDq@hBWm@oA@{@oBkKuGkBW{At@kBAwCWw@}@q@d@}@hC}CnBmApBaB~@g@tAeBjAcA|B_BSkAeAcG[}K}H_FoBkBhBiCh@uAnCaATyAdBgDlHuBbAoABu@p@Kt@}@{@g@LiB_AqBAs@zA}CNy@n@iFi@cIjFs@Ik@`@_DY}B~@eAbB{DhAaDbGu@|DExBh@lBZ|CMRh@~@NtAyEeByCBu@n@gGl@iAtAsAU_AZqA`B@^iBlAaE[g@f@s@So@d@aBrEUrE\\hKfAvGIT}@i@Uf@o@ScAx@eAbCyEXaCeEoCqCsHoDsADmAq@sNsBoBNsGlGyAlGDn@gBlGu@zKo@dEF|C^hA?|B^dB]BQpDJvK{@rFh@zCi@tCxA~G}@bLd@tIKMC\\eAyBYV^TiB_@ZhCcCoAkHiAaA`@L~@i@pCeAP_ESy@i@}BFaBcBm@PH\\l@KhCrHvAlBtB~@bBLp@l@^lAEn@a@f@i@fEiBhBStAuBAiFnCo@|G`@dCAjBuBdE}JhHeDrGq@fDeBhDI|@}FzEmB`EfDdEZrAzCdFG`Dj@xEMdCN~@qApDMjHi@zBoAKs@\\}@|CIfBs@^",
@@ -117,7 +165,31 @@
    "url": "https://www.opentopodata.org/datasets/eudem/",
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
-  }
+  },
+  "terrain": [
+   {
+    "T1": 1.85,
+    "T2": 1.03,
+    "other": 12.85
+   },
+   {
+    "T1": 2.85,
+    "T2": 3.95,
+    "T3": 0.03,
+    "T4": 0.05,
+    "other": 1.82
+   },
+   {
+    "T1": 4.88,
+    "T2": 7.03
+   },
+   {
+    "T1": 7.5,
+    "T2": 3.9,
+    "other": 0.93
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  },
  "schladminger-tauern-hoehenweg": {
   "line": "cz``Hk`grAh@NRa@R|@f@cAdEwA?i@\\HJt@R_AZp@@}@dAb@v@]@c@pAIw@_AfGcA|JzGItAl@Gj@{A@r@`As@Wr@@`@NMOr@[^X|An@iAJn@La@ZbCFiBj@zApBf@VEcA}@KaAlAVMkAdA|@WeANc@pDaA~F}FrBb@vGBpDs@V`@xACzDzBvBRnUwBhFcJv@a@\\cAAiAt@}@J{BbC_D_@q@dCcA`ByBPwA|BiFNuB`BpDdDdD^tA~BnBrLnEzAyAlAb@pGFjAl@bG?fEp@h@q@vC}@`BANm@zALhA[f@Z\\k@tBST^lAH~B{DdEQnCaAp@sC|C{FpAcFnCsCj@BxDcCVb@zABRfApAXPd@jEM?jCdEdFdNrF|Cl@|CWPr@nBD~@zBx@`@hAGtGrEpB@pB_A~@@BqB|@YH}@|GgC~@EhDdAlA[zAbACXj@D^m@hBa@j@`AVW\\ZnBhItC|Dx@JfAw@X`@vALl@i@JRr@qD|AqBpAg@lAyAlCKjBwGzCmDtC}@r@h@bCkD~CqAl@f@dDsBhCf@TvBvAhETfB`@f@n@KnB~DjBx@Ak@hAw@bB|AhCdACqDr@n@E}@tAjABoE~@u@Sk@Hc@w@iBIgDgB}F_AmEBs@g@qAy@Qg@}@MmDR{BbAwBj@aEo@kF^}CbAGhAu@xA?tDx@zL@dA}AG}@pEyAtA_Dd@_CCeEe@}ArAiAd@sAFqC`A}ApAmETqCz@gA`AsDJaC[KBk@SO^SuAy@kC~@SIHk@gAIFYoFm@HU{AuAfAm@U[PgAm@Jp@iCe@b@NeBi@_@p@oAq@MX_@Wk@lFiAx@yBj@aG[_Px@wEu@aLNaAd@KJqBx@c@@aIe@aBvAn@bBaAj@iCSuCr@kB{@oCb@m@NsAaAeDOwCkAkDRaDe@eG^wD[eDD_Gh@_AXpClA|Ap@rBZs@?gCh@~@NwBdBvCR~A`AnA~@cAdBGrCzCJ[i@g@y@cG|@eECwERu@l@g@z@RnCsBbE}@|EaExE{GzBkGT_Bi@kFsA{EoC}E_D_Du@{ByC_DSoAgAHkEaBG{@_CsBuAY{CoDm@EwAt@aCeByAiCSyCe@{@b@aAw@yC`@eEK_IT{An@m@ToALqLv@kDxAbDzA{CUyCXiAo@cGjAaB|By@~BiFh@Af@y@E_ATe@`@HAw@f@^VyAz@JxAcD\\Dy@yHi@{@}@eO}BqFmA}HoCaFn@gFyAwFNgERc@U_CZkG`B_GL_C`AaCj@MhAiE^eCW}BNcDn@s@LgAdD_DG}Kc@o@v@eVo@yHOJ?q@c@REiBs@j@RiFmCuBaBoCk@IiBkDs@gFq@uAOuBcBsFXBIg@h@g@sA{EXuCIkBeD}FgGkCmE_AgCaCuBq@_E{C}DqAuDiCiB^c@x@mFLoBv@V?`@yAcCyG}C_EuGgB_@i@i@iGaFyC~@e@iCqDf@WjCh@cCsEBe@\\XTe@\\`@Z_AdAXv@_@nI|C]{AhBQWi@dCk@Q_B\\Ya@Uh@_@i@c@r@w@KOj@_AZ{BxAoAdAeFOWj@sC{Aa@Ts@_@wAb@aF`AyBlD{DB_Au@}@kAQoAaBUoByAu@aACSb@o@_@m@vCmArA{Cq@yBZsAgJ`Ao@JyA~@eAq@wBBa@VASsA]WKwAk@NkA_@Qi@^qC]QUiA}@q@QaIU_@Yc@o@BcBiCiBwA}BNcDcGiBwAsD_JoB?s@`@yAScC`EEjA}EtAc@lAoAXCb@gDTYvBo@d@e@FmDeEuAs@oFjAsBIOiBeHwHkAuDkCe@i@gB_BWeCyB~@}BuAyCGsBJa@p@A^cAv@HQoB^_@_@y@VKRcCZc@c@uA{@IEi@sAPGh@_CuB}D@s@iAqHwBq@i@iAiDi@tA_AaC_@_JUiB{@qADsBaBkAq@L[}@g@VGq@m@`@????dCgFs@c@}Az@JmAc@o@cCmCkBaAH}@YcAuCtBwCz@mDNy@YoBfBa@OmAjBqAUmCt@{D_Da@HmAjCoDbBoCCgEcBkEXoDtAmBtBg@hFiArAi@xBeBdAoEXOrDaA|AQ~AyBnF?|Ao@rAQ`B_@s@eDiBoFKm@o@EaAsAu@uEQM[Tw@rC_ENy@OKLYeB{@KeAi@i@DcAa@{Ag@Fe@q@gAv@m@g@NkBqCv@{FqCkCD@qBu@RDaA_FGcAb@GcFj@iBaBqEo@zCOQi@fAqALm@~@OiA_@V@o@q@\\KoCk@\\]uAc@d@UwAkB@c@j@i@nCaCv@HwAuB^G_BeCiFWRQc@k@EDg@sAOu@r@@gA]XIi@_ArDcCGEcA{A|@s@fBkAp@yDR@g@y@RoB{@cE^Q]q@PcE_AoGCqBbCu@UeBrBg@W@g@WZ][U}B[RWq@iAVuAjBwCLaCtC}B^aCyBc@eAiGmDm@P{Bu@i@^WmAoAt@k@Gi@mBoCKA[m@ZWa@Wf@Gk@Wh@Gy@k@f@@W[RDk@aAPl@iBoAGFq@[WNUo@YBa@{@qA}@JeAqAa@TKs@yF{BsE@mCoACqAbAmBOkEWi@cCsBoAAuA_AuFqA",
@@ -139,7 +211,37 @@
    "url": "https://www.opentopodata.org/datasets/eudem/",
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
-  }
+  },
+  "terrain": [
+   {
+    "T1": 0.27,
+    "T2": 10.55,
+    "other": 0.03
+   },
+   {
+    "T2": 3.4,
+    "T3": 2.55
+   },
+   {
+    "T2": 4.75,
+    "T3": 2.47,
+    "T4": 1.12,
+    "other": 0.27
+   },
+   {
+    "T2": 3.9,
+    "T3": 1.12,
+    "T4": 2.87
+   },
+   {
+    "T1": 0.75,
+    "T2": 5.08,
+    "T3": 3.47,
+    "T4": 0.03,
+    "other": 0.08
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  },
  "rund-um-den-gosaukamm": {
   "line": "iwbaHupjqAvAJm@|CbACn@pAh@GcAjA@l@bBj@hF@l@dAh@u@x@rAf@FAb@p@~@tAXh@rCeA[[jBj@vBLhF}@nGvAtCBfBmC`IyAmBJnD{@kBmAs@c@XGdCm@j@MjJgCiB_@~CiArCcA~AuA|@ZfAEhBt@xAWXvAfAlDx@bCdDtAj@nBnC`ApDjBnD~E~C~@zA~BMnB^`AMzC_GfAgAjBSj@o@jACb@l@|BPtBm@|BuAfHmHbH}CxAmBzEe@n@}@l@JbA`BF|CTj@~CfDvKmEhGwEvEqGfDiBrBUlGqFlDS|BqA`Dr@vAxBj@aADkCj@eCEwF~B{J~AgRrA}Ht@iBGiBzCsGn@Up@yAbAbB|ABvAr@`AaAXDXhAXy@PhAj@mA@jANYp@D^z@I`@r@ZLcCz@mCr@cA`ANVeB~AFGcAlAiC~Ar@b@I|@pA^QVlAjB`@~@vCxA|@bCCfAr@nBHbA~CtEkA|Dn@vD`MpB^h@wAd@iJhAuC`CeDz@eFhB{FM_BrEkJhBo@jBC`As@vB^rBhBtCa@f@^nCyAp@cG?qDhCuN\\qEB}Ba@uDcDgIkDyB}F_Gg@qCgAcBy@uJHgFQs@`@aEFqHd@uBzBuCnCoAZiBx@qACw@U[c@r@mN_CsDmAc@q@oAR{AgAsCCaBeAoA}ABoGiD{Bm@gA{@uEQcGyCwEe@kCV{@HsGfBeENwKd@wARwDGuJzBwG~E{CW}Jj@cDp@{Tv@{D^}HfBgEr@kDCaDnAmLv@oAr@SnAwGl@k@EyHj@uEi@{BVmCm@Z@]]HOh@Q_A[~@IcAUnAo@gBn@YP{@_AmArA_Bu@YZs@OOnCuCDyAyAiBk@iEgExAQUN[O}@jAcALcE|BgEmAaL^kArBqC`Ca@|C_BDm@`Ay@pBsKg@aJqAoGz@iBPoCSuAXoBe@iDwAkDmBa@C{@a@A{A{Bg@MuAeCw@uEWYO_DfByDt@sFcDoBy@qEIkCoAcAqCfCqBY{@~A}Ar@}EjHaBoAiAB{@Ju@nA{Al@GRFS\\\\g@n@FTl@?mA|ACfAVTe@r@d@\\wAv@qBC{A`K_@v@eAf@iBzGiAj[e@tCLnAyAnEy@lGJnAp@NY^t@CY~@N^v@w@D`AlAs@IjCk@~Ah@IKd@t@To@bAX@Wl@h@fAoA^g@`DxAm@UhAh@?Cr@X`@k@Zl@r@nC?g@bAZBo@l@c@K{@tBeBJHX_C?FhAq@h@rArA_@fAJ\\eBxCPLcBn@^\\OXh@Dg@f@HNjBc@|@zDvCCmA|Aj@BUj@vAu@k@dBLHq@ZGj@e@SPn@aA[w@fBeBVh@lAa@MTl@d@VEv@|@_A~@BITZ@b@jCsCdKiAJBvASLk@_A]NPZSXt@nCOj@ZbBY|AwB`@iDvBaDfFuAXgErEP_BMjEaBlFyAxAIbDe@rAoDtAoCGgCb@}AKgCgAe@TqDxGkBfJmBHcG|Ho@hCyC`B_FtEs@lERxAShC_A~D}@nAeE~AcAcBm@O}HjBwApAgArCuDlCc@dAaGrFsAvGyCtG_ClQeArDiArHsC~DaLzHuDvG{A`@_QvZsEpLeD~F_DxKeCzBU~AwCtDuAxJuAvAi@~CQlH^lHa@fAm@lJa@`A",
@@ -161,7 +263,28 @@
    "url": "https://www.opentopodata.org/datasets/eudem/",
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
-  }
+  },
+  "terrain": [
+   {
+    "T1": 0.22,
+    "T2": 10.88,
+    "T4": 0.85,
+    "other": 0.1
+   },
+   {
+    "T2": 3.52,
+    "T4": 0.03,
+    "T5": 4.27
+   },
+   {
+    "T2": 0.27,
+    "T3": 1.5,
+    "T4": 3.6,
+    "T5": 0.03,
+    "other": 5.43
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  },
  "montafoner-huettenrunde-raetikon": {
   "line": "{cu}Go~o{@qGKaAlAqFHiCrD[YOyBa@xAQGNXo@FSg@FiAUEg@~@Wa@i@f@a@xGgBbAiAQ{AvAo@_AiA`CoB{IyDeG_CfBiAlBNz@]XNp@oAjA~@x@Bn@y@nC~BbAw@fAPN@~B_E|A~@nB_@Fa@vC[Wc@vAGzDy@jBqAr@aBmCkHiEoDe@mHhSwDtME~BuAbCiBfLsBvERdBg@v@RBqA|A?lBw@F@f@VJUdBcD~EmG`AuCjGwApAyEjAPVa@P}Dk@Oy@]R_@dBoAfA\\VGj@aEfDoCZbBfBjBZz@jA`CL\\|Aq@xDuCjHgF`D}ElGeHbHkEpJmDnBwAmBwCV}CY{AoDoDa@y@{@yAc@kAyAqKi@_@]Lc@aBnAuBuAsA`@}A|AaCVq@jAmBTa@rAcBrAkBbE{CiB}A?mA|AwAa@yEnAqAfE_Bo@_Al@m@Y]kAg@xAyCvBiChEYE}G`Hs@`Ek@dAUhBq@|@u@`EoCxByBvEJbBa@v@_@Ik@lFCfIo@SqE_KgB~BqDxAkDjGaCtAcDp@HnD^jBUfDd@hAOlBPHs@h@LPm@Nv@`@qAb@Mp@PL_@DT`@{@SBXUUDf@e@Ef@z@iAr@TV_AvA`@DeBtCMnAmAZHx@eAtBTh@Wr@XPq@h@`@vAi@f@LZm@Tp@n@m@r@l@Xe@zBa@d@l@tAk@`@?p@SOJn@^Hu@b@^XgAfANvAq@bAl@`@a@pA\\t@[rBnBg@K|ANRlAsAj@TMxFT@Sz@Dp@ZP?vEaAnDIrD\\~HEpGd@vGs@`ASlCm@BiAjAUdB{C~F{@zD@nGq@~C_@fFZtFcBxHJdEa@rAXfIg@xI\\~@D|BcAlN_ApAQfAChOg@zBj@pGc@bEPlCSdBXnBu@tDgBfCkC~LtArHWA?l@c@QAVp@fDgArPf@rGMrB\\jEGnEv@hFaAzHExC`@tCtCjGH~F`@|Cc@nAHrCg@xCTx@cAfEFbFgGvNgAr@cFvPQfGeEtHs@|E_@hHaBrBy@bCF`EUzCf@nBgCfMb@jC[~DgAlBNTWVVTSVRZe@JQl@DhD_@nC@tCp@nDIpEdCnU?lGbD|Sp@xBvAnAI`ByAjF_DbD{@bE_CaAO^cEi@eAy@iB|AiBvD}BrAiAdDg@Mo@kCg@vB_@`GbBhIPnGeAzE{A`BaAP`@vKa@nAB|G_@dKk@lBgArAd@nGcB~@c@m@{@Kg@|AiBs@DdAq@l@YpAuBf@{@jAsAVXxIeAyAAdB`@lA}@vAQlBNpA]v@Uk@aApBMKa@|Bi@cCFe@i@Y]`AGg@Kt@Su@kA`FD`DlArBd@H[v@^?Af@l@`@b@pAS~Dd@nDFnEGoEe@oDR_Ec@qAm@a@@g@_@?Zw@e@ImAsBEaDjAaFRt@Ju@Ff@\\aAh@XGd@f@bCb@}BLJ`AqBTj@^_AQiAPmB|@wAa@mA@eBdAxAYyIrAWz@kAtBg@XqAp@m@EeAgAwByD}C_DeEyBuI_BaDy@cDO{CgCeFkFc@cA`@mD?gD}EmAe@aCwDmBuA]iE}A}DIwFb@sDC{Ak@sCsBcDa@yDs@mCIcCx@oIcAuBy@k@m@Nc@mAqAQg@Jc@~A[]mAXg@[_Al@_F^Vg@u@]iCz@_Ce@Yh@k@UYu@qBjAoAK}Dp@WeAaAYeBl@}@a@m@PDWmAf@qAgDaD^cC{BcCqIaA_K`@wYYaGZyMSqAcBmA}Ds@gDyD{BiF[iBqAuAgAQ_CnAh@}C`A}BWm@p@s@yCqAmBSiGiDa@gF`AsIx@{C???XVa@rAMZx@~@RhBgDbBInAmAdB]^h@hAy@x@Hh@u@Lv@Pu@bAn@p@wCLmDf@P`@uBnAoACwA_CwIO{FXiA]{Ey@y@_BaGPeGOqJaAkH~C\\j@m@l@{CW{DTmAn@s@uAo@BiC|AmEk@_CtBQD[_A{A@m@x@JIk@f@ECkEt@e@j@RBYc@kBn@{Hi@aKxBoSHmJo@yDsAiBg@mDAsBn@mGtBuGK{@f@kEQyAl@qBp@TdE}EjAwCnBsA~AYfC_D~AiD`BoBTs@EkDfBwALyAa@sE_E}HEcEk@W_AoC@{FYiBe@gA_CgA]oAGsB\\_FgC}Gu@qMmByFiDkD_@sADkBbCsJwAbA}CWuDnDSMFcBmAfAl@oEnB}E@mBnAcA|@wBx@i@fA@`AgAyALb@wAtC_B`@kCdAmAn@wKaAsCh@iD{@zAc@kFxAsFtCgC}@sBXmCeBkBjAMkALcBiBDgAa@KP_@UAHw@qA_@\\cAgAOVk@w@VJU{@[h@aA@aAi@@MoAcAn@Le@o@G`@iAe@@~AsBkBWXuDaBONeASM}CnB_@_@t@wBj@SH_Ba@FJu@a@@N]UBF]_AHz@kAsAV^kAe@MFo@a@QDm@k@c@]eBu@w@IaB_@[d@eAcA{AEeBeAk@u@HVb@",
@@ -183,7 +306,43 @@
    "url": "https://www.opentopodata.org/datasets/eudem/",
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
-  }
+  },
+  "terrain": [
+   {
+    "T1": 0.4,
+    "T2": 7.5,
+    "other": 1.52
+   },
+   {
+    "T2": 4.15,
+    "T3": 0.22,
+    "other": 0.1
+   },
+   {
+    "T1": 1.7,
+    "T2": 7.65,
+    "T3": 0.03,
+    "T4": 0.03,
+    "other": 1.05
+   },
+   {
+    "T1": 1.8,
+    "T2": 1.57,
+    "T3": 0.03
+   },
+   {
+    "T1": 0.08,
+    "T2": 2.1,
+    "T3": 1.77,
+    "other": 0.33
+   },
+   {
+    "T1": 0.78,
+    "T2": 1.37,
+    "other": 8.25
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  },
  "lechtaler-hoehenweg": {
   "line": "kcb_H_t`}@d@e@XoBKyBr@qAxJkDhAuA[eBgAoAHgAXPbBaAj@iAFgE}@aKdDaLtE}Dl@Cp@qA?_@QHF{AtAmB[wGuBqIm@{@UmCDeCWsCt@mGiAkLLm@QiBn@{JOiSeDwFPg@Iu@a@QDiBa@BO{@Bq@|ByEIuChAoEnBe@rEdAtBUtAw@p@^vCc@tA`@d@r@`Cb@lEc@hCwAzCmDjARbBgBjGyBdAfAlCoDhAa@fBPbGcBtGp@fGeDhB_@z@uAbCe@fAiAM]p@h@jDi@`@XvCuAnDaW\\_KfAaEGu@wBiDJqCnAqIz@sCjBiD`AeDl@QMkA][L_BvAuBNpA\\c@L~@dDaIPZd@qCt@JpAyD^QTwA|A}Bp@aCBgBjAqAFkElBrC~@_G_@WvAY[sB\\eB`@FrBwAzCoGx@iI]a@V}CpA`Aj@eBt@AmAmGz@VZx@bDhCf@w@r@nDr@^fFo@z@d@^k@KuB|@dAj@vDt@p@xAkEDyEjCuIb@wDxAaG@gB_@eA`@`@A_@VTEg@ZED]UQ^I[Ob@k@m@KVMSa@pAcCa@Kd@_@Ui@{@Lf@iBd@mJVaAx@c@q@o@x@_Cq@g@FsCw@oA_AgE}BmFLmGSTEYK{D[\\KwBo@z@[sBVaAh@?f@}@t@wCQ{AgAm@c@{@h@eRZkCx@_BXwE[{Bs@u@DyDuCqD?_NpDaRp@}KvCgFvBeB~AaI`AoBe@oK^cGmAyHkA_CCwA}AiG[}Dm@cBAqBoAmH]sGoBgCSuCeACGw@cAwAwBmAoBiEYmB@{Bl@kBV}DpCgLk@aAV}@UEFeCkAcAgA{DYwGP}C}@kJa@WqAdAgC\\y@q@q@~@cAi@}BsIqBaBYgC}BaJBoCsAqFt@kGSq@u@WyAgDVyA{@cDa@uGDaEv@uE[EL]W]a@A`@o@zAc@?}@nAqBj@cEe@qAFoDwAoC{A^aDgEiAo@?uBSYTCc@ImAgC[?_BiEMmBRu@QBJoCi@uAHkAUL@y@ULDm@a@LZaA_Ai@fA_MUuAQeIpBuE`@M|@d@HwDVF]kAHqBg@eIiBmEL}G_@iCo@aBEmBbAcEfBePeB{EyGmFcBqEp@{DEk@[N\\cI_AePn@{Gc@uEwD_NuCwA}@qDuCqCq@{BqDqDRk@a@{Av@gCUSd@_@OYZw@hAUKo@R_@vAcAGUZu@s@}CDsCdEyMSmDh@kFzAiCXyBk@mB}@eAmDgAoAwCu@[sBgEb@gBcB}BJm@]kBaAk@HiA[cB@eBgBm@DkBdCgHaAcA\\}Al@IS{@p@wDI{BZyEkB_LScDV{Et@yEPmLpAwMQ_ILgAg@kAi@gGfCiMhFuB`DeDnEy@tBLp@yCR{I`@uD|@iB|AcAlCs@lEhApB{@jFaEpEvAbBc@NnA~@E_ADOoAcBb@qEwAkF`EqBz@mEiA{Bl@}E}@mAwBiAu@oAsCaAcFiBeQg@g@_AoDsCmC_B}CwDgAeDwIoG{AcEoDw@{B[mDGwA^aD[kE}DaKsFeHkKySy@w@iAMsB~AoA{BgDuBe@{ABuBiBmAKkAcBmCb@q@kByBk@gDkBqVpA_L^gPIuLRuBiA}TSU}Cp@wB}A~@k@Ak@VUe@eAPQWWLQc@i@zAmAeAaA`@YKwB|@l@XuBbB_DbAsOOoBZqACcBv@S\\eApCkDqF}B`@iBo@CJa@oAFRaAOGFmBQILe@m@Ec@fBe@gAa@gCZ}@\\BGs@^KQWv@aAAq@cAe@Gw@XLHe@YeAw@Ky@~@g@O?cD\\sC_@w@^OYe@\\cAWESeD]UNsAYeARaAg@Qm@wEsAoAo@M}Bl@s@m@Gr@SC_AzBAzAa@^WeBIVoAyBYp@Im@m@GiD{LaAqHCeC{@s@\\y@yBeASgCr@aGy@wAKiDoAoGcByDgHw@o@iBhGuCJcAdE}AvA}CK}KZgB~AyBbDoAdDQvBu@r@_Ad@}ACaB_CcLKkAR}Ag@sGb@@z@}BAo@tCaG~AmB`DeAtDuDCs@p@]QqHs@yAE{AoAqCmByBiCiA{Cz@eAa@iHUgCq@wA_BsBmH{@eLJeBa@Sa@gBFaD{@KiAcA{AaDo@gG?wFQR]y@VyB[BYw@e@kFc@s@xBsT]sCuBkH?yCsE[mBmA?uB\\iAvA|@t@Uk@Uu@mBXSbA`@RsAcAg@^QUs@mF_DwC{Ca@_CqAcDkBw@iDiDgCo@s@mAeBo@Oi@s@CSu@PQg@?c@sAZIk@}@yAq@sDqOaB{DUkFe@m@KsAl@gCGq@|AyCh@_DHuEk@{@@o@SBBoAgAw@o@wBw@SHiAi@aDqAcDaAgA?eA~DkKlCqEr@sCtGoGD}@}@sAD_ATIKm@b@g@FeB_D}Au@oBG}AaAqA?iA}AkC}G|A}BYkEjA_By@gCYaBmA{@}BkDs@wAqDNcCiCcEa@_B\\cCy@yHuDeEaAeDyAm@o@j@wDWuD{AqDWeAeBKoC_BsAW}@gA^W_BSAeA`AkBIuEmDwBiFcDwMLiKWsDdAmEpAaD`A{@H}@[a@Lk@iB_@u@q@a@qHwAuBX_@O]Rk@dBc@Y}@x@}DBeBi@e@NaB]yH}@mCE_Fe@yAF{Ao@]m@wEVuBo@cA}@{I|@cAf@b@d@UJ`@fDyCbAkBdAe@dB}CJt@Dm@b@t@?uEoA}AkAJa@d@o@O_BmCi@qCiA_Bi@QkAn@@wAs@_@iDuNm@dA]mAu@b@kB{Da@t@_@[g@p@i@Ws@dDYg@u@rA]|Bk@b@wAk@I|@qCzAcEOmD`CgAzA@j@UC]rBqBx@]vAeAjBaAj@m@hByDtB}DVyFeFsDgGq@a@iB^i@KQm@mIyAiAiBaCKSsAgBkCcCd@sDu@cA\\}AxDkBVjBW|AyD`CuANoBn@w@`@qBpBqCKcGbAmC`@_ElAuD^AIm@k@s@kEKUkAqBeAa@mA}KDiBs@{D}CBoC`AkDDoB]oC{AoFqF}Du@cCk@BmAjBiAEOv@}@d@eBc@eC`@A_@uDaBPQGc@b@Ug@q@\\[E_@w@m@h@c@Uc@jBeBcB}AdA{@iEiBk@}@Vo@kBeCtHq[f@kELkGQqEoDaFGoAq@o@HsB{B{BRkAi@i@XgAjEkDl@cB@kCZCx@}BbAUhAcDSqAJ_Cq@_DoDqBmEmIcAq@i@_EkB}Dy@YrCwLS?{@wDBoCm@mFq@aAc@qByAUY^gAg@A_@]Xc@}AJcAe@AAg@_E_EKy@sCe@uBuJmCkFMqAoAuAk@iCiAmAO_Ak@c@qBqE@g@`AMbE`EFsA`As@AuAnA]Qs@f@OBw@VHIu@~@e@E]`Bl@JqArAq@CyIzAaFh@FBiDLa@LRJqAAuChDaFt@}BU_C@mH[}BXGJaAkAqD[oDf@qBhAeLOoDQw@m@Yi@qCv@kCgAcDJwBg@BcB{AkBqC??vA_@m@_Bg@@Ue@M{Bm@_@G_Cq@MYgEu@s@PkAUaAz@TXcA`@VjAu@Rh@n@STcBU{At@o@H_AK{E^o@LRpA_KrAiD^uEr@{CnC}E`@gF~AuDNaBbCIvCiEZBBbBzAwAl@wB~@y@bAaCjAy@rN{QnFk@`D|@vBMfCyBx@iBRoCn@iBXQLt@",
@@ -205,7 +364,48 @@
    "url": "https://www.opentopodata.org/datasets/eudem/",
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
-  }
+  },
+  "terrain": [
+   {
+    "T2": 1.0,
+    "other": 4.25
+   },
+   {
+    "T1": 0.08,
+    "T2": 3.32,
+    "T3": 0.65,
+    "T4": 3.92,
+    "other": 1.03
+   },
+   {
+    "T2": 1.77,
+    "T3": 5.15,
+    "T4": 5.18
+   },
+   {
+    "T1": 0.25,
+    "T3": 2.37,
+    "T4": 5.53,
+    "other": 1.32
+   },
+   {
+    "T2": 2.9,
+    "T3": 1.3,
+    "T4": 8.73
+   },
+   {
+    "T1": 0.33,
+    "T2": 7.48,
+    "T3": 3.37,
+    "T4": 1.55,
+    "T5": 0.03
+   },
+   {
+    "T2": 1.22,
+    "other": 1.82
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  },
  "karwendel-hoehenweg": {
   "line": "mmu_H{~kcAkCbAiAWkJnCqFBsIqByEuEjAeAa@uCx@eAYmCl@]]_@^m@MqA^a@Um@^aAYs@G}GqAmC}Ad@j@w@iAMv@aA_@KNk@e@Kf@m@_A[XuA[Lw@q@Ty@o@c@Vu@aASh@}Bg@Cw@uA@q@k@k@b@o@a@iBvAoA}AoAV]My@b@oAu@uIDwDWoEmBoBQ}A_CyCsEyKAyDOVAeBWLKgBUr@YoCi@tAIq@_ApBGiAqAdAH{@k@FVmAa@H^qAQmBc@l@o@qAsBaAUwAe@l@Es@]DDoAMLc@k@_ARmDfEuCeGw@_Dk@Yu@kBqDyCUu@iEiEdAqARf@QaB}@B_AwBe@p@oBeAW\\u@}@i@`@gAi@c@kG^aJjAmIrA}@@_GV}BpAiG~AgDJ_A]LYeAj@oAdBqKjAoBt@OzGrBdAu@JPx@sBn@Kl@`@F]f@r@TIBgAoA}Du@kAwCaBEwF_@cAp@oDAeBxAqEYgAJcBXp@h@qDh@_AHoFv@eDa@o@JoDJw@R~@N}@L\\tDeOPcDbAkAz@gEf@c@FaCa@w@h@gBn@}@zB{@@q@V@b@cB^FJ]zA\\gBgBd@gDe@aABg@Hs@XTn@k@GuAyA_@w@f@Ka@`@}@]Qa@ZKk@y@SH{BY_Aj@y@SwDmAgAWiAg@HFk@SCQqBeBq@o@wFl@iDyCqCUyGdDOfCiHtCcEAm@|@LAk@hBMR_AdBvBv@LdFqAjAyBxBqApDyDrB}E@q@\\Q\\z@cDgMaAWkA{BuJqWs@KM^aAHeAy@FyDe@wAIiGk@oGEiBVqBW{Jk@wE_AaAi@wBGmD[y@Pg@a@O_@yARwDScAHiCsA{A]aDy@Wg@oAM}BZwAcAuH@kEzEuIpAwDr@kCu@q@^YT}CRMUs@{D]aBXbAoCcBYOeHXkAWoAm@FY{A_CeAHi@m@{A^y@\\aEGyD~@}CX{DEkC~CgHJcBW{@NEO}@cCgAcHqFwDm@{@l@SO?sIeAsBYaCp@c@xBfBhCShB_Dh@aDCqE^iAtAo@Rs@CuRWmAYoIF]`@LC{@`AsAdAkA`@PDs@z@aAb@FRaA^ET`A|BqAtB\\fDMrAeA`AuDxBuClEFfEmBbGDdBi@lCrCAeAtAV?cAZLN[vAqNb@Tp@vHRoDl@oB_@aCJJHgC^o@Ff@`BDW_@Zy@TaFe@eA}A{@_CSqCiG_C_RNy@k@cHcBkFk@{DXeJl@_CHeNeAmIImRlBsJlA}Bh@{D~AuCd@BLuAyAcAyAyDR{EQqC}@r@gA{DkCuED_Bk@_AiBkKEoBl@qCQqCeBoCKwBmA}EFm@s@Mk@oAiEcBaBuBe@wADwBY{Cm@wAMN]iBqBiCPaBWuATgBoCo@kAiAsC{FgG_FFe@Yy@~@uGuA{DY_CHaDSwCkAyE{CsAyBIsIlAsF_@kAf@CwCk@eCiKwUn@SU[XENcAvAHd@eAh@D_@kBXC?}@kA{Dt@M`AX`BiCPgHsBeAOsBoB_AcBeFeCgC]uDkAqCuAy@{AaEyAeAk@cBqCiB}ATkFsAcB{C]{CcCGgB_BXuFa@oBe@Bd@mM]eAtGcOpBw@rAwBpDfAfC_FlA{FO}Cl@uECaBw@oAcC}SHaBpAoAlAiEiA\\c@[VoDiF~Dv@sBMYu@p@@gB_BcCOyCyLhA}Ay@{AAk@c@q@qB_CqA}@kBqDgEg@Da@yAwCkA@cCsCeD]eAgAAg@qAgCuAo@uCYyDFsBdA_G_@mFSqAkAqB?{@qAuFyAkAu@}AeAk@a@mAEeBeAiFd@yDU{Dw@{F_@a@?iAgAqBZ[FsAwAiE}CmFUeBmAkAc@uB{@GmB}CQiCr@wCFwEq@qBDk@t@}@A_AZw@pAaAVoAaA@CcCa@s@|B}EBiBi@d@Bu@bAkFNeDk@_BAmBrA}Kc@sKXmBOaIX{Cc@eApBkDcB_HsBuCiAcEqCwA{AsC_@qFhBsHNsBYoGu@kBYsFLyAp@eBhBaCvAw@h@kBLqC}BsKVg@N_CvCe@|AoA~@oCnAj@xASa@zAlHcGGWSe@Kb@SSe@b@_@e@O^oAaAe@j@Qo@]t@sDeDgAOMVOc@_CWaBiA@nAk@CoA{@FYwAkAB_@wBeCkAiGw@kAi@yCo@iAJy@e@wCL_AfBoAWa@\\QIe@l@}AIuARUNiDM{@nA}IIsBHrBoA|ILz@OhDSTHtAm@|AHd@]PV`@gBnAM~@d@vCKx@n@hAh@xCv@jAjAhGvBdCC^vAjAGXnAz@j@BAoA`BhA~BVNb@LWfANxCzCXH\\u@b@p@Rm@~BfAnAs@TlAqHrF`@{AyARoA_@u@lBgBdB{C`@BtIhA`EAxDi@jBwAv@iB`C_A~DXrFt@jBXnGOrBiBrH^pFlBdD~BdAhAbErBtCbB~GyA`DJnAYzCN`IQtBZjKsA|K@lBj@~AOdDgA|EAhAd@k@Af@NGUdBqBvD^|@ExBjAFWnAsB~BFx@u@dAEb@p@pBEpEo@~AHrBs@yBgBIoAh@}AaC]`DgB}@_C{IyGcFcFrA_BK]dCcByEeDmDw@{Bg@sCf@}Ct@_A_@s@aAXu@o@s@JUzA_BbBRv@o@He@|@_B~@q@`BaCkC}B}@u@mA}@kDWH????`@dBRrFdAbApA@tA|@h@jAk@zIi@b@{C}@g@TsE|KiEbFgAl@sBrD}ArFiAdLeC`LyBdUuAtCgBrJJdB_A~AV|B}@NrAvGo@h@CdGb@nEa@lCXtB}@nFC|G`AtSn@bBiBzBc@tBuAj@{@`Bw@dCIbBaAAHxCmB~BIlBqBj@GdAk@p@P`BkAPkBjDgEnCsBzDwG|FcIvJ_Df@wBeAmGxBgHvZOlQt@dJElEXvGwFz[g@|On@zJw@tEwBbGyCdMn@vF?tGa@jFwAzFNrHbAnLk@bKhAzDbA`BDbF`@bDtDdLbBjJuArFq@fAUjKcBvILfEv@dEaA`Ix@~HyClKg@vOoBtEb@|EGjBsBrHN`E{AbRX|A|@rAA|E[lCqBhFoA~PgFdXFzJi@xJp@xLyCxIIdKw@`HTvHbAvIPpFm@vJNxEtCdMNzAMpBXt@]`E@vDy@pBx@\\KtAxA`Bv@tEt@|ArBpQpAjQ`B|MSpAl@^Z|CSxCl@lDHrT[dAkANb@`Cc@dDwBjIkD`EIrAy@vByEtUi@zG{CnFyAzAiAjDsB[YTbBhHoAjG\\~PrAhPhEnSLlReCzHcJxNoEvPF|NmBnJuEl@uA~AaAhCI~Bn@rEaDV{@jEyD|DiCbFi@Xk@Yi@nByD\\",
@@ -228,7 +428,43 @@
    "url": "https://www.opentopodata.org/datasets/eudem/",
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
-  }
+  },
+  "terrain": [
+   {
+    "T1": 0.9,
+    "T2": 3.62,
+    "T4": 0.03,
+    "other": 0.1
+   },
+   {
+    "T2": 1.25,
+    "T3": 2.2,
+    "T4": 2.87
+   },
+   {
+    "T1": 2.57,
+    "T2": 5.25,
+    "T3": 3.65,
+    "other": 4.25
+   },
+   {
+    "T2": 2.72,
+    "T3": 6.13
+   },
+   {
+    "T2": 2.07,
+    "T3": 5.3,
+    "T4": 0.95,
+    "T5": 0.75
+   },
+   {
+    "T1": 0.33,
+    "T2": 0.38,
+    "T3": 0.05,
+    "other": 18.25
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  },
  "welser-hoehenweg": {
   "line": "mtrbH{zetAbA~Bn@{D}@oH~AmMcBaGPyIxHqQpAuGLwDhAaIwAqBMoBpBwB~BaFbBaBzBqMv@i@`B?jBmCrAeHBmCnAeInDmEnBcGLoGaAmOH{A`AaDEoAz@kHR}R]{GsAuDeA_AMmAb@{BnB_DX}ChBaCCiGRs@xBi@fBxB|AMnBmBn@uAOmByBiEf@aCK}ARiCd@aBxAq@xD_@bCh@fEtCxB_BlBKdEuAzEWnEeDvAeEtBg@~A_EtDeBpBwDPsAlFoIpA@bB}@hBaEn@F|BtB`HtBlH_@v@uCCuB_A}Dh@mDfGwGzF|@bBiBt@uDzI{EtGwFTJAd@gA`EVl@jHq@fCmAbBXpChBxA@bAa@fCeDpDwBjCi@tDAlCqAdIsIrAiCzCoBpD}D@g@c@u@F{Ll@oC?uAfBcEhMyOjIr@Le@OIVOMi@RIo@Y]bAKeBcByC`AuAlAb@?g@ZEEa@j@KS_An@y@HgD^[vBhBB_@`@@M]l@@Qi@f@EOo@`AiADkAh@@NuB`@?Fu@\\L@_@`@SE{@d@TBaAh@^HeBb@ZNs@\\VZyAdAOsAyFI}Dk@iA}@_@Pq@g@GLa@w@q@Jm@}@c@Fu@|BArDxBvDR`CpElDrCxGj@x@UfAgBnCxDlDc@xBlAVgDd@a@dAhBZE?fApBrA|C@pD}Al@F@h@d@c@hApCv@_@~@d@xAM`ApAv@`Cl@fHBlEWhEV`G]zGxCxDPp@M|@n@pCzCpERhBd@f@xAzH`D~Kh@nHlEnQLrDlBtEY|JPtEZzAhAj@l@rAVxEz@lAr@lKX\\nAAnAzFzB|Cl@vBp@?f@lCdAjBr@xEx@~MhAlDbB`AbChFzE~F|A~@bEjGrBzAbBJpArCvAz@`AjDbAt@|AbDdBzAzD~KrDzGdBzFp@vHdJjQ\\jIm@|@Rx@]CKvAgAWy@v@UnBNb@}@lAFvBj@lBW~AGhLU|B|@xBXpB{AfHOdDtBhL~@|N|BvIfClCl@~AVlDIxG`AlHj@fAnAtHlDfLf@xD`ClD@jChCbFZnBdA~BTrC~@zBH`Dt@rBn@TdA|B@jD\\dB_@dAl@nAl@`GnAzDN|BnDpK\\lDvApB^lD`@Bl@lCc@XkCEgBbBoB?e@p@iId@cDr@cA~AmChAM`@gAEgBpC{CrBgCYcBpA_@u@a@j@sBOyC`CqCLo@pAqDr@w@hAyA|MmA|DmGzLeBhAyCbFi@nEgApBYlCKtF^xDx@hChBzDdB~At@lBnAhA|CnFf@`C|AlB?`An@|@LhADvAkADLj@SPb@|@H~AwBpK@xFUpAgAXIhBzBrGV~KvC~IElA\\v@BzAhAhEGfD|B~Eq@hEwBbCWjAs@?Wn@sBlAGbD^~@@vGcAdHXlDdA`DbAhI`A|Dv@zFHtClAdGPpE[fG|@hGS|DJzBnA`F~ClH^rHh@nBx@x@Sv@FtD]x@HpG}@vBeAb@xAvGrCtBNp@IvBbBxGI~@RbASrAwLbAaAjAaAPSz@_BRm@v@sA@eAhAs@Aw@nAJp@a@BCfAgA|@uAb@cFE}@XVfCIfAy@~@y@nCAjDUt@gDxAeC`D[jBeFdBu@z@OjBm@Ci@v@HtFw@x@EhAy@d@`AvABdBCeBcBmBcJUcB~@_@tA{A\\gA`BkBf@qA~AeAGoB|By@W}BlAoAEwAfBkBC_@\\sAUsCf@uAQ{@\\gCxB_@bC{AtA{@pBUxBqDvA}AvAc@bBcCfBi@`CGxCqAhCgCp@{Fy@kBxDyGnEVf@SRb@`@EpAj@ZTrA~FjBpChCdD`JrArHaCfHeA~AdAbEc@Ty@m@i@rAMbCLx@c@h@oB_@Bp@mAOg@p@HbAmALItA}A|AYhF`@~Dv@tC\\hIf@~AA|@hDdLhAh@pDtEjBt@pAlEbAX`@r@PbErCtF`Ax@ThB|AdCUn@BfBmAnDAvE[`AqDvDi@fAy@nEa@h@OhBTdBa@nAXvBUnBkB|EHlCw@p@I|Ah@`C[~@AjEc@^GhAe@j@PbA~EvCx@xAv@A^g@h@^d@YRp@`BRv@vAjCf@rClFjANNpBj@fAFdDg@`@sHLeAnAeArFJbLy@zAG|BPxCfAlCX|Kc@tBf@nAL`LdAfCEv@uAf@|BfBaAhFh@nEc@~CLhAhCtDh@lBwAbDDnAZf@G~@TDGb@d@`@Av@hApB_@xAZdBxBfAIhA~C`AIpA^`@JfBv@xBYl@b@~ArApAX~AOR^fAXFL{@TFTtAg@XjCy@tAkBl@@Xv@zAx@JdASzB^zDXZDnF\\zBUCPd@]K~AdB@p@UNz@nCnFfDnExMh@nDjElIhAlFXhEjHvK??nAhEdFbErBtDpAfAxAvHhB[pE|CHm@hGnFpAvHVBhBfHQ|A\\BQnATIEpA\\I|@jDl@GvC|AiBrBE|@rAf@|ApBq@~B|Ax@\\Q?`Bl@EKr@^d@AvAVIFlA^O\\pBz@@RxBSXz@Zx@~AHdAv@^[tAt@hB\\gAXbBIj@zH|RdBxBtDxHjAkAFfA]nAuCdAoF|OiDfGiA|FmEtGu@ZqA_AoGo@yEzD?lv@fApMSfGgBhHMvDrCpKZvDbAhD@|@a@lBgCnAy@lAm@~FgBfB}CjFHfP]bHHfD_BtJXpFGnIhApKUhH^bN~BtQh@xItB`IOvFgBvImFzLyAxIkA`C_BfIeFrNmD~OkCpG{C|EcBdGk@dG_DfNeDbTiBnQsB`HiB`CeApEwBlE{B`DyB~A}BrEoC|Ma@|EgEhMHbBvChDp@dCq@hL~@bE\\tQc@zFaAlCIfBe@nAi@|K{@fCE~EZtDg@bDaBpDq@Fu@zAM[iAX{@pBcBa@w@TGWy@f@mAaFu@b@",
@@ -250,7 +486,35 @@
    "url": "https://www.opentopodata.org/datasets/eudem/",
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
-  }
+  },
+  "terrain": [
+   {
+    "T2": 0.17,
+    "T3": 2.37,
+    "other": 9.63
+   },
+   {
+    "T3": 8.83,
+    "T4": 0.03
+   },
+   {
+    "T2": 9.98,
+    "T3": 0.05
+   },
+   {
+    "T2": 8.88,
+    "T3": 2.6,
+    "T4": 1.37,
+    "T5": 0.25,
+    "other": 0.12
+   },
+   {
+    "T1": 0.08,
+    "T2": 2.9,
+    "other": 10.33
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  },
  "gesaeuse-huettenrunde": {
   "line": "g}jaH}jgwAlHs@xAVvAdAPa@B}I~MwBhN_EpJ_@|Ae@pD}ItHwBhGyDdCQxFuD`HK|FaHlA@qAzDJ~Bb@|@~CdB`AC`LuDrDcGTDr@~CnE|ArKXxHs@|FqHzFkLx@e@tBoHvBPlClC~@fJTNxByCxDs@dCuK`AiAn@@[iCEcGbD}IlA}GKmMx@qG]}@?iDeBoAU_Ao@qKh@uO_@eDr@_FbCaEFaElACsB}RO{JmBmYeAyGRs@n@O?mBq@sEb@uKqB{@jBgFKkCv@iCq@iAIeCq@{Ad@{ACsYeAkArC_DzBsGEeBtBaPiAsJ_BwDEgJi@yCLaDOmBl@gDeFyA}ABUc@dC_EVkBhCqGD}@Wa@LcBtAa@QS|@e@Ma@Z{@lB_C|CuIhALjC_CLcAl@]\\_C|@EdAx@n@w@~Ek@pELfDeAZmAtARzLeBxBsC~@cEi@VXuBw@rAu@PcGoB}@qAvA}@lBsCIcA}BkEXy@UsBB{EXmGr@q@xCaJUwB}AtAt@{B@qGiBXgD~ByD@kBl@eC}BoAqDiA_@KaAHg@jAm@b@oA~@YyAmBmAO@uAb@i@xBHEc@qAqBwBiAaCLqBc@uBwA?_@vEmF[eFmAyBwBq@aBd@qC{NeB_@aB}At@gBBmA~Ak@u@qBcBs@@mBlI_DFa@}AwAqAcCSwGqCkCLg@hEwCyAi@V_Bm@y@g@_@{@RBw@o@[d@m@QuBwA}BqAuDVkOl@cEcAv@XaCmAb@FcBkAt@MsDuAUIyA}CqFlBoAnCqKtBeFnBaJ|BmGdI{DdAw@~@uBxCqAnAeEGaEhBaDr@{E`ByFOsDXyArCyFvDeNCuAq@cAb@kGnAeFx@kA\\eEmA}BG{Ra@g@{@A}AcCSmAOwOm@?QuBuE}N}EuGU}AkB}DwDqDiCw@_K~B{@kAK~BULkE{FYsFnAuEcCi@a@gA{@QuCaD{CaBcHx@aA_@]cBg@SIiCs@sBs@wOcAoEg@yLg@mDeAiAT{Fc@mALcFlD{Cd@uAHoDd@sAeBy@s@F]eBUr@{@PMsB[q@cDEmDu@s@lAqCBcC_B{@qCAqChA}Db@c@RqFWsAA_Hg@sCMiFgAcFcBYkBsAmAuD_GqEqACuBy@}ALUb@kAH[j@eG|BaAgF{C@cEz@y@hAwAPyE|DwABaBaAoAGw@tBX`B??FjCqDhCaA|GyBK[bAyCbBwH`@`@nJj@zD?hDm@pH_BbEG|@_AZaDiAiC@_@c@oB|@K`@n@fGOvBVnAmA|Je@lA{BxBeAJmE_BrD~J?|AhAdHNg@^z@NOt@dC`@b@\\I~@vAnAu@D_Br@Y^bBPg@Hj@Je@VxC[Jf@j@]PXJ[tDLnAx@fBOl@V|CxC`CZlB`@D}ApGt@tF_BtDFbC{@lAh@n@s@`BJjAXReAnEI|BPn@v@`@W~AXpA]vDhBdDq@jN}@xDInE_@f@u@yBOoBa@e@RqFe@qD]k@]p@eOxAqAp@y@`BkAZmCe@EZa@?i@rCJ\\kA?g@w@}@RHgBqA}B_@|@SUi@r@Ka@c@P[g@GeBYM_@Fa@pA_AV_JLmFtAmGvDsAImAi@Ie@w@GMx@i@ZqH|@cFdCiM}p@}AoBoF}DyE}KU}BCuLWkB_FiGuDaASg@_@iV_@mFcA{DE{AvAeO}BGJhCo@Rn@SKiCj@{B\\_@`ABBgA_@mAcDaGsDyByBoCsBuEg@k@mBc@xAoC?e@iBwD_EqBoBCsC{CcFFyE}BaDsCs@mBaAeG}DeB{AJgAk@Bk@vDeCB]wBsCoB}I}CyITw@hAe@n@_FEwEs@gDmDgC_KcQsEqDuBsGaCsCkBk@yBZSbA_BPShAo@LgB{@h@iFeEgCe@bAl@F_AbAfA\\cBhBgAKQp@Y?c@~BiAWiApBi@IEbA}BbCJfBu@IaAsAa@MK^w@mDcA[u@EeCbCT}Dc@Vq@sEGcEu@yD@iDa@KV_Bc@?^i@@}AqCs@_DaDeBO~AeFWKEw@ZeBIoBe@YDa@o@BIc@XqBOkAp@{AU]`@e@L_Bb@Kc@JM~Aa@d@T\\q@zANjAYpBHb@n@CE`@d@XHnB[dBDv@VJ_BdFdBN~C`DpCr@A|A_@h@b@?W~A`@JAhDt@xDFbEp@rEb@WIhExBoCt@DbAZv@lDJ_@`@L`ArAt@HKgB|BcCDcAh@HhAqBhAVb@_CX?Pq@fAJdBiBiA]z@y@i@Wd@}@dEfC?jAm@hCd@n@jA`@h@ORiAnAEb@oAxB[tAXzAzAz@hAtBrGrEpD~JbQlDfCr@fDDvEo@~EiAd@Uv@|CxInB|IvBrC{DbDCj@fAj@zAK|DdBtBrJ`DrCxE|BbFGhB`CxC\\~DpBhBvD?d@yAnClBb@f@j@rBtExBnCrDxBbDbG^jACfAaACx@|B}AjPDzAbAzD^lFfAhl@ZxEhAvECxBi@pB~@|ElDxJw@hFk@rB{@dAy@pDHzEg@|AG|Fl@vBqC|B}@NSjAqAd@a@bAPRYX]WtApB^xAs@o@_ABzBtBeDmA|@rCp@p@uBaAMb@lBjBf@lAkB`D]pC[`@q@rHcBvIs@nAt@bBq@WAl@UKb@lAuA|M]j@e@|Dq@Zc@lBbBfDH`Ae@dGs@jDiAz@yA@qBsAo@_BoAw@s@oBmCwCuAeFg@g@NfD}AvHmAsGiBvIkAgHwA`JwAuFo@pHaBiGe@xGqAqFQvE_@vA}@eGIbE]z@@yAa@aBcAlFKoCoAnFU{Aa@|Dm@iG_@~C??^_Dl@hG`@}DXxAjAmFJnCn@oBR}B`@`BAxA\\{@HcEr@xCHjB^wAPwEpApFd@yG`BhGn@qHvAtFvAaJjAfHhBwIlArG|AwHOgDf@f@dB|FrJ|LfB^bA]f@a@r@kDd@eGIaAcBgDb@mBp@[d@}D\\k@tA}Mc@mATJ@m@p@Vu@cBr@oAbBwIp@sHZa@\\qCjBaDuCyDLc@tB`Aq@q@}@sCdDlA{BuB~@Cr@n@_@yAuAqB\\VXYQS`@cApAe@RkA|@OpC}Bm@wBF}Ff@}AI{Ex@qDz@eAj@sBv@iFmDyJ_A}En@oCA{AiAwE[yEgAil@_@mFcA{DE{AvAeO}BGJhCo@Rn@SKiC|BFwAdODzAbAzD^lF^hVRf@tD`A~EhGVjBBtLT|BxE|KnF|D|AnBhM|p@bFeCpH}@h@[Ly@v@FHd@lAh@rAHlGwDlFuA~IM~@W`@qA^GXLFdBZf@b@QJ`@h@s@RT^}@pA|BIfB|@Sf@v@jA?K]h@sC`@?D[lCd@jA[x@aBpAq@dOyA\\q@\\j@d@pDSpF`@d@\\rCd@l@@f@a@H^o@eBiFRqFo@oESM]p@gDHoAr@oAHS]}Bx@k@IqAp@y@`BkAZmCe@g@Zi@rCJ\\kA?g@w@}@RAmCo@[U{@_@|@SUi@r@Ka@a@P]g@GeBYM_@Fa@pA}@VaJLmFtAmGvDsAGmAk@Ie@w@GMx@i@ZqH|@M\\sDJIhARAagDl~QaA`@iA`B}Bd@gAvCaChBaDjAGrDe@jBkEcFQPFtB_Au@eAjCo@DiCsMwAsBF~Bg@fEuA{C[IKdDb@|Fy@EBbBk@TUnB}@nASnAcAoF}CToAwCiDcEkB}EZzDDlJa@[D|AaAdCeHfJaCvEIxDmA~Fc@zHgBzApAlF|@|@bB{@f@PxBsBWbCf@bC}BpFEjB]UOj@Nk@\\TY~AoA`ClAlCvBbBkCn@]lBYs@[?s@tDiAC}FtMiCOmBd@_EvD_ExBw@hAs@LsByBcCRDoASm@iAw@m@\\?Dv@]jAbA@jBvCK~ApBr@Kv@kA~DyBVfBVQb@~AbAZTg@NnA[`BZEI`@Zx@r@\\Ng@t@~@p@`@HSf@jAj@[dDjCpBBdAl@|HlJjD|@Jr@pExApBzHfEFhAWr@m@G]^@hA|BbAQ^iAnCAVd@tCwApCMpElFpA`EdAr@d@fDFUlB|CdAIhCtA`DN|AbFnBnBLpA|AhE`@^Zi@QxGeAtHgDtHg@vFBdAx@tCGxBdBjGVHGb@qBXCt@\\~CbCzI~@zFp@vFh@hLkHxG{Bw@yBMa@Vs@bM}@GkAjHwAvCIvD]l@GvAg@v@[AyAdDzApB}@fJQhJoLvGuA|A}FnC}Ev@_CvA_OtN_FhDEv@Zr@}FrAeGAeB`@aLdJUrHqBzGe@rEgAjBg@tEqBlD[xAYtAUbHk@`Du@dAE~BaBlBy@jG{AbBFbM}@dKz@nBi@dDwA`Dy@rDTd@GvAkArDgEcAiBvAeDpJQrB}BfGWtBqAzKz@dDg@vCJ`D[~DVlDv@vBHbCn@vA?jAr@fBP|Fh@h@EdBp@d@RtAf@^~@e@PjGt@xCkBzJOjP_AhD}CnD{@Te@Wi@hA{@MWb@?W???VVc@z@Lh@iAz@VrBeBpBhA`@l@pA`HfFjFj@|Il@nBbLnQjAtAnD|AnAjGe@bAn@xChJdVjEjGLnDlArAn@hDZlFaA`QoAxCW~E|BlDfBrEbAP~@~Af@FIhDdCjMjAd@fDjDbBBxBmA`Gy@D[k@{@nAVh@fB|@Zr@rAdB{DbPmDdATvB~C`BpAeBqGjHtBrCFDg@aA_EXcDzDwFpBcApC~AlB\\`I`GxACxAb@p@bAxC\\dFbFdCUnA~DfCp@z@MfAcAr@BhB{AjIf@pC[vFuCbBiDpCmAlDTp@v@pA[~FNpCaBzB{CjBc@bCr@`@n@d@kCbDq@QqCj@uBLkEvCqHdAeJHaO~@{C}@yFd@gH`FwNtCqUbLie@_@g@?_FwEaLw@wGtB`GbAnAlAj@pCDj@_@lByNfAaEaAiGGsGx@iKs@MmAbAQ}C^oCkDhFkBjHuA[mDsF{Ar@@kKz@oJjAcHmC}@uAeBg@wHr@gBSY@wDg@}CEwEqAwAm@@{BcByA_@T_BYyBaB_BkCcAn@cCKeAoEuJsBsBqDl@wCoDmCoAcAkEkHoNa@sBiFwI[uAd@oE[{BNiBOs@cC}BiBq@k@XyAeBPmGaAs@kE}IO}D}FaJgDwBa@kB^oFg@oCuBcEiA}DkBcDg@uB~E}GbDAdAw@d@cBrC_E|BiG^E^aCz@iA\\_BjBgOhB}B~BwJzAoAd@}BpDsDdE{HfEcBzAcB`D?jCmG~C_EbA_D|CqClDjDtEzArFQfGoAfCkApKRxL}@h@Tb@o@tOkA|HgBpFwB|CWxCh@|DaAFu@j@]",
@@ -286,7 +550,55 @@
     ],
     "what": "Gesäuse Sammeltaxi, Haindlkar car park to the Buchauer Sattel"
    }
-  ]
+  ],
+  "terrain": [
+   {
+    "T1": 3.12,
+    "T2": 1.57,
+    "other": 8.25
+   },
+   {
+    "T1": 1.2,
+    "T2": 5.63,
+    "other": 6.65
+   },
+   {
+    "T1": 0.1,
+    "T2": 6.3,
+    "T3": 2.07,
+    "T5": 2.57,
+    "other": 4.83
+   },
+   {
+    "T1": 0.95,
+    "T2": 6.23,
+    "other": 6.0
+   },
+   {
+    "T1": 1.08,
+    "T2": 4.5,
+    "T3": 0.03,
+    "other": 6.35
+   },
+   {
+    "T1": 0.88,
+    "T2": 4.0,
+    "T4": 0.43,
+    "other": 10.38
+   },
+   {
+    "T1": 2.22,
+    "T2": 4.67,
+    "T3": 0.03,
+    "other": 5.33
+   },
+   {
+    "T1": 1.5,
+    "T2": 0.08,
+    "other": 18.75
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  },
  "hochschwab-ueberschreitung": {
   "line": "im_aHynr{Ah@~Bf@Nb@hA`CxIt@jMi@hE?vTZdCvAxDNhE]lLX|Hs@pDeE`JiDtQUhIZzHeBpO{FlOaAfEsClFe@zBCzIw@nEOjDj@~Iy@tKRpXsAhJiAdBSdJc@hBVlAHrKo@lCoAnBiAp@yFzMg@rHaB`DaClCqI~MuCnHkErDqF`@?`@x@|@eOsBmCwA{EiGeCrBwAmANlBj@~A_@f@gCoA{@XHfAWhAiCE[v@s@w@_@uBP_BOi@KVWtE`@hF`Ax@BfCn@jDp@`CrC~DvBdAYdEmAnC^nKiAhBsAxFmBnEqHzL@fAe@xAgAvJs@fAkAfJoAhEFtAWx@aCpBEj@lChEpBrSbExBdBjE{@z@KUw@b@J_AuA@K^}Br@_C_Cc@h@cBk@oBzBaDyE?uCyAmBcCdRKvIqC~EBvFmAlFaAnAsAdIkBnF}GhKaDeCc@mA}DmBGc@kD{@iBP{@\\wAjE_DA_ErBiDG_HfK}@jEqBXkAxD}Ev@_DsBoBhAqBEeJrBy@Sw@gBuA{@_FpE_BZkCPoDoAmBE}HhFeI~IaV`O{AFoAfAqIzCaJ`BgB`AcA`GFrEw@Hk@aA}ATi@w@oACiC`Gc@SWt@o@Mc@TEj@aCgCa@gA_AvDrA|Ef@~@xFbDF~AUl@VxBeA`DAvCwArDiAf@kBrDgAbEWxKmIpNw@jDLlAQp@oEzGmEdAoD|Da@_AfBeOIu@}BwHu@cBu@UEeDaCeBMaA}FaA_AeCy@}LPcF{@wEB{BlGwU^uHOeCiBiEa@_F}@mXBqFa@eDZcC`AqAnCq@}B}B~ASe@g@h@mAq@mB{@qTRuBz@aAoAq@p@uBDiBcAkB{@t@cA}Cu@w@i@BUg@s@dC}@KaBsEkAJgCk@eC{Dk@QyAeF}CaEoBqEqG_GYuAkAiAaBgFoCy@cAiBeEmAoAAsBaDcC{@_@{AsBuCUyAhBqGlDcFRaG_@gFsBwC_D}BcLoCqCiB_BkFgD_H@sHi@}HgBeEaB{PmEwLwAqH@_Ak@}@GiAcAuAqFGkEgBq@}@yBcICuCi@PYiAaB}@c@yAMy@XiC`AeBnA{E}@uMUiKHoXu@gB}EuF}AcGJmOVkFv@sC_@wAj@uEkBiFC{@qAeCYeEk@_CmCeDE}@kD_JkBwDwAsAcBcE[oB\\_E]g@EwBeCqDgE}CiEsAm@r@FFd@{@hErAvClB`ClCr@rADvB\\f@YjFzBfGvArAn@bBo@cBwAsA{BgGXkF]g@EwBeCqDmByAN_BS{BgBuEW_DwBaLR_C~@uByEaFa@oDTeB`BuAt@eBrBaJdDqGD]_@g@Js@l@{CrAaDnAKXd@b@i@hBQ~BjCz@@Ll@d@S`AXWt@@rAh@MVf@aAfCEvAX|@r@\\b@w@nDIi@jCzEaDhB{BnAqCl@eEbB}FlAmL`@m@TyJn@sD@gCg@uFn@oISyLfAwIc@{F?oKu@}En@oCIcAh@_A@iHb@cBRoDYwDVoBwCaJFuDo@uAZqEvAuDe@oDPgEmCkJq@i@aCNcByEiA@j@wDy@Gg@bAmAgDgBcC\\eGU}AU@IuCm@gA]D]gAk@A_BuEr@yEdCaGNoDt@sBfBkLJ_GhAgBbAaIV{BW}A\\}BfAn@AyEq@eF_AiBcA[s@cCmBmOwA{EcBgQb@cNoByKHgCi@{EcAqB[wDiA_EYaDeBqGRyAm@wDT}DWiBMaJsBuGSAKeAB{MeAwb@yDic@E_J~@uD|AmN@_InEmTb@uRdAuJ^mK_H`FyJRbA`Cx@h@",
@@ -308,7 +620,26 @@
    "url": "https://www.opentopodata.org/datasets/eudem/",
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
-  }
+  },
+  "terrain": [
+   {
+    "T1": 5.13,
+    "T2": 2.4,
+    "other": 10.23
+   },
+   {
+    "T1": 0.2,
+    "T2": 9.63,
+    "other": 1.35
+   },
+   {
+    "T1": 1.08,
+    "T2": 7.15,
+    "T3": 1.55,
+    "other": 3.72
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  },
  "totes-gebirge-huettentour": {
   "line": "i{zaHasbsAL_Cc@kDcBeCaAToDm@qAiAkEM}Ay@wAsBJg@mBeKo@{Ao@Kc@_BYiFgAoBq@YkBsGwCwDSg@LuCQk@aCoBgCBcA]iEuJg@sDcFsHqAkO|AuDBoAdAqAC}A~AuEn@sFu@sGeAgDg@c@a@eEeAeBJkCbA_B_@mBVsGs@_IF{D{@eFmB}DQiDo@sAm@u@cBSoJiNwHcEOsBg@u@HQaCsA?qCe@}DVgBU}DgAu@}AaDuCqBiEqFcB[eBqAyIaJuCoEgCu@o@w@OyAyCo@kAkAEaEq@}IyAaFiAcJkB}Hm@mAS_Ew@aEH}AkA{IoB{GAcB`A_EJqClA}BDcA|@_Aj@{DeAiBMoCcAiA?yAs@eBaAsI?_D}BmE[_FaB_CbAgFSkEeAyA{@mEXuBo@yEoBiCeBe@gBoC_@b@_DwAgAuFcBk@wCuEaBi@s@RiDkC|@}Ar@@dAiArAAl@w@~ASR{@`AQ`AkArCk@hBT~Ak@jAN`@eBUqEwAkEHwBOq@sCuBkAgEMaBd@N^a@|@wBIqG\\y@GuDRw@y@y@i@oB_@sH_DmHoAaFK{BR}D}@iGZgGQqEmAeGIuCw@{FaA}DcAiIeAaDYmDbAeHAwG_@_AFcDrBmAVo@r@?VkAvBcCp@iE}B_FFgDiAiEC{A]w@DmAwC_JW_L{BsGHiBfAYTqAAyFvBqKI_Bc@}@RQMk@jAEEwAMiAo@}@?aA}AmBg@aC}CoFoAiAu@mBeB_BaCqFaAmG\\_JnAuCh@oExCcFdBiAlG{LlA}DxA}Mv@iApDs@n@qApCMxCaCrBN`@k@^t@bBqAfCXzCsBfBqCfADLa@lCiAbA_BbDs@hIe@d@q@nB?fBcBjCDb@Ym@mCa@C_@mDwAqB]mDoDqKO}BoA{Dm@aGm@oA^eA]eBAkDeA}Bo@Uu@sBIaD_A{BUsCeA_C[oBiCcFAkCaCmDg@yDmDgLiAyF??hAxFbDfKp@xE`ClD@jChCbFZnBdA~BTrC~@zBH`Dt@rBn@TdA|B@jD\\dB[xAh@z@l@`GnAzDN|BnDpK\\lDvApB^lDXIh@lC\\\\hBr@bCQtAdA|BhDj@dCbM`WzBjJXlDjCjNJnAy@~Cv@rJlAhBfCvGfNnNrF`H`ElCp@fBxAn@tAjCnCrCjF`Kn@IpB|A`CD`AzAfCv@bAQt@f@pJwBvBsDnAz@bDtJlCvEfAv@`DqEl@PhBtEH~DxAdFjJhDbFtF`@QDk@hArDbBxLfExL|@jFfGpEzBbIfIkAAiDxBAhD|@ZhBd@o@ZvAf@_BpAtD|@sA?kAx@o@tA@Pn@fE{BbAlAnAsBtArC@~B",
@@ -330,7 +661,26 @@
    "url": "https://www.opentopodata.org/datasets/eudem/",
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
-  }
+  },
+  "terrain": [
+   {
+    "T1": 0.08,
+    "T2": 0.63,
+    "T3": 2.57,
+    "other": 5.88
+   },
+   {
+    "T2": 9.95,
+    "T3": 0.03,
+    "T4": 0.03
+   },
+   {
+    "T2": 8.25,
+    "T3": 0.03,
+    "other": 0.22
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  },
  "dachstein-rundwanderweg": {
   "line": "sudaHy{kqAlA`DRnBnD~Jx@CtBxDdEnCzInDnE@nCuAxG|@pBOvBr@zBmBdAkC^UJbFyBrELd@vAJm@|CbACn@pAh@GcAjA@l@bBj@hF@l@dAh@u@x@rAf@FAb@p@~@x@Ft@|@NfBeA[[jBj@vBLhF}@nG`BdEe@lCmBjFyAmBJnD{@kBmAs@c@XGdCm@j@MjJgCiB_@~CiArCcA~AuA|@ZfAEhBl@hAOh@`@h@bFvAbCdDtAj@nBnC`ApDjBnD~E~CtAhBhB[pDPnDuGr@q@jBSZi@zAIb@l@|BPtBm@|BuAfHmHbH}CxAmBzEe@n@}@l@JbA`BF|C`BrCrA~@`A[nK}EnEkDvEqGfDiBrBUlGqFlDSjBqAWe@nAoCrH{Fl@}ApBqM?iBv@uHrA}Ht@iBGiBzCsGn@Up@yAbAbB|ABvAr@`AaAXDXhAXy@PhAj@mA@jANYp@D^z@I`@r@ZLcCz@mCr@cA`ANVeB~AFGcAlAiC~Ar@b@I|@pA^QVlAjB`@~@vCxA|@bCCfAr@nBHbA~CtEkA|Dn@vD`MpB^h@wAd@iJhAuC`CeDz@eFhB{FM_BrEkJhBo@jBC`As@vB^rBhBtCa@f@^nCyAp@cG?qDhCuN\\qEB}Ba@uDcDgIkDyB}F_Gg@qCgAcBy@uJHgFQs@`@aEFqHd@uBzBuCnCoAZiBx@qACw@U[c@r@oEmAbAaAAuAg@N}@[a@y@y@G{CmDMeBv@JMkAv@K|@kCRgFfA|@KqGxDdB~Dq@e@mBrC{@g@oB`As@KgAXe@xDaAtCmG@kA|DyERoAYyBNeAx@y@bD?Lu@rAwAn@mBq@gBb@m@rAGYgB}C{ExEd@~@n@zBuCbC^X_@e@y@^Q`@mB~@q@zC{EtBuGxB}B|@qBtA}@t@uCjAgBxAFvAsA`BhA\\rAv@GTaASmI~@_Cy@aBB{ARg@jBe@|@cCOoEj@qBl@m@SeBdAs@eBcAWqB{D@FcA`DkLjBiE^i@bBzAf@y@@oC|AmBqAuAtBaC@mBr@kEfC}L\\_@OqByAmBiD\\kCsGqCuBqBc@u@mGwHgQi@}EI}H~@mKDoDhDiN_@oFn@eBKwAfCeDf@gC_@iDLeBd@m@VeO~@aA\\oDd@NZ}Al@Vv@y@BcAj@{AIe@d@_ARTb@eBKW~@u@SWRe@a@{@h@QOy@l@i@e@{AJcD_AgDl@cEC_Jh@eDMoDb@iAQeBNcB_@aBLiGZ[?oBfA{Bj@{Cg@kE`@eXe@eDAsE]{Al@iEU{Bh@cB@iA`DuKjAeIIy@h@_AnGeCjHVAk@a@i@f@GWYpD|Af@GeAsIEuClAgCjBqN`A_Br@Gv@u@dDo@Tc@pKgAVi@dCpBp@KdDlDtJfOtHd@}D`AofB}q@eC?y@rAyA|@y@MkDbA{CqAiCh@sAeAk@gA@g@sAq@H_G_@}AaAKm@{@UiBiEwHIkF_DgDgAqHWsDD}Em@oDUuF~@wBhAcAd@gF^_Ag@kDcAC_AyAe@yKcAIi@yABoJbEyXlCuGvBiKx@oADaCb@gA@mCjCiBpCb@lAc@x@u@NiAjBiC\\yAdAg@xBsDBu@n@s@Cs@d@Ob@kBPJ@o@t@s@d@mDn@[VqDTGEaBn@Mt@uB|C{ELyBSqCdBoAn@}FjAsBt@sEn@H`@o@r@f@Vg@l@Nd@iCh@a@RPj@qAxBOn@uCn@d@|@s@`A@zD{Dt@APgB`@D~A}EnBsBnB_@X{CVA@kCd@qCpAsAdAkCCoK~@sHdDoADkAf@{@n@`@Vw@b@EfD`@j@kA`Ba@n@gAzAZn@iAPLj@_A`@AbAeDJ`@b@GIdB`@b@YxAp@AdAyBbABVlB[rCtAs@d@z@e@{@uAr@ZsCWmBcACeAxBq@@XyAa@c@HeBc@FKa@W^o@kAm@aEByC[k@?wB[kAr@kMj@cCB_Dc@uEmB}EHuCSuCVy@k@cFB}CfBwCEkC[wBiAwBc@uBCaE]k@K{Am@WiAkI`D_GXyB~@iBe@{AE_BReBv@aAyA{D_AsJ{DqDIeD\\aBPoGlDuGcAmAcCaKGiC^cAM_AwA{ASwAq@cAy@c@eAhAiCMiC`CEq@q@_AQwDTwBc@eGmAaD[wB_B_B{FbAcB~AiCuA{Ce@qCoEe@sAC}G\\eN]yDy@wBEcAaAeAs@aDb@_Da@iLHgCiBqG@oDgA_FwAaB_@eBwAuAo@qBc@EkBkCi@}BgAa@uAqB_@oB@wBa@g@PwAtAiEfF_XM_Bf@}Ky@gGi@uANcD]yG`AqCyAi@`@yAOFS_Ai@i@EuCY{ALiBbCoE^_DbBiDd@U`@mCq@eDeBuC]gGq@o@e@qC{@_Bg@wDZuBmBe@_Af@m@g@eCqJPmBUeATs@KWa@LF_EUkAqBkATClAqMO}A[[_AHk@aDTiBe@w@TcBc@eEZuEQYRg@SkCT}AO}Cw@eC}BiBo@Ng@eClBCz@iAZ}DKy@l@aC?wCfBeOr@y@Bu@zD}DpAoErB{BtDgO`BmEfCoDnA{RpCaOVwItAkKReD[qFtAiMHaDbBgCs@_CTy@`CAh@c@`FxAxBpCtC_@fAb@fBCz@^n@|AjBxM{AkL_AkCkF_AuC^yBqCaFyAi@b@aC@Ux@r@~BcBfCI`DuAhMZpFSdDuAjKWvIqC`OoAzRgCnDaBlEuDfOsBzBqAnEiB`CiAWiAqAa@hBkBhCoFrBmEw@cE|BsG~AQnB}BrB}G}BFuBa@g@By@tBiH{A}EgEcB[iA?eAd@{AMyBgB}E_Bk@UeCBsCc@uGLcDe@_D\\uBA{M_AmB_EmDiC]cBnBgBl@}FkCaD}DcAwCm@uG}@}DGqJa@a@KyJ{@cFGgHu@wF{@qCwC{EwEiDe@BeC_Gm@iF@_ChAeF|A{DfA}Fw@oDOoFu@{Aa@uB@iBc@w@aAcHxB_LAsCbAcLQqGk@_BiAqAt@mC}GwBeByAaGsGgBmEmAcAg@yFoBWiAuANoGK}LqAoBeCaIqAqAwBw@oDtCaBDcAbAcFOqBf@oAe@eFWwAs@}BKoBiEoCy@iAwBsA[}D{DoEg@iEhBuBjBgGnAcIP_DWiBmA{AxAqAs@sAwB_B]_DsBy@kBuCaAd@wDlB_BZsCoB_ByAoE}@a@cEgAe@r@aANi@u@?i@aBKu@cAkFnD}JGuAcCoBVeEgBsBaBgAEsCtB}Bf@sEmAkHv@aBSiLsCiFqDeDw@eBaBwAM}CuCkG_Bq@qAeDcAyJyJ[kFeAeHuDmJK{A~AmPq@aGVgHk@iIsK^k@x@j@y@rK_@G}EwE{DyAoGgB_EHwJq@sDj@}RnCaLh@_FAyDoBmHVaFdCoSfAuFhCgFf@]lE|@fAa@h@{@vAgHKaM^eIGcDy@wJmByFEuM_BwDqFuFyM{H}C?qE{KeCoA}KaNr@_DuJiCiAyBeA_JcAmCkBcAeRwCq@mBTcDw@{@??x@pAiBdOsBfD{@bFiDtJ}DdHTpAiFtDeDjFgMz]oJ~NaC~EuAlFu@pGKtK~@pTSvIiAvI}ErVs@nOpD~jBN?X|KbAvBHtJC\\qIdApBlKTbEk@`]cBfKoCx_@e@rBaDdFeApFuAlDeBjHqB|OIzD`@zGc@tCmCvE{@jDfH`Ht@lA@`AqFpIITj@x@kIhLcCvBeCjKmApBf@dHbD|K|A|AQxD[r@b@pBYxANrC[|IXtEWdCnAzKyAdDy@pEaA~Nb@zEtB`KG`YqCrIaBbB}@|DmFjBkCrDJnCsAx@_A|AmErBy@lDkAImBbDaFtFyAGsBjAiBkB{C|C_B{AcBSaE~CiEs@sE|HsBJ{@hAeCBiApAmAfIwCnDuArGm@dAFjCbA|AG`Hc@\\gAw@kAL}JzOsIrH}AvMu@dNo@dDg@jHVjI_@tOqDlOoEbMoDzMk@LTrG~C`MlBlM_@vEaBzHy@|RTrFc@zDXhCGfE^lInB~HhElHLlDxDbRlAlJxAjF@zCdAjI`CvGZvDfGfQxAfAxAtEfDdDpDdIz@jE|A~D`BfLrDbHd@pFjCrE|@|CdHhFjQpFzBlA|ClDbLzE`DlEoBD|AdBhCX|D}@hBn@tBe@cAbBp@MHd@lEk@tGqLpF{Dn@iAx@h@fCmApFw@`F}BvEkDxJcDvCLfBtE|Dp\\v@jBzG|ItA~DxAfOfDbUlGdObChDrC~Bf@jAl@lMo@zGlAfMhDfIGhLQbBoAvDcEpFM`IwDhKOlA_BrB}DzR`AnB_BfCkFxO_@xHhCzO?fJV|BOjB{BbHmFdIaFbMeDpEsHrAoE`DoD|@rZliA??wXceAu@oAY}A}EsAsCwDsAiIOkGoAoDkAeBu@Su@oC}Cw@}BcBkLuD_CgBoBk@_EMuBb@kEo@_Ac@qA_CmCcAwDD_DpAmBW}Ch@iBvAuFxHiGdBoAtBmJn@mC~DwD`DyDhGwIlGiKvCmKo@{FxE_ATeG`G}@tEGhFw@|D{ChE}D~CkAPuLtGcE~Cy@N}Bi@{DhCqFCuEjEsA~BeDvLi@Ay@bDkDbIm@`@QdAeANJhR[`CTvA_@bBmBp@w@xBmBpLeAhOo@b@sB[y@VgB`CaBt@?h@cF~Dm@tAQrC{I`JeEzIwGZFdFeC^aHcAwCgA{QwAeChBMx@Rt@aBdAeCnDo@~BsAjLoAvAqBYaAwByBT_GsCmBP]b@mBxEs@pFa@xGb@jANhCeAlHyAjHmBlEYFaJoJeEuBiDx@cBlCbBmChDy@dEtBfJtJ_AjGRdF^bDjCfElEfBjK{@rBpAhF~Qb@~FKrCv@|@~MhD`ChH~@vJnGtOBl@_@bAFz@ZjAfC`D|B|FrBtYzDbGdBpEf@~Dz@\\n@tDNnGYb@zA~FZ`Jl@rCJvQX\\Y`BzAcAI~@b@zA|B~D]j@Nf@eAVd@p@Av@XEh@zAF`Bl@~@p@lIAzDq@lE}B~CcAmBk@t@Nx@}@dAv@jBqBHRnBw@n@t@`A}Cj@]SEl@WSmBXRd@_@FZZ]HZf@i@@l@dAc@JvC|AaAx@lBz@JTw@JhBzATt@nBbAvBLjCbCoAn@Vr@kAbCv@^p@vBAj@tAfECnAr@|CGtAlA~Lk@lFV|KhC~Af@nBh@Bf@nB`@?Sb@Jr@dH|BdAKhBbArBIbAb@jDOjDkA~@bA~@kAbGZdDhDzDNfAo@|@PpB_@v@nCb@pFtApGPy@|AS`Gf@dJ]n@hBjDqBrAh@lBhDtBvB|C~FhEhDx@@|BcAlCh@~@w@pAVnAnChBbM?|@oBfAWr@xDxDrBe@jHf@dByAjBPrAy@pEu@]fAeAd@{A~Bd@p@Ed@|AdFN~Bx@T^r@zAjFp@n@zBw@?|Av@GkAlFElDRhAh@j@lFc@f@zAdDlDzAjDf@?AiB|@aE`FsC~BeD|@eDf@cG~@_@|A\\F^mAhCYrBtB|H@|Ex@`FDjCvA`@OjDr@pBpGbEb@~AiEtBv@hAc@VFfBq@|AxClChBTDb@f@q@tCNvD`BxDpEdAfF`HfFfE|FvDx@n@jAnBzArDNx@cBPrAdETbCdAn@zAbCnAlMjCVl@fBJd@g@My@Xu@m@yAx@o@gA}@p@iAjDJ|CoBzCXnBdAJa@PZv@e@pCfCd@bB|AjBvCj@rE`DvEp@`CUbBn@tBYnClAhEG|Cl@pKbM~At@nA|DjBt@hBcATzG~EzEbFhI`B]tA|AfDxAd@GfAjEx@NtAc@|DdHpA`A",
@@ -387,7 +737,58 @@
     ],
     "what": "Hallstatt ferry, Markt to station"
    }
-  ]
+  ],
+  "terrain": [
+   {
+    "T1": 0.27,
+    "T2": 10.98,
+    "T4": 0.85,
+    "other": 1.42
+   },
+   {
+    "T1": 0.17,
+    "T2": 9.1,
+    "T3": 0.45,
+    "T5": 0.03,
+    "other": 1.27
+   },
+   {
+    "T1": 0.27,
+    "T2": 1.77,
+    "T3": 6.53,
+    "T4": 0.75,
+    "T5": 0.08,
+    "other": 1.75
+   },
+   {
+    "T1": 2.0,
+    "T2": 10.53,
+    "T3": 0.45,
+    "other": 0.73
+   },
+   {
+    "T1": 3.52,
+    "T2": 2.65,
+    "other": 16.18
+   },
+   {
+    "T1": 0.48,
+    "T2": 0.1,
+    "T3": 0.15,
+    "other": 28.17
+   },
+   {
+    "T2": 0.08,
+    "other": 12.13
+   },
+   {
+    "T1": 5.7,
+    "T2": 3.17,
+    "T4": 0.05,
+    "other": 10.85
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  },
  "karnischer-hoehenweg": {
   "line": "{bd|GynwjAb@k@dAFzAjC]xCw@vAfAMrEbA_Bt@f@VhId@KvCvAjDzAFY|AdD]_C`ElDrFjBNlAaAzCw@kAfEjC{@c@dFxA?vAnAbAg@zB@y@fCdBD~Au@jEz@|AcBn@z@`CcCIz@^n@CrAhA`DrAtCnAEdAuCxBkBNu@G_Fv@LYkCr@BLc@QIZEdC_HhC{CpAsItIaHjCgRjAsBdFuDb@qCh@w@tAeKq@wDBgFs@}EDeE~@mHtAaFrD{FUAxA{FdDcCxCm@dC_DbBaFtAgI~CqF`@wDdEaFfBqG|Ag@fCcDJ}AWu@xBiDdAyDr@g@|@^`@_Bf@Jt@mFgB{FgCeAb@gCkAwCpB{IVgDa@u@L}Da@mDBaCR[_@cDVmBc@_F`@c@WShE}AnCeDKuCh@qA~@wMSUDiAf@wACkB^aAGkBbCgF[yIJcGkAwE]eFJw@g@oAa@_ErC}Hx@k@KeHN_Ai@wCb@gCtE_J|AmAJoBjBaDrBbBpAm@w@]d@wAYQv@iBIeCsBaH{AcA}AgDIcAn@uHHmJs@eX\\_I_@}BRuASIlAiBz@]r@uBm@pAElAd@`Cn@bAtG`CxE^rCiAbA}AfB@b@[vB|BpBqAzFW|@YRq@gBoB?mDdAyBLmDOqAeB_BRw@GqDPkAw@kGkAcAmAcCyCuAaBuBgDgCJwFfBsEt@yDfAqA|E{Al@o@r@aEFkIi@gDPaCeAgB`@yGa@iBo@c@xB_P|@wBBmCvA}A@mBv@wCL}DfIyOlE_E^kBDqCrBiF|A{B|@gDtEgEjBaDF}@g@kBDyBdAwB[qEbAkEe@iD\\y@a@]q@cCNiAr@J~BgBx@aDz@y@FyB|@}B?q@j@u@?qAt@kDbEyD`@qAdBe@x@X|@u@pCIhCaD^gBo@iJSKu@iGs@u@e@uCeAaBs@kCoCmBZ{BMiFPsBUiBh@{DqDoRoCeEMcCcCwGuFeHHS_Ae@jBoAKOVYS]PUtAWi@wAPc@z@Fx@eAdCfIfClBdBjE`DbArBKjA\\x@wBv@e@x@aC~FkI`CgB|HaAhDsJ[uAl@JFmAnC{@FaAdAe@C_APJn@sCjATvFgAlCcHQqATi@e@cDrA{CeAiImCuK{CoFGkA_AqBm@_DJgB_AmKyC_Dk@cDb@e@f@HX|AfAXlCYh@}AVh@Pu@Tl@vAsA|BpCAs@NjB^eC~@m@z@wDGaB_@_@OZe@MS{@fAiCGY`AsAt@sEg@ErB{EAa@[CAmCOBMcAcA_@sB^So@[kIPcDa@w@TqBWLfByEHiAs@_CNiDWsC^uA?{Em@kB?yIVoDMoB^_Dt@yAEqBl@kA[kBwBqBa@wCa@YBmAyAoDsBcUg@yKyAsD}@WiBaGq@YwAcGsAeCm@uFTaBMmFiAwGAqBP[e@yFeAgEBcHvAqI^M`@iBm@kBSyDpBwFpBsBpAFxAeDzKY|CcAr@_ArB[n@eAzASb@k@?mBx@aDbB}BPmGQaDfBmDT{CjDcAdHwGiA{DNuCgAwHgBeCuA_Av@oBx@q@VqAzCeEx@_EjBqD^uBKyHeAB{EkF{AuFkDqD{CmAyCoC_BUi@w@g@{BgByBe@wAmA{JMmEc@wAeAYaBcBg@mCLoA`AeB~DaEfByDh@SKs@Zk@SG\\M@{At@mAg@ENQw@MwBoBUqA\\iHeDyI}AkHM{BLkCSoFTgCVoA~@KJ]@TVo@VwC|AkCTqDeA{DhA{K{@}HOoIeC_JZmQnF}GjE{MbCs@xBiHv@{@b@yBb@k@`@aDGoAhEeIf@aD?qBd@sB|@}Rl@wDU_I}@sCOwD}@oFy@JLuAk@EFi@o@AmB_EyAu@{@aEiCgEU_EuAkBBeN\\QHmARBEmA|@^d@oAHmA]?l@_BtAi@I_BaAe@JW_A{BfAqH`CoAz@gAL{@`@v@dJdAbBvA`@]pE]h@iAtDmBl@}AnA`@hCk@|AeCT^p@cAJiBz@eBVyJz@sCMaGfByCv@gF?yD\\a@tAKfCeF`BcB?aBpAmDIkF[e@K_By@uDw@UE}@m@u@JVDcBbBaCbC_AD[}@}AbBy@R{@b@QE_Ab@[f@cCe@qBGgB[a@lAwAbAeDKmCcAgC?oFh@d@D_A`@RBkAxAbBr@gAfA_ECuAhA}@q@e@AmBh@A@{@d@[LmAj@Uf@aCjAWtCp@s@aEm@WIq@|AiDt@iIY}Dw@{ClA}DY{Fh@wEg@sCGiD|@mGWoBl@sBa@gHRiDpAgBv@eDHuM`AmKvA}BH}AvAyCIqBtAwC~@wIfAsBb@yBdBuCWyDhFF~@gBGuC~Bc@v@RXo@bCa@`@aBBgDx@qEEo@b@cAIkAl@]SaF]aAf@_BCqA`@aChAsAd@gLK_CiAoCv@}Ko@wAb@kDK}DzByNBkF|@mGGaHjAqQxAiEBqAvA{B_BiBLaGq@uEX{Dc@oCp@iBt@}FKiB`@sHoEo\\v@qIqCyEgCcI}@yDu@cHMkE`CeHSaBgAaBDiEoCmBoG}Hm@yBGmCiBgCAy@Ze@Cw@f@sBI{Aj@Qi@kAr@_@c@iAh@a@xB{GtAb@z@dA~Ea@|@|@hAJzDq@~ErDvBVnBfB|Bk@tBZrDyBxAQtDoD`CgDd@eCAuJVmBf@oCdC{BfAqCr@kI|AiCUIbCq@Xy@dASE_BRE^iDr@u@FwCNc@hC_AnBoEt@_ERiFtDwRDyBdBcAp@oBlBv@z@i@dAXh@iA~@`@xAOs@cGf@kCX{Eb@qA{B{E[ZOYRg@WiA~B_Gh@gF{@qF@gCwAaDe@kCuAeRmAcBg@gCiAiKIoBR_AaBg@Wu@VI[}@XqFl@iCUuEd@]AaCu@{Be@_E~@qGKcEcAoCHYuA{@m@gBToB]sEw@mBi@wFiAoBIsAmBsAMg@aAEmBcAs@Tc@cB{@He@cAk@?o@oBcAo@_AmDHa@eEqIOyA{AeD?mA`@_@q@}Bm@q@GU^U_BcFmAqIwBuCbAU{@uCLwD~@mGAgB~@eEOcAR}Az@kBs@m@UyAj@gD@sD]w@AqBi@eA~At@Iy@s@_AR_@vAfARz@RK_@cCgAkC`@qFu@iMPeBPKXpCt@Xl@yH]sHiDuOeAcHAuETaC~EzGr@fBv@h@\\}DfBiBn@gEEqFz@qDQuG\\_Go@qADkD_@yFHcMXqAwBqIMuDVO\\^FWu@gEzAgF^CfAlBfBcNbAmDzA[fAqDv@EhDuBF{Am@e@YsB?yCbAs@o@MLi@~Ac@HsAbBsFKs@mBmBc@oCnAyGvF_LCuCt@cA`D{KKoEo@eAeAaHuDuJc@q@Uf@OYmAr@LcAa@AFw@a@NF_AuCQDq@Yo@FiAhB{EIuISi@`@cAa@ED[c@a@P_AUME}A^A?uBlByJSg@J}@c@gAv@sCDaEr@yG[aAh@aDdDiCP{DWG_@kDoA@k@cEu@|AyBD[KZsAIsAs@d@_EwB@uAnAmEt@iF?oGg@iD`@}CPuIw@kAIyGaDkFMw@_Cu@]yAkCoB{A_H@uBdE[`KgILm@OcB`@yA\\qJq@qDKqFPqAnAmCBmAdDt@b@s@`A`AbBRjAm@hAjAh@MfBvC|@{C~BoBt@}AbCmIvAaAfBUVe@XP^sA]_B@iB\\DDg@RHxB_DiBSFaCkAE_@qAXkLc@LP{AlAmGp@sAx@g@UIZoAKcBe@t@w@DW]^kBo@}ASsG`A_BvCNKc@Ro@pBq@pBmBnDqH}CQcAm@JmAxAkAiAkBf@{B~B_@tKePfAlANMp@n@\\QH_AhB{DZdEMbBb@PjCwB`BmCtAq@z@Tb@~Dl@yA~A{@hDmAp@Rl@gAvB_AXLfBkB`CCxBaEb@oPtAmC~@qE`BaBdBmDn@yDn@c@`@eBF}@cC\\a@b@B_Bg@b@C}Ai@t@@oB]PFk@SAg@f@GaBe@bA?oBe@r@RuCu@f@n@kDfA}B|BoCHsBbAyE_@gLi@sE{@aD}@_Aq@uBsBwNPeD]Su@}Bd@_DOoARcCa@gAJuEt@_G\\_@U[SaE]HNhBY\\ChBc@WM\\iAiDmCq@W\\_CKmAhBwEpAeDiFkB?o@d@GaAcAw@Rw@IuAu@sCl@cDUBIyBaCiGJoIqA_AcBEeAyEkA}@SwKc@e@b@d@jCsBUoB[M\\_@EeAtBmGlAmBx@sD^[tBwK@{Ci@mEo@eBWFDo@a@u@h@uBS}DZ}@JoCa@_Bj@eE[}@aABGm@p@wCGm@|AuE[oBvAqG@iAp@sANkD`F{H~BmLzCyGv@_Et@eBAsBrCaA`AqKj@{AHoBp@gAp@uGtBqG`@oEWuGiAiC`@qC[}CJu@w@w@Hk@o@eDNsBn@aAy@s@gAqCLiF[a@^gHqAiACkBc@o@VcAIgC`BwAMcAf@eBo@s@bB_@TiAoBwEuAOq@yAe@Jb@mDB{D_Aq@UwCe@Sr@sBvABXSIa@r@EXoCE_C^i@z@yF[gCd@wBFqF^gAo@{Bj@u@PkBt@a@j@mDMqAp@KnA~@NeAi@kAf@[?oAb@aArBaBd@aDlDkDdDm@wAwDl@aCQaD_BmCyAXu@wBa@Nh@wH[_Bn@kDJmHCoEe@qBGqDiF_OcB}Be@cCqAeAkAIMc@Lc@z@Jh@e@XqCp@}AxEJnEiCnL_BpD}DxAq@h@\\bAyAnCeAx@gC\\OlA`@dAaGi@yJxA}BEoFjBqAbAeBlAwF|HsDrEs@rD^dBx@n@a@vBuQ@}BYyAHgE^{CzAwEvA_AJe@Eu@pAgIg@{Fh@mAx@eGd@_@XuB|Bg@lAyGlE{BIm@^mAz@_A?oCv@_Dt@aA@cCj@oAt@oE~AsCVeBn@s@j@An@oG|@mCn@Gc@u@x@_@hAmCPkBlDeH`@uBbAsBPiCt@sAb@uCIaFt@sAPsCz@oBScA`@cEbB_G~AkAD}@mA\\Ze@\\eCAyApCsJfBkJhA]vAoBf@uC~GyBpACnBoMFoB`AcE|@eN`BgIe@aCL_Bg@qGp@iFCsBq@cDCmDd@_HtAwDl@iG|@wA~@mEp@iAzBu@bCqCjC{@|AwAbD}Jt@yA|@W~AyCjFc@p@k@Du@mCaANu@cBaA?a@eAg@{@wAb@{NUyB{@_@G{@f@cBO_Bb@qElAW|@aBf@EXmAw@iIj@wBCaDZoD|BeJ_@oAkA}@IkA_@He@_AKkA[N_CkLv@wCc@wFNeC`@c@k@{D`AgIDkDk@cCe@g@By@gAaBUsA}@TeAeAcCuMkBc@d@cH@oErBwE_@eC^wD~@m@kAcDTkG_@wFLu@xAQRc@aDoBcBOZeAdBc@Jg@a@}A?aHgAgArC{DnB`@PYOeI~AeEC}FaA_B|AW",
@@ -408,7 +809,42 @@
    "url": "https://www.opentopodata.org/datasets/eudem/",
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
-  }
+  },
+  "terrain": [
+   {
+    "T1": 0.53,
+    "T2": 8.23,
+    "other": 2.75
+   },
+   {
+    "T2": 10.75,
+    "T3": 0.4,
+    "other": 0.1
+   },
+   {
+    "T1": 0.2,
+    "T2": 3.17,
+    "T3": 13.4
+   },
+   {
+    "T1": 5.55,
+    "T2": 6.85,
+    "T4": 0.03,
+    "other": 0.95
+   },
+   {
+    "T1": 0.1,
+    "T2": 5.1,
+    "T3": 5.83,
+    "other": 12.58
+   },
+   {
+    "T1": 7.4,
+    "T2": 7.4,
+    "other": 6.63
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  },
  "steinernes-meer-huettentour": {
   "line": "egr`HemmmAyCoEGsAwA}Ak@gCo@D_AqEUXJrCc@k@OhAGkAiAqD{H{E}AsFqAy@MoCQGq@lBMSOyFf@yG_@G]nA?oAgB}Da@gEAuJs@_CwCa@{CiB{@Hq@_@Up@iBq@WdA~@fBYbGY~@iAQSlBcCdFcBv@JyJwBeG_BuH}Ac@`AUX_AOy@]p@u@yAqBlA\\gGUQVSe@WRQMa@m@MCq@^MMQ`@i@@a@_@I^aBg@n@IaBWc@[TCaA[@@mAgAoCe@L{@q@b@s@Gu@}@Ae@eBQVp@kDf@qXI_B_AsC_DiAsEcKtBoBz@cD]kFi@}BaBoCuBeGyEmEgALMW[f@{A_@aAb@eBrDMo@{@g@Y{AsAD]]yAyDgIcBg@a@I}@_AcAEo@gImB_DmCcCg@g@i@HMg@IW[z@u@i@MCg@gAmA{@Cl@k@u@Wv@m@y@aAo@R^yByAJ@m@k@OH_@gB[aAoACq@xEgMSOXu@sCcDsCf@{@pEsBpDgGj@q@b@RoAOi@iA[wNlBmAfBcCb@]fBo@f@o@xBiFhAoAWmAz@w@IWpA}CiByDvCeCd@f@n@oB~@e@fAgEvA_J_Aq@s@q@nBQhE_@T?nAyA|AgAxLkBzCwBdAaDnCk@fAu@Uq@ZgAdCJv@mDMgDh@_@f@uFm@tFl@^g@fDi@lDLKw@fAeCp@[t@Tj@gA`DoCvBeAjB{CfAyLxA}A?oA^UPiEp@oBp@r@~I~@fEwAd@gAnB_Ag@o@dCe@xDwC|ChBVqAv@HlA{@nAVhFiAn@yBn@g@\\gBbCc@lAgBvNmBhAZNh@SnAp@c@fGk@rBqDz@qEnAe@rCD`C_An@VfE{Br@Bl@x@bEnAl@w@tA@pAaF`@gDx@o@hFz@dAnBjB[~FdDTh@nCwB|@}Cf@]|@gEd@IAaDdAeFd@g@`AqDb@STmAhAQ|@iAZ`@~@[|@w@Jl@rAkAXyAv@MnBoBfA?f@|BpAAnCiBd@@tBgFhDcEd@gB@oCpB}DpDGL\\lC_@Hb@Wb@r@|@a@f@JVvB|@j@bC@jBdD|Cb@IC_Cx@IE}D^j@P]F`@p@AH`@QAIl@VrAhBpBVxCZY^lBjAx@Gk@jAPFmA\\F?uB^s@Bd@^o@^lAh@e@D|AFi@r@a@By@JZ^S@a@\\RBbBJUF\\Nk@Jl@u@dCPxBxDfEbCLfAhEj@{@T_DfA|BtAzFrCxCb@tBhBp@z@UbAv@tBKGkAp@GCg@t@gAR^Ve@`B`C?q@n@}@H}BXXV}A`@SlFh@zAz@lAfB~Ej@~B}@pFz@fBSdBkAhCcDvMgDh@Rt@zA`Br@|UbApIpClLvA\\y@tB_BjD}FxFc@~FgDrB]zLqIpF{AlFXtF}@|IgHdBi@nCJdV`JfBbIn@]tBtKtDzJdA[jAh@n@pCvCpC",
@@ -429,7 +865,30 @@
    "url": "https://www.opentopodata.org/datasets/eudem/",
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
-  }
+  },
+  "terrain": [
+   {
+    "T2": 1.65,
+    "T3": 0.93,
+    "other": 1.45
+   },
+   {
+    "T2": 3.85,
+    "T3": 3.07,
+    "T4": 0.03
+   },
+   {
+    "T2": 6.35,
+    "T3": 0.05
+   },
+   {
+    "T1": 1.03,
+    "T2": 0.45,
+    "T3": 2.1,
+    "other": 4.2
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  },
  "haute-route-niederoesterreich-schneeberg-rax": {
   "line": "s`fbHqnz`Bk@cAm@~@]Ya@Vg@{Ao@JmCvDyBVgBo@{@sAo@|Ay@aBwKdFwBLkEgDkPyDuAd@cB`B}NjB_EzCkEh@w@bAqDhBcElG}EfDkFtFyHrCaHnEuFfHeMrKsHhKi@zCgCvEwB`HuAvRgCfNw@pBsB~@Uh@OWwBdAsAAeAdFAnAw@\\{C|GmA^f@pCJfDi@rDFpEb@`CfA|BVrAK`@uHaEcFsAgBiB_@^m@hEAdDoHlA_Gm@sBxCeD|I}BZwGcBaRcJqAI}@|FwE~GA\\z@aArD_AyBnTiBjIyGbMaBzA{F~IXbAFlLp@jHQpK{@zAmBnA}H~A]j@nAdKxBxGGh@aHVcB~@uCR}BlBgCEy@bAfD|ElBjNTtLc@dBEdBkAzB[zBl@pEU|Jr@rGs@j@gC_@yCLk@b@oA|GJzDYnAqDXmEfCiCf@{IaBe@VoAlB]hPhBpUWlA_K|EkFL}Ki@oBp@qBhGcBvLkAbES`Jn@~OaA`Fj@jGbEnKrA|A`AdCjDzLrFhOh@Hr@hC|CfArCnDl@bFd@`@lAIhB|BiABjClH[`ErAjK{AdAYyAeFeAcBxA{Ab@sAdBuBN}BdBgDnDaAvEgEjD{CfKg@EqJzEUnAyE`EoARg@bAJd@iFjDe@jAiDMcBl@_F^wBkCeEfBeCtD{ATkD{@u@ZmLzIcDjI_HnHs@|CqGhG}A~DoCdA}BxD{@V{Bk@sB^sElCsATeBlBmIZ}HiAyBmBaBgE}@g@aAoBk@U[\\c@cAeKkHsHoBkCsF}DmCx@tEL`I_EfR_FvIoCfKnArJu@tOcAlDeD|EeCnRy@vAy@ZjAjJhFxHf@vC\\dJfFnLz@rECtCwCpJMpEdC`SSdBtAjMl@zNvFjL^dBrFvDpBxBnK~OfBxDzAjIx@vBUtDH~GmAnMz@hFiApE`AtBrCbApA`CzBf@zIlJlD~LhEfVpFhNr@TVaA~@k@fAmBvDeBP~Ab@IPtAl@CZfAp@TKj@tA~@`BdCf@B`@vEn@fB\\|D~@lCAlAj@`CRvIZhAB~Kp@tCHtCj@fBXB_@|Aj@l@SdAn@tUt@~N`@XTnAbBhAp@pAzJhGfCxEtBb@zCs@tEjCfBfBr@tBDfAZE|@~CG^`F|FjDPbAjAb@q@r@j@Li@Z`@zA?f@lC^eAZDPfAXCVf@?~A^xBvA`Dp@XMnA_@R@zAlABZfDbBS~AsItDTjDaBxOj@`Ce@lDsCbDVpJbGzDn@bIgBtHgGjA\\TtBnC`DzEzLpKtCxCtBJt@]RDz@STLz@Sv@Y?uAbJYhHY?H^c@l@?|Ba@v@?fAm@b@o@dDJf@m@vCKvCYPqAvGeBfCKz@eAd@U~Bi@f@WpA}@h@k@xBRdGa@nAfBdCRvDh@n@f@dCWdCq@Z{@vC~ATzAs@g@rDn@F|@k@AbDbBiCJz@YtERlAnBzGdCrFRe@R^`@qFVKdAvAd@rCv@~@bEDVpArEvCXhAhB`Cp@dEtBpExApAzAxCvCvC^?@hCrCuAc@~CxB[oAzCr@pEzCZCc@p@@i@i@zG|@`@_@iA}A`@c@nC]vBr@NdKtAzAr@tEAhBrCbGxAL^iBdA~@x@Da@_Fx@Va@uBfAHJ]c@}@rEgDvDdAtDMSo@j@Jp@|AZ[dAdC@_@x@fAJs@\\d@j@ArBdGb@uANhAj@q@Hf@^eDj@o@GbAvAt@|AtKdCxFl@YN|AZP@_@f@x@R}@Ln@b@aAPzANkA~AhAc@bABbA^|@M`AXHd@u@Bv@dAW\\r@`@Mt@d@Ax@f@JFj@jAe@Cc@n@LJk@ZHD{A\\l@|@uBv@Tt@cBjCy@TRPa@R`@nBiA`@|Al@d@TUfFZ|A]dCZ~A[|IzEf@uA`@NPy@j@^Hc@vAN|C|@Ri@|Co@lCcC|BMv@r@d@m@x@Hz@w@jAVnBeAlEw@lAwE`@~@^mAbAYrBz@zCIjAZrJiEfA@r@j@dAzDhA|LUvEl@jAdBObAmAzAk@xADjEmAdRTnAv@`HqAfCoAyAv@aApCw@hQSvBi@zAIdElElK\\hFb@hBsAdIGzGt@|FtBReAnA[bGoDvGJjDxD`HdG`GtElC~HpAlChIhEpFpDhBxCxKlEzFrHbGdAzAn@|DUjDXfCw@~@i@xBqBrCOfANxAU`BfAhBvA~ImB?gA`EgBbBZxDu@jBGjB[PHXi@p@`AhCRnCbAfEwAjIHhAc@`CgBrBo@zBgBvCwCxC{BrFoF~CaEUeCjBU|A^bDuA`HVTKfAiC~DcAzFkCdIBjE_@d@KzAYLO`HTxBYx@u@Z{@k@aAmHA}CoEvIgCvBsAjF{A\\g@pAAnCIW}BzCUlByAGMm@Sh@Oo@Sf@Ke@OXk@}BMLE]K\\K}@Ux@]Ku@`H}AvHOnHt@vB~AbKa@`G_@|@GhDxCgBVb@i@rCj@e@zBMLcCZz@nGwQR|@xAq@G~Bj@xBhAv@X~CvAb@`@jBj@}@XlDNs@r@jC^Md@bBXJrA}@Bh@lD`FJpBa@jEaIfO}EdQsJdMsCvK_@h@gBXBZoAhBe@vBuAFsEbBwGzEcHhAsAG{FnAsChCgKbAsBvBmAWyCqCyDz@kAe@qBjAsBO}D~DcBl@{QjA@nGn@j@fBSUp@xAOHVc@bAlBXWp@bA^O`@R^bCt@MnA~GfKpDbKtAQdBl@~@I`AVd@~@Ev@oIfGeGhGs@zAe@lEe@h@w@M`AwB\\_FdAiCTeBjBsAJkASy@{HwGiAUwC?a@~BkAPgBeLwBuGuAaJcG_Ji@qEh@pErCjEUnC`@xCNzIw@dHyAdHaCjCuEdCzAbAvFr@h@~@NfE]bB{B|E?|AaAvGHzCe@bNoAnLcEvG{BxR}@dEuAxCc@~Ho@d@f@`Et@lBM|Df@fHIxEO?k@mFa@rE`D~MYd@oBQ}AZmArBlAvEvErD[h@xAjEyAbOOh@_@W?nCoBoA}A`Ba@pAc@bQJhKa@~@^rIfCdI~AjCx@hJvAxHFlIa@bJXzL~B|Gz@dGvA`CPpFhDlLfAlBXbC]fEN`BhEfHkBhHjC`@`BvAXxLdEIJh@a@vCcB^{DlIyCrEwAi@hAmE_@{@oBhB}A{AkAxCeBhMBbDf@tEjAwA`Iy@tE{C`@b@DbAc@|AmFxJkBhQuAxFmWva@eBvGWhHgIhUIpM_BbWq@vCNdFuAzIi@jAkBfAcD@wAn@gBrC_B|FVpMkAfB]`Er@vX`FlTT|DW`HxBlHrB|KrChZ?zDi@hJqC~JuAbVbC|MFnFqAxJkBlDaAhEgJpLeB|CwDnBTFJlAkDzCcApHZfDC`G|AzHzDrHlGrQhEdJnJlVbA`E~CbFtQnRnClEJjBjCpHMtA[OuDlA",
@@ -450,7 +909,33 @@
    "url": "https://www.opentopodata.org/datasets/eudem/",
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
-  }
+  },
+  "terrain": [
+   {
+    "T1": 0.65,
+    "T2": 0.08,
+    "T3": 0.15,
+    "other": 22.02
+   },
+   {
+    "T1": 1.0,
+    "T2": 7.68,
+    "T3": 1.62,
+    "other": 7.25
+   },
+   {
+    "T1": 7.48,
+    "T2": 2.57,
+    "T3": 0.83,
+    "other": 0.7
+   },
+   {
+    "T1": 3.7,
+    "T2": 2.0,
+    "other": 22.02
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  },
  "haute-route-niederoesterreich-oetscher-duerrenstein": {
   "line": "cukbH}io}AIl@oA?oDjHqDnAyBpBoCdA{CxCEmB|AsF`B{LCoBe@@}@tAiDhBc@i@oCg@o@_BaAPkAmAsCUgCeA_ADaBeAi@gAeGsBk@eC_As@iAyJa@zBeCjCYpCJhFOLk@{BiAmAGiDS@CjASFYwCgBkCiAoD[eBPoBQw@sB{CaEyAkAaCg@@i@nDeA~B_@nEsF`D}@jA}DrR_BbEyAhAm@pAkAlIqAtEQpER~AkCzGIfCQmCz@uHs@gE{BoDcBCkGjAsLpF_DAe@hBs@f@aA`CkFcDU}B}CgBuAeFkBaOiD@aCzEyA?JzByB`HU`GsA|Fn@xBNlDg@hMNbCr@nCJvD_AtM_@~A{AxA{JvC{AbFi@j@kBe@gBaCcAmKyBwJPoC`CaF?uBcGcJS}BaAkDP}Aa@kA?wB_BWcAd@YcAYBaDjBeBkBoFwAkBmAuARiFwEo@f@{AwAkOoUw@yEKgFuAsJmCyHkAGgBvC]FIn@QMeAvAaAEy@xAw@Q]h@oCp@gBgBoDuAwF]eEt@w@s@qGgAkBiAkGBqBu@{A_BuCuGw@Yc@kAo@Yw@eDkAiBwCuAkAO_BZSkAJiB`AqAxDcB|FIdF`EfFz@AsC^eCWuB}@cByA`AcAs@mEYsBTcFqAeATq@~@iBz@mHwCqELoAiAyBKkAf@_De@iAPz@lHuA~BiEz@@jCUhAuD]s@ZqC`FQlBn@lFOpG{@iHuBm@}AgBaBn@y@hAs@tCw@lAw@rEmBfCRpEKnAkE|R{Fn@uDlA}AzAgAIwBrBqDjBcCbDoChBe@WQkDqA}@AL??aCzU?`Et@dEjJpPlUdf@bNvMxFdCbE|FfA|DR|DYzDsCdLPpD`B|BtJ`DhCdC`A|DpBhQ~ApGI`Ae@f@cDWk@XiA`G^fL|@zILbRk@jDHhIu@rD{@|@u@tK}BvG]jIXbDEpG|AfSPnUX`BdA|AhBhIj@fD^vGxBfJxKvSOpE^tD[hCThKUjM`@~DqArEuB`^OrKP|Ac@lT]bE\\xEnC|LkA]qAwA_CvBoG`BoArAmApEQbFmAd@gApCqClDUtBmAM}@|Ec@s@a@PoEhJq@|C?jAy@yAaAFiDfGeG|HaEdLmEtHqAlJzBnOr@bTuA`KFxDc@tFDpBa@xBz@rEeEla@WtHf@nRvCbYa@hFPDl@_CPj@]`BI~D_@vAc@~@}ExBeBtDgBbISdDr@tYk@jBx@hJbA~DpEzFZxA`KtNB`ArApATdH`BbB`AhF_AfQpAtEOl@qB|@XzEiArBJnBY|DjAnIA`@}@Fe@z@IhBd@dCQ~BcG|NDpDr@bDjAnADzAaAUw@f@mCoBkOJRjEkCyDuCmAhCrCW|Cp@`D]~D]^rAdJgCnFsAvAq@`CEzK{@vFrA~CTvFp@NNx@QdBi@BAhD~AlIqAbHkAr@iBLjCvEgDXaBSqAaASZD~A{@bAZhEm@tCbAnAa@xBBnDlBzE@pCe@HmA}BQJLr@Of@qAaBsBDsBtDgBrHaAxAd@dG@rIc@jEs@hB}BxNAvIc@dGJhBo@fIpAtHnDhFtEhD`ArD`ACh@b@hDpETvEzBfHjCvEjHpHKg@vDtF~BhFbDlBjAjCtAz@t@|CrBpDtBzAb@qA^fAfAz@k@hG_AvC~AtDi@rE{AlDkDzAYjARvCMr@sClAgAjCF~Bv@pBjAlA]v@B~@d@nAxCdDz@lDSv@{AvAI\\\\`AqCtCJpDaDjCw@fAKfAl@|BKnErCcAlCyBpBg@h@d@n@zDcBfBe@rAc@bKgAdEOrCo@hCZl@`DTr@b@Fd@CrAyBtBA~Bu@rE_@Fi@m@BlASNuA[eAf@oAi@sBRWYcCx@s@s@s@BmD{AyDqD_AFo@uADrC{@F_A`B????kBkED_@j@XNS]oAcCeAgEpBiBB{AtAmCZcAYcBzA{ApDgDfB}HtAe@v@wAd@qD?S`DTn@WtDL`Bs@jCz@h@f@pCGfK\\pHOrEb@dAC\\c@k@EdCaAvFu@z@QdCw@rBJNS?b@\\a@VHVt@PRxDIdAyB~Dq@pCNpBk@nCj@`GsAvH\\rKwAnLwAzGg@x@qBv@m@nHRnIzB~JHbGOxAd@jDGhC|B`Bv@dBShELxLSjEd@jHiBcBm@BW~@?|CsA|ByBNqCaBsBjBqAfDqCsAFlJ_DqA\\`Bk@\\qAuAsAa@NfEYOBbAmAo@Ht@kAg@{A@oArA[bBoDzAwB?{@d@_Cw@oMf@aDScBs@gA}Ip@sCB}A]q@AcAb@wCG}LD]^HcAwHf@{@SoBPo@oG}L\\e@ZyDk@cDXeGWaCn@mDwDsHLOWy@h@]qAoC?uAgD{HuBoCaBaIcGaKbG`K`B`ItBnCfDzH?tApAnCi@\\Vx@MNvDrHo@lDV`CYdGj@bD[xD]d@nG|LQn@RnBg@z@bAvH_@IE\\F|Lc@~B@zA\\p@C|Aq@rCfA|IbBr@`DRnMg@dDbAlC|H`AdUb@fB`CnARpHl@rAzBbA|@|AzB|@TbB|@pBr@f@nBBjBgBbAWf@L|ArFhAbBbDbApDg@vIcErFgEtBChCwBzLsDzHwA|C~Cp@GxCsC`AsBVuBm@aCBeEf@~CtApCLdASbC{@vDaFnKeB`CgHjCsElFYhBBtLi@pJl@nBhAlAbALlAsA|FyKbCuLbH}FTF_CjF_AnEMtEVxI_F|P_@zE\\jMuBxGYzDcA`CY|BaDrGwEnFyBhJa@zKNpD[tBp@rIpAhHgBeAoBCqAb@_AtELnA}@tAcAxGuAdBq@rB~]rLGt@aELsDi@{An@qCoCC`@zAhC`@`CdAXEpCyA`B}C{@}@Ls@^_AfBg@g@`AyA?m@uEQuCnA}AkDeQ`@{Bb@zBc@dQa@|AjDtCoAtEP?l@aAxAf@f@~@gBr@_@|@M|Cz@xAaBDqCeAYa@aC{AiCBa@pCnCzAo@bJj@XeAfEvAjBjCdAhGbA`C`IbF_@nAVfCNzN_AhMRfV~@fCXnE~BbE~DhCzAH~@x@~BRfDg@lBt@dAQxCd@t@fAjAqAf@?fFxAv@v@`B\\lDK|D|A~DlCf@vAt@Y~JbGjBh@`@hArBTb@p@xEjBrC[j@x@bDRlC`F`E`CdMtMpFzDTjAzCpDXnBuAY^xBPfGEz@kAyAh@fHi@hMf@pBpBfDrEzKcA@R`AnC|DtCD{@tAhDi@rDoCvGxD_F|Is@~DuA~AKbC~BpB|EhCxGpBjCvBfMzEtDpGn@xB`BpB~E`P|@bAtGrBjDpQhAjCr@jItBfFFdAa@dDTr@?~ChA~E?~Dp@lBPbC`BdDbC~Bv@LhAhGt@dBh@I\\p@^hHnCpA}@hEh@^oAfEU~BHfC~AdJW|M}@|@_@zC]DaAbBw@nELpDyAhB]jCg@x@mA@kC}@m@XkBUMp@k@XoC?{DrBoDXmBtA}C`Ag@dAuD{AcAqAu@NcBsAkHoAm@b@wCpGSEg@lFHjC{@Dq@a@iAh@oAMo@`AQzDc@\\eD?wAn@eBGqAt@SdAeA~Am@dNZtI`AnEw@jJuAtBgA|DDrN{@`BqApGkAxAI`B_Ah@Hx@g@NIYHXf@OIy@~@i@HaBjAyApAqGz@aBEsNfA}DtAuBv@kJaAoE[uIl@eNdA_BReApAu@dBFvAo@dD?b@]P{Dn@aAnALhAi@p@`@z@EIkCf@mFRDvCqGl@c@jHnAbBrAt@ObApAtDzAf@eA|CaAlBuAnDYzDsBnC?j@YLq@jBTl@YjC|@lAAf@y@\\kCxAiBMqDv@oE`AcB\\E^{C|@}@V}M_BeJIgCT_CnAgEi@_@tAaHl@aA`BTzC_AVRdAo@nC}ENkChA_BhDkK|AXjBO~DhCVl@tBx@j@fArGhFfIZhDpAbDc@xEDtDnCpCOfNrD`IhKvIpChHfG`LdPr@FxLfJxElNrEvExAhDxBlKl@LdCxCnB~HnE|GnBvI|FlObA`AfAbCbABjBvEe@tUdBnIbDdAxGbLhCrJb@tDhFtI~DtTJlFh@dCt@r@~CpQh@h@@|HDpATTOhBd@vBT|Pn@xCpApCNlF~KvYdApG~E|u@Q|FjAhKY`Fe@xBA~DYbALlBqG|RoC~D[bG_AbCMbBa@XN`@k@`ER~Dw@rAEjATT?`Aj@x@EpAhBrAZ|@jC`BXIhAjAZpAh@BVbA|CrCBf@dAb@b@bAtEGtDvCxCpQLvEdBnFj@rLjCpJfEbJp@zFrDpNxA~D`AlAlEjAh@nB~@z@vAfFX`DnClArA~AbCxFfFrDdAvC`AbMInCsCdKmClDT\\pB]dDhBrEbEvEj@Wr@zBTc@vA^hB~BxCQlHp@zDIb@p@|Gd@vAA~Fm@`Jh@xCFrKh@vAgCjOnB_@z@mA~APnB[nDx@zBpBnDdAcBhDOlAPz@Q{@NmAbBiDoDeAmBiB}DaAoBZuAUeApAoB^fCkOi@wAGsKi@yCl@aJ@_Ge@wAq@}GHc@q@{DPmH_CyC_@iBb@wA{BUVs@wEk@sEcEeDiBqB\\U]lCmDrCeKHoCaAcMeAwCgFsDcCyFsA_BoCmAYaDwAgF_A{@i@oBmEkAaAmAyA_EsDqNq@{FgEcJkCqJk@sLeBoFMwEyCqQuDwCuEFc@cAeAc@Cg@}CsCWcAi@C[qAiAkAYHgDyB?e@iBsAEq@sAfCaD`AuAbCgBlA}CfGo@nBk@tGe@zHd@lCSh@n@rAnA|F[fFdAzG_AtBmEnCc@jDoA|CeA^}AxD[qLkAqGyGyGsIsGcFcHqA]}@kCHcAZOCyAkCgAkC{GuBkBmBvBg@UoDd@{AlAHlAqBeDq@[}DP}Cx@yBeGaBiVYa@Qb@WKI}@W@F[_@_@q@TqByAQtAg@TWpEg@@E~@_AYAWu@??bAwFhF@p@\\Ty@r@DjAeGhBuA~F}@QuCkESDnCfH~AfBrBQbB|DpCnCbApDuCiDeDJiAY}ErC}CL`IfDvC|BaB`AoGiAcHfBcHd@{DoEsDo@mKzD_AtFcAlAiHCuB`BcCeAgDf@w@rAAzErAjG?~@a@D}AwC_Am@aH^gDvEmBpGsApBkCnBiH|A{@xHmBfEeEfF_@tFiArCeErFmCtBmAzBeC|AqAxCw@vE}CvFmB|AAzAmExB{ApBwA~DaCnAw@pA{GxA}ArAgBgCsFXmBg@gDqEqFyC{Eq@EnA_@h@aCbAsDpDgCIkE`GeBjAGhEuITwDfArAdK\\KfElE~C~As@xDi@V}@vCiAtA{FVmAdAmExAo@lBK~CzAfMbC`ErBz@PhAiAZm@v@gHVoBc@yDAg@ZhBh@d@|BjAfAv@VfDWlAh@dAbBBr@sEsA}E`A}F_@S\\@|Bg@vBO|DeCxAkAw@eE`HCd@N`Dl@jEZb@dBAhE}CrA`AqBnNwDhOvBfGFpJ_@vKP`AhAnAt@pDbAnBzCjBSlAd@jFfEjDBhKh@dCbAm@fA}FnAy@r@_Ch@eEh@}OrAoJb@Z~AdEzDtBdD~Dt@hGlAdFtBc@dEyDCzCgBtJEfSgCnKt@tRpB~Fh@kAdC_AzA{EnF}Iw@`EYnGjA`b@A`Gr@fIfDvGh@XfDMrCzJc@dHxBlCZ`Bt@tHC|CtA|NAdEbEl\\xAlHnBxF|EbKdCtK]pAj@lC|FfJpD`MvJbQnAlMMdEx@jGfBjFzApTr@bEtFpMl@dE~Bs@Zx@RdFzB`PQhGqAtEmAxUXxBxArECvBf@nCrAjCz@hEAxRUbAn@|EUjJL|@g@Nw@e@yBoDy@wHsAdP`@~Dz@xBFpBe@tKTtCcA~GtAlChBbI~Ax@l@`FD`E|B|NJxKoCWs@|@?tFy@tGKlEtA|Is@`M_E~GsCd@aHpImByAaB_GiE{FsCcIyDoCyDv@{BlBaJ}A]p@MlC}DtE_HhBs@zFOlLx@hHkA|BQnAJ`I[lCJfEo@hGcE`QeAj@}@m@c@t@gAvH_C~CH`EiBxAq@fBwAaBW|AV}AvA`B\\IbBvChBjAzCz@pBKbDl@tFMxCoCjDp@rFeAxEZnCz@xDuAtBZdF~EdCvA~J~JpMrClLbHxL`Tp@InByBvG_C|P}CvCuAjBn@l@~Cf@PrAgKn@w@\\Vd@vErAvB^{D~DgEf@_EnAy@xEF|Al@Vf@lAxFoAxHBzA^hCbBbCdG}JnABbB}AbDkHqAnL`B`DfA@z@`OvC`JbAdBIzC|@`AGdBxAz@@h@p@L~@xGbDfATzAe@tAZbCx@vB?jAv@rAxBrJ|BfEdBnAb@tBf@j@GZr@z@On@h@~A|A`Ah@Gn@tAAj@fBnDzAfApHf@vAj@bBxFdIbI|@nCl@h@tAQFi@hAVZo@lB_@|@f@xBxDfIvChBbCbBr@vClDrCrBXpD~@vDTpIYlCVdFpCvKd@nTwCyAsAv@yAdKO`Ii@j@SxAy@r@sBdGsB~BhAbDb@lEItAzBvN~B`HpIdL`IvNfFzC~ArBlFnCq@rCQnENxIgAxEjIdDbAjBbDpCj@pCPAAoA~CjMhBnDfFbCnD^vMvIfElApAO{@vAQtA~HQnFZgDjD{@`Cs@lHwAvC@bC[vAX?^cBJhD}AhNKxE`BzKK|CgAfDwBjDuF`Dp@z@vJfEj@lBH|ChC|Oi@hAq@VxCnFpDeAfEpB~CIz@nCNfIdDmAtBbBr@jCrAfAbGdChGz@xDlFdI~W~CnDpAhKV?N~@d@~GjAzEw@nA~BbI~@~KxDvMOzI{@|HAdEuAxTJdI{BtByEgEqCkAeJcHaH{D_BkC@wI_@oB{@gCaAhAMY",
@@ -472,7 +957,53 @@
    "url": "https://www.opentopodata.org/datasets/eudem/",
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
-  }
+  },
+  "terrain": [
+   {
+    "T1": 0.98,
+    "T2": 5.23,
+    "T3": 1.82,
+    "T5": 0.05,
+    "other": 9.25
+   },
+   {
+    "T1": 0.08,
+    "T2": 1.12,
+    "other": 25.5
+   },
+   {
+    "T2": 4.55,
+    "other": 17.25
+   },
+   {
+    "T1": 2.97,
+    "T2": 7.83,
+    "other": 4.72
+   },
+   {
+    "T1": 0.27,
+    "T2": 4.52,
+    "T3": 14.85,
+    "other": 0.93
+   },
+   {
+    "T1": 1.95,
+    "T3": 4.83,
+    "other": 12.1
+   },
+   {
+    "T1": 0.3,
+    "T2": 0.05,
+    "other": 19.65
+   },
+   {
+    "T1": 0.48,
+    "T2": 3.07,
+    "T3": 0.05,
+    "other": 17.08
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  },
  "wiener-alpenbogen-rax-schneeberg": {
   "line": "yj~aHuaf_Bb@|GsA`DZpDAvI^vIq@fH`AbUaAzGOzEuBfG]jCgArBqAtHeGzIkCDcFrByH}AgC`AeJfI_AzFgAxB}FsBG~@gCfDkBr@qChCGj@mB`CsMlNuC|EmDrIaBlBmAtD{C`FiBhBJb@r@J?l@tCf@z@jElAFn@rAfBrApBAfClA~CR|@n@zDrFLzAxAhE`Cf_@s@bFm@v@}A^sArCaBXKzBwDnEcAnDuAxAJ|@k@hAVbBn@`@PpBp@f@tA`DyCYhBvDaABqBuAaHo@fAfCrCpCPtCnAjA^bEeBgBvAzH|Al@fDgCcB~FsD`CNTO`@`FtBtAkB`Ag@cDpCoC}AkB_@_C{B}Cq@s@eAcEcBaJyGmF_Jm@AkB{AyIaE{JkLyAo@sFSa@_A{@qIqBqGAwAu@cCmByBBtAuArHHhAc@`CgBrBo@zBgBvCcDjDcAhDoCnCkCfAaEUeCjBU|A^bDuA`HVTKfAiC~DcAzFkCdIBjE_@d@KzAYLMfCPdHmAbAw@i@v@h@lAcAQeHLgCXMJ{A^e@CkEjCeIbA{FhC_EJgAWUtAaH_@cDT}AdCkB`ETnF_DnBaFbDkDfBwCf@mBzA}Aj@yA@uCvAkIcAgESoCaAiCh@q@IYZQFkBt@kB[yDfBcBfAaElB?sAqIkA}BT{AOyANgApBsCh@yBx@mA[yBTkDu@gE_NeMuCoFq@qEk@yAyDsBiBqBeCwDgBqG_IqAuEmCeGaGyDaHKkDnDwGZcGdAoAuBSu@}FF{GrAeIc@iB]iFmEmKHeEh@{ARwBp@cPjBqFmEwAqB{AFsCbAsCvCwAhAIn@oDy@aDxCpDcA_E~Ax@h@hAAoCeA{FnA|@pDT|B|DDcDbBkFOeAqAwB~@oCR|@rAH~CzA@e@k@cApBVg@_Cx@PhAnAYcD~@rAOaCfAfAd@rEdB{Fp@s@@yAoBkEYyBn@aE|FkKLsAgAmB_C_Bd@g@eBaA\\qBjIWSqByCsBQo@B_AzBuFDo@s@qApDyFlAqDRqBlBiEpB_CbCoEdAeLnB{EdDuRfCeDhCuAnB{DzD_BBkBvAcFHmC}@_E_@{LwBePqCyMi@gMpAaGpDoBlAqBBm@cDsFmDwCyALEiBs@wBiALEcGcE_KfBsBb@mB`As^pHk^xBsR`EgTGcHXmAZ\\UUUr@LfGqEtUyBrRqHj^[dFUfSi@bFqBbC_FlBaBxBq@hEXvMu@jF{A`DiJnLuJdPyE~CuTlD_ObEwAM_B_AgFiFwDq@w@j@aF~K_CdDsAf@_Bq@k@_C{AmC_Ag@iABo@nAUvCgA~CJ`Eg@`AmAh@OpCmDd@sGhCqEeBy@h@Hs@s@bAMpBSJCxGq@fD{GrHcFYeB~@cApCm@dKeHlCmGh@sAqA{A}IH_@wAsFu@cH|@v@I_CfB|AGwMTsNj@yFrAsEOiA`DqG[}K\\eA@rA~@v@F_BVXJ[Rj@x@u@NiAfAaAHwJ}B{AGi@jA{CJgC_@sF_@mAHYTZ`@kCv@q@BcCZgAkAe@FeAK_@YFFi@e@PR_@y@IKm@d@_CZV?g@NLNaBf@@c@qCl@iBHT\\oBPXVq@t@~C~BTRf@Hm@wAsAc@gBj@|@zCj@Kg@iAY]u@AoJgCyB~DjBLxBl@zACiBp@aEk@eDBwAbCM`C}BLy@SuCuGiRmEkAc@sAUHFz@??YsANiCKmEy@wCsFaDiGgJu@yD_@QmBt@qBy@bAaBi@eFtAaG`A{JhC}MFs]k@qF}BqH{LuN~ArCt@zCsDgCiCQ_NvEyBnDmCyHcA?yAt@{BlC_H|KaItJyArCoExPoA`LShFRbDKvIqCn@eBzC[kA}BzCwC`CQdAyAwAZqIi@wBUlAe@yAc@r@qAmAGdBi@cAy@pAgBk@uC}DGxAOCHfAUd@g@@A`BiE_Bw@PGxAa@|@JTa@v@UvDuDfHyBn@{@a@[|AZLC\\yATgBxBmB?_DdCiBrGMdDwDfZ[dG{@nD}@nI@`CeAzDmDpx@QrPuCpNs@DNzAYjBmCbDa@BoAyByCuBqKuCqJoPcA_Au@AC~AsCx@cMtA{Do@{GqEuC}@cBKmDrCaCd@yOk@kD`BuDU_BrIcBR[gDmACA{A^SLoAq@YwAaDi@sFg@Iq@eBa@IYd@GkA{A?[a@Mh@_@ESe@c@p@cAkAkDQi@a@wD{EF_@}@_D[DEgAs@uB~@]b@^??c@_@qAVuAaBuEkC{Cr@uBc@gCyE{JiGq@qAcBiAUoAa@YeBue@ReAk@m@^}AYCk@gBIuCq@uCC_L[iASwIk@aC@mA_AmC]}Do@gBa@wEg@CaBeCuA_AJk@q@U[gAm@BQuAc@HQ_BwDdBgAlB_Aj@W`As@UwAsCyCuIiEgVmD_M{ImJ{Bg@aFmNDaA}@gElAoMI_HTuDy@wBgBkJkNyToCsCiEkCk@wBqF}Ks@iOuAkMReBeCaSXaGrCaJm@}GyF{M]eJg@wCiFyHkAkJd@O??gBEuCsI}@_AmL_UwF_AsBIdArJw@tAqAj@}E_@kCeAeC}C}@BmA|AoA|Do@ZsBfI{EaC`@n@}KRmC}B{BeDvA_DZyB[uEAuGu@oC?mB[wAN}Dg@aDX[b@sLqA{JsA_DcAmFfAiEv@oGOiGq@g@`Ak@jAV~@vAJ`Hf@`BOeBXmF\\wA?{FiC}BaCoD_@CkAfAeDqBwCiGuARwAnBgCPuB[aCkEsCsBuCyDE`@WCuAuB_Cd@wA_@qEcD{AgKOqK[oByAgEwA{BsAoGgBcDsBqJ[yEyBaKQeHi@yEr@aFWoHw@mAgB{Fu@_GyAoDQDu@yBGuAcAqAc@cEc@cAL|AQbF_CfGZlAxBZwCj@aDiEhByGwAyD?iC[yBqAcA]iAFsC[cCcCr@}C[gDxHu@x@wEBoFeBs@d@uA_@^x@aAEgEoG_AiFMqDeGgAeDIeCj@eGqA}@eCmBaQeBrA}DtGiBdA{E}A_E~AuDg@_Af@cHgAkBiBuBuDi@ScAf@aAa@iAaC}GjC}AiAs@cB{BwAyBEgEhBcBO{F}DiAoEqDJeG_AjAwVSyBsDmBoC_@qBcBaEs@Mi@wHcEoIXkAqAaR_GiJ_ByA|As@s@[rDm@QiApDO~BsCjFaAx@",
@@ -494,7 +1025,42 @@
    "url": "https://www.opentopodata.org/datasets/eudem/",
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
-  }
+  },
+  "terrain": [
+   {
+    "T1": 4.75,
+    "T2": 1.87,
+    "other": 5.43
+   },
+   {
+    "T1": 7.9,
+    "T2": 2.37,
+    "other": 5.0
+   },
+   {
+    "T1": 1.72,
+    "T2": 3.05,
+    "T3": 0.03,
+    "other": 6.65
+   },
+   {
+    "T1": 1.5,
+    "T2": 5.95,
+    "T3": 1.52,
+    "other": 3.7
+   },
+   {
+    "T1": 0.22,
+    "T2": 2.3,
+    "T3": 0.05,
+    "other": 4.93
+   },
+   {
+    "T1": 1.62,
+    "other": 13.38
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  },
  "raurisertal-huettentour": {
   "line": "who~GqhhnArAd@lCsEdA[pDCzH{AxB{CdDJbCiAxCl@|EbDf@jDdBdB`A~EpBdEvC|CRHd@{@~@bB|AFGZhAq@|@DtE`E`@?n@xACbBfBf@ShB|@UM|A|Bo@CtB^Kd@jA|Ab@b@y@rAvBhFrBh@nBjA`BPJbBqBfC~Az@lBv@h@n@c@_@cDv@VhAmA~@QNcHnAL\\`Ax@`@tBRjAcCzD_AdDb@v@j@G~ElEtHfDtBp@|BtAlAnBTbFcBxE_EzCkA|IRrAs@hD~@bFuAjH_G~@FbDiEp@Hc@S~@}@|@{BvCiCd@d@Dv@p@s@X`C`@Nv@uBp@]n@TXqBXNH]G{@Z_AlBqCv@YVsAb@`ALw@Om@~AmBV{AbBaCbDqBa@pC`@z@YvBjAhDBpEVkBh@O~B|@\\[hAn@Bg@^RFeB\\@X}@`@z@ZWZ\\d@oA`@JPm@r@d@^}@p@OBg@lAVDu@tC|@Bj@l@DVbAe@`@d@a@WcAe@FKy@aAS}AaEGt@c@c@G|@m@iBQReCgL]{FmA}@PyBa@oDmAbCBcC_AlAwBqFoAdAeDoCZ~AEbDq@i@i@qBA}Ak@_B{A}@aAkDuCcCSf@w@Qw@xAoCzBoC~Fs@n@eGpBiCjCwKdFqJ|FyC_Cs@kDoAFQ]Ih@NkBo@oDyBrAg@eE@aGg@qLPuDe@yE_AeDo@m@sA{Fa@{DoAJkCoHcAV{@pANrAMZcAb@a@~@PhEmA~Aw@fCqDJk@i@kEBuBqAk@iAqAMgAaBuBmAeC}CU_A_AMg@mBm@o@wAu@wAVaBo@iBJaAY}AXuFeDqCgMyA}AiAcEkAk@uAcCJqBv@}Aq@mAeBo@cI`@oBoAiEz@s@Qq@yB{Ab@{BAcEhCm@?wAdHw@|@gC`@e@j@wG`@aG~AiEYe@c@u@\\yCOu@UUm@mE@aH_BiFEyCeAoHeAqGe@_@\\Qt@HtBpCbB[f@p@dAdBl@m@t@YfB|ArAm@r@`Dl@u@^Il@f@\\j@tBnC~@W`@tATIdEfChDvAzNp@RW~@Xd@h@AQhBv@\\CxDl@MrAf@_@|@vAEzAd@Eb@pAdCbD\\aBrE{@A]p@vAfBKzB]r@DnDZf@Q`C^pFn@zBoBrD_AHc@c@",
@@ -515,7 +1081,24 @@
    "url": "https://www.opentopodata.org/datasets/eudem/",
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
-  }
+  },
+  "terrain": [
+   {
+    "T1": 3.15,
+    "T2": 0.05,
+    "other": 2.22
+   },
+   {
+    "T2": 2.12,
+    "other": 0.12
+   },
+   {
+    "T1": 2.82,
+    "T2": 4.32,
+    "other": 4.27
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  },
  "grossarltal-huettentour": {
   "line": "su}~G_o~oAcBsEyA{@cB~@wB{@}BwE\\CvB`CdAHnBiBTiBrAbApEeAxBfA|Ca@hCn@uJaOw@KeAeAm@eD{D}DwAoHuA}CLqA[cBkCqEoC{CRuBlAmE@aG|@mEuAgGk@eJp@cAx@iEDaFTFRyA|AgAb@}A`BwBlAyEpBmBxBuDfAaEnDO`FxArIkB~A_BTfBdIqLJgGyBeFi@kLZiHcBgPcDaEwFdC_HOiFcAHYcAe@uAmCcAu@h@gJ_Ao@[eDeAkBDw@}IaDmD{@SVq@q@mDd@sB}@aAiAHu@dAg@p@iCc@_@F[YAIw@m@St@aA{Bj@z@cBeIj@}Fm@eI~@gEM_K}B_McHp@h@sA|FWVE_Bm@g@Aq@cA~EoBnDKzBXnBKrEb@d@LpAQdCPLnAjK|@vAx@|DeAf@@n@r@~@wA`A}AhDsBz@k@dBQrDaAnBBlAkAxE]dFLx@S`Al@fHgAbD{@dLRdEd@`BQh@JbBdAjEz@AVb@~@zAlApE|BfDvArErC`ClApFMTLUmAqFsCaCwAsE}BgDmAqE_A{AWc@{@@x@lEz@fNUjD_A`EgAxAmDlBaErFgEbBoBfBy@@y@hCgBz@fAtCZAp@lA?x@`@H[|NLjA[tAIxCmAhDu@bH}ApCWpFiAdFTrHOpC}CnL{@tAwCbBdCsAlAeBlCyJ^gEUsHjAmFRqFeCY_LiF}FiBAaD[g@uBT{AdAqK{Di@a@BgDo@_@yAwCuCiBi@oCaEeB_BkBy@`@g@hCa@Vg@|Ew@rBy@bAaFvBsBlCjAaBO{AYy@oDi@kDmFc@cDgDkJGmAZyAQi@yErBqCtCi@RiAa@c@~@iB~@qLVcF~B{@I{@oAm@yCyBwD_A_DoEwE[kBTqAu@_@@{@_@}@_A^}@O{@bAkCxIaDrEiGrAeEjBc@OwCnD_AtDqH|A_EdLKzDgA|E_AVKm@e@KgEiFkGgCoDzBeAdBc@BXbEw@|CoBxBgDvAOt@i@?qAfCK~G}@xHTlCk@w@SV_DsB}CFg@kA_CgAcApCmHrJNyDo@_Mn@_LMmGk@iIaAcDi@yOm@c@o@Pa@y@y@Q_BcB}GcBm@`@_AK{AtAyAPoAvAcCAsC~@}EJoBnBy@dBuAW{Ax@wCG{ElCoBQoB`@{CEo@hByEbAoAx@aDd@iD{@kCGG`@e@LEz@_Bn@cAjBi@CeCxAaFvIeAhAMOQp@sBY_@e@gBV{I_E]xAqGnC_EzEcCzAqA|C`@`FH_ETa@jJaCtBXk@Nj@OuBYoItBq@l@GtGUv@I]H\\Pa@@kBThA_@zA\\xAK`DyBvK[|DjAzMBvOV|@n@N`AhBj@lBCx@Eb@gAv@yDP}Ar@Np@u@h@eAqAgBm@q@x@[QfAh@vCxFpCSfKzErDoA`BVtDuAnDuFvA_AuBzLgBzDeD~PPr@`@GxAnAxAaB|@^e@xA@z@p@_Ai@nDqDnGWhAgBhAVL{@f@mB~Cs@tDaAjBYnAVLs@~BJ`BcB`My@vCd@Gl@}ANj@gClF[xGmDhIKfA",
@@ -536,7 +1119,25 @@
    "url": "https://www.opentopodata.org/datasets/eudem/",
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
-  }
+  },
+  "terrain": [
+   {
+    "T1": 0.48,
+    "T2": 9.53,
+    "other": 0.98
+   },
+   {
+    "T1": 0.17,
+    "T2": 8.65,
+    "other": 1.62
+   },
+   {
+    "T1": 2.25,
+    "T2": 6.58,
+    "other": 1.72
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  },
  "glocknerrunde": {
   "line": "on{~G_mslA}EmIf@kEo@_AzCeAtBqCx@eDDwFzAHhMyDP\\jC_@jA~@n@KI|CVx@`Cv@|FP~@~@n@tEtCp@nCtDtC~RrAjEb@hH|BhIdAvAbBJb@b@v@~ABbCl@~@ZzCbBv@nAxE`Az@tBb@tAdDn@jExCfHd@~Dn@fAZ`GjAtF|BtCnInQxB|BlDfGMdApAfAxAvGdCtDEfAn@dAv@KOn@bACKl@tAIEZf@TRv@t@LEXtAhAEzChAhBBt@cABzAxIcAWL|Aq@@`@lFhNn]v@tEOpDdHbZ|AfOxFhL|@nEfAdB\\dBjDNe@hAZDmEfIG`A_CzEcBbGkGdF_BfDiAlMd@hAjBgAZpAQhLfBjLYlD{@nCRdAdAzAsAhG_@bFHzAzBdB^SrAnC]d@tBvCPOnDhGBjCw@G^fB_BHnFrPQl@~@fDEnDnAhCeAAwA`A}Cp@nF|F|ApG`@NHz@aAxBJ~AUrA~DhKL~ClAhG`C`C^pEnAnEdCbBrBvGr@v@SB_BtEyD?oBaAWVJt@Ku@VWnB`AxD?bB{E~BG?UrApBlD`AbBlDnB|AF~@l@h@u@v@`@d@@~@vCQd@vAhCxBrDCfH|ArCKv@f@vFPj@j@|CIb@q@vCmAnHO^m@r@C|@pAr@KPjAdCN]r@XTKj@~DbArAjAyA`AbBdBpBz@Z~CUbBv@LHpAz@j@j@vA~AAVh@l@]fBrDbG@jDt@vIBz@`AxBl@hB]`AZ|@}@tA^|Fq@bGh@zD}@bC^lG{@~BJxBlBhBBfBa@fK@tFq@b@_AfBe@pCOfBTjG`EbCRvCuAvEmExGaA\\b@kBlBs@tBDrGs@|DVx@m@pB[~FLtCj@jBGbD~AfLDzB`ElCj@pAbHlAf@jAdDwArAjDpC|A|BkApEn@pA{BhBeAvAuDzFeGnAL`@dBpANfAnAjIhAXx@x@q@dD\\jC_AdA`A|AzC`@Y|@}DhCpBnADxBiApDwDbB{EpB_AlEhBv@EjB|A|@pBlF^fAjAxB\\h@dA~CuCxAzJhBdH`Cd@zCkAhHbHnCr@Cb@h@d@RWVr@tBb@a@j@VnA^I@~@l@eA@rAl@[GZX^k@hC?xDzBlDClF|@|HbBnDlBrAv@zBb@Vr@lCKrB]f@Nf@_@r@~DjBp@`BV`Gz@|CvINnFjHTzBh@n@^vDdAtBfCnBpARfA`DrBlCWzDs@O}@vEAjFVBSf@d@xAg@RXh@Yi@f@Se@yARg@WC@kF|@wEr@N?oA\\}@QeAgBuB{@_CL_EUgBdGeFRwAdCU|AsBxDAXk@dBa@|AcHrAoBl@ADaA|AYz@\\lBxDRC?a@dA^z@sAN`Av@aC\\tEb@dAhKtH~CEzCiDLa@QkAbCIh@k@bEF`KfCdIg@bFqEd@qCIsAl@RKgAz@a@[_AHcAn@w@~@wI|AiCfDuDjEaBrAuB`DoCjBp@x@Ij@sHtBmFfDwEdCw@lBeFbFsBnBkENqBtBsBxA{ELoDi@iF{BsGdAkChAq@@s@\\UbCqMdBs@OIdCcE^sC^k@QGp@k@g@WNk@o@T?aDxDf@t@lCtAhA?jCjCzJzAxCv@@PuBI{Bt@mBXqCzAaAtAcEvE_JH}DfDsTxBgCxEsBbBcCh@QTj@^ACiBmEsH^V\\I^iA^Td@qFa@qAbA_@eAqCpAsA[WVMUUj@CK_@h@Lo@cAsCaBT[}@gDqCxAIi@i@IXoAa@BUo@cAQIt@gCqAeCfCQyA?mC^sBKkBs@LWx@e@E_CiBwA{DFmA|ByIbD_B|AFz@m@r@cCI[|A}Cy@Sc@aAv@q@n@oB~CgCzDk@`@w@nAMfA^Fa@eByAlBOnB~@i@oA`AeAN{BlD}Lg@yB?cBzCaFbCw@dCAjBV~CvBrTo@Vg@~@\\Pr@Qs@_A]Ob@}@DeDsDeOyTcC_Jq@fANlCSHo@{EGsEj@aHQ{AsG_PJ}@t@YT_DdAaCImI{@{D]oEoAuEcAqJ@yBi@cC_CcEkB@\\}Bu@{CXwGc@u@McCgDsNO{DmAoAAgGiCmIcAyJoAaAqDTa@i@o@yCo@eA]uLuDkFaEoC_Fb@{FiD@q@jCuEk@cFQ`Bg@aCOjBy@bAuDJQOvAyA}AsDsAHc@tAq@RgAe@cA{Ai@yDmA_An@e@o@k@SaApBLl@cAnBgA^kA|Ac@mAyAl@sAEmBo@gB]tBoAEm@z@w@MU_@?eFoBl@b@uBoANp@mAaEh@hAqBt@iIt@W|A`@`BeCiBDaBiA}@Nv@wAKwCiAnAsDgBsAA|AoByCc@JuD`@eBcC{@wBkCyHuFKkBoAa@i@}BmA_Ai@oEqAmBa@GXmFBuEU{AiH_G_EqA_@sBTmB}@uE_AqBIgBRX~@m@zARfAu@r@`@PcATJVk@h@t@i@u@Wj@UKQbAs@a@_@f@cCE_Al@w@qF_E{K{DlCqBf@oBzBgArCkDlAuAvBs@\\wCRwAkCqAi@g@yAuAl@c@}@sAz@yCcCs@uAgDZyC|Eg@xB_BrC?~@kDjIkCpDoBGwAlAmJrBoBYMeB_@M_@`@Sa@QuEiAsC_AmGnAyCp@iFp@{@bCkGWkDUSTaAImA\\i@AkAVEmBkEOkEgBsH]eIeAiAu@oFPmCe@cA`B}GtA{CKaB\\e@[cEDoGpBeLNuJr@aHP_GKqDgB_L{@qMoC}BwAqCm@}Co@}GKuJeCeTGiGgBcEYyBb@wLOiCuIyM{@{Em@kAiBwCMp@KUOTmAsI}A`Do@lIgAfAa@eFi@oB]h@E[DaI_@kF{AmB@Y}AjBsAI?Xu@NwAo@oAvA}@o@m@sAmBt@aAOwA|@w@zAkCr@QhCa@bAeDXc@fBkFtDsBK_CuBqCtCgE_Ag@r@eAPcAq@]aCeFn@eAx@aBB}@eBn@kC|@eApBq@VaAg@UVcAmB}ANuBo@@ZQ?s@u@[r@wA]i@t@}@u@C}@}BdAuBBw@_Ab@y@_A{Ad@aOmF}Ad@yAYgAcCcAg@y@wA{UgJaFiD_J_J}DoBu@iAwC{A{BeCuAE_@iA}@_@sAuB`@m@[yEtBwBm@uCcDgB{AyCiBsHuAk@qFVyJ|IoAZq@fBu@f@aEM{Dl@mEaBoIc@mImBBb@c@K}@r@oCuCcDMd@s@m@mB{ByAG\\kABaAk@qCUsAy@_EJyA]eBXyAeAcALB`@e@M?lA}D{COj@]i@UzB_@Wk@b@_@]@f@cCsAu@sBCt@YYOj@g@y@Kz@g@q@Sp@gAyAo@EIh@YEm@_AQv@aAkBKlD_ByCiALaDoC@c@_HeOyAx@CyAa@yAJcCe@oAeBdEY_A_B}@u@sBoAy@u@aBFo@YRKcDkCoCiBq@uE[wAl@Q[N}@{@kABm@c@k@WmC]BaAlCsBjAcCTu@fAcDjBaCNi@m@GiBy@ZgAUqDtCiB?pAdAfDW{CpAkDa@_Ay@mEGeCx@eCUnArAbCjAf@I?\\e@TiHYuBkBnA`DrBjA]\\eGiCcE`@qHOmHwE@rDmCkAoAC{Af@uAeBm@Pc@k@wCy@sINeJaEyGaAyC{CaDsLyGyIsBeAyECsBgAmYuAkT@oCn@aEeBsCaDeBkF}GcIoJeFeDmDqFg@CoB{@[{EaGo@WqCyEsAoAkI_Ba@lAq@`@qCz@y@GwAeDoPwOuLqBcFqGaDm@{F}CoC_F{AoA}G[u@g@}DqGcGeAqCeBcMeC}DeGiAAiCx@aGc@eCoB_HgBaCmB{DcG}AkCyA_FqBeDgG}EeEmGiEuB_B[eEr@{Ei@aGrAyF|CgMj@yEQ_ZhEgEpBgKfLgBjA}N|DcGVaDSwAL_EhB{InAcNLwGx@oCE{HiBjE|@hAzIvEdFd@pCt@@dAq@t@~BdBj@xBGOj@tBYvDfCnDqAfFFKn@yB`Bk@hAM|AgArByDtCOfAs@^uBzD`AD`CiBLN{BfFyAFtAn@`B_A~AuBt@GiAbDI`Bs@l@IfAeAjBoArHIvG^tD^wCbA_DnAx@pCgCWfDXbAk@jAQzGhAhEF|CYhAb@zAOfFe@t@RtEOn@XxC~@hB]pBd@Sf@_BR|@i@tFmFvKu@xFaCpCXpFUfHSRoAkAnBvHRdDw@`QXzIl@|@dBdNpBxDH~ChA`FdBjCeBkC?rDz@|CPrHj@~Bv@fAL|B|@`Ad@]hAvBLhAj@Sr@f@v@IbDx@vBU~AcCM~@f@Nb@lBqAf@~@d@}@Vl@Zw@N~@VqAVxAx@gB`@n@HRf@YIiClBpBf@kAhAlCRgAv@jATmAnAJ`AhATYZRPU`Ck@Bl@pBaAIKgAc@Q_@h@R`BwAf@]r@w@_Cy@c@N\\YtBh@r@sAH[fAr@DWx@h@DA|AyBY[p@oBSkAh@o@tFqA}Ao@A]{@}@{DoBgEq@iGAzCi@wABfCe@{@FjAi@{A?hB_@{@f@nDeByAn@tBm@q@Jb@[Ti@AOa@{@xBkAl@cDfGi@?gA|@w@xBIrBa@jAkCdEl@@g@j@t@Hq@h@|@JoAtA~@?sBzD]Hh@~AuDQZZ}@ZXRwBhAXNi@Z`@VqAbA]fCcB|CTZ~@_Ac@zApAi@k@fAYfCaElAoCzB}ChFeCtIgDn]Wb@w@Ij@lB~AaACnBRf@^kBVzEY|@v@gA[zCoAh@oAa@Jx@|AlB`Bd@pAa@Fb@f@Qb@TXjA?lDLlAZRo@nB{ApAApBf@jA`Ee@x@qBxEmUb@Fr@yAr@yFfC|As@b@DT|C|Cz@@p@}@\\|AAbAs@hBLFg@NN\\WLf@vD\\FWTVBOb@f@NJdBaAHSt@r@vO[lCb@YQ~@`Ag@a@lBX?Il@P?ThCBlFNa@BlAh@_ADvDl@xBg@dG_@tAbAg@{@tBPd@i@|@s@`EiAx@HhCeAlB[Yo@rAqBXmJvF{@GJhE[bFvAjBlC~A",
@@ -557,7 +1158,49 @@
    "url": "https://www.opentopodata.org/datasets/eudem/",
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
-  }
+  },
+  "terrain": [
+   {
+    "T1": 0.05,
+    "T2": 11.05,
+    "other": 0.65
+   },
+   {
+    "T1": 0.03,
+    "T2": 1.77,
+    "T3": 7.7,
+    "T5": 2.97,
+    "other": 1.1
+   },
+   {
+    "T2": 6.28,
+    "T3": 0.7,
+    "other": 5.3
+   },
+   {
+    "T1": 3.07,
+    "T2": 2.42,
+    "T3": 0.83,
+    "T4": 0.98,
+    "other": 5.6
+   },
+   {
+    "T1": 0.6,
+    "T2": 0.43,
+    "T3": 5.6,
+    "other": 0.2
+   },
+   {
+    "T2": 6.0,
+    "other": 16.05
+   },
+   {
+    "T2": 7.85,
+    "T3": 0.03,
+    "other": 8.98
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  },
  "tauernhoehenweg": {
   "line": "khh~Goz|lAZQ?s@u@a@r@qA]i@t@}@u@C}@}BdAuBBw@_Ab@y@_A{Ad@aOmF}Ad@yAYgAcCcAg@y@wA{UgJaFiD_J_J}DoBu@iAwC{A{BeCuAE_@iA}@_@sAuB`@m@[yEtBwBm@uCcDgB{AyCiBsHuAk@qFVyJ|IoAZq@fBu@f@mBJ_Di@q@sC@}LgCmHI{CxBsR?yMoBcKgBqBa@oAmBuMG}E{@mDUsDe@kAeDSaCiBCqHwBiFhAePnAoCbJgGvAmAPq@tGuE~BaH@cC[s@BkBUu@FiCs@oBV_CQoCv@{BdBgAHyB`@i@Y{@f@SEuDxANhAaCq@{DHwBYuBA}ClBuDy@oINeMb@qA`I_BzA}BtFaBdHiE`BL|@_@lAgCfBoJvEiKt@qGpB_Et@sE^@p@gAD\\F_@^jBl@n@j@cB`@XJw@ZZAw@i@c@QAbAt@lAfG^\\~@uB|FrAj@Kz@lBdB~@~BU~C^vCdAl@hA~@YtC`@bCjAbGt@|AxArE{AJ_AdA]eA\\K~@sEzA}AyAcGu@cCkAuCa@_AXm@iAwCeA_D_@_CTeB_A{@mBk@J}FsA_AtB_@]mAgGq@s@QAz@d@@v@[[Kv@a@Yk@bBm@o@_@kBG^E]q@fA_@AOuBZeBPqEMm@XEC{@\\k@c@]EoAl@_EYc@BkA]cBHeIsA}KlAaE_AwEVoDf@}AN_Cf@i@oAwFW_GCeBXkASaCd@iAR_Ci@aByB_C@mByBkGwFaJ_A_L}BmF{@aEy@m@m@iBTcB|A{CNuBhBmIdBgD\\_DX[GmBXSEu@Va@Oa@^WOe@b@m@eAiPl@gDR}Hg@kN]uA|AsDVcC`G_JhEqK~@cEr@aHMeETiDm@mCXyOa@kBLsCnAyFJeDqAsHOsHTq@QcBr@eJ~@kEqA_Zk@oH_@y@YoGn@}OWaBbEkMpAyLDyGjAgGz@cBX}BrByGlBuPbLw`@Es@vDxAzCBbE|@fDaA|DoF^mAhAoApAc@LUSUnCGtBaAzAcBlGmBlFiE`KmDbENbAd@`Dq@`@m@pCAX[dKd@|CoFh@_C|A~B~ElAf@YQe@lAkCOgEp@cEb@}HlD}Kz@cFjBwB`AyCjDgRt@qGa@uCmBCE`C[\\u@y@UZT[t@x@Z]FaDk@yDLyAfE}NrBmENL\\q@~@uC~BkBx@gB^C~B_HrA}Bh@_@f@h@^YlCkHOgA[ALi@Wk@ZoAm@m@L_At@McB{Co@a@_AL@s@u@BHy@kA^F_CxDcExFcDxBaC~@U?eCn@e@@u@WMWaBXaHn@c@tCWtBjAv@IFq@i@o@?cBrBaE`C|AFaA`@NXaFlB[EgGy@sCnC_DvAaMe@}BVgB`BiGb@SdAmChGsHv@p@r@`CfBaCfAAlL}DtH}GuCeQe@cGOeLfBgIjXeOpFoBnDwFbEyBdFiIvJgK`AqBAwBbAkCwAkHb@aKu@oBN}JQg@R{A{@qAC{@j@gBU}AvAaIh@cMWqE~Fu[AiJz@}GnAwBdGgGpBmJNuCbAqAn@mHnEsKn@UlAmGlByBEaC|CsMEaCVsBhAcFtBgFQuBZ}CQsEbCsIF{BjAqD^}BWgB~@qKrBaG`@yDGcBx@uDhAkAXd@Z]f@j@fBgDxAaAnE{HhBkFpEo@dAVf@]h@{AB_Fs@sDy@m@Ji@jAy@~ATdDg@p@i@_EmFIkAyBiEoF}DyAoDgBqIJiB`@HCk@^D{@eCQaDD_BZZKgAf@X?oGcCqGmDwBiDHj@u@qAFJa@a@B}B`CkAEm@f@eFIsDy@{R{IwDaG_DyCaDwAu@TeB]Oy@eA]cBeByFfD_BH_DfB]}B~@{EyBF_EuGAs@]i@lCoFAq@dDkEt@kCdCmCrByE~@}JzFkSWeJWaAJgDUqAXuC]iCPeCgBqE@m@fBuDJkAi@iD?aEfAqJG_B_CaMAuBbAuCLsCMcL|A{J\\HhDeElGiFxAyKXiI{DcEsC{FgCyA{AwCyA{As@{BsCA}Er@gAm@yId@iJcCg@JsHsBuBiAwAAHoA_@KIq@j@yCdDoHdAsF~BqBz@aKh@e@`@{AAwDq@iAI_APaAhD{Av@mB@}@v@o@lAkCdAyDpAmAtDcHH_BbBmBxAmEhCmEv@{E~AoE\\qDpBoEGiBk@kAH_AeBmC^WoA_BIqBgAw@y@mEJcAWs@t@iACcDcAuCa@}DnAc@o@_BwBaCIoAyAaBeAsCJa@yC}B_AaCMeJq@]a@cAi@sG[y@FyKyCgH^mCSsCqA{Ao@}EoByDwAn@}@CkAy@o@r@mA]mEFiAc@GwAiAaBEeC_@w@yBIcBs@}D{FS?P`@{BHeEnCqCh@sAuBv@mBiAsC?uCyB[g@g@nAcAmA}A^u@DsA|BiCl@cCl@cHjAwBd@sHh@qBV}Jk@}BV{GSJAaGO?lAuBs@Sd@kAmDqHc@eDoAwCWmH{A{Ax@ScAyBNaC^w@JkEs@}FCsCkBwBg@_EkDcKg@yEVmBW]EeEn@kFyAeEaAYh@kBbBgAd@sAZG[Fo@aDBqAkFoMaBo@_BiBPgBQoDt@aGToHdA_EScB|@oFg@{CX}Du@mCc@yDZiF`@{Ag@{BV}G`@s@g@}ADuESeAPmDQqB~@aItC_DdFwK`@DKgAVmCu@m@_AwEb@iHl@}B?cEnAmD^mC]iEf@}@Kw@`A}HP{Dg@aBN_@eASeAwB_@CJwAk@cAaCW]yAgByAqAsCu@SeA`@a@qC}@sAc@b@SnAqExDa@Ti@g@ZkAKwATiDrAqDIkA^uAWy@^wAc@iH^mD}@eDd@gDq@_BbAqBZ@VqA[q@dA}@G_At@sBIiBZo@qAi@g@qAq@QsBcQiEiIk@KgBkCqAaFLaGi@{CeDwC]qAd@PBYiBsEhCCAa@l@AHm@e@uCFw@kBcHJiB}AiDuAgJ_AkAsAoDSyCLa@kAgC]gCZIvAcGh@i@i@h@[y@kCl@aGyA}AaB_@LsEkFm@gAU_BeBuBuEsBeEwDgD}EqAAmDwCaEaFqBo@eAgA{CcAwEG}PiHmNiEsFMuApAc@rAaEtB_E}@mA{@oBUiAX}BeAcBImB{@eAsA{EiIgE{JsCsCkMtBa@q@e@wH{@uE}CyFcCeCqAeFm@cGJkCa@{CNw@S{BsC_GcByAw@uF@cF{EaSGiDcAaEw@[AyDi@mDo@k@KcAq@o@cCcF_@cD`@yGEoCk@wBCoBf@wAd@}HQcF|@_DvAS|A_G|BoDz@cLbGiKr@kJIcC~B}AvDjBnDfF`B~@rIFxCa@Hh@^QG~A_AhBy@EmAjGa@hGh@`I~BzF",
@@ -578,7 +1221,44 @@
    "url": "https://www.opentopodata.org/datasets/eudem/",
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
-  }
+  },
+  "terrain": [
+   {
+    "T2": 2.07,
+    "T3": 0.25,
+    "other": 8.63
+   },
+   {
+    "T3": 0.03,
+    "T4": 5.0,
+    "T5": 4.17,
+    "other": 4.42
+   },
+   {
+    "T2": 0.65,
+    "T3": 1.45,
+    "T4": 2.0,
+    "T5": 1.25,
+    "other": 1.47
+   },
+   {
+    "T2": 5.4,
+    "T3": 3.65
+   },
+   {
+    "T2": 11.53,
+    "T3": 1.65,
+    "other": 0.3
+   },
+   {
+    "T1": 7.5,
+    "T2": 5.5,
+    "T3": 1.77,
+    "T4": 0.05,
+    "other": 1.2
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  },
  "wiener-hoehenweg": {
   "line": "gf~|GgknmAyJiC]d@aBs@qFjCsEcAqFeCkBKwGkDiEi@cFiBgJcA{EtJgFrFQcDVaCe@{Bd@kCGoDiKSsBnB}@@aBcEkEaAfDpDnAhHdCtB^v@GbAi@nAaC`@W^JrE{@Sk@eAiFtBc@x@Bj@i@\\ZrCQ|DcBxBGfBkB`EgGnZqBtF}D`Fp@~@q@|IqBhBkAtHaBjBy@FgLrG}@tDcJvKuGxF}B|GaKlHoBzHuCrCqBxDeIhJiAnCcBr@uGzL_Bh@_CjBkMnMiEV_ExBoAnDiC~BW|@L|Cg@dCyD`J{B|CcDnBqEjE}FpAi@r@KzAuBhB}AzDyGxBsChB{JV}MbEmCUoA{@aMSRdAI~Bg@zB`@v@{EzBi@hA?nBSh@s@j@eCJR`@a@j@`@p@c@TrBjBwBJeBrC\\RMNaCg@Fr@}B?g@qAmAXBq@]GmAh@]^OfAu@PkBhDc@DQdBoAnDYi@O`@_BmA]p@cAIeAnB}BdIe@`@_@lDg@l@wAJoAx@iBFaFjB{CIy@eAy@@mAmAiCAO[Ro@mB_FXaDv@uBfATZk@l@Im@H[j@gAUkCnHJfAc@|B\\vBoB`R_@~@eAd@YiA]n@{AjHWzH}ApDwBpB]bD{@`BJrE{@|Ac@Hg@vAAhEyCbEoJfAoExI_@rFTxAYdBg@d@Dr@oCpBaAjBJbBUvCb@pBc@xB`@nAo@bFmF`Ey@vE?bBnAlHwBpOZlBsAzA_DDcEfGmDbCeC\\Fg@}@YcAsBaAe@]aAK}By@s@cA{BMiA_BF\\qEMiA_Cm@G{Cu@kA@wAyBo@m@}@iBq@e@wA{BeCa@CQw@wDVu@aCZeAc@wA}EnAc@kDfAeB_@UNi@g@Mh@_@{@aA?o@s@SKyA]So@j@S[R_CfCeH?y@s@_BZ_B?wAU_@TuBQ[kE|AmBEY[u@sC_FwG}@_FkDkCyA}BgDqImAyIq@JMmAe@I@kBy@`AQOFk@}A^]u@BoASD@e@UKXw@m@R}Cc@wBuAoCIEx@iBhBuAiDm@[J^_@GCh@u@AHXY?Fd@mAQ^~@aCJJ`@}Ab@m@j@Eh@i@a@wAL?cEw@{Bk@fC{@e@g@bAs@RmArDw@?e@~CkCxHJnBv@tCu@VE`@RAWJKnBo@^k@xAc@g@uCvDGz@a@LiAdCKdAeCUqCvAaAWkEfDgAjDeBhJSrCkAlDc@nDTfF_@tBPvDm@bBgAjAiB|F@nA]\\TP{@|@mAnGu@jBx@p@cBpFRv@v@Cm@xA\\PA`EaAzE|Bx@tC_Cl@rBv@]\\fA_@vCk@DR`AUhC{@~BQ~Cz@h@q@hIgBjAFz@UTa@fDkHbGqCvEgFpCSr@eBzA{BdF{DzAwAjBuDjCgA^g@U{@hBkA~@UpB_CpHeC`Ds@VIcAm@c@s@pAEsAk@jBQIAbAgAjCg@_DqBo@WtCW?_EtLHdEyE|IeArHqHbE}FzFuGpC]xA{AT{@v@aC`F|BnC~@rCwENg@h@h@~AaCk@kBr@yBlReEvFwBhA[?Qk@iFr@{AiDyAH{Dq@uGpAiHw@eK~Lt@tEeAtB_AXy@dAwCC[Ym@TWmAmAQAe@s@m@k@?aC`BuB~DwBhBo@tDk@Zg@c@c@jCu@eBu@YyArBHf@eAn@]pBsBjCuACiAtA}BjAUnAoA|@g@VwA_@yBhC_@u@_E~@yCgAaAHq@z@c@GEw@}@C_BlC_EtBg@q@sAh@a@SaBbB_AFaBsCe@HUa@q@NeA|ACl@Xf@}@Gc@s@a@n@_@cAWj@UKQbAs@a@_@f@cCE_Al@w@qFaDoJm@k@kDlCqBf@oBzBgArCkDlAuAvBkEp@wAkCqAi@g@yAuAl@c@}@sAz@yCcCs@uAgDZyC|Eg@xB_BrC?~@kDjIkCpDoBGwAlAmJrBoBYSkB_AR_@qFiAsC_AmGnAyCp@iFp@{@bCkGWkDUSTaAImA\\i@AkAVEmBkEOkEgBsH]eIeAiAu@oFPmCe@cA`B}GtA{CKaB\\e@[cEDoGpBeLNuJr@aHLgIKcCcBeK{@qMoC}BwAqCm@}Co@}GKuJeCeTGiGgBcEYyBb@wLOiCuIyM{@{Em@kAiBwCMp@KUOTmAsI}A`Do@lIgAfAa@eFi@oB]h@E[DaI_@kF}AiCyAlBsAI?Xu@NwAo@oAvA}@o@m@sAmBt@aAOwA|@w@zAkCr@QhCa@bAuB?w@`@KjAqEzDcCJyC_CqCtCgE_A{AhAuAu@]aCeFn@cB`AkAIu@_Bn@kC|@eApBq@Vw@i@i@Xy@mB}ANuBo@@",
@@ -599,7 +1279,39 @@
    "url": "https://www.opentopodata.org/datasets/eudem/",
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
-  }
+  },
+  "terrain": [
+   {
+    "other": 4.57
+   },
+   {
+    "T1": 0.08,
+    "T2": 7.5,
+    "other": 0.58
+   },
+   {
+    "T1": 0.27,
+    "T2": 0.33,
+    "T3": 5.2,
+    "T4": 0.35
+   },
+   {
+    "T4": 0.05,
+    "other": 5.88
+   },
+   {
+    "T2": 6.4,
+    "other": 2.17
+   },
+   {
+    "T1": 0.6,
+    "T2": 1.77,
+    "T3": 6.43,
+    "T4": 1.0,
+    "other": 0.27
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  },
  "hoellengebirgsueberschreitung": {
   "line": "su~bH_burAnAfB@c@dAUnAyApIU\\WDoB|CyBv@oA~LvCDo@hA_@fA_COsF{IiC|BcJXaFr@}Dl@k@l@f@p@lGdFdDf@`ARpI\\r@`GqGrHiCpB{Bl@yAjAIdA^Pt@pAx@nDeAbAr@t@xArAKh@gCtCp@hD~BvDoAjItBnDqBdBJbA}A^C`AsBnApAnCe@dALJyAdAQNsE^aBBiFu@a@Oo@OEtAvAp@dChDzAv@tCj@Z`@xFxAbG\\rL~CdKXdDj@j@JrBxCvIv@hFRzIvAvC_AnGJlAg@hHeBpIRdByBpAyAtDxBlBnCbFNjBjBjExGfHnGdPxF`Hb@IjBxAh@tBp@n@Zx@f@tGXVNnBf@b@Y~Az@pBDj@YTt@lE_@tAt@|ACpAXjAe@vCDpCy@lC`@pFp@pB?nCWp@h@lC[tA{BaBq@D[x@mASM`A\\lAcB`A[jAqEf@[dBoAj@Ht@yAZVbDGjGwAvD_A^qAMeExCi@nAS|C]f@DjBa@lC@|A_HfRE`Am@|AE~Cs@hDDl@mCzDmAl@a@pAFz@k@jAOvCdD~FvAp@nCPxAvBt@vCw@lEiAjBA~@q@pB@tBe@JC|@oDzCuCbEcBlG_AbAHrAh@|@?xBaAd@}@pDpAfHNjEWGUvAAbEe@lC@lAXvA~AbAz@EkA?iA}@K\\jBrJd@HhA~AlAXnAnCbC`Kx@hARjFrDrLWfABnAdBtDwAkDg@@Mx@`@zHiBpFO`@e@Se@l@kBdFkCtCo@vBe@HQjAaBhAaAtEk@y@SbAo@i@Bb@MMKb@g@[gAfE{@f@EnA]U{B|CmBiAuCt@uBSuC|DmC|@_BM@zAuApAa@|AHh@_BLiAhAi@EqAnAuCnFYXi@Oq@|Bo@ReAzDT`@AbBl@fB^xGm@lFVtB{@fBIrHqArFeFLEnBoArAq@lBiDF{BkAGaAaE@_CkAImATg@HiCrAcDFqA}@{BDmCoA{BYuCi@[g@yBy@{@SJeAaBMsAu@yABmDYwBLc@Wu@{@HIk@}@MKVE]oAb@i@_CMPAe@O`@c@mAQV?eB{@X]uANy@Y??oBQcAWJGc@u@n@c@[_@No@fA_Cl@w@Su@eAIkBg@xBe@qAyA}AoFqAKeAeAGQo@mALMe@cBHSs@q@NCyFcBoFEoAwAo@Rc@_@i@iC}@qAmBYcEoCyGiAa@_@w@`BbBp@uAZRrAaBrBUN}C~@{@VwAh@?d@_AtAFbAqH?eP|@aW\\e@_@mADaA|BeJWkGPc@rCy@^yEa@eCBcBfAcC~DsBtCaIPuCkBuGp@gHkC_LjBlAf@SPm@YiCjB{GbCvITLNa@[uQi@sDkAuDiFaFaA}BhCIjG`B\\WbAXH[|@KdBlDdCbClAzDnBhCn@dFbC|DPhAQiAcC}Do@eFwCuEqGyVgAeBuBgA]{DQkDXaXsCyc@^{Ja@oDKeGjBoUn@yW~B}Nf@iA_AoGXeCgA{GTgGs@sEJsFe@eEmDaPSqDh@a@iCoNsGuVNaLOgFo@iFoAgB",
@@ -620,7 +1332,27 @@
    "url": "https://www.opentopodata.org/datasets/eudem/",
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
-  }
+  },
+  "terrain": [
+   {
+    "T1": 0.75,
+    "T2": 6.58,
+    "T3": 0.03,
+    "other": 1.12
+   },
+   {
+    "T2": 5.15,
+    "T3": 2.62,
+    "T4": 0.6,
+    "other": 0.15
+   },
+   {
+    "T1": 5.03,
+    "T2": 2.85,
+    "other": 4.4
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  },
  "verwallrunde": {
   "line": "ycg~G}c{{@bBNG_AvA{@dDV@l@nGGn@aFVIVdAZoCb@i@Jd@xAwChBoAdB]Fy@ZIZf@Vm@VHlBoA`BsGZ^o@}JZaAXVvAoDrFsGtBqDtA}EbAgAEiEr@wCrCqF~CoCIqFfDmFnDwCVwAt@WPfCQgCj@YLwC~AQhBaGhA{AzB[|AgBNiAvCoCn@_BxDyBjBQxDcBlBLtDqClDPvCoAz@j@|AFa@sAj@XKaA`@^`Aa@^iBbAB`Aq@~B@h@oB|@oK_@gBuCqGPwFQaAVu@s@}@v@qCe@eDXId@}BO}Eh@mHRMd@eElBw@w@iCkAuKO{@OFGcBt@}@qAChAeAeBMr@q@eBEtEoJnCyChDqMR\\F_@Ld@XgFj@}@p@wCCaIN{Bx@kBMgBNuBhBuEU{Cv@_DzBcBhA@z@iA~@ApBeCbByDjAI|A~@j@Ir@{AqCkIa@iH]c@F{@{@cCk@a@JiAaAqBBmChDwAd@iAQgBrA}C\\_CfDwBMi@p@Cc@wA^BlB{HdAMf@t@b@aE[QvA_Bv@HJy@^Fh@{BKgHn@p@h@iCdBIR_@bEnBV[`BRxAkApDh@`Ci@pBHrCsD\\kI`BiJj@m@nE|BZ}BVQ@_AbBbAJcB_@qA^QaAuAC}AVe@t@JC_@~@m@hAcCxB{ODyKqAwIvA{DBaCb@[g@cCT}D_@_Ah@{BDwB_@kDgB}Ec@oNwCqLDwAq@gBEaLcCqJo@oHyEkGsEkI`DsJt@}FDmMQqB_DaMiAoCEaAeBqAG{CcEkC_D}D_@}Ak@mJa@eQ_@}AOaFmAwFg@eNy@_I@wC_@sBkAaBG_CZqDOuC_AwBmAq@sAoBkBiGq@iNt@oBT{BIaJrAcAJ_AMo@Ty@U{@X}@f@y@~@QUUfAy@zA_Dp@o@v@?zA_DbAy@jBUz@uA^qB|AiC`Ap@t@aD|GoDSkIPsAlCwCAcBl@}CJiId@Uj@~@x@F`@MXgAh@D~EqNjDiC|BoDxA@h@o@jBx@t@[dAp@dA}@jAJ~CxCxGcCt@HnLfCnD|Er@DFvCp@uC`AfBt@y@Ag@@f@u@x@aAgBq@tCGwCs@EoD}E{CeAyCEyB{@sFc@{E{BsEoGwAsEqAg@w@_BiEeDkCaNiFsFiA_@s@cBoB_@eBwByA[_BeC}@i@cAuB}@[v@eElDqED}@z@Mx@aBXAxCkFv@BxDuFlCs@b@{@bB_ATuFvBcEoBf@TaA{ALj@{BgABQ]gBEaD~@]o@s@AFUs@VLg@k@EHWkEw@o@}AsGbAiDjCy@GeC|@wFw@sFeD_EuG{ABUgBcA]mAuDeAyAWmE_AqBw@uEmAy@{Bh@o@w@iBIsAZDv@a@{BcBwCg@C_BaBy@EJ_@aAaG^UHkEoBkB_@iCmB{BSkCmAkEBoCY{A\\oAm@_H^gA@kDQq@uBeAPWYuAy@eBL}@q@w@J]Sy@Zs@i@kCc@MOiBTqAUaCyBgICyE]qCUiAc@Di@{B[j@e@SFaAc@_@g@cL_BaAAsAz@yBg@mEXf@?{@T\\Dq@j@]Ag@n@XVkCPXFy@\\Z^e@J_A}@gEXYmAiBuDJPy@cDjAGo@WVFsBe@h@CmCg@n@CuBQ`@EoAYj@UOCs@}@]IcAg@E\\mAi@mAwATq@qDBoAiB}AmBn@_AjB_E`DyA~BiDVuCbAcGe@aInCqEPuBrDmEhByJpJqAMsHxE{B@wFfCuFb@{RtL{AjAu@`BsEdCeBbBiBMm@`AgEb@qDIeAhEgD|B}BuA[ZGk@iBkCGbCi@[}AVbAdEBrA]b@t@lKeAxIQQMz@cDdD\\b@hBLa@`@MrAL|DoAcAwB^oCtC]nAiHlAeArCGfBsA|H}@lAI`Ha@CUr@aB?o@p@Dt@u@fBLbFsBlAkAhBmErB@zBk@LuBdEy@F}@rAw@EMrAaA|@qEh@iBlA_AMcB~AMpAa@Vc@lBC~@oBfEkB~Gi@fFw@rADvDg@j@CnAi@t@IxAkAlCKrAgA|CmB|BaA~E@zDWlBu@LgAu@Qv@g@o@IhBoA[SrAaAZ{@aAYoB}@iAkBKqB\\mA}@]^LjDwAM[`@WvBe@ZkAjFg@r@B~Co@~Bg@pL}@lBOjB_B`Bu@|BG|D`@l@b@jD[zAoAZo@uC{@f@Eu@[l@i@DUhCUYCh@i@`@W]m@\\_AdBmAtF]Kg@j@y@HeAjBcAf@[hA{A{CFq@WFGsAXcAkAMSf@_AAeAv@}AjH_AaCq@L]iA_@@IeC}@wDw@B@iAmCQmAm@}@cAWiBkAgB{A]uAiBmC{AoCAiFsBcCdAsEQoC~HyDrBeDUqDVaEdBmAi@e@Jo@k@_DbAwCyBmCP{@aAoH`AeAlAWI?d@e@XPX_@JyFwGeCeMoEeMeCkLgGgIaCb@uA{AsAeJkB__@oA_JGyGTsCm@gDJuC}B{LKcCfAeSWyIq@uF@uSi@gG?oFqAsD]IDaIVaB]oEzAuBEoG_@oELe@EqG]uCRu@@{S\\oBK_B`@sDGaBnBeK]i@t@uRd@mCI}I`@eJIyCV}@]yHp@i@EcBa@Y{C~Ca@aADu@uB@[WFyF]gGQi@u@OhEaK",
@@ -641,7 +1373,33 @@
    "url": "https://www.opentopodata.org/datasets/eudem/",
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
-  }
+  },
+  "terrain": [
+   {
+    "T1": 0.55,
+    "T2": 19.0,
+    "other": 0.5
+   },
+   {
+    "T1": 2.15,
+    "T2": 0.03,
+    "T3": 7.13,
+    "T4": 0.05,
+    "other": 3.4
+   },
+   {
+    "T1": 0.05,
+    "T2": 6.83,
+    "T3": 1.7,
+    "other": 0.83
+   },
+   {
+    "T1": 1.27,
+    "T2": 4.78,
+    "other": 0.17
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  },
  "montafoner-huettenrunde-verwall-silvretta": {
   "line": "ucm~Gwi|{@KXlAh@dByEj@l@pA}GtAN|@`Cc@lDNtC~DyEbAbEWhIn@tDE~Du@rEWdHJ`EFVdA}DTnCvAhCDsHf@{B@wANGhAlCQfEb@fDpBaICoDRbBh@bAWjCZvBFuC|@aAFu@Oq@Z{C]eEp@sFp@JZi@Fp@Hg@@t@Nm@n@z@Xc@Co@p@Pp@gBEdARp@Ze@LZf@i@PRJcAp@KLiCr@aCrAoAN_ALJt@cB^~@ZeC|@BZoANVVYtAwGHcHhD_HdEqEEeBxE\\fHcB|@yBs@aBd@aDe@`Dr@`BS~@~@@zHnCnAtAtADzEbD`Ft@JrBbBvAM~@vAvBrA_@|Ar@bBYbAT?zB_AjEcArBE~AlBQtAaAE}@f@s@z@b@Ve@KuBv@ZdAWfAhCAt@c@RdArCQz@q@b@lCxCEt@rFzLl@`Db@_@@nEx@LvEeA|G_CrDIjALBt@o@|@qAnFYGbBNG_AvA{@dDV@l@dGEX[^gEVIVdAZoCb@i@Jd@xAwChBoAdB]Fy@ZIZf@Vm@VHlBoA`BsGZ^o@}JZaAXVvAoDrFsGtBqDtA}EbAgAEiEr@wCrCqF~CoCIqFfDmFnDwCVwAt@WPfCQgCj@YLwC~AQhBaGhA{AzB[|AgBNiAvCoCn@_BxDyBjBQxDcBlBLtDqClDPvCoAz@j@|AFa@sAj@XKaA`@^`Aa@^iBbAB`Aq@~B@h@oB|@oK_@gBuCqGPwFQaAVu@s@}@v@qCe@eDXId@}BO}Eh@mHRMd@eElBw@w@iCkAuKO{@OFGcBt@}@qAChAeAeBMr@q@eBEtEoJnCyChDqMR\\F_@Ld@XgFj@}@p@wCCaIN{Bx@kBMgBNuBhBuEU{Cv@_DzBcBhA@z@iA~@ApBeCbByDjAI|A~@j@Ir@{AqCkIa@iH]c@F{@{@cCk@a@JiAaAqBBmChDwAd@iAQgBrA}C\\_CfDwBMi@p@Cc@wA^BlB{HdAMf@t@b@aE[QvA_Bv@HJy@^Fh@{BKgHn@p@h@iCdBIR_@pC|AtCNnBqApDh@`Ci@pBHdBcBl@oA\\kI`BiJj@m@nE|BZ}BVQ@_AbBbAJcB_@qA^QaAuAC}AVe@t@JC_@~@m@hAcCfBeLVoOqAwIvA{DBaCb@[g@cCT}D_@_Ah@{BDwB_@kDgB}Ec@oNwCqLDwAq@gBEaLcCqJo@oHyEkGsEkI`DsJt@}FDmMQqB_DaMiAoCEaAeBqAG{CcEkC_D}D_@}Ak@mJa@eQ_@}AOaFmAwFg@eNy@_I@wC_@sBkAaBHaLeA}CmAq@sAoBgBqFu@aOt@oBT{BIaJrAcAJ_AMo@Ty@U{@X}@f@y@~@QUUfAy@zA_Dp@o@v@?zA_DbAy@jBUz@uA^qB|AiC`Ap@t@aD|GoDSkIPsAlCwCAcBl@}CJiId@Uj@~@x@F`@MXgAh@D~EqNjDiC|BoDxA@h@o@jBx@t@[dAp@dA}@jAJ~CxCxGcCnDdAxCDzCdAnD|Er@DFvCp@uC`AfBt@y@Co@Bn@u@x@aAgBgAfErAjA`AzE|@x@z@[DdClA`DTjCv@|BnGnG`BrLLfFpBvDHbBmA~OfB~MvGxNj@fFdDtHDfBrBhHfFlNzCnFdBdGjMvJdAFIuBVc@hAbC|@gEj@nB|@l@DdBdAuA\\lA^]p@Z^~@FhDfBK~Bh@|@_AvDlCnAD|BrBhCdAtAc@fEGbDoDlDQh@m@lDaAVoAt@QzAeBhCx@|@QbBiD|FmBtBoFd@_@jB|AnAy@n@qCzBtAbBoApA~@f@s@j@Eh@_B@hAr@jAf@qB@gC\\}AdDd@SiDZDn@xChA`Ab@zAdAQ@[k@Y\\oBx@yA~BZJiEnEeDxBWtATjBvAbBfChFmAzBsDdAmP`@j@SvAPhEjD`F~@hEl@~Rd@`DTe@?oEx@_Jn@SZgC~A_Df@Af@mATf@f@w@Ll@hA\\ZfGrAnCt@Kr@~D`@j@PvBd@r@LhC~@p@~@WEi@~AwAt@RH`@Ny@Q}AfB}EEcA|BcKxC{@`@rAzIjBf@qAt@L^k@dDaLvCeGbEcC|AB`DwBvDoH~@h@@gArALr@z@lA?hArBd@lCh@fPs@hCd@b@jA|FKfCRbCYdCBxBfA~DNtKf@v@FrBQl@t@xC@dG|@UdAj@nBhDh@jD~A~ClAz@m@xDNhCx@@{@jAlBXlAuFv@SjAkBdFvAd@c@DkAh@I`AaBxA}@bA|@jAA`@bAEp@h@LrAa@xAgCzAr@jBsA~BWjCiGHu@QYrBcFjBoAfB?z@cAp@qC^a@f@JFqBhAuCl@aAlB{@t@wB`GMv@[BkAXLEi@VZEo@vDfAnI?tElCvFjB~ApA|CxEzBnGjAx@gAjCd@IWlAz@Ae@l@k@dCf@pHPr@hBvAjAPDxAt@nCnErHlAlEx@Ro@`Cx@f@YzAJvBnAw@FZRYDn@dByBDdAxAuBfARz@z@r@xBFnBxAlCj@pCLgIh@{DFYd@r@RUj@nJ`AzDh@fKa@dKNdEO~DXvB`AbBCbCh@xAC|AB}Ai@yABcCaAcBYwBN_EOeE`@eKOqBaAJEa@^gHo@sD]_K[kBtBsB~DwGtKmKzJf@xBhB^WnAyDN_AOu@l@aA_@eFBeDt@yAp@wGtGoNxHqGnGaAbDaBp@FlK_GhD?nBeBjBBfG_C~Ct@h@w@~D_ClAiBzA_@|CWrHd@`BkFbB_Bv@Bf@r@rCw@`@Nx@s@dBd@vB_@tAeAn@HCq@j@VBe@bBUl@ZtCgC|@Gx@`ApBmAn@VjF}Bf@RzE}BjFYhAcALjDz@e@NrCnB}A?~@r@QD|@lDzBfEcAzDxDbHh@x@?hMyKvCy@vCdA`CG~C`BtBCz@bB~An@tAu@hAeC|BuBPn@Vm@ZlA`A@Qr@r@NI^RHF`Aj@XQl@h@AClBl@KiAlBc@Mg@xBiBtD{ChFqAr@a@~AyDnB{G~AcFrCgGdAkC|Bt@z@mADgAq@oDlEwHhEKnAsJ~GLp@wErDm@dAcBz@mDnEiFxC{IjPoE`DqBjE{BhAgLbSsEtCgBnBmB^mCbCmInC~@fBQzAT|AiA`AkF~JiEpF?v@c@t@JpDr@jB?dEhCjGBbBzAfDZfC|ArBAjEWp@d@fC`Al@nE`JlAfAh@jBlFxDzEdGjBBnD~DbAQ`Dp@nB|A|OhWdCtBv@bBvCfA|AzB^rBfA|AxEpB`AbCx@n@d@bBA~DUb@t@rCQrAoALU~BcApADbCw@nDqAH{A`EWfC{AtDsAhHWHKdGgArDgBfBe@jBeDvBTjGs@fCuArAUdAmGdE{AFYe@m@`AMUmAXkBdAsBg@sGvHHVsBpCMx@aDbAYt@wAj@eBKc@h@}CVuBv@qDnDy@AsDzF|A~GeAX]eAU`@_@]AfG|@`F|@@vA`DzFxHlK`DbAv@Bv@f@j@q@fArApA`@hEf@PKp@^\\oCpKwBnEo@fFw@`AmAbIUpMNnBv@fBUdFc@`CcDnEgBoA[fBw@uAs@E_BnCsB?eAh@qA_@gAr@@p@g@HVjAMj@qAKiAu@m@z@oAQyCcBaDp@_@|AwIxIw@zAMpBi@vAeD~E{DhE]@O|BeBh@Hj@]HAhBoAX@hAaC`Gc@xByDbDeB]_AhB_BvAcBl@SYYj@~CnG~BhCN|Ak@hBSfE{CtCsATUhAoA|AZ`@[~@yEnDGfBv@`Ab@e@p@lD{@|CmErAQxCaDw@iDsEeARiA{@sCYyBIqBr@sAWaA~Ae@LFb@aAf@iIONz@]BaA]{@bEq@t@i@UDpAg@DzAlKa@|AiBhBs@`Ci@rCPdBTN?lAwGvKRRKNoBCOt@{AfBw@lDL~Bu@bAi@|BEfBkCzAi@fBMdCzBi@SpAp@l@c@v@PNm@hE_BbAJh@}@FFXsBtA`@JWp@d@lA~Cd@nAm@Px@pCdBj@|A_BlAkAC_@n@}@NeInGDXS?Rd@u@b@f@f@N`Ay@@sAxB_EzB{@dAgE|A}@C{FnC_CbCsBXcEjD}@|CuMtI_HtMiGzG{DrKsGlFaFxKqDbEgFzJc@LMn@uHjDkB`BsDhEg@dBuBfDgDdCeFlQcEtGs@lDmAbBu@XQzA{AfE}BfBuBpDo@hDiBbEWjCwAdAhA|BWdBuAdBk@nFgAhDWpBDfKwBrCcBbFkEvR_A|J{EdGq@bCcAZm@kAqBlCqBU_Al@qAKyDh@}EbDgBF{E_AqDDyBdAGvAkEh@sImA",
@@ -662,6 +1420,49 @@
    "url": "https://www.opentopodata.org/datasets/eudem/",
    "via": "Open Topo Data (api.opentopodata.org, dataset eudem25m)",
    "fetched": "2026-12-16"
-  }
+  },
+  "terrain": [
+   {
+    "T1": 2.35,
+    "T2": 1.2,
+    "T3": 0.33,
+    "other": 3.8
+   },
+   {
+    "T1": 0.55,
+    "T2": 19.02,
+    "other": 0.48
+   },
+   {
+    "T1": 0.68,
+    "T2": 4.37,
+    "T3": 6.08,
+    "other": 7.53
+   },
+   {
+    "T1": 0.8,
+    "T2": 3.8,
+    "T3": 1.97,
+    "other": 1.45
+   },
+   {
+    "T1": 4.93,
+    "T2": 2.05,
+    "T3": 3.37,
+    "other": 0.03
+   },
+   {
+    "T3": 4.07,
+    "T4": 0.03,
+    "other": 0.43
+   },
+   {
+    "T1": 0.35,
+    "T2": 4.4,
+    "T3": 0.05,
+    "other": 7.15
+   }
+  ],
+  "terrain_checked": "2026-12-19"
  }
 }
