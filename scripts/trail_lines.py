@@ -96,12 +96,14 @@ def overpass(q):
         try:
             req = urllib.request.Request(ep, data=urllib.parse.urlencode({'data': q}).encode(), headers=UA)
             with urllib.request.urlopen(req, timeout=180) as r:
-                j = json.load(r)
+                body = r.read()
+            try: j = json.loads(body)
+            except ValueError: last = '%s: %s' % (ep.split('/')[2], body[:160]); time.sleep(5 * (i + 1)); continue
             if not (j.get('remark') and ('error' in j['remark'].lower() or 'timed out' in j['remark'].lower())):
                 return j
             last = j['remark']
         except Exception as e:  # busy servers answer 429/504; try the next one
-            last = str(e)
+            last = '%s: %s' % (ep.split('/')[2], e)
         time.sleep(3 * (i + 1))
     raise RuntimeError('Overpass busy: %s' % last)
 
