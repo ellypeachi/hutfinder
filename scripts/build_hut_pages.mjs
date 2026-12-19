@@ -1856,6 +1856,10 @@ function trailPage(L, t, assets) {
     [
       // A trail whose stages come from two places lists both ("also": [{ name, url }]).
       `${esc(L.t('page.trail.srcStages'))} ${[t.stages_source, ...(t.stages_source.also || [])].map((s) => src(s.name, s.url)).join(', ')}`,
+      // Our own km, metres and times (scripts/stage_numbers.py): the line and its heights, the formula, and
+      // alpenvereinaktiv.com where a stage keeps its time.
+      t.geo ? `${esc(L.t('page.trail.srcNumbers'))} ${src(t.geo.src.line_source.name, t.geo.src.line_source.url)}, ${src(t.geo.src.heights_source.name, t.geo.src.heights_source.url)}` : '',
+      `${esc(L.t('page.trail.srcTimes'))}${t.stages.some((st) => st.time_source) ? ` ${esc(L.t('page.trail.srcTimesAnd'))} ${[...new Map(t.stages.filter((st) => st.time_source).map((st) => [st.time_source.name, st.time_source.url])).entries()].map(([nm, u]) => src(nm, u)).join(', ')}` : ''}`,
       waySources.length ? `${esc(L.t('page.trail.srcWays'))} ${waySources.map(([nm, u]) => src(nm, u)).join(', ')}` : '',
       // Difficulty: each stage's own grade_source where it has one, else the trail's (one link per source name).
       t.grades_source || t.stages.some((st) => st.grade_source)

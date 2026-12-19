@@ -215,6 +215,11 @@ Before styling anything new there, find the nearest thing on those boards and co
   guide offers two ways) on the stage in data/trails.json, `alpine` on a routed walk in data/hut_links.json. The
   sources line names them ("rope and glacier sections"). No guide, no words: never infer it from OSM tags.
 
+- Stage figures are our own (Elly, 19 Dec): `scripts/stage_numbers.py` measures km, ↑ and ↓ on the trail's line in
+  data/trail_geo.json (OpenStreetMap + EU-DEM, taxi/lift/ferry `rides` left out) and times by DIN 33466, the
+  Alpenverein's formula. Where alpenvereinaktiv.com's time for the same stage is more than 20% off, the stage keeps
+  that time with a `time_source`. Never copy another site's figures in: Bergwelten and the rest are what we check
+  against. A stage with `"numbers": "pending"` keeps its published figures only until its line follows the route.
 - Stage colours (Elly, 19 Dec): Austria's own rating first — the regional tourist board or alpenvereinaktiv.com
   (leicht blue, mittel red, schwer black) — and only where none rates the stage, Bergwelten's T-scale: T1 blue, T2–T3 red,
   T4+ black. Bergwelten's "schwer" alone is T3, not black. Each stage keeps its `grade_source` (name, url, what it says);
