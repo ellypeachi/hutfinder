@@ -11,7 +11,7 @@
   "A stage's \"alpine\" lists what the guides say the walk has: \"rope\" (rope-secured sections) and/or \"glacier\" (crosses a glacier), with \"alpine_source\"; \"alpine_note\" replaces the words when the guide gives a choice of ways. Left out when no guide we read says so.",
   "A trail's \"notices\" are heads-ups from an official source (a closed section, a detour), shown under the trail's description with the source; \"recheck\" is when the build starts warning that it needs checking again.",
   "Grades (Elly, 19 Dec): a stage's colour comes from a source that gives Austria's own rating — the regional tourist board or alpenvereinaktiv.com (leicht blue, mittel red, schwer black) — and only where none rates the stage from Bergwelten's T-scale: T1 blue, T2 and T3 red, T4 and up black. Bergwelten's 'schwer' alone is T3 and is not black. A stage's own grade_source names what decided it.",
-  "Stage figures (Elly, 19 Dec): km, up and down are measured on the trail's line in data/trail_geo.json (OpenStreetMap, EU-DEM heights) and times come from DIN 33466, by scripts/stage_numbers.py; a stage's time_source names alpenvereinaktiv.com where its time is more than 20% away from the formula. A stage with \"numbers\": \"pending\" still carries its stages_source's published figures until its line follows the published route."
+  "Stage figures (Elly, 19 Dec): km, up and down are measured on the trail's line in data/trail_geo.json (OpenStreetMap, EU-DEM heights) and times come from DIN 33466 times a terrain factor (data/time_model.json, from the terrain along the line), by scripts/stage_numbers.py; a stage's time_source names alpenvereinaktiv.com where its time is still more than 20% away from ours. A stage with \"numbers\": \"pending\" carries its stages_source's published figures until its line follows the published route."
  ],
  "trails": [
   {
@@ -56,7 +56,7 @@
    "stages": [
     {
      "km": 3.6,
-     "time": "1:45",
+     "time": "2:00",
      "up": 260,
      "down": 200,
      "from_place": "Kreuzjoch",
@@ -65,7 +65,7 @@
     },
     {
      "km": 14.9,
-     "time": "6:10",
+     "time": "7:15",
      "up": 780,
      "down": 860,
      "from_hut": "w84674198",
@@ -82,7 +82,7 @@
     },
     {
      "km": 8.7,
-     "time": "4:35",
+     "time": "5:25",
      "up": 700,
      "down": 560,
      "from_hut": "w84547654",
@@ -91,7 +91,7 @@
     },
     {
      "km": 12.5,
-     "time": "7:15",
+     "time": "7:50",
      "up": 1080,
      "down": 1050,
      "from_hut": "w168890140",
@@ -100,7 +100,7 @@
     },
     {
      "km": 4.8,
-     "time": "3:05",
+     "time": "3:20",
      "up": 420,
      "down": 540,
      "from_hut": "w103209591",
@@ -117,7 +117,7 @@
     },
     {
      "km": 4.1,
-     "time": "2:40",
+     "time": "2:45",
      "up": 440,
      "down": 340,
      "from_hut": "w117966153",
@@ -134,7 +134,7 @@
     },
     {
      "km": 5.4,
-     "time": "3:15",
+     "time": "3:45",
      "up": 540,
      "down": 410,
      "from_hut": "w172609525",
@@ -143,7 +143,7 @@
     },
     {
      "km": 9.7,
-     "time": "5:40",
+     "time": "6:40",
      "up": 820,
      "down": 870,
      "from_hut": "w477497580",
@@ -160,7 +160,7 @@
     },
     {
      "km": 12.1,
-     "time": "4:30",
+     "time": "4:05",
      "up": 30,
      "down": 1410,
      "from_hut": "w27028455",
@@ -429,22 +429,16 @@
    "stages": [
     {
      "km": 6.8,
-     "time": "3:25",
+     "time": "3:55",
      "up": 1090,
      "down": 20,
      "from_place": "Finkenberg",
      "to_hut": "w39727697",
-     "grade": "red",
-     "time_source": {
-      "name": "alpenvereinaktiv.com",
-      "url": "https://www.alpenvereinaktiv.com/de/tour/zillertaler-runde-berliner-hoehenweg-gegen-uhrzeigersinn-gesamtweg/810821621/",
-      "says": "Etappe 1: Finkenberg - Gamshütte, 3:25 h",
-      "checked": "2026-12-19"
-     }
+     "grade": "red"
     },
     {
      "km": 14.0,
-     "time": "10:00",
+     "time": "8:45",
      "up": 1320,
      "down": 770,
      "from_hut": "w39727697",
@@ -455,17 +449,11 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/zillertaler-runde-berliner-hoehenweg-gegen-uhrzeigersinn-gesamtweg/810821621/",
       "says": "T1–T3 mittel",
       "checked": "2026-12-19"
-     },
-     "time_source": {
-      "name": "alpenvereinaktiv.com",
-      "url": "https://www.alpenvereinaktiv.com/de/tour/zillertaler-runde-berliner-hoehenweg-gegen-uhrzeigersinn-gesamtweg/810821621/",
-      "says": "Etappe 2: Gamshütte - Friesenberghaus, 10:00 h",
-      "checked": "2026-12-19"
      }
     },
     {
      "km": 13.9,
-     "time": "6:25",
+     "time": "6:30",
      "up": 810,
      "down": 990,
      "from_hut": "w178754385",
@@ -480,7 +468,7 @@
     },
     {
      "km": 8.0,
-     "time": "6:10",
+     "time": "6:25",
      "up": 870,
      "down": 1130,
      "from_hut": "w149548194",
@@ -503,7 +491,7 @@
     },
     {
      "km": 9.8,
-     "time": "7:35",
+     "time": "7:45",
      "up": 1250,
      "down": 1090,
      "from_hut": "n7884886401",
@@ -570,7 +558,7 @@
     },
     {
      "km": 3.0,
-     "time": "1:10",
+     "time": "1:05",
      "up": 50,
      "down": 320,
      "from_hut": "w141323531",
@@ -648,7 +636,7 @@
    "stages": [
     {
      "km": 15.7,
-     "time": "5:40",
+     "time": "4:55",
      "up": 940,
      "down": 150,
      "from_place": "Scharnitz",
@@ -657,7 +645,7 @@
     },
     {
      "km": 8.7,
-     "time": "3:40",
+     "time": "3:20",
      "up": 510,
      "down": 430,
      "from_hut": "w26959900",
@@ -666,7 +654,7 @@
     },
     {
      "km": 11.9,
-     "time": "6:20",
+     "time": "6:00",
      "up": 940,
      "down": 850,
      "from_hut": "w26960869",
@@ -675,7 +663,7 @@
     },
     {
      "km": 12.3,
-     "time": "4:05",
+     "time": "3:45",
      "up": 10,
      "down": 1000,
      "from_hut": "w29269844",
@@ -751,7 +739,7 @@
    "stages": [
     {
      "km": 10.8,
-     "time": "5:35",
+     "time": "5:40",
      "up": 870,
      "down": 680,
      "from_place": "Hochwurzen",
@@ -760,7 +748,7 @@
     },
     {
      "km": 5.9,
-     "time": "3:50",
+     "time": "4:10",
      "up": 520,
      "down": 660,
      "from_hut": "n417326836",
@@ -783,7 +771,7 @@
     },
     {
      "km": 8.6,
-     "time": "6:15",
+     "time": "6:35",
      "up": 890,
      "down": 1120,
      "from_hut": "n960531683",
@@ -798,7 +786,7 @@
     },
     {
      "km": 7.9,
-     "time": "6:10",
+     "time": "6:20",
      "up": 990,
      "down": 960,
      "from_hut": "n460361180",
@@ -821,7 +809,7 @@
     },
     {
      "km": 9.4,
-     "time": "6:10",
+     "time": "6:30",
      "up": 750,
      "down": 1240,
      "from_hut": "n460355329",
@@ -931,7 +919,7 @@
     },
     {
      "km": 10.8,
-     "time": "4:10",
+     "time": "4:00",
      "up": 60,
      "down": 1310,
      "from_hut": "w84131545",
@@ -1003,7 +991,7 @@
    "stages": [
     {
      "km": 9.4,
-     "time": "5:25",
+     "time": "5:15",
      "up": 1090,
      "down": 310,
      "from_place": "Gargellen",
@@ -1027,7 +1015,7 @@
     },
     {
      "km": 10.4,
-     "time": "6:15",
+     "time": "6:05",
      "up": 1160,
      "down": 540,
      "from_hut": "w178691836",
@@ -1036,7 +1024,7 @@
     },
     {
      "km": 3.4,
-     "time": "1:35",
+     "time": "1:25",
      "up": 50,
      "down": 480,
      "from_hut": "w177277435",
@@ -1045,7 +1033,7 @@
     },
     {
      "km": 4.3,
-     "time": "2:00",
+     "time": "2:05",
      "up": 210,
      "down": 380,
      "from_hut": "w131906872",
@@ -1054,7 +1042,7 @@
     },
     {
      "km": 10.4,
-     "time": "4:55",
+     "time": "4:20",
      "up": 390,
      "down": 1160,
      "from_hut": "w187162092",
@@ -1137,7 +1125,7 @@
    "stages": [
     {
      "km": 5.2,
-     "time": "2:20",
+     "time": "2:05",
      "up": 310,
      "down": 340,
      "from_place": "Rüfikopf",
@@ -1169,7 +1157,7 @@
     },
     {
      "km": 12.1,
-     "time": "6:00",
+     "time": "6:30",
      "up": 890,
      "down": 780,
      "from_hut": "w163539999",
@@ -1192,7 +1180,7 @@
     },
     {
      "km": 9.5,
-     "time": "6:20",
+     "time": "6:25",
      "up": 910,
      "down": 1070,
      "from_hut": "w194341853",
@@ -1215,7 +1203,7 @@
     },
     {
      "km": 12.9,
-     "time": "7:30",
+     "time": "7:35",
      "up": 1040,
      "down": 1210,
      "from_hut": "w132681267",
@@ -1238,7 +1226,7 @@
     },
     {
      "km": 12.7,
-     "time": "9:25",
+     "time": "9:50",
      "up": 1420,
      "down": 1530,
      "from_hut": "w104676616",
@@ -1261,7 +1249,7 @@
     },
     {
      "km": 3.0,
-     "time": "1:20",
+     "time": "1:15",
      "up": 20,
      "down": 450,
      "from_hut": "w232173119",
@@ -1330,7 +1318,7 @@
    "stages": [
     {
      "km": 4.6,
-     "time": "4:00",
+     "time": "3:55",
      "up": 1020,
      "down": 10,
      "from_place": "Reith bei Seefeld",
@@ -1339,7 +1327,7 @@
     },
     {
      "km": 6.3,
-     "time": "3:25",
+     "time": "3:35",
      "up": 320,
      "down": 750,
      "from_hut": "w166643728",
@@ -1362,7 +1350,7 @@
     },
     {
      "km": 15.7,
-     "time": "9:55",
+     "time": "9:50",
      "up": 1540,
      "down": 1430,
      "from_hut": "w26716681",
@@ -1385,7 +1373,7 @@
     },
     {
      "km": 8.8,
-     "time": "4:20",
+     "time": "4:55",
      "up": 660,
      "down": 510,
      "from_hut": "w117889584",
@@ -1400,7 +1388,7 @@
     },
     {
      "km": 9.1,
-     "time": "6:05",
+     "time": "6:45",
      "up": 810,
      "down": 1120,
      "from_hut": "w148049142",
@@ -1423,7 +1411,7 @@
     },
     {
      "km": 19.0,
-     "time": "5:40",
+     "time": "4:55",
      "up": 50,
      "down": 840,
      "from_hut": "w119196451",
@@ -1498,7 +1486,7 @@
    "stages": [
     {
      "km": 12.2,
-     "time": "5:30",
+     "time": "5:05",
      "up": 1180,
      "down": 40,
      "from_place": "Jagersimmerl",
@@ -1513,7 +1501,7 @@
     },
     {
      "km": 8.8,
-     "time": "4:30",
+     "time": "5:20",
      "up": 610,
      "down": 670,
      "from_hut": "w174282665",
@@ -1537,7 +1525,7 @@
     },
     {
      "km": 13.2,
-     "time": "6:30",
+     "time": "6:45",
      "up": 820,
      "down": 1070,
      "from_hut": "w141809448",
@@ -1552,7 +1540,7 @@
     },
     {
      "km": 13.3,
-     "time": "4:30",
+     "time": "4:00",
      "up": 110,
      "down": 1010,
      "from_hut": "w169882694",
@@ -1628,7 +1616,7 @@
    "stages": [
     {
      "km": 12.9,
-     "time": "6:30",
+     "time": "5:45",
      "up": 1250,
      "down": 380,
      "from_place": "Admont",
@@ -1637,7 +1625,7 @@
     },
     {
      "km": 13.5,
-     "time": "6:35",
+     "time": "6:05",
      "up": 990,
      "down": 810,
      "from_hut": "w187790403",
@@ -1646,7 +1634,7 @@
     },
     {
      "km": 15.9,
-     "time": "9:45",
+     "time": "9:35",
      "up": 1380,
      "down": 1570,
      "from_hut": "w144785838",
@@ -1655,7 +1643,7 @@
     },
     {
      "km": 13.2,
-     "time": "6:50",
+     "time": "6:20",
      "up": 990,
      "down": 940,
      "from_hut": "w222617200",
@@ -1663,7 +1651,7 @@
     },
     {
      "km": 11.9,
-     "time": "5:25",
+     "time": "5:00",
      "up": 580,
      "down": 1010,
      "from_hut": "n946045507",
@@ -1672,7 +1660,7 @@
     },
     {
      "km": 7.8,
-     "time": "4:45",
+     "time": "4:20",
      "up": 840,
      "down": 510,
      "from_hut": "w126017358",
@@ -1681,7 +1669,7 @@
     },
     {
      "km": 12.2,
-     "time": "5:30",
+     "time": "5:00",
      "up": 600,
      "down": 990,
      "from_hut": "w92644628",
@@ -1690,7 +1678,7 @@
     },
     {
      "km": 20.3,
-     "time": "6:50",
+     "time": "5:55",
      "up": 410,
      "down": 1080,
      "from_hut": "w450754344",
@@ -1768,7 +1756,7 @@
    "stages": [
     {
      "km": 17.7,
-     "time": "7:55",
+     "time": "7:00",
      "up": 1380,
      "down": 570,
      "from_place": "Etmißl",
@@ -1783,7 +1771,7 @@
     },
     {
      "km": 11.2,
-     "time": "5:00",
+     "time": "4:55",
      "up": 910,
      "down": 290,
      "from_hut": "w86141335",
@@ -1791,7 +1779,7 @@
     },
     {
      "km": 13.5,
-     "time": "5:20",
+     "time": "5:10",
      "up": 260,
      "down": 1400,
      "from_hut": "w83204281",
@@ -1871,7 +1859,7 @@
    "stages": [
     {
      "km": 9.1,
-     "time": "3:40",
+     "time": "3:35",
      "up": 520,
      "down": 410,
      "from_place": "Loserhütte",
@@ -1894,7 +1882,7 @@
     },
     {
      "km": 10.0,
-     "time": "3:35",
+     "time": "3:40",
      "up": 420,
      "down": 410,
      "from_hut": "w141809448",
@@ -2007,7 +1995,7 @@
    "stages": [
     {
      "km": 13.5,
-     "time": "6:35",
+     "time": "6:25",
      "up": 1230,
      "down": 380,
      "from_place": "Gosausee",
@@ -2016,7 +2004,7 @@
     },
     {
      "km": 11.0,
-     "time": "6:20",
+     "time": "6:15",
      "up": 980,
      "down": 830,
      "from_hut": "w84131551",
@@ -2025,7 +2013,7 @@
     },
     {
      "km": 9.2,
-     "time": "3:40",
+     "time": "4:00",
      "up": 250,
      "down": 840,
      "from_hut": "w233382674",
@@ -2042,7 +2030,7 @@
     },
     {
      "km": 13.7,
-     "time": "5:35",
+     "time": "5:25",
      "up": 610,
      "down": 900,
      "from_hut": "w179362547",
@@ -2051,7 +2039,7 @@
     },
     {
      "km": 22.3,
-     "time": "8:00",
+     "time": "7:00",
      "up": 520,
      "down": 1540,
      "from_hut": "w291970539",
@@ -2060,7 +2048,7 @@
     },
     {
      "km": 27.9,
-     "time": "8:10",
+     "time": "7:00",
      "up": 330,
      "down": 630,
      "from_hut": "village:bad-mitterndorf",
@@ -2069,7 +2057,7 @@
     },
     {
      "km": 11.2,
-     "time": "2:55",
+     "time": "2:30",
      "up": 50,
      "down": 50,
      "from_hut": "village:hallstatt",
@@ -2078,7 +2066,7 @@
     },
     {
      "km": 19.8,
-     "time": "8:55",
+     "time": "7:55",
      "up": 1340,
      "down": 990,
      "from_hut": "village:bad-goisern",
@@ -2177,7 +2165,7 @@
    "stages": [
     {
      "km": 11.5,
-     "time": "5:35",
+     "time": "5:20",
      "up": 920,
      "down": 520,
      "from_place": "Leckfeldalm",
@@ -2186,7 +2174,7 @@
     },
     {
      "km": 11.2,
-     "time": "5:55",
+     "time": "6:00",
      "up": 700,
      "down": 1090,
      "from_hut": "w136869246",
@@ -2195,7 +2183,7 @@
     },
     {
      "km": 16.8,
-     "time": "8:40",
+     "time": "10:00",
      "up": 1210,
      "down": 1260,
      "from_hut": "w205397977",
@@ -2218,7 +2206,7 @@
     },
     {
      "km": 13.4,
-     "time": "6:55",
+     "time": "6:25",
      "up": 1010,
      "down": 920,
      "from_hut": "w233647338",
@@ -2248,7 +2236,7 @@
     },
     {
      "km": 21.4,
-     "time": "8:40",
+     "time": "7:55",
      "up": 1060,
      "down": 1230,
      "from_hut": "w136126326",
@@ -2334,7 +2322,7 @@
     },
     {
      "km": 6.9,
-     "time": "4:00",
+     "time": "4:20",
      "up": 740,
      "down": 320,
      "from_hut": "n389786192",
@@ -2366,7 +2354,7 @@
     },
     {
      "km": 7.8,
-     "time": "3:45",
+     "time": "3:35",
      "up": 10,
      "down": 1370,
      "from_hut": "w29176116",
@@ -2447,7 +2435,7 @@
    "stages": [
     {
      "km": 22.9,
-     "time": "8:15",
+     "time": "7:10",
      "up": 1190,
      "down": 570,
      "from_place": "Ternitz",
@@ -2462,7 +2450,7 @@
     },
     {
      "km": 17.5,
-     "time": "10:00",
+     "time": "9:35",
      "up": 1300,
      "down": 1740,
      "from_hut": "w159456443",
@@ -2485,7 +2473,7 @@
     },
     {
      "km": 11.6,
-     "time": "6:45",
+     "time": "6:10",
      "up": 1440,
      "down": 250,
      "from_hut": "w87608952",
@@ -2500,7 +2488,7 @@
     },
     {
      "km": 27.7,
-     "time": "10:15",
+     "time": "8:55",
      "up": 920,
      "down": 1810,
      "from_hut": "w135297091",
@@ -2627,7 +2615,7 @@
    "stages": [
     {
      "km": 17.3,
-     "time": "8:10",
+     "time": "7:40",
      "up": 1170,
      "down": 1070,
      "from_place": "Frein an der Mürz",
@@ -2642,7 +2630,7 @@
     },
     {
      "km": 26.7,
-     "time": "8:45",
+     "time": "7:35",
      "up": 760,
      "down": 840,
      "from_hut": "village:kernhofer-gscheid",
@@ -2657,7 +2645,7 @@
     },
     {
      "km": 21.8,
-     "time": "9:35",
+     "time": "8:35",
      "up": 1220,
      "down": 1420,
      "from_hut": "w72490875",
@@ -2672,7 +2660,7 @@
     },
     {
      "km": 15.5,
-     "time": "6:50",
+     "time": "6:25",
      "up": 1170,
      "down": 510,
      "from_hut": "village:langau",
@@ -2687,7 +2675,7 @@
     },
     {
      "km": 20.6,
-     "time": "9:15",
+     "time": "10:30",
      "up": 1300,
      "down": 1170,
      "from_hut": "w129263669",
@@ -2702,7 +2690,7 @@
     },
     {
      "km": 18.9,
-     "time": "6:45",
+     "time": "6:25",
      "up": 410,
      "down": 1360,
      "from_hut": "w135330195",
@@ -2717,7 +2705,7 @@
     },
     {
      "km": 20.0,
-     "time": "7:30",
+     "time": "6:30",
      "up": 920,
      "down": 990,
      "from_hut": "village:goestling",
@@ -2732,7 +2720,7 @@
     },
     {
      "km": 20.7,
-     "time": "9:50",
+     "time": "8:40",
      "up": 1360,
      "down": 1340,
      "from_hut": "village:hollenstein",
@@ -2840,7 +2828,7 @@
    "stages": [
     {
      "km": 12.0,
-     "time": "6:20",
+     "time": "5:35",
      "up": 1320,
      "down": 210,
      "from_place": "Prein an der Rax",
@@ -2849,7 +2837,7 @@
     },
     {
      "km": 15.3,
-     "time": "5:45",
+     "time": "5:05",
      "up": 230,
      "down": 1510,
      "from_hut": "w135297091",
@@ -2864,7 +2852,7 @@
     },
     {
      "km": 11.4,
-     "time": "4:40",
+     "time": "4:15",
      "up": 900,
      "down": 130,
      "from_hut": "village:reichenau",
@@ -2873,7 +2861,7 @@
     },
     {
      "km": 12.7,
-     "time": "6:30",
+     "time": "6:15",
      "up": 910,
      "down": 940,
      "from_hut": "w235955367",
@@ -2882,7 +2870,7 @@
     },
     {
      "km": 7.5,
-     "time": "2:40",
+     "time": "2:25",
      "up": 220,
      "down": 430,
      "from_hut": "w132613067",
@@ -2891,7 +2879,7 @@
     },
     {
      "km": 15.0,
-     "time": "5:25",
+     "time": "4:40",
      "up": 400,
      "down": 990,
      "from_hut": "w159456443",
@@ -2967,7 +2955,7 @@
    "stages": [
     {
      "km": 5.4,
-     "time": "2:00",
+     "time": "1:45",
      "up": 390,
      "down": 10,
      "from_place": "Bodenhaus",
@@ -2985,7 +2973,7 @@
     },
     {
      "km": 11.4,
-     "time": "4:15",
+     "time": "3:50",
      "up": 170,
      "down": 1100,
      "from_hut": "w126233467",
@@ -3055,7 +3043,7 @@
    "stages": [
     {
      "km": 11.0,
-     "time": "6:45",
+     "time": "6:40",
      "up": 1200,
      "down": 690,
      "from_place": "Hüttschlag",
@@ -3063,7 +3051,7 @@
     },
     {
      "km": 10.4,
-     "time": "4:40",
+     "time": "4:35",
      "up": 630,
      "down": 620,
      "from_hut": "w254568994",
@@ -3071,7 +3059,7 @@
     },
     {
      "km": 10.5,
-     "time": "4:45",
+     "time": "4:35",
      "up": 410,
      "down": 1040,
      "from_hut": "w127788419",
@@ -3156,7 +3144,7 @@
     },
     {
      "km": 13.6,
-     "time": "7:15",
+     "time": "7:55",
      "up": 1170,
      "down": 820,
      "from_hut": "w94208773",
@@ -3171,7 +3159,7 @@
     },
     {
      "km": 12.3,
-     "time": "5:30",
+     "time": "5:15",
      "up": 240,
      "down": 1560,
      "from_hut": "n1567490026",
@@ -3186,7 +3174,7 @@
     },
     {
      "km": 12.9,
-     "time": "7:05",
+     "time": "6:30",
      "up": 1510,
      "down": 200,
      "from_hut": "village:kals",
@@ -3213,7 +3201,7 @@
     },
     {
      "km": 6.8,
-     "time": "3:15",
+     "time": "3:40",
      "up": 250,
      "down": 760,
      "from_hut": "w724669146",
@@ -3236,7 +3224,7 @@
     },
     {
      "km": 22.0,
-     "time": "8:50",
+     "time": "8:00",
      "up": 660,
      "down": 1970,
      "from_hut": "w114133557",
@@ -3245,7 +3233,7 @@
     },
     {
      "km": 16.8,
-     "time": "10:45",
+     "time": "10:00",
      "up": 1660,
      "down": 1550,
      "from_hut": "village:fusch",
@@ -3331,7 +3319,7 @@
    "stages": [
     {
      "km": 10.9,
-     "time": "6:40",
+     "time": "6:00",
      "up": 1060,
      "down": 880,
      "from_place": "Glocknerhaus",
@@ -3354,7 +3342,7 @@
     },
     {
      "km": 13.6,
-     "time": "8:30",
+     "time": "8:00",
      "up": 1560,
      "down": 800,
      "from_hut": "n665645393",
@@ -3402,7 +3390,7 @@
     },
     {
      "km": 9.0,
-     "time": "3:20",
+     "time": "3:40",
      "up": 360,
      "down": 520,
      "from_hut": "w209732086",
@@ -3432,7 +3420,7 @@
     },
     {
      "km": 16.0,
-     "time": "8:15",
+     "time": "7:50",
      "up": 900,
      "down": 1610,
      "from_hut": "w453515563",
@@ -3524,18 +3512,12 @@
    "stages": [
     {
      "km": 4.6,
-     "time": "2:30",
+     "time": "2:35",
      "up": 720,
      "down": 30,
      "from_place": "Iselsberg",
      "to_hut": "n389786541",
-     "grade": "red",
-     "time_source": {
-      "name": "alpenvereinaktiv.com",
-      "url": "https://www.alpenvereinaktiv.com/de/tour/wiener-hoehenweg/12155254/",
-      "says": "Iselsberg - Winklerner Hütte, 2:30 h",
-      "checked": "2026-12-19"
-     }
+     "grade": "red"
     },
     {
      "km": 8.1,
@@ -3548,7 +3530,7 @@
     },
     {
      "km": 6.1,
-     "time": "4:05",
+     "time": "4:45",
      "up": 620,
      "down": 640,
      "from_hut": "w92957930",
@@ -3571,7 +3553,7 @@
     },
     {
      "km": 5.9,
-     "time": "4:25",
+     "time": "5:00",
      "up": 630,
      "down": 770,
      "from_hut": "n389785661",
@@ -3595,11 +3577,17 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/wiener-hoehenweg/12155254/",
       "says": "mittel",
       "checked": "2026-12-19"
+     },
+     "time_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/wiener-hoehenweg/12155254/",
+      "says": "Etappe 4, 5:00 h",
+      "checked": "2026-12-19"
      }
     },
     {
      "km": 8.6,
-     "time": "5:20",
+     "time": "5:10",
      "up": 910,
      "down": 600,
      "from_hut": "n301262877",
@@ -3622,7 +3610,7 @@
     },
     {
      "km": 10.1,
-     "time": "4:15",
+     "time": "4:45",
      "up": 360,
      "down": 890,
      "from_hut": "w126087678",
@@ -3712,7 +3700,7 @@
    "stages": [
     {
      "km": 8.5,
-     "time": "5:45",
+     "time": "5:35",
      "up": 1290,
      "down": 200,
      "from_place": "Kreh",
@@ -3721,7 +3709,7 @@
     },
     {
      "km": 8.5,
-     "time": "4:40",
+     "time": "5:00",
      "up": 610,
      "down": 800,
      "from_hut": "w93710626",
@@ -3736,7 +3724,7 @@
     },
     {
      "km": 12.3,
-     "time": "4:45",
+     "time": "4:15",
      "up": 260,
      "down": 1160,
      "from_hut": "w87676412",
@@ -3815,7 +3803,7 @@
     },
     {
      "km": 12.7,
-     "time": "6:10",
+     "time": "6:30",
      "up": 640,
      "down": 1230,
      "from_hut": "w85801026",
@@ -3839,7 +3827,7 @@
     },
     {
      "km": 6.2,
-     "time": "2:05",
+     "time": "2:00",
      "up": 90,
      "down": 380,
      "from_hut": "w130176573",
@@ -3914,7 +3902,7 @@
    "stages": [
     {
      "km": 7.7,
-     "time": "5:45",
+     "time": "5:10",
      "up": 1430,
      "down": 30,
      "from_place": "Silbertal",
@@ -3977,7 +3965,7 @@
     },
     {
      "km": 4.5,
-     "time": "3:15",
+     "time": "3:45",
      "up": 380,
      "down": 720,
      "from_hut": "w85800043",
@@ -3986,7 +3974,7 @@
     },
     {
      "km": 11.9,
-     "time": "4:55",
+     "time": "4:30",
      "up": 360,
      "down": 1130,
      "from_hut": "w85800400",
