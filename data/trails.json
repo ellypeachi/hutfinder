@@ -255,15 +255,7 @@
      "from_hut": "w27028455",
      "to_place": "Neustift",
      "grade": "red",
-     "via": [
-      {
-       "name": "Haus Pinnistor",
-       "at": [
-        47.11713,
-        11.32658
-       ]
-      }
-     ],
+     "via": [],
      "to_at": [
       47.11068,
       11.30755
@@ -899,13 +891,6 @@
        ]
       },
       {
-       "name": "Bauernladen",
-       "at": [
-        47.39897,
-        11.55831
-       ]
-      },
-      {
        "name": "Binsalm",
        "at": [
         47.39675,
@@ -949,13 +934,6 @@
        "at": [
         47.4259,
         11.64703
-       ]
-      },
-      {
-       "name": "Cafe-Pension Erika",
-       "at": [
-        47.43852,
-        11.69086
        ]
       }
      ],
@@ -1510,13 +1488,6 @@
      "to_hut": "w177277435",
      "grade": "red",
      "via": [
-      {
-       "name": "Obere Sporaalpe",
-       "at": [
-        47.035,
-        9.83121
-       ]
-      },
       {
        "name": "Öfapass",
        "at": [
@@ -2853,13 +2824,6 @@
         47.60061,
         14.44891
        ]
-      },
-      {
-       "name": "Haus ZeitRaum",
-       "at": [
-        47.57801,
-        14.46069
-       ]
       }
      ],
      "to_at": [
@@ -3536,21 +3500,10 @@
        ]
       },
       {
-       "name": "Pension Schober",
+       "name": "Obertraun",
        "at": [
-        47.55555,
-        13.69066
-       ]
-      },
-      {
-       "ride": "Hallstatt ferry, Markt to station",
-       "from": [
-        47.5631,
-        13.64987
-       ],
-       "to": [
-        47.56722,
-        13.66109
+        47.55803,
+        13.68529
        ]
       },
       {
@@ -3619,10 +3572,10 @@
        ]
       },
       {
-       "name": "Sunseitn Apartments",
+       "name": "Kalvarienberg Gosau",
        "at": [
-        47.57967,
-        13.52463
+        47.58114,
+        13.52249
        ]
       },
       {
@@ -4806,13 +4759,6 @@
      },
      "via": [
       {
-       "name": "Bergbauernhof Köhr",
-       "at": [
-        47.8145,
-        14.91512
-       ]
-      },
-      {
        "name": "Turnhöhe",
        "at": [
         47.79011,
@@ -5687,13 +5633,6 @@
       "checked": "2026-12-19"
      },
      "via": [
-      {
-       "name": "Haus Christopherus",
-       "at": [
-        47.00431,
-        12.6495
-       ]
-      },
       {
        "name": "Berger Törl",
        "at": [
