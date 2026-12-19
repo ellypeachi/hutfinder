@@ -59,8 +59,8 @@ jobs:
         run: |
           sudo apt-get install -y -qq osmium-tool
           curl -sSfL -o austria.osm.pbf https://download.geofabrik.de/europe/austria-latest.osm.pbf
-          osmium tags-filter austria.osm.pbf w/highway -o highways.osm.pbf -q
-          osmium tags-filter austria.osm.pbf n/name w/name -o names.osm.pbf -q
+          osmium tags-filter austria.osm.pbf w/highway -o highways.osm.pbf
+          osmium tags-filter austria.osm.pbf n/name w/name -o names.osm.pbf
           ls -la *.osm.pbf
 
       - name: Lines and terrain from OpenStreetMap
