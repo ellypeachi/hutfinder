@@ -136,8 +136,8 @@ def _osmium(pbf, b):
     if key in _cache: return _cache[key]
     with tempfile.TemporaryDirectory() as d:
         cut = os.path.join(d, 'cut.osm.pbf'); out = os.path.join(d, 'out.geojsonseq')
-        subprocess.run(['osmium', 'extract', '-b', '%.5f,%.5f,%.5f,%.5f' % (b[1], b[0], b[3], b[2]), pbf, '-o', cut, '-s', 'smart', '--overwrite', '-q'], check=True)
-        subprocess.run(['osmium', 'export', cut, '-f', 'geojsonseq', '-x', 'print_record_separator=false', '--add-unique-id=type_id', '-o', out, '--overwrite', '-q'], check=True)
+        subprocess.run(['osmium', 'extract', '-b', '%.5f,%.5f,%.5f,%.5f' % (b[1], b[0], b[3], b[2]), pbf, '-o', cut, '-s', 'smart', '--overwrite'], check=True)
+        subprocess.run(['osmium', 'export', cut, '-f', 'geojsonseq', '-x', 'print_record_separator=false', '--add-unique-id=type_id', '-o', out, '--overwrite'], check=True)
         feats = [json.loads(l) for l in open(out) if l.strip()]
     _cache[key] = feats
     return feats
