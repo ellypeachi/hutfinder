@@ -55,8 +55,19 @@ jobs:
             echo "trails=$(python3 -c 'import json;print(json.load(open(".github/trail-lines-run.json"))["trails"])')" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: OpenStreetMap extract (Geofabrik, Austria)
+        run: |
+          sudo apt-get install -y -qq osmium-tool
+          curl -sSfL -o austria.osm.pbf https://download.geofabrik.de/europe/austria-latest.osm.pbf
+          osmium tags-filter austria.osm.pbf w/highway -o highways.osm.pbf -q
+          osmium tags-filter austria.osm.pbf n/name w/name -o names.osm.pbf -q
+          ls -la *.osm.pbf
+
       - name: Lines and terrain from OpenStreetMap
         timeout-minutes: 100
+        env:
+          OSM_HIGHWAYS: highways.osm.pbf
+          OSM_NAMES: names.osm.pbf
         run: python3 scripts/trail_lines.py ${{ steps.req.outputs.job }} ${{ steps.req.outputs.trails }}
 
       - name: Stage figures
