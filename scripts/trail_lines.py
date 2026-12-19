@@ -126,7 +126,45 @@ def heights(points):
         time.sleep(1.1)  # the public opentopodata limit is 1 call a second
     return out
 
-def ways_in(b):
+# With OSM_HIGHWAYS / OSM_NAMES set to .osm.pbf files (the Action makes them from Geofabrik's Austria
+# extract with osmium), everything is read from them on this machine; Overpass is only the fallback.
+# Public Overpass servers are often overloaded, so the extract is what makes this run reliably at scale.
+_cache = {}
+def _osmium(pbf, b):
+    import subprocess, tempfile
+    key = (pbf, b)
+    if key in _cache: return _cache[key]
+    with tempfile.TemporaryDirectory() as d:
+        cut = os.path.join(d, 'cut.osm.pbf'); out = os.path.join(d, 'out.geojsonseq')
+        subprocess.run(['osmium', 'extract', '-b', '%.5f,%.5f,%.5f,%.5f' % (b[1], b[0], b[3], b[2]), pbf, '-o', cut, '-s', 'smart', '--overwrite', '-q'], check=True)
+        subprocess.run(['osmium', 'export', cut, '-f', 'geojsonseq', '-x', 'print_record_separator=false', '--add-unique-id=type_id', '-o', out, '--overwrite', '-q'], check=True)
+        feats = [json.loads(l) for l in open(out) if l.strip()]
+    _cache[key] = feats
+    return feats
+
+def _lines_of(geom):
+    t, c = geom['type'], geom['coordinates']
+    if t == 'LineString': return [c]
+    if t == 'MultiLineString': return c
+    if t == 'Polygon': return [c[0]]
+    if t == 'MultiPolygon': return [p[0] for p in c]
+    return []
+
+def ways_in(b, only_graded=False):
+    if os.environ.get('OSM_HIGHWAYS'):
+        out = []
+        for f in _osmium(os.environ['OSM_HIGHWAYS'], tuple(round(x, 4) for x in b)):
+            tags = f.get('properties') or {}
+            if not str(f.get('id', 'w')).startswith('w') or 'highway' not in tags: continue
+            if only_graded and 'sac_scale' not in tags: continue
+            for ln in _lines_of(f['geometry']): out.append((tags, [(p[1], p[0]) for p in ln]))
+        return out
+    if only_graded:
+        j = overpass('[out:json][timeout:120];way["highway"]["sac_scale"](%s);out geom tags;' % ','.join('%.4f' % x for x in b))
+        return [(e['tags'], [(p['lat'], p['lon']) for p in e['geometry']]) for e in j['elements']]
+    return ways_in_overpass(b)
+
+def ways_in_overpass(b):
     j = overpass('[out:json][timeout:170];way["highway"~"^(%s)$"](%s);out geom tags;' % (HIGHWAYS, ','.join('%.4f' % x for x in b)))
     return [(e['tags'], [(p['lat'], p['lon']) for p in e['geometry']]) for e in j['elements']]
 
@@ -138,6 +176,23 @@ def ways_along(pts, metres_off=30):
 
 def find_place(name, b, near):
     """The OSM node, or hut/building/lake/peak way, called name (a regular expression), nearest to near."""
+    if os.environ.get('OSM_NAMES'):
+        import re
+        rx = re.compile(name, re.I); found = []
+        for f in _osmium(os.environ['OSM_NAMES'], tuple(round(x, 4) for x in b)):
+            tags = f.get('properties') or {}; nm = tags.get('name')
+            if not nm or not rx.search(nm): continue
+            fid = str(f.get('id', ''))
+            if fid.startswith('w') and not ({'tourism', 'building', 'natural'} & set(tags)): continue
+            if fid.startswith('r'): continue
+            g = f['geometry']
+            if g['type'] == 'Point': lat, lon = g['coordinates'][1], g['coordinates'][0]
+            else:
+                pts = [p for ln in _lines_of(g) for p in ln]
+                if not pts: continue
+                lat = sum(p[1] for p in pts) / len(pts); lon = sum(p[0] for p in pts) / len(pts)
+            found.append((nm, lat, lon, fid))
+        return min(found, key=lambda e: metres(near, (e[1], e[2]))) if found else None
     bb = ','.join('%.4f' % x for x in b); n = name.replace('"', '\\"')
     q = ('[out:json][timeout:60];(node["name"~"%s",i](%s);way["name"~"%s",i]["tourism"](%s);'
          'way["name"~"%s",i]["building"](%s);way["name"~"%s",i]["natural"](%s););out center 40;') % ((n, bb) * 4)
@@ -271,10 +326,7 @@ def terrain_along(t, g, huts):
             samples.append((pts[j][0] + f * (pts[j + 1][0] - pts[j][0]), pts[j][1] + f * (pts[j + 1][1] - pts[j][1])))
             m += 25
         segs = []  # (lat1, lon1, lat2, lon2, cls) of the graded paths near the stage
-        bb = ','.join('%.4f' % x for x in box(samples, 0.005))
-        graded = overpass('[out:json][timeout:120];way["highway"]["sac_scale"](%s);out geom tags;' % bb)['elements']
-        for e in graded:
-            tags, gg = e['tags'], [(p['lat'], p['lon']) for p in e['geometry']]
+        for tags, gg in ways_in(box(samples, 0.005), only_graded=True):
             cls = SAC.get(tags.get('sac_scale'), 'path')
             segs += [(p[0], p[1], q[0], q[1], cls) for p, q in zip(gg, gg[1:])]
         grid = {}
@@ -311,7 +363,8 @@ def save_geo(geo):
     for k, v in geo.items():
         if k != '_note' and isinstance(v, dict): tok[k] = v['heights']; v['heights'] = '@@H_' + k + '@@'
     o = json.dumps(geo, ensure_ascii=False, indent=1)
-    for k, v in tok.items(): o = o.replace('"@@H_' + k + '@@"', json.dumps(v, separators=(', ', ': ')))
+    for k, v in tok.items():
+        o = o.replace('"@@H_' + k + '@@"', json.dumps(v, separators=(', ', ': '))); geo[k]['heights'] = v
     open('data/trail_geo.json', 'w').write(o + '\n')
 
 
