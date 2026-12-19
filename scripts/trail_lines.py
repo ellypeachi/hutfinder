@@ -100,10 +100,12 @@ def overpass(q):
             try: j = json.loads(body)
             except ValueError: last = '%s: %s' % (ep.split('/')[2], body[:160]); time.sleep(5 * (i + 1)); continue
             if not (j.get('remark') and ('error' in j['remark'].lower() or 'timed out' in j['remark'].lower())):
+                print('   overpass ok from %s in try %d' % (ep.split('/')[2], i + 1), flush=True)
                 return j
             last = j['remark']
         except Exception as e:  # busy servers answer 429/504; try the next one
             last = '%s: %s' % (ep.split('/')[2], e)
+        print('   overpass try %d failed: %s' % (i + 1, last), flush=True)
         time.sleep(3 * (i + 1))
     raise RuntimeError('Overpass busy: %s' % last)
 
