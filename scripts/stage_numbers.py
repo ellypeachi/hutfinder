@@ -4,7 +4,7 @@ data/trails.json, measured on the trail's line in data/trail_geo.json — OpenSt
 route (ODbL) with EU-DEM heights every 100 m.
 
   km     along the line, leaving out rides (a trail's "rides" in trail_geo.json: taxi,
-         lift or ferry stretches, drawn as straight lines)
+         lift or ferry stretches, each a straight segment of the line from "from" to "to")
   up/dn  sum of climbs and descents between the 100 m height samples, counting a change
          only once it reaches 5 m (so DEM noise doesn't add up), rounded to 10 m
   time   DIN 33466, the hiking-time formula the Alpenverein uses: 4 km/h on the flat,
@@ -69,8 +69,9 @@ def stage_figures(t, g, huts):
     for id in t['huts']:
         c = coord(id); at.append(cum[min(range(len(pts)), key=lambda i: metres(pts[i], c))])
     bounds = [0] + at + [cum[-1]]
+    # a ride is the straight segment of the line from its "from" point to its "to" point
     rides = [(cum[i], cum[i + 1]) for i in range(len(pts) - 1)
-             if any(abs(cum[i] / 1000 - r['at_km']) < 0.15 for r in g.get('rides', [])) and metres(pts[i], pts[i + 1]) > 300]
+             if any(metres(pts[i], r['from']) < 30 and metres(pts[i + 1], r['to']) < 30 for r in g.get('rides', []))]
     out = []
     for i in range(len(t['stages'])):
         a, b = bounds[i], bounds[i + 1]

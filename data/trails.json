@@ -159,14 +159,13 @@
      }
     },
     {
-     "km": 11.78,
-     "time": "4:35",
-     "up": 40,
-     "down": 1418,
+     "km": 12.1,
+     "time": "4:30",
+     "up": 30,
+     "down": 1410,
      "from_hut": "w27028455",
      "to_place": "Neustift",
-     "grade": "red",
-     "numbers": "pending"
+     "grade": "red"
     }
    ],
    "stages_source": {
@@ -552,7 +551,7 @@
      "km": 12.5,
      "time": "10:00",
      "up": 870,
-     "down": 800,
+     "down": 810,
      "from_hut": "w59484532",
      "to_hut": "w141323531",
      "grade": "red",
@@ -570,14 +569,13 @@
      }
     },
     {
-     "km": 3,
-     "time": "1:00",
-     "up": 33,
-     "down": 301,
+     "km": 3.0,
+     "time": "1:10",
+     "up": 50,
+     "down": 320,
      "from_hut": "w141323531",
      "to_place": "Ahornbahn",
-     "grade": "red",
-     "numbers": "pending"
+     "grade": "red"
     }
    ],
    "stages_source": {
@@ -649,14 +647,13 @@
    ],
    "stages": [
     {
-     "km": 18.6,
-     "time": "6:00",
-     "up": 840,
-     "down": 45,
+     "km": 15.7,
+     "time": "5:40",
+     "up": 940,
+     "down": 150,
      "from_place": "Scharnitz",
      "to_hut": "w26959900",
-     "grade": "red",
-     "numbers": "pending"
+     "grade": "red"
     },
     {
      "km": 8.7,
@@ -670,21 +667,20 @@
     {
      "km": 11.9,
      "time": "6:20",
-     "up": 930,
+     "up": 940,
      "down": 850,
      "from_hut": "w26960869",
      "to_hut": "w29269844",
      "grade": "red"
     },
     {
-     "km": 11.7,
-     "time": "4:00",
-     "up": 5,
-     "down": 984,
+     "km": 12.3,
+     "time": "4:05",
+     "up": 10,
+     "down": 1000,
      "from_hut": "w29269844",
      "to_place": "Pertisau",
-     "grade": "red",
-     "numbers": "pending"
+     "grade": "red"
     }
    ],
    "stages_source": {
@@ -824,10 +820,10 @@
      }
     },
     {
-     "km": 11.9,
-     "time": "6:45",
-     "up": 1125,
-     "down": 973,
+     "km": 8.8,
+     "time": "6:00",
+     "up": 730,
+     "down": 1220,
      "from_hut": "n460355329",
      "to_place": "Steirischer Bodensee",
      "grade": "black",
@@ -836,8 +832,7 @@
       "url": "https://www.alpenvereinaktiv.com/de/punkt/hochwildstelle-2747-m/9889278/",
       "says": "schwer (Schladminger Tauern Höhenweg: Etappe 05)",
       "checked": "2026-12-19"
-     },
-     "numbers": "pending"
+     }
     }
    ],
    "stages_source": {
@@ -935,14 +930,13 @@
      }
     },
     {
-     "km": 10.7,
-     "time": "4:30",
-     "up": 76,
-     "down": 1340,
+     "km": 10.8,
+     "time": "4:10",
+     "up": 60,
+     "down": 1310,
      "from_hut": "w84131545",
      "to_place": "Gosausee",
-     "grade": "red",
-     "numbers": "pending"
+     "grade": "red"
     }
    ],
    "stages_source": {
@@ -1059,14 +1053,13 @@
      "grade": "red"
     },
     {
-     "km": 13.5,
-     "time": "5:15",
-     "up": 491,
-     "down": 1257,
+     "km": 10.4,
+     "time": "4:55",
+     "up": 390,
+     "down": 1160,
      "from_hut": "w187162092",
      "to_place": "Latschau",
-     "grade": "red",
-     "numbers": "pending"
+     "grade": "red"
     }
    ],
    "stages_source": {
@@ -1267,14 +1260,13 @@
      }
     },
     {
-     "km": 3.5,
-     "time": "1:12",
-     "up": 0,
-     "down": 438,
+     "km": 3.0,
+     "time": "1:20",
+     "up": 20,
+     "down": 450,
      "from_hut": "w232173119",
      "to_place": "Untermarkter Alm",
-     "grade": "red",
-     "numbers": "pending"
+     "grade": "red"
     }
    ],
    "stages_source": {
@@ -1337,14 +1329,13 @@
    ],
    "stages": [
     {
-     "km": 6.5,
-     "time": "4:30",
-     "up": 1130,
+     "km": 4.6,
+     "time": "4:00",
+     "up": 1020,
      "down": 10,
      "from_place": "Reith bei Seefeld",
      "to_hut": "w166643728",
-     "grade": "red",
-     "numbers": "pending"
+     "grade": "red"
     },
     {
      "km": 6.3,
@@ -1408,10 +1399,10 @@
      }
     },
     {
-     "km": 9,
-     "time": "6:00",
-     "up": 800,
-     "down": 1100,
+     "km": 5.8,
+     "time": "2:55",
+     "up": 300,
+     "down": 600,
      "from_hut": "w148049142",
      "to_hut": "w119196451",
      "grade": "black",
@@ -1428,18 +1419,16 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/karwendel-hoehenweg/256769252/",
       "says": "schwarz (whole route)",
       "checked": "2026-12-19"
-     },
-     "numbers": "pending"
+     }
     },
     {
-     "km": 19.3,
-     "time": "5:30",
-     "up": 30,
-     "down": 835,
+     "km": 19.0,
+     "time": "5:40",
+     "up": 50,
+     "down": 840,
      "from_hut": "w119196451",
      "to_place": "Scharnitz",
-     "grade": "red",
-     "numbers": "pending"
+     "grade": "red"
     }
    ],
    "stages_source": {
@@ -1550,7 +1539,7 @@
      "km": 13.2,
      "time": "6:30",
      "up": 820,
-     "down": 1060,
+     "down": 1070,
      "from_hut": "w141809448",
      "to_hut": "w169882694",
      "grade": "black",
@@ -1562,14 +1551,13 @@
      }
     },
     {
-     "km": 14.3,
-     "time": "4:00",
-     "up": 71,
-     "down": 974,
+     "km": 13.3,
+     "time": "4:30",
+     "up": 110,
+     "down": 1010,
      "from_hut": "w169882694",
      "to_place": "Bad Ischl",
-     "grade": "red",
-     "numbers": "pending"
+     "grade": "red"
     }
    ],
    "stages_source": {
@@ -1657,61 +1645,57 @@
      "grade": "red"
     },
     {
-     "km": 18.9,
-     "time": "7:45",
-     "up": 1230,
-     "down": 1383,
+     "km": 15.9,
+     "time": "9:45",
+     "up": 1380,
+     "down": 1570,
      "from_hut": "w144785838",
      "to_hut": "w222617200",
-     "grade": "red",
-     "numbers": "pending"
+     "grade": "red"
     },
     {
-     "km": 13.1,
-     "time": "7:05",
-     "up": 1030,
-     "down": 990,
+     "km": 13.2,
+     "time": "6:50",
+     "up": 990,
+     "down": 940,
      "from_hut": "w222617200",
      "to_hut": "n946045507"
     },
     {
-     "km": 12.4,
-     "time": "4:45",
-     "up": 570,
-     "down": 994,
+     "km": 11.9,
+     "time": "5:25",
+     "up": 580,
+     "down": 1010,
      "from_hut": "n946045507",
      "to_hut": "w126017358",
-     "grade": "red",
-     "numbers": "pending"
+     "grade": "red"
     },
     {
      "km": 7.8,
-     "time": "4:55",
-     "up": 860,
-     "down": 540,
+     "time": "4:45",
+     "up": 840,
+     "down": 510,
      "from_hut": "w126017358",
      "to_hut": "w92644628",
      "grade": "red"
     },
     {
-     "km": 14,
+     "km": 12.2,
      "time": "5:30",
-     "up": 641,
-     "down": 1053,
+     "up": 600,
+     "down": 990,
      "from_hut": "w92644628",
      "to_hut": "w450754344",
-     "grade": "red",
-     "numbers": "pending"
+     "grade": "red"
     },
     {
-     "km": 19.4,
-     "time": "6:00",
-     "up": 233,
-     "down": 903,
+     "km": 20.3,
+     "time": "6:50",
+     "up": 410,
+     "down": 1080,
      "from_hut": "w450754344",
      "to_place": "Admont",
-     "grade": "red",
-     "numbers": "pending"
+     "grade": "red"
     }
    ],
    "stages_source": {
@@ -1798,7 +1782,7 @@
      }
     },
     {
-     "km": 11.1,
+     "km": 11.2,
      "time": "5:00",
      "up": 910,
      "down": 290,
@@ -1806,10 +1790,10 @@
      "to_hut": "w83204281"
     },
     {
-     "km": 13.8,
-     "time": "4:30",
-     "up": 230,
-     "down": 1451,
+     "km": 13.5,
+     "time": "5:20",
+     "up": 260,
+     "down": 1400,
      "from_hut": "w83204281",
      "to_place": "Seewiesen",
      "grade": "red",
@@ -1820,8 +1804,7 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/39586",
       "checked": "2026-12-18"
-     },
-     "numbers": "pending"
+     }
     }
    ],
    "stages_source": {
@@ -1919,14 +1902,13 @@
      "grade": "red"
     },
     {
-     "km": 9.1,
+     "km": 8.5,
      "time": "3:30",
-     "up": 107,
-     "down": 1031,
+     "up": 110,
+     "down": 1020,
      "from_hut": "w232521425",
      "to_place": "Gößl",
-     "grade": "red",
-     "numbers": "pending"
+     "grade": "red"
     }
    ],
    "stages_source": {
@@ -2033,14 +2015,13 @@
      "grade": "red"
     },
     {
-     "km": 13.7,
-     "time": "6:00",
-     "up": 876,
-     "down": 887,
+     "km": 11.0,
+     "time": "6:20",
+     "up": 980,
+     "down": 830,
      "from_hut": "w84131551",
      "to_hut": "w233382674",
-     "grade": "red",
-     "numbers": "pending"
+     "grade": "red"
     },
     {
      "km": 9.2,
@@ -2694,9 +2675,9 @@
     },
     {
      "km": 15.5,
-     "time": "7:05",
-     "up": 1210,
-     "down": 560,
+     "time": "6:55",
+     "up": 1180,
+     "down": 530,
      "from_hut": "village:langau",
      "to_hut": "w129263669",
      "grade": "black",
@@ -2709,9 +2690,9 @@
     },
     {
      "km": 20.6,
-     "time": "10:00",
-     "up": 1440,
-     "down": 1310,
+     "time": "9:30",
+     "up": 1350,
+     "down": 1210,
      "from_hut": "w129263669",
      "to_hut": "w135330195",
      "grade": "black",
@@ -2724,9 +2705,9 @@
     },
     {
      "km": 18.9,
-     "time": "7:00",
-     "up": 510,
-     "down": 1460,
+     "time": "6:50",
+     "up": 450,
+     "down": 1400,
      "from_hut": "w135330195",
      "to_hut": "village:goestling",
      "grade": "black",
@@ -2739,9 +2720,9 @@
     },
     {
      "km": 20.0,
-     "time": "7:45",
-     "up": 960,
-     "down": 1040,
+     "time": "7:35",
+     "up": 920,
+     "down": 1000,
      "from_hut": "village:goestling",
      "to_hut": "village:hollenstein",
      "grade": "black",
@@ -2754,9 +2735,9 @@
     },
     {
      "km": 20.7,
-     "time": "10:30",
-     "up": 1490,
-     "down": 1480,
+     "time": "10:05",
+     "up": 1400,
+     "down": 1390,
      "from_hut": "village:hollenstein",
      "to_place": "Altenmarkt bei St. Gallen",
      "grade": "black",
@@ -2885,24 +2866,22 @@
      }
     },
     {
-     "km": 12.1,
-     "time": "5:45",
-     "up": 879,
-     "down": 104,
+     "km": 6.9,
+     "time": "3:30",
+     "up": 780,
+     "down": 10,
      "from_hut": "village:reichenau",
      "to_hut": "w235955367",
-     "grade": "red",
-     "numbers": "pending"
+     "grade": "red"
     },
     {
-     "km": 15,
-     "time": "7:45",
-     "up": 1096,
-     "down": 1125,
+     "km": 10.1,
+     "time": "6:40",
+     "up": 1000,
+     "down": 1030,
      "from_hut": "w235955367",
      "to_hut": "w132613067",
-     "grade": "red",
-     "numbers": "pending"
+     "grade": "red"
     },
     {
      "km": 7.5,
@@ -2914,14 +2893,13 @@
      "grade": "red"
     },
     {
-     "km": 14.6,
-     "time": "5:00",
-     "up": 337,
-     "down": 931,
+     "km": 15.0,
+     "time": "5:30",
+     "up": 420,
+     "down": 1020,
      "from_hut": "w159456443",
      "to_place": "Pernitz",
-     "grade": "red",
-     "numbers": "pending"
+     "grade": "red"
     }
    ],
    "_note": "Rank 3 in Lower Austria: stages 11 to 16 of the Wiener Alpenbogen, the Vienna Alps' long-distance trail, over the Rax and the Schneeberg. Reichenau an der Rax is a village night; its card links to the Vienna Alps' places to stay in Reichenau. Its height is EU-DEM's at the point where the line reaches it.",
@@ -3355,10 +3333,10 @@
    ],
    "stages": [
     {
-     "km": 8,
-     "time": "5:00",
-     "up": 880,
-     "down": 732,
+     "km": 10.9,
+     "time": "6:40",
+     "up": 1060,
+     "down": 880,
      "from_place": "Glocknerhaus",
      "to_hut": "n665645393",
      "grade": "black",
@@ -3375,8 +3353,7 @@
       "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/glockner-haus/6938101/",
       "says": "T4 I schwer (02 Zentralalpenweg, E08)",
       "checked": "2026-12-19"
-     },
-     "numbers": "pending"
+     }
     },
     {
      "km": 13.6,
@@ -3549,14 +3526,19 @@
    ],
    "stages": [
     {
-     "km": 5.7,
+     "km": 4.6,
      "time": "2:30",
      "up": 720,
-     "down": 20,
+     "down": 30,
      "from_place": "Iselsberg",
      "to_hut": "n389786541",
      "grade": "red",
-     "numbers": "pending"
+     "time_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/wiener-hoehenweg/12155254/",
+      "says": "Iselsberg - Winklerner Hütte, 2:30 h",
+      "checked": "2026-12-19"
+     }
     },
     {
      "km": 8.1,
