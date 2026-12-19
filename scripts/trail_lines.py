@@ -91,11 +91,11 @@ def box(pts, pad):
 # ---------- network ----------
 def overpass(q):
     last = None
-    for i in range(10):
+    for i in range(6):
         ep = OVERPASS[i % len(OVERPASS)]
         try:
             req = urllib.request.Request(ep, data=urllib.parse.urlencode({'data': q}).encode(), headers=UA)
-            with urllib.request.urlopen(req, timeout=180) as r:
+            with urllib.request.urlopen(req, timeout=130) as r:
                 body = r.read()
             try: j = json.loads(body)
             except ValueError: last = '%s: %s' % (ep.split('/')[2], body[:160]); time.sleep(5 * (i + 1)); continue
@@ -247,7 +247,9 @@ def route_trail(t, g_old, huts):
 
 
 def terrain_along(t, g, huts):
-    """km of each terrain class per stage, matching the line every 25 m to the nearest OSM path within 25 m."""
+    """km of each terrain class per stage: the line every 25 m matched to the nearest OSM path with a
+    sac_scale grade within 25 m (T1-T5), else "other" (roads, tracks, paths without a grade). Only graded
+    paths are fetched, one small query a stage, which busy Overpass servers answer quickly."""
     pts = decode(g['line'])
     cum = [0]
     for p, q in zip(pts, pts[1:]): cum.append(cum[-1] + metres(p, q))
@@ -256,7 +258,6 @@ def terrain_along(t, g, huts):
         if id.startswith('village:'): v = t['villages'][id[8:]]; return (v['lat'], v['lng'])
         return (huts[id]['lat'], huts[id]['lng'])
     bounds = [0] + [cum[min(range(len(pts)), key=lambda i: metres(pts[i], at(id)))] for id in t['huts']] + [cum[-1]]
-    near_ways = ways_along(pts)  # one query for the whole trail: only the paths within 30 m of its line
     out = []
     for si in range(len(t['stages'])):
         a, b = bounds[si], bounds[si + 1]
@@ -267,9 +268,12 @@ def terrain_along(t, g, huts):
             f = (m - cum[j]) / (cum[j + 1] - cum[j]) if cum[j + 1] > cum[j] else 0
             samples.append((pts[j][0] + f * (pts[j + 1][0] - pts[j][0]), pts[j][1] + f * (pts[j + 1][1] - pts[j][1])))
             m += 25
-        segs = []  # (lat1, lon1, lat2, lon2, cls) of the paths near the stage
-        for tags, gg in near_ways:
-            cls = SAC.get(tags.get('sac_scale')) or ('road' if tags.get('highway') in ROADS else 'path')
+        segs = []  # (lat1, lon1, lat2, lon2, cls) of the graded paths near the stage
+        bb = ','.join('%.4f' % x for x in box(samples, 0.005))
+        graded = overpass('[out:json][timeout:120];way["highway"]["sac_scale"](%s);out geom tags;' % bb)['elements']
+        for e in graded:
+            tags, gg = e['tags'], [(p['lat'], p['lon']) for p in e['geometry']]
+            cls = SAC.get(tags.get('sac_scale'), 'path')
             segs += [(p[0], p[1], q[0], q[1], cls) for p, q in zip(gg, gg[1:])]
         grid = {}
         for sg in segs:
@@ -278,7 +282,7 @@ def terrain_along(t, g, huts):
                     grid.setdefault((gx, gy), []).append(sg)
         km = {}
         for p in samples:
-            best, bd = 'unmatched', 25.0
+            best, bd = 'other', 25.0  # no graded path within 25 m: a road, track or path without a grade
             for gx in (int(p[0] * 500) - 1, int(p[0] * 500), int(p[0] * 500) + 1):
                 for gy in (int(p[1] * 340) - 1, int(p[1] * 340), int(p[1] * 340) + 1):
                     for sg in grid.get((gx, gy), []):
