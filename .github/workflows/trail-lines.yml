@@ -14,9 +14,9 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: "terrain (keep lines, record terrain) or route (draw lines through each stage's via)"
+        description: "terrain (record terrain), route (draw lines through each stage's via), vias (write via from checked lines), check (redraw and compare, writes nothing)"
         type: choice
-        options: [terrain, route]
+        options: [terrain, route, vias, check]
         default: terrain
       trails:
         description: "Trail slugs, space-separated, or all"
