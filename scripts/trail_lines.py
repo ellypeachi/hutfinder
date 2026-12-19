@@ -126,6 +126,12 @@ def ways_in(b):
     j = overpass('[out:json][timeout:170];way["highway"~"^(%s)$"](%s);out geom tags;' % (HIGHWAYS, ','.join('%.4f' % x for x in b)))
     return [(e['tags'], [(p['lat'], p['lon']) for p in e['geometry']]) for e in j['elements']]
 
+def ways_along(pts, metres_off=30):
+    """Every highway within metres_off of the polyline pts, in one Overpass query (around a line)."""
+    coords = ','.join('%.5f,%.5f' % p for p in pts)
+    j = overpass('[out:json][timeout:170];way["highway"~"^(%s)$"](around:%d,%s);out geom tags;' % (HIGHWAYS, metres_off, coords))
+    return [(e['tags'], [(p['lat'], p['lon']) for p in e['geometry']]) for e in j['elements']]
+
 def find_place(name, b, near):
     """The OSM node, or hut/building/lake/peak way, called name (a regular expression), nearest to near."""
     bb = ','.join('%.4f' % x for x in b); n = name.replace('"', '\\"')
@@ -248,6 +254,7 @@ def terrain_along(t, g, huts):
         if id.startswith('village:'): v = t['villages'][id[8:]]; return (v['lat'], v['lng'])
         return (huts[id]['lat'], huts[id]['lng'])
     bounds = [0] + [cum[min(range(len(pts)), key=lambda i: metres(pts[i], at(id)))] for id in t['huts']] + [cum[-1]]
+    near_ways = ways_along(pts)  # one query for the whole trail: only the paths within 30 m of its line
     out = []
     for si in range(len(t['stages'])):
         a, b = bounds[si], bounds[si + 1]
@@ -259,7 +266,7 @@ def terrain_along(t, g, huts):
             samples.append((pts[j][0] + f * (pts[j + 1][0] - pts[j][0]), pts[j][1] + f * (pts[j + 1][1] - pts[j][1])))
             m += 25
         segs = []  # (lat1, lon1, lat2, lon2, cls) of the paths near the stage
-        for tags, gg in ways_in(box(samples, 0.01)):
+        for tags, gg in near_ways:
             cls = SAC.get(tags.get('sac_scale')) or ('road' if tags.get('highway') in ROADS else 'path')
             segs += [(p[0], p[1], q[0], q[1], cls) for p, q in zip(gg, gg[1:])]
         grid = {}
@@ -309,9 +316,14 @@ def main():
     report = []
     for t in trails:
         g = geo.get(t['slug'])
+        print('…', t['slug'], flush=True)
         if job == 'terrain':
-            g['terrain'] = terrain_along(t, g, huts); g['terrain_checked'] = today
-            report.append('%s: terrain for %d stages' % (t['slug'], len(g['terrain'])))
+            try:
+                g['terrain'] = terrain_along(t, g, huts); g['terrain_checked'] = today
+                report.append('%s: terrain for %d stages' % (t['slug'], len(g['terrain'])))
+            except Exception as e:  # one busy server shouldn't lose the other trails
+                report.append('%s: FAILED %s' % (t['slug'], e))
+            save_geo(geo)
         elif job == 'route':
             full, rides, wps, terr, notes = route_trail(t, g, huts)
             line_pts = simplify([(round(p[0], 5), round(p[1], 5)) for p in full])
