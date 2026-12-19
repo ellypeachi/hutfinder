@@ -13,7 +13,7 @@ refs.json: [{"slug": "berliner-hoehenweg", "stage": 7, "minutes": 600, "url": "h
 (stage counted from 1, in our direction).
 
 What it fits: one factor per terrain group, multiplying DIN 33466 —
-  easy  = road, path without a grade, T1      T2      T3      alpine = T4 and up
+  easy  = other (roads, tracks, paths without a grade) and T1      T2      T3      alpine = T4 and up
 The factors are pulled gently towards 1 (no change) so a group with few stages can't swing far.
 Only the factors and how many stages they were tuned on go into the repo.
 """
@@ -21,7 +21,7 @@ import json, math, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from stage_numbers import stage_figures, din33466  # noqa: E402
 
-GROUPS = {'road': 'easy', 'path': 'easy', 'T1': 'easy', 'unmatched': 'easy', 'T2': 'T2', 'T3': 'T3', 'T4': 'alpine', 'T5': 'alpine'}
+GROUPS = {'other': 'easy', 'road': 'easy', 'path': 'easy', 'T1': 'easy', 'unmatched': 'easy', 'T2': 'T2', 'T3': 'T3', 'T4': 'alpine', 'T5': 'alpine'}
 NAMES = ['easy', 'T2', 'T3', 'alpine']
 
 def main():

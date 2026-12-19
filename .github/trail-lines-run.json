@@ -2,5 +2,5 @@
  "_note": "Change this file on a branch and push: the Trail lines action runs the job for these trails and commits the result to the same branch. job: terrain (keep the lines, record what they walk on) or route (draw the lines through each stage's via). trails: slugs, or all.",
  "job": "terrain",
  "trails": "all",
- "run": 2
+ "run": 3
 }
