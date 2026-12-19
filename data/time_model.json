@@ -1,0 +1,17 @@
+{
+ "factors": {
+  "other": 0.86,
+  "road": 0.86,
+  "path": 0.86,
+  "T1": 0.86,
+  "unmatched": 0.86,
+  "T2": 1.006,
+  "T3": 1.197,
+  "T4": 0.982,
+  "T5": 0.982
+ },
+ "_note": [
+  "Terrain factors on DIN 33466 for scripts/stage_numbers.py, by OpenStreetMap sac_scale class (road, path without a grade and T1 share one).",
+  "Tuned by scripts/fit_time_model.py on 23 stage times from alpenvereinaktiv.com; those times are not kept here."
+ ]
+}

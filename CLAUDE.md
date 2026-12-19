@@ -37,6 +37,7 @@ basemap.at inside Austria and OpenStreetMap outside it.
 | `data/overrides.json` + `apply_overrides.py` | Hand-verified corrections, keyed by hut id. Run `apply_overrides.py` last, after rebuilding `huts.json` (`--check` previews). Fields set here carry `<field>_source: "verified"`, which outranks every other source in the merge scripts. An entry with `"_add": true` holds a whole hut the OSM import can't see (OSM tags it as something else, e.g. Berggasthof Steinerhaus as a restaurant); it's added when its id is missing, so a refresh can't lose it. Then `build_hut_pages.mjs --write-slugs`. |
 | `data/hr_mapping.json` | Hut ↔ HRS booking matches. Entries with `verified: true` are kept by `match_huts.py` on re-runs. |
 | `scripts/` | Data pipeline: OSM import, HRS matching, availability fetch. |
+| `scripts/trail_lines.py` + `.github/workflows/trail-lines.yml` | Draws trail lines through each stage's `via` waypoints and records the terrain along them, on GitHub (it needs the internet and Geofabrik's Austria extract). Started by changing `.github/trail-lines-run.json` on a branch; results land on that branch. Then `scripts/stage_numbers.py` measures the stages. |
 | `scripts/check_closures.py` + `.github/workflows/closure-check.yml` | Mondays: reads the websites and booking-form notes of the huts we show with free beds, and opens a GitHub issue (label `closure-check`) with new sentences that mention a closure. It never hides a hut itself: Elly checks, and a real closure goes into `data/overrides.json` as `closed` ranges or `winter_room_online: false`. `data/closure_check.json` remembers what was reported. `--check` previews. |
 | `QA/mobile-qa.md` | The mobile QA checklist. Run it the same way every time. |
 | `scripts/build_hut_pages.mjs` | One static page per hut in German and English (`/de/hut/<slug>/`), one per region with at least 10 huts (`/en/tyrol/`, `/de/tyrol/`: the address is English in both), three list pages, each linked from its tag on hut pages and in the pop-ups (`/en/huts-with-dogs/` from "Dogs welcome", `/en/huts-with-private-rooms/` from "Private rooms", `/en/free-beds-this-weekend/` from "Free this weekend", which comes and goes with the free beds), the homepage in every language (`/de/`, `/nl/`, `/fr/`, `/cs/`, see Languages), plus `dist/sitemap.xml`. Every hut gets a page; only huts with a photo, a description of their own or contact details are indexed and in the sitemap, the rest are `noindex` until they have one. Runs in `deploy.yml` after the build, so each deploy carries the latest free beds. Text is the `page.*` keys in `src/strings/`. Styles in `src/hut-page.css`, script in `src/hutpage.js` (the map, `src/hutmap.js`, loads only when scrolled near). `hut-template/` is a Vite entry that exists only to name those assets. |
@@ -217,11 +218,22 @@ Before styling anything new there, find the nearest thing on those boards and co
 
 - Stage figures are our own (Elly, 19 Dec): `scripts/stage_numbers.py` measures km, ↑ and ↓ on the trail's line in
   data/trail_geo.json (OpenStreetMap + EU-DEM, taxi/lift/ferry `rides` left out) and times by DIN 33466, the
-  Alpenverein's formula. Where alpenvereinaktiv.com's time for the same stage is more than 20% off, the stage keeps
-  that time with a `time_source`. Never copy another site's figures in: Bergwelten and the rest are what we check
+  Alpenverein's formula, times a terrain factor: the km-weighted mean over what the stage walks on (OSM sac_scale
+  along the line, the trail's `terrain` in trail_geo.json) of the factors in data/time_model.json. The factors are
+  tuned by `scripts/fit_time_model.py` on alpenvereinaktiv.com's stage times, which stay outside this public repo.
+  Where alpenvereinaktiv.com's time for the same stage is still more than 20% off, the stage keeps that time with a
+  `time_source`. Never copy another site's figures in: Bergwelten and the rest are what we check
   against. A stage with `"numbers": "pending"` keeps its published figures only until its line follows the route.
   A stage's line follows the official route: route it on OpenStreetMap paths through every place the guide's
   description names (huts, saddles, villages, lakes), in order — the shortest path alone skips detours and summits.
+- **Adding a trail scales by data, not by hand** (Elly, 19 Dec): put the trail in data/trails.json with its huts and,
+  on every stage, `via`: the places its guide's description names, in order (names, or `{"name", "at"}` where a name is
+  ambiguous, or `{"ride", "from", "to"}` for a taxi, lift or ferry); `from_at` / `to_at` where the trail starts or ends
+  at a place. Then on a branch set `.github/trail-lines-run.json` to `{"job": "route", "trails": "<slug>"}` and push:
+  the "Trail lines" action (scripts/trail_lines.py, on Geofabrik's Austria extract) draws the line through the
+  waypoints, adds heights and terrain, measures the stages and commits to that branch. Check the map and the figures
+  against the guide (the waypoints it used are in trail_geo.json), then merge. `{"job": "terrain"}` refreshes only
+  the terrain of existing lines. Nothing in that action ever pushes to main.
 - Stage colours (Elly, 19 Dec): Austria's own rating first — the regional tourist board or alpenvereinaktiv.com
   (leicht blue, mittel red, schwer black) — and only where none rates the stage, Bergwelten's T-scale: T1 blue, T2–T3 red,
   T4+ black. Bergwelten's "schwer" alone is T3, not black. Each stage keeps its `grade_source` (name, url, what it says);
