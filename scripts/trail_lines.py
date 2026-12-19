@@ -30,6 +30,7 @@ person can check on the map what the route was sent through, and a rerun gives t
            the test that the waypoints are enough to draw the line again.
 
 Usage:  python3 scripts/trail_lines.py route  <slug> [<slug> ...]
+        python3 scripts/trail_lines.py vias+check all redo   (jobs joined with +; redo writes the waypoints again)
         python3 scripts/trail_lines.py terrain|vias|check <slug> [...]   (or "all")
 """
 import heapq, json, math, os, sys, time, urllib.parse, urllib.request
@@ -362,7 +363,7 @@ def seg_dist(p, sg):
 
 
 KEEP = {'saddle', 'peak', 'alpine_hut', 'wilderness_hut', 'water', 'village', 'hamlet', 'locality', 'isolated_dwelling',
-        'viewpoint', 'spring', 'chapel', 'shelter', 'guest_house', 'station', 'cave_entrance', 'waterfall', 'farm'}
+        'viewpoint', 'spring', 'chapel', 'shelter', 'station', 'cave_entrance', 'waterfall'}  # no guest houses: a guide names places
 RANK = {'saddle': 0, 'peak': 0, 'alpine_hut': 1, 'wilderness_hut': 1, 'water': 2, 'village': 2, 'hamlet': 2, 'station': 2}
 
 def line_bounds(t, pts, huts):
@@ -409,7 +410,7 @@ def vias_from_line(t, g, huts):
         via = [{'name': nm, 'at': [lat, lon]} for m, r, nm, lat, lon in wp]
         for rd in rides:  # rides inside the stage go in at their place
             i = min(range(len(pts)), key=lambda k: metres(pts[k], tuple(rd['from'])))
-            if a <= cum[i] <= b:
+            if a <= cum[i] < b or (si == len(t['stages']) - 1 and cum[i] == b):  # a ride at a night's place starts the next day
                 pos = sum(1 for m, *_ in wp if m < cum[i])
                 via.insert(pos, {'ride': rd['what'], 'from': rd['from'], 'to': rd['to']})
         out.append(via)
@@ -420,9 +421,12 @@ def check_trail(t, g, huts):
     pts = decode(g['line']); cum, bounds = line_bounds(t, pts, huts)
     tt = json.loads(json.dumps(t)); tt['stages'] = [dict(s, reroute=True) for s in tt['stages']]
     full, rides, wps, terr, notes = route_trail(tt, g, huts)
+    rd = [(cum[i], cum[i + 1]) for i in range(len(pts) - 1)
+          if any(metres(pts[i], r['from']) < 30 and metres(pts[i + 1], r['to']) < 30 for r in g.get('rides', []))]
     lines = []
     for si, s in enumerate(t['stages']):
-        old = (bounds[si + 1] - bounds[si]) / 1000; new = sum(terr[si].values())
+        a, b = bounds[si], bounds[si + 1]
+        old = (b - a - sum(max(0, min(y, b) - max(x, a)) for x, y in rd)) / 1000; new = sum(terr[si].values())
         lines.append('  stage %d: line %.1f km, redrawn %.1f km (%+.0f%%)%s' % (si + 1, old, new, (new - old) / old * 100 if old else 0,
                      '  <-- check' if old and abs(new - old) / old > 0.1 else ''))
     return lines + ['  ' + n for n in notes]
@@ -442,13 +446,13 @@ def save_geo(geo):
 
 
 def main():
-    job, slugs = sys.argv[1], [a for a in sys.argv[2:] if not a.startswith('route_')]
+    jobs, slugs = sys.argv[1].split('+'), [a for a in sys.argv[2:] if not a.startswith('route_') and a != 'redo']
     T = json.load(open('data/trails.json'), object_pairs_hook=OrderedDict)
     huts = {h['id']: h for h in json.load(open('public/huts.json'))}
     geo = load_geo(); today = time.strftime('%Y-%m-%d')
     trails = [t for t in T['trails'] if slugs == ['all'] or t['slug'] in slugs]
     report = []
-    for t in trails:
+    for job, t in [(j, t) for j in jobs for t in trails]:
         g = geo.get(t['slug'])
         print('…', t['slug'], flush=True)
         if job == 'terrain':
@@ -461,7 +465,7 @@ def main():
         elif job == 'vias':
             vias, start, end = vias_from_line(t, g, huts); n = 0
             for st, v in zip(t['stages'], vias):
-                if not st.get('via'): st['via'] = v; n += 1
+                if not st.get('via') or 'redo' in sys.argv: st['via'] = v; n += 1
             if not t['stages'][0].get('from_at') and not t['stages'][0].get('from_hut'): t['stages'][0]['from_at'] = [round(start[0], 5), round(start[1], 5)]
             if not t['stages'][-1].get('to_at'): t['stages'][-1]['to_at'] = [round(end[0], 5), round(end[1], 5)]
             report.append('%s: waypoints for %d stages (%s)' % (t['slug'], n, ', '.join(str(len(v)) for v in vias)))
@@ -487,8 +491,8 @@ def main():
             new['waypoints'] = wps; new['terrain'] = terr; new['terrain_checked'] = today
             geo[t['slug']] = new
             report.append('%s: %.1f km line, %d stages%s' % (t['slug'], cum[-1] / 1000, len(t['stages']), ''.join('\n  ' + n for n in notes)))
-    if job in ('route', 'terrain'): save_geo(geo)
-    if job == 'vias':
+    if {'route', 'terrain'} & set(jobs): save_geo(geo)
+    if 'vias' in jobs:
         open('data/trails.json', 'w').write(json.dumps(T, ensure_ascii=False, indent=1) + '\n')
     print('\n'.join(report))
 
