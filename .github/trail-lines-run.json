@@ -1,6 +1,6 @@
 {
  "_note": "Change this file on a branch and push: the Trail lines action runs the job for these trails and commits the result to the same branch. job: route (draw the lines through each stage's via), terrain (keep the lines, record what they walk on), vias (write each stage's via from its checked line), check (redraw through the vias and compare, writes nothing). Jobs can be joined with + (vias+check). trails: slugs, or all; add redo to write the waypoints again.",
- "job": "vias+check",
- "trails": "all redo",
- "run": 10
+ "job": "check",
+ "trails": "berliner-hoehenweg haute-route-niederoesterreich-schneeberg-rax haute-route-niederoesterreich-oetscher-duerrenstein wiener-alpenbogen-rax-schneeberg",
+ "run": 11
 }

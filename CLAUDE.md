@@ -228,12 +228,14 @@ Before styling anything new there, find the nearest thing on those boards and co
   description names (huts, saddles, villages, lakes), in order — the shortest path alone skips detours and summits.
 - **Adding a trail scales by data, not by hand** (Elly, 19 Dec): put the trail in data/trails.json with its huts and,
   on every stage, `via`: the places its guide's description names, in order (names, or `{"name", "at"}` where a name is
-  ambiguous, or `{"ride", "from", "to"}` for a taxi, lift or ferry); `from_at` / `to_at` where the trail starts or ends
+  ambiguous, or `{"ride", "from", "to"}` for a taxi, lift or ferry, or a bare `{"at"}`: a point on the checked line where
+  no named place is near enough to keep the route from cutting a corner); `from_at` / `to_at` where the trail starts or ends
   at a place. Then on a branch set `.github/trail-lines-run.json` to `{"job": "route", "trails": "<slug>"}` and push:
   the "Trail lines" action (scripts/trail_lines.py, on Geofabrik's Austria extract) draws the line through the
   waypoints, adds heights and terrain, measures the stages and commits to that branch. Check the map and the figures
   against the guide (the waypoints it used are in trail_geo.json), then merge. `{"job": "terrain"}` refreshes only
-  the terrain of existing lines. Nothing in that action ever pushes to main.
+  the terrain of existing lines. The 26 trails of 19 Dec got their `via` from their checked lines (`vias`), and `check`
+  redraws a trail through its `via` and compares the km without writing anything: run it after changing a `via`. Nothing in that action ever pushes to main.
 - Stage colours (Elly, 19 Dec): Austria's own rating first — the regional tourist board or alpenvereinaktiv.com
   (leicht blue, mittel red, schwer black) — and only where none rates the stage, Bergwelten's T-scale: T1 blue, T2–T3 red,
   T4+ black. Bergwelten's "schwer" alone is T3, not black. Each stage keeps its `grade_source` (name, url, what it says);
