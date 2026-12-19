@@ -1,0 +1,90 @@
+name: Trail lines
+
+# Draws or measures trail lines from OpenStreetMap (scripts/trail_lines.py), then the stage figures
+# (scripts/stage_numbers.py), and checks the pages still build. It needs the internet, which is why it
+# runs here. Two ways to start it:
+#  - change .github/trail-lines-run.json on a branch and push: the result is committed to that branch;
+#  - "Run workflow" in the Actions tab: the result goes to a new branch with a pull request.
+# Nothing here pushes to main, so nothing goes live without a person merging it.
+
+on:
+  push:
+    branches-ignore: [main]   # never on main: results always land on a branch first
+    paths: [".github/trail-lines-run.json"]
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "terrain (keep lines, record terrain) or route (draw lines through each stage's via)"
+        type: choice
+        options: [terrain, route]
+        default: terrain
+      trails:
+        description: "Trail slugs, space-separated, or all"
+        default: all
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: trail-lines-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  lines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: What to run
+        id: req
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "job=${{ inputs.job }}" >> "$GITHUB_OUTPUT"
+            echo "trails=${{ inputs.trails }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "job=$(python3 -c 'import json;print(json.load(open(".github/trail-lines-run.json"))["job"])')" >> "$GITHUB_OUTPUT"
+            echo "trails=$(python3 -c 'import json;print(json.load(open(".github/trail-lines-run.json"))["trails"])')" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Lines and terrain from OpenStreetMap
+        run: python3 scripts/trail_lines.py ${{ steps.req.outputs.job }} ${{ steps.req.outputs.trails }}
+
+      - name: Stage figures
+        run: python3 scripts/stage_numbers.py
+
+      - name: Check the pages still build
+        run: |
+          npm ci
+          npm run build
+          node scripts/build_hut_pages.mjs
+
+      - name: Commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "trail-lines-bot"
+          git config user.email "trail-lines-bot@users.noreply.github.com"
+          git add data/trail_geo.json data/trails.json
+          if git diff --staged --quiet; then echo "Nothing changed."; exit 0; fi
+          msg="Trail lines: ${{ steps.req.outputs.job }} for ${{ steps.req.outputs.trails }}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            br="trail-lines/${{ github.run_number }}"
+            git checkout -b "$br"
+            git commit -m "$msg"
+            git push origin "$br"
+            gh api repos/${{ github.repository }}/pulls -f title="$msg" -f head="$br" -f base="${{ github.ref_name }}" \
+              -f body="Made by the Trail lines action (run ${{ github.run_number }}). Check the maps and stage figures on the branch before merging: merging into main puts it live."
+          else
+            git commit -m "$msg [skip ci]"
+            git pull --rebase
+            git push
+          fi

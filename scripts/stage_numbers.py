@@ -9,7 +9,11 @@ route (ODbL) with EU-DEM heights every 100 m.
          only once it reaches 5 m (so DEM noise doesn't add up), rounded to 10 m
   time   DIN 33466, the hiking-time formula the Alpenverein uses: 4 km/h on the flat,
          300 m/h up, 500 m/h down; the larger of flat and height time plus half the
-         smaller, rounded to 5 minutes
+         smaller. Then times a terrain factor where the trail's "terrain" in trail_geo.json
+         says what the stage walks on (km per OpenStreetMap sac_scale class, from
+         scripts/trail_lines.py): the km-weighted mean of the factors in
+         data/time_model.json (scripts/fit_time_model.py), so a scree day takes longer than
+         a forest track of the same length and climb. Rounded to 5 minutes
 
 A stage keeps its published figures while its "numbers" is "pending" (no line yet, or a
 line that leaves the published route). A stage with a "time_source" keeps that time:
@@ -88,15 +92,25 @@ def stage_figures(t, g, huts):
         out.append((km, up, dn))
     return out
 
+def terrain_factor(model, terrain):
+    """The km-weighted mean of the model's factors over a stage's terrain classes (1 without either)."""
+    if not model or not terrain: return 1.0
+    f = model['factors']; km = sum(terrain.values())
+    if km <= 0: return 1.0
+    return sum(x * f.get(c, 1.0) for c, x in terrain.items()) / km
+
 def main():
     dry = '--dry' in sys.argv
+    try: model = json.load(open('data/time_model.json'))
+    except FileNotFoundError: model = None
     T = json.load(open('data/trails.json'), object_pairs_hook=OrderedDict)
     G = json.load(open('data/trail_geo.json'))
     huts = {h['id']: h for h in json.load(open('public/huts.json'))}
     for t in T['trails']:
-        for st, (km, up, dn) in zip(t['stages'], stage_figures(t, G[t['slug']], huts)):
+        terr = G[t['slug']].get('terrain') or []
+        for i, (st, (km, up, dn)) in enumerate(zip(t['stages'], stage_figures(t, G[t['slug']], huts))):
             if st.get('numbers') == 'pending': continue
-            mins = 5 * round(din33466(km, up, dn) / 5)
+            mins = 5 * round(din33466(km, up, dn) * terrain_factor(model, terr[i] if i < len(terr) else None) / 5)
             new = {'km': round(km, 1), 'up': int(10 * round(up / 10)), 'down': int(10 * round(dn / 10))}
             if not st.get('time_source'): new['time'] = f"{mins // 60}:{mins % 60:02d}"
             if dry: print(t['slug'], {k: st.get(k) for k in new}, '->', new)
