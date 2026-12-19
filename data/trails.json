@@ -61,7 +61,20 @@
      "down": 200,
      "from_place": "Kreuzjoch",
      "to_hut": "w84674198",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Sennjoch",
+       "at": [
+        47.13835,
+        11.298
+       ]
+      }
+     ],
+     "from_at": [
+      47.14272,
+      11.30523
+     ]
     },
     {
      "km": 14.9,
@@ -78,7 +91,30 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/12857",
       "checked": "2026-12-18"
-     }
+     },
+     "via": [
+      {
+       "name": "Seejöchl",
+       "at": [
+        47.14495,
+        11.26763
+       ]
+      },
+      {
+       "name": "Sendersjöchl",
+       "at": [
+        47.1353,
+        11.24317
+       ]
+      },
+      {
+       "name": "Seducker Hochalm",
+       "at": [
+        47.1152,
+        11.2101
+       ]
+      }
+     ]
     },
     {
      "km": 8.7,
@@ -87,7 +123,16 @@
      "down": 560,
      "from_hut": "w84547654",
      "to_hut": "w168890140",
-     "grade": "black"
+     "grade": "black",
+     "via": [
+      {
+       "name": "Schrimmennieder",
+       "at": [
+        47.07141,
+        11.20484
+       ]
+      }
+     ]
     },
     {
      "km": 12.5,
@@ -96,7 +141,23 @@
      "down": 1050,
      "from_hut": "w168890140",
      "to_hut": "w103209591",
-     "grade": "black"
+     "grade": "black",
+     "via": [
+      {
+       "name": "Grabagrubennieder",
+       "at": [
+        47.03635,
+        11.16611
+       ]
+      },
+      {
+       "name": "Egesennieder",
+       "at": [
+        46.99988,
+        11.12763
+       ]
+      }
+     ]
     },
     {
      "km": 4.8,
@@ -113,7 +174,16 @@
       "name": "almenrausch.at",
       "url": "https://www.almenrausch.at/touren/detail/tag-5-dresdner-huette-sulzenauhuette/",
       "checked": "2026-12-18"
-     }
+     },
+     "via": [
+      {
+       "name": "Beiljoch",
+       "at": [
+        46.99227,
+        11.15411
+       ]
+      }
+     ]
     },
     {
      "km": 4.1,
@@ -130,7 +200,16 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/13257",
       "checked": "2026-12-18"
-     }
+     },
+     "via": [
+      {
+       "name": "Niederl",
+       "at": [
+        46.99395,
+        11.20891
+       ]
+      }
+     ]
     },
     {
      "km": 5.4,
@@ -139,7 +218,16 @@
      "down": 410,
      "from_hut": "w172609525",
      "to_hut": "w477497580",
-     "grade": "black"
+     "grade": "black",
+     "via": [
+      {
+       "name": "Simmingjöchl",
+       "at": [
+        46.98902,
+        11.24453
+       ]
+      }
+     ]
     },
     {
      "km": 9.7,
@@ -156,7 +244,8 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/13271",
       "checked": "2026-12-18"
-     }
+     },
+     "via": []
     },
     {
      "km": 12.1,
@@ -165,7 +254,20 @@
      "down": 1410,
      "from_hut": "w27028455",
      "to_place": "Neustift",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Haus Pinnistor",
+       "at": [
+        47.11713,
+        11.32658
+       ]
+      }
+     ],
+     "to_at": [
+      47.11068,
+      11.30755
+     ]
     }
    ],
    "stages_source": {
@@ -434,7 +536,20 @@
      "down": 20,
      "from_place": "Finkenberg",
      "to_hut": "w39727697",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Kehlkopf",
+       "at": [
+        47.13744,
+        11.80888
+       ]
+      }
+     ],
+     "from_at": [
+      47.15393,
+      11.82451
+     ]
     },
     {
      "km": 14.0,
@@ -449,7 +564,30 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/zillertaler-runde-berliner-hoehenweg-gegen-uhrzeigersinn-gesamtweg/810821621/",
       "says": "T1–T3 mittel",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Graue Platte",
+       "at": [
+        47.10976,
+        11.78273
+       ]
+      },
+      {
+       "name": "Pitzenalm",
+       "at": [
+        47.09386,
+        11.76214
+       ]
+      },
+      {
+       "name": "Wesendlkarsee",
+       "at": [
+        47.07061,
+        11.71957
+       ]
+      }
+     ]
     },
     {
      "km": 13.9,
@@ -464,7 +602,23 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/zillertaler-runde-berliner-hoehenweg-gegen-uhrzeigersinn-gesamtweg/810821621/",
       "says": "T1–T3 mittel",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Olpererhütte",
+       "at": [
+        47.04202,
+        11.68832
+       ]
+      },
+      {
+       "name": "Schlegeisspeicher",
+       "at": [
+        47.02842,
+        11.70219
+       ]
+      }
+     ]
     },
     {
      "km": 8.0,
@@ -487,7 +641,8 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/zillertaler-runde-berliner-hoehenweg-gegen-uhrzeigersinn-gesamtweg/810821621/",
       "says": "T1–T3 mittel",
       "checked": "2026-12-19"
-     }
+     },
+     "via": []
     },
     {
      "km": 9.8,
@@ -510,7 +665,23 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/zillertaler-runde-berliner-hoehenweg-gegen-uhrzeigersinn-gesamtweg/810821621/",
       "says": "T1–T3 mittel",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Schwarzsee",
+       "at": [
+        47.03961,
+        11.82997
+       ]
+      },
+      {
+       "name": "Nördliche Mörchnerscharte",
+       "at": [
+        47.04317,
+        11.85019
+       ]
+      }
+     ]
     },
     {
      "km": 9.4,
@@ -533,7 +704,16 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/zillertaler-runde-berliner-hoehenweg-gegen-uhrzeigersinn-gesamtweg/810821621/",
       "says": "T1–T3 mittel",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Lapenscharte",
+       "at": [
+        47.05526,
+        11.89554
+       ]
+      }
+     ]
     },
     {
      "km": 12.5,
@@ -554,7 +734,30 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/zillertaler-runde-berliner-hoehenweg-gegen-uhrzeigersinn-gesamtweg/810821621/",
       "says": "Etappe 7: Kasseler Hütte - Edelhütte, 10:00 h",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Nofertenschneid",
+       "at": [
+        47.10595,
+        11.92534
+       ]
+      },
+      {
+       "name": "Popbergkar",
+       "at": [
+        47.12186,
+        11.91774
+       ]
+      },
+      {
+       "name": "Popbergnieder",
+       "at": [
+        47.12424,
+        11.89748
+       ]
+      }
+     ]
     },
     {
      "km": 3.0,
@@ -563,7 +766,20 @@
      "down": 320,
      "from_hut": "w141323531",
      "to_place": "Ahornbahn",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Ahornsee",
+       "at": [
+        47.13469,
+        11.87461
+       ]
+      }
+     ],
+     "to_at": [
+      47.13656,
+      11.8705
+     ]
     }
    ],
    "stages_source": {
@@ -641,7 +857,20 @@
      "down": 150,
      "from_place": "Scharnitz",
      "to_hut": "w26959900",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Mini Höhle 8m",
+       "at": [
+        47.38752,
+        11.27029
+       ]
+      }
+     ],
+     "from_at": [
+      47.38882,
+      11.26576
+     ]
     },
     {
      "km": 8.7,
@@ -650,7 +879,8 @@
      "down": 430,
      "from_hut": "w26959900",
      "to_hut": "w26960869",
-     "grade": "red"
+     "grade": "red",
+     "via": []
     },
     {
      "km": 11.9,
@@ -659,7 +889,37 @@
      "down": 850,
      "from_hut": "w26960869",
      "to_hut": "w29269844",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Hohljoch",
+       "at": [
+        47.39509,
+        11.52367
+       ]
+      },
+      {
+       "name": "Bauernladen",
+       "at": [
+        47.39897,
+        11.55831
+       ]
+      },
+      {
+       "name": "Binsalm",
+       "at": [
+        47.39675,
+        11.57813
+       ]
+      },
+      {
+       "name": "Östliches Lamsenjoch",
+       "at": [
+        47.38165,
+        11.6015
+       ]
+      }
+     ]
     },
     {
      "km": 12.3,
@@ -668,7 +928,41 @@
      "down": 1000,
      "from_hut": "w29269844",
      "to_place": "Pertisau",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Grameier Grund",
+       "at": [
+        47.39487,
+        11.60877
+       ]
+      },
+      {
+       "name": "Kneippbecken",
+       "at": [
+        47.40236,
+        11.61635
+       ]
+      },
+      {
+       "name": "Sennhütte Jausenstation Falzturn",
+       "at": [
+        47.4259,
+        11.64703
+       ]
+      },
+      {
+       "name": "Cafe-Pension Erika",
+       "at": [
+        47.43852,
+        11.69086
+       ]
+      }
+     ],
+     "to_at": [
+      47.43943,
+      11.69941
+     ]
     }
    ],
    "stages_source": {
@@ -744,7 +1038,27 @@
      "down": 680,
      "from_place": "Hochwurzen",
      "to_hut": "n417326836",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Guschen",
+       "at": [
+        47.33574,
+        13.64891
+       ]
+      },
+      {
+       "name": "Brettersee",
+       "at": [
+        47.29285,
+        13.64867
+       ]
+      }
+     ],
+     "from_at": [
+      47.35922,
+      13.6399
+     ]
     },
     {
      "km": 5.9,
@@ -767,7 +1081,16 @@
       "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/keinprecht-huette/6938235/",
       "says": "mittel (Schladminger Tauern Höhenweg: Etappe 02)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Rotmandlspitze",
+       "at": [
+        47.28081,
+        13.67271
+       ]
+      }
+     ]
     },
     {
      "km": 8.6,
@@ -782,7 +1105,23 @@
       "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/keinprecht-huette/6938235/",
       "says": "schwer (Schladminger Tauern Höhenweg: Etappe 03)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Trockenbrotscharte",
+       "at": [
+        47.27659,
+        13.72102
+       ]
+      },
+      {
+       "name": "Gollingscharte",
+       "at": [
+        47.27296,
+        13.75349
+       ]
+      }
+     ]
     },
     {
      "km": 7.9,
@@ -805,7 +1144,30 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/02-zentralalpenweg-ost-e25-preintalerhuette-gollinghuette/16407444/",
       "says": "T4 mittel",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Greifenbergsattel",
+       "at": [
+        47.2857,
+        13.78797
+       ]
+      },
+      {
+       "name": "Reislingscharte",
+       "at": [
+        47.2956,
+        13.8
+       ]
+      },
+      {
+       "name": "Äußeres Lämmerkar",
+       "at": [
+        47.30864,
+        13.80685
+       ]
+      }
+     ]
     },
     {
      "km": 9.4,
@@ -820,7 +1182,41 @@
       "url": "https://www.alpenvereinaktiv.com/de/punkt/hochwildstelle-2747-m/9889278/",
       "says": "schwer (Schladminger Tauern Höhenweg: Etappe 05)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Neualmscharte",
+       "at": [
+        47.33908,
+        13.81532
+       ]
+      },
+      {
+       "name": "Obersee",
+       "at": [
+        47.35216,
+        13.81669
+       ]
+      },
+      {
+       "name": "Hans-Wödl Hütte",
+       "at": [
+        47.36089,
+        13.81691
+       ]
+      },
+      {
+       "name": "Steirischer Bodensee",
+       "at": [
+        47.37028,
+        13.82369
+       ]
+      }
+     ],
+     "to_at": [
+      47.37197,
+      13.82456
+     ]
     }
    ],
    "stages_source": {
@@ -892,7 +1288,27 @@
      "down": 380,
      "from_place": "Gosausee",
      "to_hut": "w84131551",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Gablonzer Hütte",
+       "at": [
+        47.53306,
+        13.47969
+       ]
+      },
+      {
+       "name": "Stuhlalm",
+       "at": [
+        47.50715,
+        13.48171
+       ]
+      }
+     ],
+     "from_at": [
+      47.53285,
+      13.49403
+     ]
     },
     {
      "km": 7.8,
@@ -915,7 +1331,23 @@
       "url": "https://www.bergwelten.com/t/w/36324",
       "says": "T4 (no Austrian rating found)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Reißgangsattel",
+       "at": [
+        47.486,
+        13.55748
+       ]
+      },
+      {
+       "name": "Hohes Hochkesselegg",
+       "at": [
+        47.48628,
+        13.56692
+       ]
+      }
+     ]
     },
     {
      "km": 10.8,
@@ -924,7 +1356,27 @@
      "down": 1310,
      "from_hut": "w84131545",
      "to_place": "Gosausee",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Hinterer Gosausee",
+       "at": [
+        47.50028,
+        13.5489
+       ]
+      },
+      {
+       "name": "Vorderer Gosausee",
+       "at": [
+        47.52993,
+        13.50788
+       ]
+      }
+     ],
+     "to_at": [
+      47.53306,
+      13.49725
+     ]
     }
    ],
    "stages_source": {
@@ -996,7 +1448,27 @@
      "down": 310,
      "from_place": "Gargellen",
      "to_hut": "w378887261",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Sarotla-Pass",
+       "at": [
+        46.99663,
+        9.88954
+       ]
+      },
+      {
+       "name": "Grubenpass",
+       "at": [
+        47.01778,
+        9.88085
+       ]
+      }
+     ],
+     "from_at": [
+      46.97166,
+      9.91736
+     ]
     },
     {
      "km": 4.5,
@@ -1011,7 +1483,23 @@
       "url": "https://www.bergwelten.com/t/w/42559",
       "says": "T3 (no Austrian rating found)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Schwarze Scharte",
+       "at": [
+        47.03016,
+        9.86842
+       ]
+      },
+      {
+       "name": "Tramosa",
+       "at": [
+        47.0319,
+        9.85062
+       ]
+      }
+     ]
     },
     {
      "km": 10.4,
@@ -1020,7 +1508,30 @@
      "down": 540,
      "from_hut": "w178691836",
      "to_hut": "w177277435",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Obere Sporaalpe",
+       "at": [
+        47.035,
+        9.83121
+       ]
+      },
+      {
+       "name": "Öfapass",
+       "at": [
+        47.03619,
+        9.79566
+       ]
+      },
+      {
+       "name": "Verajoch",
+       "at": [
+        47.04231,
+        9.77359
+       ]
+      }
+     ]
     },
     {
      "km": 3.4,
@@ -1029,7 +1540,16 @@
      "down": 480,
      "from_hut": "w177277435",
      "to_hut": "w131906872",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Lünersee",
+       "at": [
+        47.05821,
+        9.74937
+       ]
+      }
+     ]
     },
     {
      "km": 4.3,
@@ -1038,7 +1558,16 @@
      "down": 380,
      "from_hut": "w131906872",
      "to_hut": "w187162092",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Lünersee",
+       "at": [
+        47.06053,
+        9.75726
+       ]
+      }
+     ]
     },
     {
      "km": 10.4,
@@ -1047,7 +1576,34 @@
      "down": 1160,
      "from_hut": "w187162092",
      "to_place": "Latschau",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Rells",
+       "at": [
+        47.07509,
+        9.79829
+       ]
+      },
+      {
+       "name": "Hüttenkopfbahn",
+       "at": [
+        47.0734,
+        9.84917
+       ]
+      },
+      {
+       "name": "Haus Matschwitz",
+       "at": [
+        47.0702,
+        9.85943
+       ]
+      }
+     ],
+     "to_at": [
+      47.07572,
+      9.87194
+     ]
     }
    ],
    "stages_source": {
@@ -1130,7 +1686,34 @@
      "down": 340,
      "from_place": "Rüfikopf",
      "to_hut": "w297173189",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Monzabonjoch",
+       "at": [
+        47.19878,
+        10.17144
+       ]
+      },
+      {
+       "name": "Rauekopfscharte",
+       "at": [
+        47.195,
+        10.19972
+       ]
+      },
+      {
+       "name": "Krabachjoch",
+       "at": [
+        47.18196,
+        10.20355
+       ]
+      }
+     ],
+     "from_at": [
+      47.20198,
+      10.16656
+     ]
     },
     {
      "km": 9.0,
@@ -1153,7 +1736,30 @@
       "url": "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/lechtaler-hoehenweg-gesamtverlauf",
       "says": "whole route on black mountain paths",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Erlijoch",
+       "at": [
+        47.17562,
+        10.21796
+       ]
+      },
+      {
+       "name": "Verborgenes-Kar-Scharte",
+       "at": [
+        47.16125,
+        10.24338
+       ]
+      },
+      {
+       "name": "Almajurjoch",
+       "at": [
+        47.1614,
+        10.27926
+       ]
+      }
+     ]
     },
     {
      "km": 12.1,
@@ -1176,7 +1782,51 @@
       "url": "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/lechtaler-hoehenweg-gesamtverlauf",
       "says": "whole route on black mountain paths",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Schindelescharte",
+       "at": [
+        47.16935,
+        10.31545
+       ]
+      },
+      {
+       "name": "Kaiserjoch",
+       "at": [
+        47.17327,
+        10.32637
+       ]
+      },
+      {
+       "name": "Gridlonscharte",
+       "at": [
+        47.17493,
+        10.34431
+       ]
+      },
+      {
+       "name": "Hinterseejoch",
+       "at": [
+        47.17853,
+        10.35992
+       ]
+      },
+      {
+       "name": "Alperschonjoch",
+       "at": [
+        47.17966,
+        10.3855
+       ]
+      },
+      {
+       "name": "Flarschjoch",
+       "at": [
+        47.17487,
+        10.39882
+       ]
+      }
+     ]
     },
     {
      "km": 9.5,
@@ -1199,7 +1849,23 @@
       "url": "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/lechtaler-hoehenweg-gesamtverlauf",
       "says": "whole route on black mountain paths",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Kopfscharte",
+       "at": [
+        47.17719,
+        10.41022
+       ]
+      },
+      {
+       "name": "Grießlscharte",
+       "at": [
+        47.1885,
+        10.42522
+       ]
+      }
+     ]
     },
     {
      "km": 12.9,
@@ -1222,7 +1888,51 @@
       "url": "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/lechtaler-hoehenweg-gesamtverlauf",
       "says": "whole route on black mountain paths",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Seescharte",
+       "at": [
+        47.19296,
+        10.49396
+       ]
+      },
+      {
+       "name": "Großbergscharte / Großbergjoch",
+       "at": [
+        47.20089,
+        10.50596
+       ]
+      },
+      {
+       "name": "Württemberger Haus",
+       "at": [
+        47.21035,
+        10.53543
+       ]
+      },
+      {
+       "name": "Gebäudjöchl",
+       "at": [
+        47.20924,
+        10.54609
+       ]
+      },
+      {
+       "name": "Roßkarscharte",
+       "at": [
+        47.22388,
+        10.56085
+       ]
+      },
+      {
+       "name": "Steinkarscharte",
+       "at": [
+        47.22686,
+        10.57093
+       ]
+      }
+     ]
     },
     {
      "km": 12.7,
@@ -1245,7 +1955,37 @@
       "url": "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/lechtaler-hoehenweg-gesamtverlauf",
       "says": "whole route on black mountain paths",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "vordere Dremelscharte",
+       "at": [
+        47.23301,
+        10.59223
+       ]
+      },
+      {
+       "name": "Hanauer Hütte",
+       "at": [
+        47.2498,
+        10.59097
+       ]
+      },
+      {
+       "name": "Galtseitenjoch",
+       "at": [
+        47.25806,
+        10.61091
+       ]
+      },
+      {
+       "name": "Muttekopfscharte",
+       "at": [
+        47.26464,
+        10.64734
+       ]
+      }
+     ]
     },
     {
      "km": 3.0,
@@ -1254,7 +1994,12 @@
      "down": 450,
      "from_hut": "w232173119",
      "to_place": "Untermarkter Alm",
-     "grade": "red"
+     "grade": "red",
+     "via": [],
+     "to_at": [
+      47.24898,
+      10.6934
+     ]
     }
    ],
    "stages_source": {
@@ -1323,7 +2068,27 @@
      "down": 10,
      "from_place": "Reith bei Seefeld",
      "to_hut": "w166643728",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Oxenleger",
+       "at": [
+        47.30713,
+        11.21352
+       ]
+      },
+      {
+       "name": "Kessel",
+       "at": [
+        47.30933,
+        11.2214
+       ]
+      }
+     ],
+     "from_at": [
+      47.30087,
+      11.20766
+     ]
     },
     {
      "km": 6.3,
@@ -1346,7 +2111,30 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/karwendel-hoehenweg/256769252/",
       "says": "schwarz (whole route)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Ursprungssattel",
+       "at": [
+        47.32117,
+        11.24496
+       ]
+      },
+      {
+       "name": "Freiungen (W)",
+       "at": [
+        47.31773,
+        11.25557
+       ]
+      },
+      {
+       "name": "Kuhljochscharte",
+       "at": [
+        47.3143,
+        11.26866
+       ]
+      }
+     ]
     },
     {
      "km": 15.7,
@@ -1369,7 +2157,44 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/karwendel-hoehenweg/256769252/",
       "says": "schwarz (whole route)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Erlsattel",
+       "at": [
+        47.30915,
+        11.29081
+       ]
+      },
+      {
+       "name": "Frau Hitt",
+       "at": [
+        47.30518,
+        11.35047
+       ]
+      },
+      {
+       "name": "Grubegg",
+       "at": [
+        47.30568,
+        11.37596
+       ]
+      },
+      {
+       "name": "Gleirschjöchl",
+       "at": [
+        47.3134,
+        11.39552
+       ]
+      },
+      {
+       "name": "Mandlscharte",
+       "at": [
+        47.32278,
+        11.40973
+       ]
+      }
+     ]
     },
     {
      "km": 8.8,
@@ -1384,7 +2209,16 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/karwendel-hoehenweg/256769252/",
       "says": "schwarz (whole route)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Stempeljoch",
+       "at": [
+        47.32703,
+        11.44211
+       ]
+      }
+     ]
     },
     {
      "km": 9.1,
@@ -1407,7 +2241,30 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/karwendel-hoehenweg/256769252/",
       "says": "schwarz (whole route)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Großer Bettelwurf",
+       "at": [
+        47.34423,
+        11.51987
+       ]
+      },
+      {
+       "name": "Lafatscher Joch",
+       "at": [
+        47.34302,
+        11.47077
+       ]
+      },
+      {
+       "name": "Durchschlag",
+       "at": [
+        47.34981,
+        11.47741
+       ]
+      }
+     ]
     },
     {
      "km": 19.0,
@@ -1416,7 +2273,27 @@
      "down": 840,
      "from_hut": "w119196451",
      "to_place": "Scharnitz",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Blick auf die Isar",
+       "at": [
+        47.37875,
+        11.3276
+       ]
+      },
+      {
+       "name": "Gleirschhöhe",
+       "at": [
+        47.37627,
+        11.31066
+       ]
+      }
+     ],
+     "to_at": [
+      47.39025,
+      11.26466
+     ]
     }
    ],
    "stages_source": {
@@ -1497,7 +2374,20 @@
       "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/welser-huette/6938461/",
       "says": "mittel (Aufstieg über das Almtaler Haus)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Almtalerhaus",
+       "at": [
+        47.75488,
+        14.01794
+       ]
+      }
+     ],
+     "from_at": [
+      47.77815,
+      13.96158
+     ]
     },
     {
      "km": 8.8,
@@ -1512,7 +2402,37 @@
       "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/welser-huette/6938461/",
       "says": "T3 mittel",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Fleischbänke",
+       "at": [
+        47.716,
+        14.04636
+       ]
+      },
+      {
+       "name": "Schutzhöhle",
+       "at": [
+        47.70854,
+        14.03435
+       ]
+      },
+      {
+       "name": "Aufghackert",
+       "at": [
+        47.69336,
+        14.00037
+       ]
+      },
+      {
+       "name": "Geiernestquelle",
+       "at": [
+        47.68913,
+        13.97385
+       ]
+      }
+     ]
     },
     {
      "km": 10.0,
@@ -1521,7 +2441,37 @@
      "down": 430,
      "from_hut": "w232521425",
      "to_hut": "w141809448",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Elmsee",
+       "at": [
+        47.68584,
+        13.96254
+       ]
+      },
+      {
+       "name": "Elmgrube",
+       "at": [
+        47.67949,
+        13.94501
+       ]
+      },
+      {
+       "name": "Abblasbühel",
+       "at": [
+        47.69019,
+        13.94047
+       ]
+      },
+      {
+       "name": "Wiesenlacke",
+       "at": [
+        47.69322,
+        13.92375
+       ]
+      }
+     ]
     },
     {
      "km": 13.2,
@@ -1536,7 +2486,30 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/welser-hoehenweg-etappe-4.-vom-albert-appelhaus-ueber-den-schoenberg-zur/44798423/",
       "says": "schwer",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Wildenseehütte",
+       "at": [
+        47.70006,
+        13.85948
+       ]
+      },
+      {
+       "name": "Seeleiten",
+       "at": [
+        47.71282,
+        13.85407
+       ]
+      },
+      {
+       "name": "Schönberg (Wildenkogel)",
+       "at": [
+        47.71253,
+        13.79053
+       ]
+      }
+     ]
     },
     {
      "km": 13.3,
@@ -1545,7 +2518,27 @@
      "down": 1010,
      "from_hut": "w169882694",
      "to_place": "Bad Ischl",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Beerensattel",
+       "at": [
+        47.69624,
+        13.75603
+       ]
+      },
+      {
+       "name": "Sterzens Abendsitz",
+       "at": [
+        47.70725,
+        13.6305
+       ]
+      }
+     ],
+     "to_at": [
+      47.71154,
+      13.62389
+     ]
     }
    ],
    "stages_source": {
@@ -1621,7 +2614,34 @@
      "down": 380,
      "from_place": "Admont",
      "to_hut": "w187790403",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Sieglalm",
+       "at": [
+        47.53842,
+        14.485
+       ]
+      },
+      {
+       "name": "Oberst Klinke Hütte",
+       "at": [
+        47.53952,
+        14.51372
+       ]
+      },
+      {
+       "name": "Vordere Flitzenalm",
+       "at": [
+        47.53828,
+        14.52682
+       ]
+      }
+     ],
+     "from_at": [
+      47.57476,
+      14.46079
+     ]
     },
     {
      "km": 13.5,
@@ -1630,7 +2650,30 @@
      "down": 810,
      "from_hut": "w187790403",
      "to_hut": "w144785838",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Johnsbach",
+       "at": [
+        47.53982,
+        14.58434
+       ]
+      },
+      {
+       "name": "Untere Koderalm",
+       "at": [
+        47.54594,
+        14.63588
+       ]
+      },
+      {
+       "name": "Gamsbrunnen",
+       "at": [
+        47.55613,
+        14.65453
+       ]
+      }
+     ]
     },
     {
      "km": 15.9,
@@ -1639,7 +2682,37 @@
      "down": 1570,
      "from_hut": "w144785838",
      "to_hut": "w222617200",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Peternscharte",
+       "at": [
+        47.56965,
+        14.63357
+       ]
+      },
+      {
+       "name": "Haindlkarhütte",
+       "at": [
+        47.56709,
+        14.61187
+       ]
+      },
+      {
+       "name": "Gstatterboden im Nationalpark",
+       "at": [
+        47.59147,
+        14.6336
+       ]
+      },
+      {
+       "name": "Kropfbründl",
+       "at": [
+        47.60337,
+        14.65714
+       ]
+      }
+     ]
     },
     {
      "km": 13.2,
@@ -1647,7 +2720,23 @@
      "up": 990,
      "down": 940,
      "from_hut": "w222617200",
-     "to_hut": "n946045507"
+     "to_hut": "n946045507",
+     "via": [
+      {
+       "name": "Kropfbründl",
+       "at": [
+        47.60337,
+        14.65714
+       ]
+      },
+      {
+       "name": "Gstatterboden im Nationalpark",
+       "at": [
+        47.59147,
+        14.6336
+       ]
+      }
+     ]
     },
     {
      "km": 11.9,
@@ -1656,7 +2745,16 @@
      "down": 1010,
      "from_hut": "n946045507",
      "to_hut": "w126017358",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Gstatterboden im Nationalpark",
+       "at": [
+        47.59147,
+        14.6336
+       ]
+      }
+     ]
     },
     {
      "km": 7.8,
@@ -1665,7 +2763,27 @@
      "down": 510,
      "from_hut": "w126017358",
      "to_hut": "w92644628",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "ride": "Gesäuse Sammeltaxi, Haindlkar car park to the Buchauer Sattel",
+       "from": [
+        47.58366,
+        14.61218
+       ],
+       "to": [
+        47.61055,
+        14.51499
+       ]
+      },
+      {
+       "name": "Grabneralm",
+       "at": [
+        47.62381,
+        14.49822
+       ]
+      }
+     ]
     },
     {
      "km": 12.2,
@@ -1674,7 +2792,16 @@
      "down": 990,
      "from_hut": "w92644628",
      "to_hut": "w450754344",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Rastköpfl",
+       "at": [
+        47.61334,
+        14.48115
+       ]
+      }
+     ]
     },
     {
      "km": 20.3,
@@ -1683,7 +2810,62 @@
      "down": 1080,
      "from_hut": "w450754344",
      "to_place": "Admont",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Pyhrgasgatterl",
+       "at": [
+        47.63599,
+        14.39162
+       ]
+      },
+      {
+       "name": "Bacheralm",
+       "at": [
+        47.62971,
+        14.38218
+       ]
+      },
+      {
+       "name": "Ardning",
+       "at": [
+        47.59113,
+        14.36456
+       ]
+      },
+      {
+       "name": "Frauenberg Ennsbrücke",
+       "at": [
+        47.58566,
+        14.38805
+       ]
+      },
+      {
+       "name": "Frauenberg Pleschberg",
+       "at": [
+        47.58764,
+        14.39892
+       ]
+      },
+      {
+       "name": "Hallermauernblick",
+       "at": [
+        47.60061,
+        14.44891
+       ]
+      },
+      {
+       "name": "Haus ZeitRaum",
+       "at": [
+        47.57801,
+        14.46069
+       ]
+      }
+     ],
+     "to_at": [
+      47.57384,
+      14.46155
+     ]
     }
    ],
    "stages_source": {
@@ -1767,7 +2949,27 @@
       "url": "https://www.bergwelten.com/t/w/18062",
       "says": "T3 (no Austrian rating found)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Kamplriedl",
+       "at": [
+        47.5458,
+        15.07124
+       ]
+      },
+      {
+       "name": "Klamm",
+       "at": [
+        47.56117,
+        15.06753
+       ]
+      }
+     ],
+     "from_at": [
+      47.51589,
+      15.17309
+     ]
     },
     {
      "km": 11.2,
@@ -1775,7 +2977,30 @@
      "up": 910,
      "down": 290,
      "from_hut": "w86141335",
-     "to_hut": "w83204281"
+     "to_hut": "w83204281",
+     "via": [
+      {
+       "name": "Sackwiesenalm-Hütte",
+       "at": [
+        47.58896,
+        15.06889
+       ]
+      },
+      {
+       "name": "Rauchtalsattel",
+       "at": [
+        47.61347,
+        15.11697
+       ]
+      },
+      {
+       "name": "Fleischer-Biwak",
+       "at": [
+        47.61477,
+        15.13539
+       ]
+      }
+     ]
     },
     {
      "km": 13.5,
@@ -1792,7 +3017,27 @@
       "name": "Bergwelten",
       "url": "https://www.bergwelten.com/t/w/39586",
       "checked": "2026-12-18"
-     }
+     },
+     "via": [
+      {
+       "name": "Hochschwab",
+       "at": [
+        47.61824,
+        15.14245
+       ]
+      },
+      {
+       "name": "Voisthaler Hütte",
+       "at": [
+        47.61228,
+        15.18097
+       ]
+      }
+     ],
+     "to_at": [
+      47.62121,
+      15.27051
+     ]
     }
    ],
    "stages_source": {
@@ -1878,7 +3123,41 @@
       "url": "https://www.bergwelten.com/t/w/36700",
       "says": "T3 (no Austrian rating found)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Dimmelwand",
+       "at": [
+        47.65964,
+        13.78373
+       ]
+      },
+      {
+       "name": "Hochklapfsattel",
+       "at": [
+        47.67427,
+        13.82574
+       ]
+      },
+      {
+       "name": "Rennerkogel",
+       "at": [
+        47.68191,
+        13.83429
+       ]
+      },
+      {
+       "name": "Augstwiesenalm",
+       "at": [
+        47.6851,
+        13.84927
+       ]
+      }
+     ],
+     "from_at": [
+      47.65637,
+      13.78113
+     ]
     },
     {
      "km": 10.0,
@@ -1887,7 +3166,37 @@
      "down": 410,
      "from_hut": "w141809448",
      "to_hut": "w232521425",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Wiesenlacke",
+       "at": [
+        47.69377,
+        13.92465
+       ]
+      },
+      {
+       "name": "Abblasbühel",
+       "at": [
+        47.69019,
+        13.94047
+       ]
+      },
+      {
+       "name": "Elmgrube",
+       "at": [
+        47.67949,
+        13.94501
+       ]
+      },
+      {
+       "name": "Elmsee",
+       "at": [
+        47.68584,
+        13.96254
+       ]
+      }
+     ]
     },
     {
      "km": 8.5,
@@ -1896,7 +3205,34 @@
      "down": 1020,
      "from_hut": "w232521425",
      "to_place": "Gößl",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Elmsee",
+       "at": [
+        47.686,
+        13.96338
+       ]
+      },
+      {
+       "name": "Elmgrube",
+       "at": [
+        47.67949,
+        13.94501
+       ]
+      },
+      {
+       "name": "Drausengatterl",
+       "at": [
+        47.65902,
+        13.92025
+       ]
+      }
+     ],
+     "to_at": [
+      47.63984,
+      13.90359
+     ]
     }
    ],
    "stages_source": {
@@ -2000,7 +3336,34 @@
      "down": 380,
      "from_place": "Gosausee",
      "to_hut": "w84131551",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Vorderer Gosausee",
+       "at": [
+        47.53228,
+        13.4967
+       ]
+      },
+      {
+       "name": "Gablonzer Hütte",
+       "at": [
+        47.53306,
+        13.47969
+       ]
+      },
+      {
+       "name": "Stuhlalm",
+       "at": [
+        47.50715,
+        13.48171
+       ]
+      }
+     ],
+     "from_at": [
+      47.54282,
+      13.50093
+     ]
     },
     {
      "km": 11.0,
@@ -2009,7 +3372,23 @@
      "down": 830,
      "from_hut": "w84131551",
      "to_hut": "w233382674",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Sulzenhals",
+       "at": [
+        47.46491,
+        13.56031
+       ]
+      },
+      {
+       "name": "Tor",
+       "at": [
+        47.46763,
+        13.58399
+       ]
+      }
+     ]
     },
     {
      "km": 9.2,
@@ -2026,7 +3405,34 @@
       "name": "schladming-dachstein.at",
       "url": "https://www.schladming-dachstein.at/en/activities/tours/S-C3-BCdwandh-C3-BCtte-Guttenberghaus-7C-Dachstein-Circular-Hiking-Trail-3A-Stage-03_tour_9819",
       "checked": "2026-12-18"
-     }
+     },
+     "via": [
+      {
+       "ride": "Dachstein Gletscherbahn, Türlwandhütte to the Hunerkogel",
+       "from": [
+        47.45099,
+        13.61804
+       ],
+       "to": [
+        47.46755,
+        13.62619
+       ]
+      },
+      {
+       "name": "Hunerkogel",
+       "at": [
+        47.46809,
+        13.62611
+       ]
+      },
+      {
+       "name": "Feisterscharte",
+       "at": [
+        47.45292,
+        13.68596
+       ]
+      }
+     ]
     },
     {
      "km": 13.7,
@@ -2035,7 +3441,30 @@
      "down": 900,
      "from_hut": "w179362547",
      "to_hut": "w291970539",
-     "grade": "black"
+     "grade": "black",
+     "via": [
+      {
+       "name": "Feisterscharte",
+       "at": [
+        47.45292,
+        13.68596
+       ]
+      },
+      {
+       "name": "Grafenbergsee",
+       "at": [
+        47.46707,
+        13.76792
+       ]
+      },
+      {
+       "name": "Schwiegermuttersprung",
+       "at": [
+        47.46998,
+        13.78013
+       ]
+      }
+     ]
     },
     {
      "km": 22.3,
@@ -2044,7 +3473,37 @@
      "down": 1540,
      "from_hut": "w291970539",
      "to_hut": "village:bad-mitterndorf",
-     "grade": "black"
+     "grade": "black",
+     "via": [
+      {
+       "name": "Notgasse",
+       "at": [
+        47.4791,
+        13.79804
+       ]
+      },
+      {
+       "name": "Brandalm",
+       "at": [
+        47.48596,
+        13.81416
+       ]
+      },
+      {
+       "name": "Ritzingerhütte",
+       "at": [
+        47.49387,
+        13.84773
+       ]
+      },
+      {
+       "name": "Hochmühleck",
+       "at": [
+        47.51506,
+        13.85724
+       ]
+      }
+     ]
     },
     {
      "km": 27.9,
@@ -2053,7 +3512,59 @@
      "down": 630,
      "from_hut": "village:bad-mitterndorf",
      "to_hut": "village:hallstatt",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Pichl Ort",
+       "at": [
+        47.56951,
+        13.85502
+       ]
+      },
+      {
+       "name": "Fischzucht Fischerei Ausseerland",
+       "at": [
+        47.57291,
+        13.83834
+       ]
+      },
+      {
+       "name": "Kainischtraun",
+       "at": [
+        47.58959,
+        13.7969
+       ]
+      },
+      {
+       "name": "Pension Schober",
+       "at": [
+        47.55555,
+        13.69066
+       ]
+      },
+      {
+       "ride": "Hallstatt ferry, Markt to station",
+       "from": [
+        47.5631,
+        13.64987
+       ],
+       "to": [
+        47.56722,
+        13.66109
+       ]
+      },
+      {
+       "ride": "Hallstatt ferry, station to Markt",
+       "from": [
+        47.56752,
+        13.66178
+       ],
+       "to": [
+        47.5631,
+        13.64987
+       ]
+      }
+     ]
     },
     {
      "km": 11.2,
@@ -2062,7 +3573,20 @@
      "down": 50,
      "from_hut": "village:hallstatt",
      "to_hut": "village:bad-goisern",
-     "grade": "blue"
+     "grade": "blue",
+     "via": [
+      {
+       "ride": "Hallstatt ferry, Markt to station",
+       "from": [
+        47.5631,
+        13.64987
+       ],
+       "to": [
+        47.56722,
+        13.66109
+       ]
+      }
+     ]
     },
     {
      "km": 19.8,
@@ -2071,7 +3595,48 @@
      "down": 990,
      "from_hut": "village:bad-goisern",
      "to_place": "Gosausee",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Wallmann-Poidl-Rast",
+       "at": [
+        47.61955,
+        13.5722
+       ]
+      },
+      {
+       "name": "Goiserer Hütte",
+       "at": [
+        47.62081,
+        13.56147
+       ]
+      },
+      {
+       "name": "In der Saugruben",
+       "at": [
+        47.61478,
+        13.5493
+       ]
+      },
+      {
+       "name": "Sunseitn Apartments",
+       "at": [
+        47.57967,
+        13.52463
+       ]
+      },
+      {
+       "name": "Talstation Panorama Jet",
+       "at": [
+        47.54511,
+        13.50366
+       ]
+      }
+     ],
+     "to_at": [
+      47.54282,
+      13.50093
+     ]
     }
    ],
    "_note": "Rank 3 in Upper Austria, after Rund um den Gosaukamm and the Welser Höhenweg. Nights 5 to 7 are in villages (Elly, 16 Dec: a card like a hut's, 'Village · 806 m', with the tourist board's places to stay). A village's height is EU-DEM's at the point where the line reaches it.",
@@ -2170,7 +3735,41 @@
      "down": 520,
      "from_place": "Leckfeldalm",
      "to_hut": "w136869246",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Füllhornsee",
+       "at": [
+        46.70836,
+        12.40461
+       ]
+      },
+      {
+       "name": "Obermahdsattel",
+       "at": [
+        46.70243,
+        12.41168
+       ]
+      },
+      {
+       "name": "Kleines Seabl",
+       "at": [
+        46.69334,
+        12.4352
+       ]
+      },
+      {
+       "name": "Demutspitze - La Muta",
+       "at": [
+        46.69019,
+        12.44614
+       ]
+      }
+     ],
+     "from_at": [
+      46.72062,
+      12.41341
+     ]
     },
     {
      "km": 11.2,
@@ -2179,7 +3778,37 @@
      "down": 1090,
      "from_hut": "w136869246",
      "to_hut": "w205397977",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Obstanser Sattel / Forcella Pala d'Orti",
+       "at": [
+        46.67691,
+        12.49255
+       ]
+      },
+      {
+       "name": "Forcella Pala di Ciuzés / Sandiger Boden",
+       "at": [
+        46.67693,
+        12.51855
+       ]
+      },
+      {
+       "name": "Filmoor-Standschützenhütte",
+       "at": [
+        46.67067,
+        12.53437
+       ]
+      },
+      {
+       "name": "Oberer Stuckensee",
+       "at": [
+        46.66647,
+        12.54857
+       ]
+      }
+     ]
     },
     {
      "km": 16.8,
@@ -2202,7 +3831,51 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/karnischer-hoehenweg-4.etappe-von-der-porzehuette-zum-hochweisssteinhaus/805522691/",
       "says": "schwer",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Tilliacher Joch - Forcella Dignas",
+       "at": [
+        46.65635,
+        12.58239
+       ]
+      },
+      {
+       "name": "Bärenbadegg / Croda Nera",
+       "at": [
+        46.65609,
+        12.60276
+       ]
+      },
+      {
+       "name": "Forcella Cadin / Kesselscharte",
+       "at": [
+        46.66023,
+        12.61649
+       ]
+      },
+      {
+       "name": "Walisches Kar / Forcella Val Grande",
+       "at": [
+        46.6562,
+        12.68379
+       ]
+      },
+      {
+       "name": "Cima Ciandazei",
+       "at": [
+        46.65101,
+        12.70119
+       ]
+      },
+      {
+       "name": "Luggauer Törl",
+       "at": [
+        46.65439,
+        12.71528
+       ]
+      }
+     ]
     },
     {
      "km": 13.4,
@@ -2211,7 +3884,37 @@
      "down": 920,
      "from_hut": "w233647338",
      "to_hut": "w86101191",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Giogo Veranis / Öfner Joch",
+       "at": [
+        46.64072,
+        12.74615
+       ]
+      },
+      {
+       "name": "Casera Sissanis di Sotto",
+       "at": [
+        46.63031,
+        12.78401
+       ]
+      },
+      {
+       "name": "Sella Sissanis",
+       "at": [
+        46.62717,
+        12.80926
+       ]
+      },
+      {
+       "name": "Passo Giramondo / Giramondopass",
+       "at": [
+        46.62964,
+        12.83101
+       ]
+      }
+     ]
     },
     {
      "km": 23.6,
@@ -2232,7 +3935,37 @@
       "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/zollnersee-huette/6938044/",
       "says": "Übergang von der Zollnersee Hütte zur Wolayerseehütte (the other way), 10:00 h",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Wolayer See - Lago Volaia",
+       "at": [
+        46.61177,
+        12.86898
+       ]
+      },
+      {
+       "name": "Valentintörl",
+       "at": [
+        46.61411,
+        12.88071
+       ]
+      },
+      {
+       "name": "Cellonsee",
+       "at": [
+        46.61709,
+        12.95073
+       ]
+      },
+      {
+       "name": "Passo Promosio / Kronhof Törl",
+       "at": [
+        46.5965,
+        13.0359
+       ]
+      }
+     ]
     },
     {
      "km": 21.4,
@@ -2241,7 +3974,48 @@
      "down": 1230,
      "from_hut": "w136126326",
      "to_place": "Nassfeld",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Höhenlager Straniger Alm (1915-1917)",
+       "at": [
+        46.59742,
+        13.12745
+       ]
+      },
+      {
+       "name": "Sella di Cordin / Kordin Sattel",
+       "at": [
+        46.5887,
+        13.15708
+       ]
+      },
+      {
+       "name": "Sella di Val Dolce / Rattendorfer Sattel",
+       "at": [
+        46.57561,
+        13.18645
+       ]
+      },
+      {
+       "name": "Sella di Aip / Rudnigsattel",
+       "at": [
+        46.55763,
+        13.2326
+       ]
+      },
+      {
+       "name": "Nassfeldpass / Passo di Pramollo",
+       "at": [
+        46.55996,
+        13.27556
+       ]
+      }
+     ],
+     "to_at": [
+      46.55957,
+      13.28031
+     ]
     }
    ],
    "_note": "Rank 1 in Carinthia. The hut part of the trail: Bergwelten's stages 7 and 8, on to Thörl-Maglern, sleep at inns.",
@@ -2318,7 +4092,20 @@
      "down": 0,
      "from_place": "Saalfelden",
      "to_hut": "n389786192",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Wastl - Bründl",
+       "at": [
+        47.45491,
+        12.8649
+       ]
+      }
+     ],
+     "from_at": [
+      47.44835,
+      12.85347
+     ]
     },
     {
      "km": 6.9,
@@ -2341,7 +4128,16 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/uebergang-von-der-peter-wiechenthaler-huette-zum-ingolstaedter-haus/27379053/",
       "says": "T3 mittel",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Weißbachlscharte",
+       "at": [
+        47.47834,
+        12.89779
+       ]
+      }
+     ]
     },
     {
      "km": 6.4,
@@ -2350,7 +4146,16 @@
      "down": 290,
      "from_hut": "w32499717",
      "to_hut": "w29176116",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Praterstern",
+       "at": [
+        47.47811,
+        12.90152
+       ]
+      }
+     ]
     },
     {
      "km": 7.8,
@@ -2358,7 +4163,27 @@
      "up": 10,
      "down": 1370,
      "from_hut": "w29176116",
-     "to_place": "Maria Alm"
+     "to_place": "Maria Alm",
+     "via": [
+      {
+       "name": "Bilgerirast",
+       "at": [
+        47.44649,
+        12.90472
+       ]
+      },
+      {
+       "name": "Natrun 10erKabinenbahn",
+       "at": [
+        47.40649,
+        12.90595
+       ]
+      }
+     ],
+     "to_at": [
+      47.40526,
+      12.90405
+     ]
     }
    ],
    "_note": "Rank 1 in Salzburg, its first trail. The Salzburg side of the Steinernes Meer, so every night is in Austria: the German Kärlingerhaus, which most longer rounds use, isn't in our hut list.",
@@ -2446,7 +4271,41 @@
       "url": "https://www.bergwelten.com/t/w/46847",
       "says": "T4 (no Austrian rating found)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Elf Leichen",
+       "at": [
+        47.72966,
+        16.03132
+       ]
+      },
+      {
+       "name": "Grillstätte Flatz",
+       "at": [
+        47.74642,
+        16.00961
+       ]
+      },
+      {
+       "name": "Gutenmann",
+       "at": [
+        47.76955,
+        15.96914
+       ]
+      },
+      {
+       "name": "Rendlhöhle",
+       "at": [
+        47.78715,
+        15.91565
+       ]
+      }
+     ],
+     "from_at": [
+      47.71354,
+      16.03321
+     ]
     },
     {
      "km": 17.5,
@@ -2469,7 +4328,30 @@
       "url": "https://www.alpenvereinaktiv.com/de/punkt/kaiserstein-2061m/5536494/",
       "says": "schwer (Haute Route 2. Etappe)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Dürre Leiten",
+       "at": [
+        47.79875,
+        15.82009
+       ]
+      },
+      {
+       "name": "Donnerkogel",
+       "at": [
+        47.77093,
+        15.80803
+       ]
+      },
+      {
+       "name": "Kienthalerhütte",
+       "at": [
+        47.7697,
+        15.7827
+       ]
+      }
+     ]
     },
     {
      "km": 11.6,
@@ -2484,7 +4366,30 @@
       "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/habsburg-haus/6938136/",
       "says": "schwer (Haute Route 3. Etappe)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Vierkammerlucke",
+       "at": [
+        47.74569,
+        15.76383
+       ]
+      },
+      {
+       "name": "Schwaigriegelsattel",
+       "at": [
+        47.71581,
+        15.76187
+       ]
+      },
+      {
+       "name": "Brach",
+       "at": [
+        47.70289,
+        15.72888
+       ]
+      }
+     ]
     },
     {
      "km": 27.7,
@@ -2507,7 +4412,27 @@
       "url": "https://www.bergwelten.com/t/w/46850",
       "says": "T4 (no Austrian rating found)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Steigerschacht",
+       "at": [
+        47.71936,
+        15.68622
+       ]
+      },
+      {
+       "name": "Hinternaßwald",
+       "at": [
+        47.73829,
+        15.66625
+       ]
+      }
+     ],
+     "to_at": [
+      47.74242,
+      15.48463
+     ]
     }
    ],
    "_note": "Rank 1 in Lower Austria, its first trail: the hut part of the Haute Route Niederösterreich. Its stages 5 to 12 sleep mostly at inns and in villages (Kernhofer Gscheid, Langau, Göstling, Hollenstein), and the Hochkarschutzhaus isn't in our hut list yet.",
@@ -2626,7 +4551,41 @@
       "url": "https://www.bergwelten.com/t/w/46851",
       "says": "T4 (no Austrian rating found)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Lahnsattel",
+       "at": [
+        47.77489,
+        15.48568
+       ]
+      },
+      {
+       "name": "Schieferschacht",
+       "at": [
+        47.77957,
+        15.46996
+       ]
+      },
+      {
+       "name": "Göller",
+       "at": [
+        47.79369,
+        15.49189
+       ]
+      },
+      {
+       "name": "Gsenger",
+       "at": [
+        47.80494,
+        15.49219
+       ]
+      }
+     ],
+     "from_at": [
+      47.74242,
+      15.48463
+     ]
     },
     {
      "km": 26.7,
@@ -2641,7 +4600,51 @@
       "url": "https://www.bergwelten.com/t/w/46852",
       "says": "T4 (no Austrian rating found)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Gscheid",
+       "at": [
+        47.82346,
+        15.46919
+       ]
+      },
+      {
+       "name": "Unterknollenhals",
+       "at": [
+        47.81574,
+        15.45704
+       ]
+      },
+      {
+       "name": "Fadental",
+       "at": [
+        47.82569,
+        15.36365
+       ]
+      },
+      {
+       "name": "Bodenleitensattel",
+       "at": [
+        47.82693,
+        15.34337
+       ]
+      },
+      {
+       "name": "Friedenstein",
+       "at": [
+        47.8249,
+        15.30828
+       ]
+      },
+      {
+       "name": "Erlaufstausee",
+       "at": [
+        47.83424,
+        15.2791
+       ]
+      }
+     ]
     },
     {
      "km": 21.8,
@@ -2656,7 +4659,23 @@
       "url": "https://www.bergwelten.com/t/w/46853",
       "says": "T4 (no Austrian rating found)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Spielbichler",
+       "at": [
+        47.84266,
+        15.18425
+       ]
+      },
+      {
+       "name": "Riffelsattel",
+       "at": [
+        47.85191,
+        15.17552
+       ]
+      }
+     ]
     },
     {
      "km": 15.5,
@@ -2671,7 +4690,37 @@
       "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/ybbstaler-huette/6938479/",
       "says": "schwer (Haute Route 8. Etappe)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Dagles",
+       "at": [
+        47.83234,
+        15.12615
+       ]
+      },
+      {
+       "name": "Herrenalm",
+       "at": [
+        47.80223,
+        15.08987
+       ]
+      },
+      {
+       "name": "Großes Schneeloch",
+       "at": [
+        47.7888,
+        15.0613
+       ]
+      },
+      {
+       "name": "Legsteinquelle",
+       "at": [
+        47.80071,
+        15.04205
+       ]
+      }
+     ]
     },
     {
      "km": 20.6,
@@ -2686,7 +4735,44 @@
       "url": "https://www.alpenvereinaktiv.com/de/punkt/ringkogel/51697842/",
       "says": "schwer (Haute Route 9. Etappe)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Legsteinquelle",
+       "at": [
+        47.80071,
+        15.04205
+       ]
+      },
+      {
+       "name": "Dürrenstein",
+       "at": [
+        47.78573,
+        15.05943
+       ]
+      },
+      {
+       "name": "Sonnstein",
+       "at": [
+        47.75812,
+        15.04442
+       ]
+      },
+      {
+       "name": "Tremmel",
+       "at": [
+        47.74425,
+        15.00547
+       ]
+      },
+      {
+       "name": "Schwarzkogel",
+       "at": [
+        47.74063,
+        14.98274
+       ]
+      }
+     ]
     },
     {
      "km": 18.9,
@@ -2701,7 +4787,8 @@
       "url": "https://www.bergwelten.com/t/w/46856",
       "says": "T4 (no Austrian rating found)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": []
     },
     {
      "km": 20.0,
@@ -2716,7 +4803,30 @@
       "url": "https://www.bergwelten.com/t/w/46857",
       "says": "T4 (no Austrian rating found)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Bergbauernhof Köhr",
+       "at": [
+        47.8145,
+        14.91512
+       ]
+      },
+      {
+       "name": "Turnhöhe",
+       "at": [
+        47.79011,
+        14.84365
+       ]
+      },
+      {
+       "name": "Forellenteich",
+       "at": [
+        47.79287,
+        14.79344
+       ]
+      }
+     ]
     },
     {
      "km": 20.7,
@@ -2739,7 +4849,34 @@
       "url": "https://www.alpenvereinaktiv.com/de/punkt/bahnhof-weissenbach-st.-gallen/804498941/",
       "says": "schwer (Haute Route 12. Etappe)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Dorf",
+       "at": [
+        47.80255,
+        14.77204
+       ]
+      },
+      {
+       "name": "Tanzboden",
+       "at": [
+        47.74667,
+        14.73603
+       ]
+      },
+      {
+       "name": "Hinteralm",
+       "at": [
+        47.74836,
+        14.71646
+       ]
+      }
+     ],
+     "to_at": [
+      47.72298,
+      14.64609
+     ]
     }
    ],
    "_note": "Rank 2 in Lower Austria: the second half of the Haute Route Niederösterreich, after its Schneeberg and Rax part. Kernhofer Gscheid is a pass with two inns (Gschoadwirt, Wirtshaus Göllerblick), shown as a village night; it has no tourist board page of places to stay, so its card has no link. The other villages link to the Ybbstal Alps' places to stay. A village's height is EU-DEM's at the point where the line reaches it (Kernhofer Gscheid: OpenStreetMap's 970 m for the pass).",
@@ -2833,7 +4970,34 @@
      "down": 210,
      "from_place": "Prein an der Rax",
      "to_hut": "w135297091",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Griesleitenhof",
+       "at": [
+        47.68328,
+        15.74307
+       ]
+      },
+      {
+       "name": "Waxriegelhaus",
+       "at": [
+        47.68716,
+        15.71818
+       ]
+      },
+      {
+       "name": "Törl",
+       "at": [
+        47.69053,
+        15.70415
+       ]
+      }
+     ],
+     "from_at": [
+      47.67421,
+      15.76491
+     ]
     },
     {
      "km": 15.3,
@@ -2848,7 +5012,30 @@
       "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/otto-haus/6938314/",
       "says": "mittel (WAB Etappe 12)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Brach",
+       "at": [
+        47.70289,
+        15.72888
+       ]
+      },
+      {
+       "name": "Ottohaus",
+       "at": [
+        47.71321,
+        15.76214
+       ]
+      },
+      {
+       "name": "Lammelbrünnl",
+       "at": [
+        47.70765,
+        15.77409
+       ]
+      }
+     ]
     },
     {
      "km": 11.4,
@@ -2857,7 +5044,37 @@
      "down": 130,
      "from_hut": "village:reichenau",
      "to_hut": "w235955367",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Ski Lift Cabin",
+       "at": [
+        47.71569,
+        15.8047
+       ]
+      },
+      {
+       "name": "Kaiserbrunn",
+       "at": [
+        47.73514,
+        15.79258
+       ]
+      },
+      {
+       "name": "Untere Krummbachsteighöhle",
+       "at": [
+        47.7345,
+        15.80435
+       ]
+      },
+      {
+       "name": "Vorderer Luxboden",
+       "at": [
+        47.72967,
+        15.82498
+       ]
+      }
+     ]
     },
     {
      "km": 12.7,
@@ -2866,7 +5083,23 @@
      "down": 940,
      "from_hut": "w235955367",
      "to_hut": "w132613067",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Krummbachsattel",
+       "at": [
+        47.74898,
+        15.83803
+       ]
+      },
+      {
+       "name": "Klosterwappen",
+       "at": [
+        47.76706,
+        15.8045
+       ]
+      }
+     ]
     },
     {
      "km": 7.5,
@@ -2875,7 +5108,16 @@
      "down": 430,
      "from_hut": "w132613067",
      "to_hut": "w159456443",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Fadensattel",
+       "at": [
+        47.79412,
+        15.81619
+       ]
+      }
+     ]
     },
     {
      "km": 15.0,
@@ -2884,7 +5126,27 @@
      "down": 990,
      "from_hut": "w159456443",
      "to_place": "Pernitz",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Gscheidl",
+       "at": [
+        47.83822,
+        15.91274
+       ]
+      },
+      {
+       "name": "Hauskogel",
+       "at": [
+        47.86183,
+        15.94685
+       ]
+      }
+     ],
+     "to_at": [
+      47.89865,
+      15.95884
+     ]
     }
    ],
    "_note": "Rank 3 in Lower Austria: stages 11 to 16 of the Wiener Alpenbogen, the Vienna Alps' long-distance trail, over the Rax and the Schneeberg. Reichenau an der Rax is a village night; its card links to the Vienna Alps' places to stay in Reichenau. Its height is EU-DEM's at the point where the line reaches it.",
@@ -2960,7 +5222,20 @@
      "down": 10,
      "from_place": "Bodenhaus",
      "to_hut": "w126213398",
-     "grade": "blue"
+     "grade": "blue",
+     "via": [
+      {
+       "name": "Kolm-Saigurn",
+       "at": [
+        47.06927,
+        12.9833
+       ]
+      }
+     ],
+     "from_at": [
+      47.10556,
+      12.99097
+     ]
     },
     {
      "km": 2.2,
@@ -2969,7 +5244,8 @@
      "down": 0,
      "from_hut": "w126213398",
      "to_hut": "w126233467",
-     "grade": "red"
+     "grade": "red",
+     "via": []
     },
     {
      "km": 11.4,
@@ -2978,7 +5254,41 @@
      "down": 1100,
      "from_hut": "w126233467",
      "to_place": "Bodenhaus",
-     "grade": "blue"
+     "grade": "blue",
+     "via": [
+      {
+       "name": "Gainschniggalm",
+       "at": [
+        47.07362,
+        12.99316
+       ]
+      },
+      {
+       "name": "Filzenalm",
+       "at": [
+        47.07731,
+        13.00528
+       ]
+      },
+      {
+       "name": "Mitterastenalm",
+       "at": [
+        47.11147,
+        13.01174
+       ]
+      },
+      {
+       "name": "Waldgeheimnis",
+       "at": [
+        47.10671,
+        13.00069
+       ]
+      }
+     ],
+     "to_at": [
+      47.10556,
+      12.99097
+     ]
     }
    ],
    "_note": "Rank 2 in Salzburg: a short, family-friendly three-day hut tour in the Rauris Valley, in the Hohe Tauern National Park. It starts and ends at the toll station by the Gasthof Bodenhaus.",
@@ -3047,7 +5357,41 @@
      "up": 1200,
      "down": 690,
      "from_place": "Hüttschlag",
-     "to_hut": "w254568994"
+     "to_hut": "w254568994",
+     "via": [
+      {
+       "name": "Kreuzeck",
+       "at": [
+        47.17386,
+        13.30673
+       ]
+      },
+      {
+       "name": "Tappenkarseehütte",
+       "at": [
+        47.18457,
+        13.31615
+       ]
+      },
+      {
+       "name": "Tappenkarsee Alm",
+       "at": [
+        47.19463,
+        13.31852
+       ]
+      },
+      {
+       "name": "Draugsteintörl",
+       "at": [
+        47.19652,
+        13.30616
+       ]
+      }
+     ],
+     "from_at": [
+      47.1793,
+      13.26848
+     ]
     },
     {
      "km": 10.4,
@@ -3055,7 +5399,44 @@
      "up": 630,
      "down": 620,
      "from_hut": "w254568994",
-     "to_hut": "w127788419"
+     "to_hut": "w127788419",
+     "via": [
+      {
+       "name": "Filzmoossattel",
+       "at": [
+        47.20202,
+        13.28423
+       ]
+      },
+      {
+       "name": "Filzmooshörndl",
+       "at": [
+        47.20473,
+        13.26786
+       ]
+      },
+      {
+       "name": "Filzmoosalm",
+       "at": [
+        47.21619,
+        13.27899
+       ]
+      },
+      {
+       "name": "Loosbühelalm (Klausalm)",
+       "at": [
+        47.22843,
+        13.28797
+       ]
+      },
+      {
+       "name": "Weißalm",
+       "at": [
+        47.23744,
+        13.27755
+       ]
+      }
+     ]
     },
     {
      "km": 10.5,
@@ -3063,7 +5444,41 @@
      "up": 410,
      "down": 1040,
      "from_hut": "w127788419",
-     "to_place": "Sonneggbrücke"
+     "to_place": "Sonneggbrücke",
+     "via": [
+      {
+       "name": "Gründegg",
+       "at": [
+        47.24954,
+        13.28175
+       ]
+      },
+      {
+       "name": "Penkkopf",
+       "at": [
+        47.26637,
+        13.27883
+       ]
+      },
+      {
+       "name": "Karsegg-Heimalm",
+       "at": [
+        47.27892,
+        13.25839
+       ]
+      },
+      {
+       "name": "Breitenebenalm",
+       "at": [
+        47.27333,
+        13.25236
+       ]
+      }
+     ],
+     "to_at": [
+      47.27724,
+      13.23719
+     ]
     }
    ],
    "_note": "Rank 3 in Salzburg: the Großarl valley tourist board's three-day hut tour through the 'valley of the alms'. Both nights are on staffed alms. The first night can also be at the Schrambachhütte next door on the Draugsteinalm, and the second at the Weißalm, passed half an hour before the Ellmaualm; the page shows the hut the stage ends at. The photo is of the Tappenkarseehütte, which stage 1 passes. The trail starts at the Hallmoosalm car parks in Hüttschlag's Karteis valley.",
@@ -3140,7 +5555,34 @@
      "down": 720,
      "from_place": "Mooserboden",
      "to_hut": "w94208773",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Mooserboden",
+       "at": [
+        47.16898,
+        12.72333
+       ]
+      },
+      {
+       "name": "Kapruner Törl",
+       "at": [
+        47.13678,
+        12.6699
+       ]
+      },
+      {
+       "name": "Medelz",
+       "at": [
+        47.13212,
+        12.62706
+       ]
+      }
+     ],
+     "from_at": [
+      47.16792,
+      12.72032
+     ]
     },
     {
      "km": 13.6,
@@ -3155,7 +5597,23 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/osttirol-360-etappe-25a-berghotel-rudolfshuette-sudetendeutsche/23063472/",
       "says": "mittel",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Medelz",
+       "at": [
+        47.13212,
+        12.62706
+       ]
+      },
+      {
+       "name": "Kalser Törl",
+       "at": [
+        47.11915,
+        12.62248
+       ]
+      }
+     ]
     },
     {
      "km": 12.3,
@@ -3170,7 +5628,37 @@
       "url": "https://www.bergwelten.com/t/w/36608",
       "says": "T3 (no Austrian rating found)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Dürrenfeldscharte",
+       "at": [
+        47.04279,
+        12.58729
+       ]
+      },
+      {
+       "name": "Hohes Tor",
+       "at": [
+        47.02438,
+        12.5987
+       ]
+      },
+      {
+       "name": "Speicherteich Blauspitz",
+       "at": [
+        47.01434,
+        12.61243
+       ]
+      },
+      {
+       "name": "Großdorf",
+       "at": [
+        47.00855,
+        12.6397
+       ]
+      }
+     ]
     },
     {
      "km": 12.9,
@@ -3197,7 +5685,23 @@
       "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/salm-huette/7025975/",
       "says": "mittel (vom Lucknerhaus über die Glorerhütte)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Haus Christopherus",
+       "at": [
+        47.00431,
+        12.6495
+       ]
+      },
+      {
+       "name": "Berger Törl",
+       "at": [
+        47.03116,
+        12.71563
+       ]
+      }
+     ]
     },
     {
      "km": 6.8,
@@ -3220,7 +5724,16 @@
       "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/salm-huette/7025975/",
       "says": "mittel (über den Wiener Höhenweg vom Glocknerhaus)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Margaritzenstausee",
+       "at": [
+        47.06733,
+        12.76453
+       ]
+      }
+     ]
     },
     {
      "km": 22.0,
@@ -3229,7 +5742,37 @@
      "down": 1970,
      "from_hut": "w114133557",
      "to_hut": "village:fusch",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Untere Pfandlscharte",
+       "at": [
+        47.09248,
+        12.78459
+       ]
+      },
+      {
+       "name": "Spähbrünnl",
+       "at": [
+        47.10475,
+        12.78796
+       ]
+      },
+      {
+       "name": "Trauneralm",
+       "at": [
+        47.1229,
+        12.79651
+       ]
+      },
+      {
+       "name": "Ferleiten",
+       "at": [
+        47.16856,
+        12.81281
+       ]
+      }
+     ]
     },
     {
      "km": 16.8,
@@ -3244,7 +5787,34 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/rundtour-um-kaprun/16519608/",
       "says": "mittel (Gleiwitzer Hütte – Kaprun; Fusch – Gleiwitzer Hütte T2 mittel)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Überdachte Sitzbank",
+       "at": [
+        47.22663,
+        12.82494
+       ]
+      },
+      {
+       "name": "Gleiwitzer Hütte",
+       "at": [
+        47.21827,
+        12.76902
+       ]
+      },
+      {
+       "name": "Brandlscharte",
+       "at": [
+        47.22644,
+        12.76506
+       ]
+      }
+     ],
+     "to_at": [
+      47.22905,
+      12.72589
+     ]
     }
    ],
    "_note": "Rank 4 in Salzburg: the Glocknerrunde, round the Großglockner through Salzburg, East Tyrol and Carinthia. It starts and ends in Kaprun's valley (Mooserboden is reached by bus and lifts from Kaprun). Kals am Großglockner and Fusch an der Großglocknerstraße are village nights; no tourist board page of places to stay turned up for either, so their cards have no link. A village's height is EU-DEM's at the point where the line reaches it. The Berghotel Rudolfshütte was added to the hut list for this trail.",
@@ -3338,7 +5908,34 @@
       "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/glockner-haus/6938101/",
       "says": "T4 I schwer (02 Zentralalpenweg, E08)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Spielmannscharte",
+       "at": [
+        47.09559,
+        12.80367
+       ]
+      },
+      {
+       "name": "Hochtor",
+       "at": [
+        47.08233,
+        12.84203
+       ]
+      },
+      {
+       "name": "Margrötzenhang",
+       "at": [
+        47.07329,
+        12.83921
+       ]
+      }
+     ],
+     "from_at": [
+      47.06966,
+      12.76856
+     ]
     },
     {
      "km": 13.6,
@@ -3362,7 +5959,65 @@
       "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/zittel-haus/6938487/",
       "says": "WS II T5 schwer (02 Zentralalpenweg, E07)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Margrötzenhang",
+       "at": [
+        47.07329,
+        12.83921
+       ]
+      },
+      {
+       "name": "Hochtor",
+       "at": [
+        47.08233,
+        12.84203
+       ]
+      },
+      {
+       "name": "Rossscharte",
+       "at": [
+        47.08222,
+        12.86105
+       ]
+      },
+      {
+       "name": "Weißenbachscharte",
+       "at": [
+        47.0858,
+        12.8726
+       ]
+      },
+      {
+       "name": "Hinteres Modereck",
+       "at": [
+        47.08458,
+        12.88539
+       ]
+      },
+      {
+       "name": "Krumlkeeskopf",
+       "at": [
+        47.08139,
+        12.9141
+       ]
+      },
+      {
+       "name": "Obere Jausenscharte",
+       "at": [
+        47.07833,
+        12.93176
+       ]
+      },
+      {
+       "name": "Nördliche Goldzechscharte",
+       "at": [
+        47.06456,
+        12.94265
+       ]
+      }
+     ]
     },
     {
      "km": 6.8,
@@ -3386,7 +6041,16 @@
       "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/duisburger-huette/6938549/",
       "says": "mittel (Zittelhaus von der Duisburger Hütte)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Lieslstange",
+       "at": [
+        47.05272,
+        12.96198
+       ]
+      }
+     ]
     },
     {
      "km": 9.0,
@@ -3395,7 +6059,16 @@
      "down": 520,
      "from_hut": "w209732086",
      "to_hut": "w209723442",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Dr.-Rudolf-Weißgerber-Biwak",
+       "at": [
+        47.00676,
+        13.07019
+       ]
+      }
+     ]
     },
     {
      "km": 13.5,
@@ -3416,7 +6089,30 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/tauernhoehenweg-etappe-4-hagener-huette-hannoverhaus/12904176/",
       "says": "Etappe 4: Hagener Hütte - Hannoverhaus, 8:00 h",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Mindener Hütte",
+       "at": [
+        47.02363,
+        13.1551
+       ]
+      },
+      {
+       "name": "Kleiner Tauernsee",
+       "at": [
+        47.03956,
+        13.18221
+       ]
+      },
+      {
+       "name": "Lucketörl",
+       "at": [
+        47.03734,
+        13.19558
+       ]
+      }
+     ]
     },
     {
      "km": 16.0,
@@ -3439,7 +6135,48 @@
       "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/hannoverhaus/6938591/",
       "says": "T3 mittel (Etappe 5)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Kleinhappscharte",
+       "at": [
+        47.04023,
+        13.24265
+       ]
+      },
+      {
+       "name": "Großelendscharte",
+       "at": [
+        47.04328,
+        13.25777
+       ]
+      },
+      {
+       "name": "Fallboden",
+       "at": [
+        47.04644,
+        13.27387
+       ]
+      },
+      {
+       "name": "Osnabrücker Hütte",
+       "at": [
+        47.04969,
+        13.29104
+       ]
+      },
+      {
+       "name": "Speichersee Kölnbrein",
+       "at": [
+        47.07963,
+        13.34075
+       ]
+      }
+     ],
+     "to_at": [
+      47.07869,
+      13.33777
+     ]
     }
    ],
    "_note": "Rank 2 in Carinthia: the Tauernhöhenweg from the Glocknerhaus over the Hocharn and the Sonnblick to the Ankogel group, mostly on the Carinthian side of the main ridge. The Berggasthof Wallackhaus on the Großglockner Hochalpenstraße was added to the hut list for this trail. Stages 2 and 3 are high alpine, over 3,000 m, with fixed ropes and glacier remnants.",
@@ -3517,7 +6254,12 @@
      "down": 30,
      "from_place": "Iselsberg",
      "to_hut": "n389786541",
-     "grade": "red"
+     "grade": "red",
+     "via": [],
+     "from_at": [
+      46.85428,
+      12.85828
+     ]
     },
     {
      "km": 8.1,
@@ -3526,7 +6268,23 @@
      "down": 200,
      "from_hut": "n389786541",
      "to_hut": "w92957930",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Roaner Alm",
+       "at": [
+        46.88189,
+        12.83913
+       ]
+      },
+      {
+       "name": "Obere Seescharte",
+       "at": [
+        46.92265,
+        12.80037
+       ]
+      }
+     ]
     },
     {
      "km": 6.1,
@@ -3549,7 +6307,30 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/wiener-hoehenweg/12155254/",
       "says": "mittel",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Kreuzseeschartl",
+       "at": [
+        46.93528,
+        12.7843
+       ]
+      },
+      {
+       "name": "Niedere Gradenscharte",
+       "at": [
+        46.94794,
+        12.76752
+       ]
+      },
+      {
+       "name": "Großer Gradensee",
+       "at": [
+        46.95381,
+        12.77862
+       ]
+      }
+     ]
     },
     {
      "km": 5.9,
@@ -3583,7 +6364,16 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/wiener-hoehenweg/12155254/",
       "says": "Etappe 4, 5:00 h",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Hornscharte",
+       "at": [
+        46.97207,
+        12.78338
+       ]
+      }
+     ]
     },
     {
      "km": 8.6,
@@ -3606,7 +6396,30 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/wiener-hoehenweg/12155254/",
       "says": "mittel",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Kesselkeessattel",
+       "at": [
+        46.99923,
+        12.73232
+       ]
+      },
+      {
+       "name": "Peischlachtörl",
+       "at": [
+        47.01532,
+        12.72181
+       ]
+      },
+      {
+       "name": "Kastenegg - Südgipfel",
+       "at": [
+        47.0261,
+        12.71636
+       ]
+      }
+     ]
     },
     {
      "km": 10.1,
@@ -3629,7 +6442,27 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/wiener-hoehenweg/12155254/",
       "says": "mittel",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Salmhütte",
+       "at": [
+        47.04699,
+        12.72059
+       ]
+      },
+      {
+       "name": "Margaritzenstausee",
+       "at": [
+        47.06767,
+        12.76479
+       ]
+      }
+     ],
+     "to_at": [
+      47.06966,
+      12.76856
+     ]
     }
    ],
    "_note": "Rank 3 in Carinthia: the Wiener Höhenweg through the Schober group in the Hohe Tauern National Park, from the Iselsberg pass on the Carinthia–East Tyrol border to the Glocknerhaus, where the Tauernhöhenweg starts. The Glorer Hütte stands just across the border in East Tyrol.",
@@ -3705,7 +6538,34 @@
      "down": 200,
      "from_place": "Kreh",
      "to_hut": "w93710626",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Plediridl",
+       "at": [
+        47.81815,
+        13.71803
+       ]
+      },
+      {
+       "name": "Gasselhöhe",
+       "at": [
+        47.81261,
+        13.7133
+       ]
+      },
+      {
+       "name": "Kleiner Totengrabengupf",
+       "at": [
+        47.80913,
+        13.69507
+       ]
+      }
+     ],
+     "from_at": [
+      47.83978,
+      13.71184
+     ]
     },
     {
      "km": 8.5,
@@ -3720,7 +6580,44 @@
       "url": "https://www.bergwelten.com/t/w/35859",
       "says": "T3 (no Austrian rating found)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Eiblgruben-Sattel",
+       "at": [
+        47.80777,
+        13.67292
+       ]
+      },
+      {
+       "name": "Grünalmkogel",
+       "at": [
+        47.81438,
+        13.64
+       ]
+      },
+      {
+       "name": "Pfaffengrabenhöhe",
+       "at": [
+        47.8112,
+        13.62938
+       ]
+      },
+      {
+       "name": "Pfaffengraben-Quelle",
+       "at": [
+        47.81838,
+        13.6206
+       ]
+      },
+      {
+       "name": "Grundloch beim Hochleckenhaus",
+       "at": [
+        47.82668,
+        13.60587
+       ]
+      }
+     ]
     },
     {
      "km": 12.3,
@@ -3729,7 +6626,55 @@
      "down": 1160,
      "from_hut": "w87676412",
      "to_place": "Kreh",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Hochlecken",
+       "at": [
+        47.8306,
+        13.60766
+       ]
+      },
+      {
+       "name": "St. Georgs Bründl",
+       "at": [
+        47.8343,
+        13.6176
+       ]
+      },
+      {
+       "name": "Taferlklaus-Stube",
+       "at": [
+        47.84318,
+        13.62561
+       ]
+      },
+      {
+       "name": "Hinterer Langbathsee",
+       "at": [
+        47.83296,
+        13.65671
+       ]
+      },
+      {
+       "name": "Vorderer Langbathsee",
+       "at": [
+        47.83645,
+        13.68185
+       ]
+      },
+      {
+       "name": "Jagerbachlstube",
+       "at": [
+        47.83737,
+        13.70072
+       ]
+      }
+     ],
+     "to_at": [
+      47.83978,
+      13.71184
+     ]
     }
    ],
    "_note": "Rank 4 in Upper Austria: a three-day round over the Höllengebirge between the Traunsee and the Attersee, starting and ending at the Gasthaus in der Kreh in the Langbath valley above Ebensee.",
@@ -3799,7 +6744,27 @@
      "down": 1160,
      "from_place": "Wormser Hütte",
      "to_hut": "w85801026",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Kreuzjoch",
+       "at": [
+        47.06072,
+        9.97484
+       ]
+      },
+      {
+       "name": "Valschavieler Jöchli",
+       "at": [
+        47.02414,
+        10.12793
+       ]
+      }
+     ],
+     "from_at": [
+      47.06381,
+      9.97455
+     ]
     },
     {
      "km": 12.7,
@@ -3808,7 +6773,16 @@
      "down": 1230,
      "from_hut": "w85801026",
      "to_hut": "w163922893",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Wannensee",
+       "at": [
+        47.03353,
+        10.17316
+       ]
+      }
+     ]
     },
     {
      "km": 9.4,
@@ -3823,7 +6797,23 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/uebergang-von-der-konstanzer-huette-zur-kaltenberghuette-ueber-das-gstanzjoch/20045206/",
       "says": "Übergang von der Konstanzer Hütte zur Kaltenberghütte über das Gstanzjoch, 5:30 h",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Gstansjöchli",
+       "at": [
+        47.08514,
+        10.16096
+       ]
+      },
+      {
+       "name": "Kaltenbergsee",
+       "at": [
+        47.09456,
+        10.14588
+       ]
+      }
+     ]
     },
     {
      "km": 6.2,
@@ -3832,7 +6822,12 @@
      "down": 380,
      "from_hut": "w130176573",
      "to_place": "St. Christoph am Arlberg",
-     "grade": "red"
+     "grade": "red",
+     "via": [],
+     "to_at": [
+      47.12799,
+      10.21331
+     ]
     }
    ],
    "_note": "Rank 2 in Vorarlberg: the Verwall hut tour from the Montafon to the Arlberg. It starts at the Wormser Hütte, reached with the Hochjoch and Sennigrat lifts from Schruns, and ends at the bus stop on the Arlberg pass. The Konstanzer Hütte stands just across the border in Tyrol.",
@@ -3907,7 +6902,27 @@
      "down": 30,
      "from_place": "Silbertal",
      "to_hut": "w50302011",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Innerkappell Alpe",
+       "at": [
+        47.07867,
+        9.98978
+       ]
+      },
+      {
+       "name": "Schwarzsee",
+       "at": [
+        47.06907,
+        9.98149
+       ]
+      }
+     ],
+     "from_at": [
+      47.09451,
+      9.9806
+     ]
     },
     {
      "km": 20.0,
@@ -3922,7 +6937,23 @@
       "url": "https://www.alpenvereinaktiv.com/de/tour/montafoner-huettenrunde-etappe-1-2-schruns-wormser-huette-neue/16839869/",
       "says": "schwer",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Kreuzjoch",
+       "at": [
+        47.06072,
+        9.97484
+       ]
+      },
+      {
+       "name": "Valschavieler Jöchli",
+       "at": [
+        47.02414,
+        10.12793
+       ]
+      }
+     ]
     },
     {
      "km": 18.6,
@@ -3937,7 +6968,37 @@
       "url": "https://www.alpenvereinaktiv.com/de/punkt/valschavilsee/30142706/",
       "says": "schwer (Montafoner Hüttenrunde, Etappe 3)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Verbellner Winterjöchli",
+       "at": [
+        47.0079,
+        10.1377
+       ]
+      },
+      {
+       "name": "Stausee Kops",
+       "at": [
+        46.97132,
+        10.11493
+       ]
+      },
+      {
+       "name": "Vallülasee",
+       "at": [
+        46.94929,
+        10.11883
+       ]
+      },
+      {
+       "name": "Silvretta-Stausee",
+       "at": [
+        46.91743,
+        10.09388
+       ]
+      }
+     ]
     },
     {
      "km": 8.0,
@@ -3946,7 +7007,23 @@
      "down": 390,
      "from_hut": "w85800333",
      "to_hut": "w85800219",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Silvretta-Stausee",
+       "at": [
+        46.9176,
+        10.09417
+       ]
+      },
+      {
+       "name": "Radschulter",
+       "at": [
+        46.89162,
+        10.1165
+       ]
+      }
+     ]
     },
     {
      "km": 10.4,
@@ -3961,7 +7038,16 @@
       "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/saarbruecker-huette/6938691/",
       "says": "T3 schwer (Montafoner Hüttenrunde, Etappe 4)",
       "checked": "2026-12-19"
-     }
+     },
+     "via": [
+      {
+       "name": "Litznersee",
+       "at": [
+        46.88618,
+        10.04759
+       ]
+      }
+     ]
     },
     {
      "km": 4.5,
@@ -3970,7 +7056,23 @@
      "down": 720,
      "from_hut": "w85800043",
      "to_hut": "w85800400",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "alte Zollhütte",
+       "at": [
+        46.89296,
+        10.02848
+       ]
+      },
+      {
+       "name": "Plattenjoch",
+       "at": [
+        46.90022,
+        10.01489
+       ]
+      }
+     ]
     },
     {
      "km": 11.9,
@@ -3979,7 +7081,41 @@
      "down": 1130,
      "from_hut": "w85800400",
      "to_place": "Gargellen",
-     "grade": "red"
+     "grade": "red",
+     "via": [
+      {
+       "name": "Mittelbergjoch",
+       "at": [
+        46.92249,
+        9.99133
+       ]
+      },
+      {
+       "name": "Rotbühel",
+       "at": [
+        46.92542,
+        9.97392
+       ]
+      },
+      {
+       "name": "Alp Vergalden",
+       "at": [
+        46.94629,
+        9.95136
+       ]
+      },
+      {
+       "name": "Schafbergbahn Talstation",
+       "at": [
+        46.96758,
+        9.91929
+       ]
+      }
+     ],
+     "to_at": [
+      46.97212,
+      9.91845
+     ]
     }
    ],
    "_note": "Rank 3 in Vorarlberg: the Verwall and Silvretta half of the Montafoner Hüttenrunde, from Silbertal to Gargellen, where the Rätikon half (rank 1) starts. Stage 2 is the same walk as stage 1 of the Verwallrunde.",
