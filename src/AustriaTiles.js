@@ -5,21 +5,14 @@ import outline from "./austriaOutline.json";
    Sharp basemap.at tiles for high-DPI screens.
 
    basemap.at's 512px "HiDPI" tiles are JPEGs, so outside Austria they are
-   opaque white and would hide the OpenStreetMap layer underneath. This layer
-   cuts them to the border, in one of two ways:
-
-     inside   the tile is wholly inside Austria: the sharp tile is used as it is.
-     any other  the sharp tile is drawn on a canvas and cut with the standard
-              256px tile, whose transparent PNG follows the real border exactly.
+   opaque white and would hide the OpenStreetMap layer underneath. So only
+   tiles wholly inside Austria use them; every tile that touches the border is
+   the standard 256px tile, whose transparent PNG follows the real border.
 
    austriaOutline.json only decides which tiles are safely "inside". It is
    Austria's border from OpenStreetMap, simplified to within 0.01 degrees
    (about 1 km), so a tile counts as inside only if it stays MARGIN clear of the
-   outline. The rough outline never decides where the cut is.
-
-   There is no "wholly outside, draw nothing" case on purpose: basemap.at draws
-   a little beyond the border (all of Liechtenstein, strips along the edge),
-   and the transparent PNG keeps all of it, as the plain layer always did.
+   outline.
    -------------------------------------------------------------------------- */
 
 const MARGIN = 0.012;
@@ -80,43 +73,21 @@ function isWellInside({ x, y, z }) {
   return insideAustria((w + e) / 2, (s + nn) / 2);
 }
 
-/* sharpUrl: the 512px JPEG tiles. stencilUrl: the standard transparent PNGs.
-   Both use the same {z}/{y}/{x}, so the same coordinates fetch both. */
+/* sharpUrl: the 512px JPEG tiles, for tiles wholly inside Austria. stencilUrl: the standard transparent
+   PNGs, for every tile that touches the border. Both use the same {z}/{y}/{x}.
+
+   Border tiles used to be the sharp tile cut out with the standard one (a canvas, two downloads). Where the
+   standard tile has a label just outside Austria and the sharp one has nothing but its white background, the
+   cut-out left the label as a white ghost (Elly, 21 Dec: "Wörthersee" in white over Slovenia), and the
+   canvas work slowed zooming near the border. Now they are the standard tile, as before 21 Nov. */
 export const AustriaTiles = L.TileLayer.extend({
   initialize(sharpUrl, stencilUrl, options) {
     L.TileLayer.prototype.initialize.call(this, sharpUrl, options);
     this._stencilUrl = stencilUrl;
   },
 
-  createTile(coords, done) {
-    if (isWellInside(coords)) return L.TileLayer.prototype.createTile.call(this, coords, done);
-
-    const size = this.getTileSize().x * 2;
-    const tile = document.createElement("canvas");
-    tile.width = size;
-    tile.height = size;
-    tile.setAttribute("role", "presentation");
-
-    const sharp = new Image();
-    const stencil = new Image();
-    let waiting = 2;
-    let failed = false;
-    const settle = (ok) => () => {
-      if (!ok) failed = true;
-      if (--waiting) return;
-      if (failed) return done(new Error("tile failed"), tile);
-      const ctx = tile.getContext("2d");
-      ctx.drawImage(sharp, 0, 0, size, size);
-      ctx.globalCompositeOperation = "destination-in";
-      ctx.drawImage(stencil, 0, 0, size, size);
-      done(null, tile);
-    };
-    sharp.onload = settle(true);
-    sharp.onerror = settle(false);
-    stencil.onload = settle(true);
-    stencil.onerror = settle(false);
-    sharp.src = this.getTileUrl(coords);
-    stencil.src = L.Util.template(this._stencilUrl, coords);
-    return tile;
+  getTileUrl(coords) {
+    if (isWellInside(coords)) return L.TileLayer.prototype.getTileUrl.call(this, coords);
+    return L.Util.template(this._stencilUrl, coords);
   },
 });
