@@ -5,12 +5,12 @@
    SUMMER: the nights anyone can pick in a calendar, from the first summer opening to the last summer
    closing among the hut seasons checked by hand in data/overrides.json (1 May and 30 October in 2026).
    Outside it: a banner on every page, no "Free beds this weekend".
-   MAIN: when most huts are open, mid-June to the end of September (as the Alpenverein's hut brochures
-   say). Plan a hike says so above its trails for a first night outside it.
+   MAIN: when most huts are open, mid-May to the end of September (Elly, 20 Dec). Plan a hike says so
+   above its trails for a first night outside it.
 
    Shared by the app, the static pages' scripts and scripts/build_hut_pages.mjs. Dates are ISO strings. */
 export const SUMMER = { from: '05-01', to: '10-30' }
-export const MAIN = { from: '06-15', to: '09-30' }
+export const MAIN = { from: '05-15', to: '09-30' }
 
 const md = (iso) => iso.slice(5, 10)
 export const inSummer = (iso) => md(iso) >= SUMMER.from && md(iso) <= SUMMER.to

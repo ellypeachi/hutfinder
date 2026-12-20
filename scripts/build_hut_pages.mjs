@@ -43,7 +43,7 @@ import { de } from '../src/strings/de.js'
 import { nl } from '../src/strings/nl.js'
 import { fr } from '../src/strings/fr.js'
 import { cs } from '../src/strings/cs.js'
-import { bedsOn, capsOf, isWinterNight, laterOf, nextFreeOf, noteOf, openNights, renovationOf, totalOf, WINTER } from '../src/avail.js'
+import { bedsOn, capsOf, isWinterNight, laterOf, nextFreeOf, noteOf, openNights, renovationOf, servicedOnly, totalOf, WINTER } from '../src/avail.js'
 import { seasonText } from '../src/seasons.js'
 import { inSummer, openingMonth } from '../src/season.js'
 
@@ -469,10 +469,11 @@ function nearby(h) {
 
 // ---------------------------------------------------------------- availability
 
-// The next night with a free bed, serviced or in the winter room (src/avail.js).
-const nextFree = (h) => nextFreeOf(recOf(h), TODAY)
+// The next serviced night with a free bed: the lists and cards don't count the winter room (src/avail.js;
+// Elly, 20 Dec). The hut's own calendar still shows its winter-room nights, labelled.
+const nextFree = (h) => nextFreeOf(servicedOnly(recOf(h)), TODAY)
 // The same for one room type (0 dorm, 1 shared, 2 private), for a page about it.
-const nextFreeIn = (h, i) => nextFreeOf(recOf(h), TODAY, i)
+const nextFreeIn = (h, i) => nextFreeOf(servicedOnly(recOf(h)), TODAY, i)
 // "Next free: 21.11.2026 (28 beds)", saying so when they are in the winter room.
 // Nothing free in the next months: "Available from 12.06.2027" when hut-reservation.org already shows a later night.
 // "Closed for renovations till June 2028", for a hut shut for renovation on `iso` (today by default), else null.
@@ -1298,7 +1299,8 @@ const WEEKEND_ON = inSummer(WEEKEND.nights[0])
 // The fewest free beds across the weekend's nights, winter room included; 0 if any night is full or closed.
 const weekendFree = (h) => {
   if (!WEEKEND_ON) return 0
-  const rec = recOf(h)
+  // Serviced nights only: the list doesn't count the winter room (src/avail.js).
+  const rec = servicedOnly(recOf(h))
   if (!rec) return 0
   return Math.min(...WEEKEND.nights.map((d) => totalOf(bedsOn(rec, d))))
 }
@@ -1336,9 +1338,7 @@ function weekendPage(L, assets) {
   // Each card: the beds free every night of the weekend (the filters then show them per room type).
   const lineOf = (o) => {
     const f = weekendFree(o)
-    // Every night of it in the winter room: say so, it has no host.
-    const winter = WEEKEND.nights.every((d) => isWinterNight(recOf(o), d))
-    return `<span>${gauge(f, 11)} ${esc(L.t(winter ? 'page.weekend.cardFreeWinter' : 'page.weekend.cardFree', { count: f, n: L.nf(f) }))}</span>`
+    return `<span>${gauge(f, 11)} ${esc(L.t('page.weekend.cardFree', { count: f, n: L.nf(f) }))}</span>`
   }
   const sections = regions
     .map((r) => {

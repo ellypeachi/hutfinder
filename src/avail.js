@@ -23,6 +23,11 @@ export function bedsOn(rec, d) {
   return null
 }
 
+/* The same record without its winter-room nights, for the lists (the app, the list pages and their
+   cards): the winter room is a bare room without a host, for winter mountaineers, and Hüttenfinder is for
+   summer hiking (Elly, 20 Dec), so the lists don't count it as free beds. The hut's own page still shows it. */
+export const servicedOnly = (rec) => (rec && rec.wr ? { ...rec, wr: undefined, wrcap: 0 } : rec)
+
 export const isWinterNight = (rec, d) => !!rec && !(rec.days && rec.days[d]) && !!rec.wr && d in rec.wr
 
 export const totalOf = (a) => (a ? a[0] + a[1] + a[2] + a[3] : 0)

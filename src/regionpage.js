@@ -8,7 +8,7 @@
    or a room type are picked, and those huts are the "Ask the hut directly"
    section. Only huts known not to match drop out. */
 import { bedColor, gauge } from './gauge.js'
-import { bedsOn, fewestOn, freeEvery, laterOf, nextFreeOf, WINTER } from './avail.js'
+import { bedsOn, fewestOn, freeEvery, laterOf, nextFreeOf, servicedOnly, WINTER } from './avail.js'
 import { firstSummerNight, inSummer, summerCheckOut, summerDates } from './season.js'
 
 const BUCKETS = ['dorm', 'shared', 'priv']
@@ -83,7 +83,8 @@ export function init(root) {
     for (let d = parseISO(st.from); d < end && list.length < cfg.maxNights; d = addDays(d, 1)) list.push(toISO(d))
     return list
   }
-  const recOf = (h) => (h.hr && avail && avail.huts ? avail.huts[h.hr] || null : null)
+  // Serviced nights only, as in the app: the winter room isn't counted as free beds (src/avail.js).
+  const recOf = (h) => (h.hr && avail && avail.huts ? servicedOnly(avail.huts[h.hr]) || null : null)
   // [dorm, shared, private, winter room] free that night, or null when closed (src/avail.js).
   const night = bedsOn
   const roomOk = (rec, i, nights) => {
@@ -542,7 +543,7 @@ export function init(root) {
 
   function render(id) {
     const o = pops[id]
-    const rec = o.hr && avail && avail.huts ? avail.huts[o.hr] || null : null
+    const rec = recOf(o)
     const name = o.u
       ? `<a href="${escAttr(o.u)}" class="hf-detail-namelink" aria-label="${escAttr(t('detail.hutPageAria', { hut: o.n }))}"><span>${escHTML(o.n)}</span>${chevron}</a>`
       : escHTML(o.n)

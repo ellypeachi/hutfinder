@@ -296,8 +296,10 @@ def main():
         out[str(hid)] = {"cap": cap, "caps": capmap.get(hid, [0, 0, 0]), "days": days}
         if wr:
             out[str(hid)].update(wr=wr, wrcap=wrcap)
-        # Nothing free in the window: the first free night after it, if the feed shows one.
-        if later and not any(sum(v) > 0 for v in days.values()) and not any(v > 0 for v in wr.values()):
+        # Nothing free in the window but the winter room: the first free night after it, if the feed shows
+        # one. The lists don't count the winter room (src/avail.js servicedOnly; Elly, 20 Dec), so a hut with
+        # only winter-room nights free still says when its season starts ("Available from 12.06.2027").
+        if later and not any(sum(v) > 0 for v in days.values()):
             first = min(later)
             out[str(hid)].update(later=first, later_beds=later[first])
             # Its nights around then, for the hut page's calendar: from the start of that month (or

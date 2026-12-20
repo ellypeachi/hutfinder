@@ -25,7 +25,7 @@
    huts with beds for the group on the first night. A hut opens Plan a trip
    (/en/plan/, B3) from there, with the first night, group and room types
    picked here. Loaded by src/hutpage.js. */
-import { bedsOn, inClosure, totalOf } from './avail.js'
+import { bedsOn, inClosure, servicedOnly, totalOf } from './avail.js'
 import { firstSummerNight, inMain, inSummer, summerDates } from './season.js'
 
 const pad = (n) => String(n).padStart(2, '0')
@@ -139,7 +139,8 @@ export function init(root) {
     // A closure checked by hand (a renovation, a holiday) is a no, published or not.
     if (inClosure(h.closed, iso)) return { k: 'no' }
     if (!h.hr) return { k: 'ask' }
-    const rec = avail && avail.huts ? avail.huts[h.hr] || null : null
+    // Serviced nights only: the winter room isn't counted as beds (src/avail.js).
+    const rec = avail && avail.huts ? servicedOnly(avail.huts[h.hr]) || null : null
     if (!rec) return { k: 'ask' }
     if (!last || iso > last) return { k: 'later' }
     const a = bedsOn(rec, iso)

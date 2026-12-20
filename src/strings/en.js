@@ -539,7 +539,7 @@ export const en = {
   "page.hikes.askAll": { one: "The hut doesn't book online: check availability with it directly.", other: "These huts don't book online: check availability with each one directly." },
   "page.hikes.askSome": { one: "1 of the {total} huts doesn't book online: check availability with it directly.", other: "{n} of the {total} huts don't book online: check availability with them directly." },
   "page.hikes.offSeasonT": "Outside the main season:",
-  "page.hikes.offSeason": "many huts are closed then. Most are open from mid-June to the end of September.",
+  "page.hikes.offSeason": "many huts are closed then. Most are open from mid-May to the end of September.",
   "page.hikes.see": "See the trail",
   "page.hikes.seeAria": "See the trail: {name}",
   "page.hikes.rooms": " in {list}",

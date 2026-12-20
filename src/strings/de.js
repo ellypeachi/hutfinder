@@ -535,7 +535,7 @@ export const de = {
   "page.hikes.askAll": { one: "Die Hütte ist nicht online buchbar: Frag direkt dort nach, ob Platz ist.", other: "Diese Hütten sind nicht online buchbar: Frag direkt bei jeder nach, ob Platz ist." },
   "page.hikes.askSome": { one: "Eine der {total} Hütten ist nicht online buchbar: Frag dort direkt nach, ob Platz ist.", other: "{n} der {total} Hütten sind nicht online buchbar: Frag dort direkt nach, ob Platz ist." },
   "page.hikes.offSeasonT": "Außerhalb der Hauptsaison:",
-  "page.hikes.offSeason": "Viele Hütten haben dann geschlossen. Die meisten sind von Mitte Juni bis Ende September geöffnet.",
+  "page.hikes.offSeason": "Viele Hütten haben dann geschlossen. Die meisten sind von Mitte Mai bis Ende September geöffnet.",
   "page.hikes.see": "Zur Tour",
   "page.hikes.seeAria": "Zur Tour: {name}",
   "page.hikes.rooms": " in {list}",

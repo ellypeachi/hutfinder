@@ -4,7 +4,7 @@ import DateRange from "./DateRange";
 import { useI18n } from "./i18n";
 import NightLandscape from "./NightLandscape";
 import LanguageMenu from "./LanguageMenu";
-import { bedsOn, fewestOn, freeEvery, laterOf, nextFreeOf, noteOf, renovationOf, WINTER } from "./avail";
+import { bedsOn, fewestOn, freeEvery, laterOf, nextFreeOf, noteOf, renovationOf, servicedOnly, WINTER } from "./avail";
 import { seasonText } from "./seasons";
 import { inSummer, openingMonth } from "./season";
 /* The data's own values on the left, a strings key on the right. Anything
@@ -715,7 +715,8 @@ export default function App() {
 
   const nights = nightsBetween(from, to);
 
-  const recOf = (h) => (h.hr_hut_id && avail && avail.huts ? avail.huts[h.hr_hut_id] : null);
+  // Serviced nights only: the list never counts the winter room as free beds (src/avail.js).
+  const recOf = (h) => (h.hr_hut_id && avail && avail.huts ? servicedOnly(avail.huts[h.hr_hut_id]) : null);
   // A night's free beds as [dorm, shared, private, winter room], or null when
   // closed. Winter-room nights are bookable nights without a host (src/avail.js).
   const nightArr = bedsOn;
