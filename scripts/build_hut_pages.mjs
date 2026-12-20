@@ -45,6 +45,7 @@ import { fr } from '../src/strings/fr.js'
 import { cs } from '../src/strings/cs.js'
 import { bedsOn, capsOf, isWinterNight, laterOf, nextFreeOf, noteOf, openNights, renovationOf, totalOf, WINTER } from '../src/avail.js'
 import { seasonText } from '../src/seasons.js'
+import { inSummer, openingMonth } from '../src/season.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
@@ -977,7 +978,7 @@ function regionData(r) {
    doesn't jump; src/regionpage.js makes them work and fills in the
    counts. Without JavaScript they are hidden, and every card shows. */
 const CLIENT_STRINGS = [
-  'date.checkIn', 'date.checkOut', 'date.add', 'date.prevMonth', 'date.nextMonth', 'date.pickCheckIn', 'date.pickCheckOut',
+  'date.checkIn', 'date.checkOut', 'date.add', 'date.prevMonth', 'date.nextMonth', 'date.pickCheckIn', 'date.pickCheckOut', 'date.summerOnly',
   'date.dayAria', 'date.nights', 'date.checkInPending', 'date.noDates',
   'avail.free', 'avail.fewest', 'avail.full', 'avail.beds', 'avail.asOf',
   'bucket.dorm', 'bucket.shared', 'bucket.priv', 'bucketPlural.dorm', 'bucketPlural.shared', 'bucketPlural.priv',
@@ -1129,6 +1130,7 @@ function listPage(L, p, assets) {
     '<meta name="theme-color" content="#3A2A20">',
     '<link rel="icon" type="image/svg+xml" href="/favicon.svg">',
     `<link rel="canonical" href="${url}">`,
+    ...(p.noindex ? ['<meta name="robots" content="noindex, follow">'] : []),
     ...PAGE_LANGS.map((c) => `<link rel="alternate" hreflang="${c}" href="${SITE + p.path(c)}">`),
     `<link rel="alternate" hreflang="x-default" href="${SITE + p.path(DEFAULT_LANG)}">`,
     '<meta property="og:type" content="website">',
@@ -1149,7 +1151,7 @@ function listPage(L, p, assets) {
     `<!doctype html>\n<html lang="${L.lang}">\n<head>\n${head}\n</head>\n<body>\n<div class="hp">` +
     siteHeader(L, other, p.path(other)) +
     `<main class="hp-wrap hp-main"><div>${crumbs}<div class="hp-region-top"><h1 class="hp-name">${esc(p.h1)}</h1>` +
-    `<p class="hp-summary">${esc(p.intro)}</p></div>${listFilters(L, p.listed, p.regions, p.room, p.dates)}</div>` +
+    `<p class="hp-summary">${esc(p.intro)}</p></div>${p.bare ? '' : listFilters(L, p.listed, p.regions, p.room, p.dates)}</div>` +
     p.sections +
     // When the filters leave no hut in any section that collapses.
     (p.sections.includes('data-collapse') ? `<p class="hp-fempty" data-none hidden></p>` : '') +
@@ -1290,8 +1292,12 @@ const WEEKEND = (() => {
   const nights = dow === 6 ? [from] : [from, addDays(from, 1)]
   return { from, to: addDays(from, nights.length), nights }
 })()
+// Only in the summer (src/season.js, Elly, 20 Dec): in winter what's free online is mostly winter rooms,
+// so the page says when it's back, is noindex and out of the sitemap, and no hut gets the tag.
+const WEEKEND_ON = inSummer(WEEKEND.nights[0])
 // The fewest free beds across the weekend's nights, winter room included; 0 if any night is full or closed.
 const weekendFree = (h) => {
+  if (!WEEKEND_ON) return 0
   const rec = recOf(h)
   if (!rec) return 0
   return Math.min(...WEEKEND.nights.map((d) => totalOf(bedsOn(rec, d))))
@@ -1299,6 +1305,21 @@ const weekendFree = (h) => {
 const WEEKEND_HUTS = huts.filter((h) => isBookable(h) && builtIds.has(h.id) && weekendFree(h) > 0)
 
 function weekendPage(L, assets) {
+  if (!WEEKEND_ON) {
+    return listPage(L, {
+      path: weekendPath,
+      title: L.t('page.weekend.title'),
+      desc: L.t('page.weekend.offSeason', { month: openingMonth(L.locale) }),
+      h1: L.t('page.weekend.h1'),
+      crumb: L.t('page.weekend.h1'),
+      intro: L.t('page.weekend.offSeason', { month: openingMonth(L.locale) }),
+      listed: [],
+      regions: [],
+      sections: '',
+      noindex: true,
+      bare: true,
+    }, assets)
+  }
   const groups = new Map()
   for (const h of WEEKEND_HUTS) groups.set(regionOf(h), [...(groups.get(regionOf(h)) || []), h])
   const regions = [...groups.keys()].sort((a, b) => groups.get(b).length - groups.get(a).length)
@@ -1935,7 +1956,7 @@ function trailPage(L, t, assets) {
     'page.trail.sameHuts', 'page.trail.sameHutsTight', 'page.trail.skipTo', 'page.trail.skipSub', 'page.trail.grade.blue', 'page.trail.grade.red', 'page.trail.grade.black', 'page.trail.rope', 'page.trail.glacier',
     'page.trail.mapWalk', 'page.trail.mapOut', 'page.trail.sleepAt', 'page.trail.altSub', 'page.trail.altSubEnd', 'page.trail.altAsk', 'page.trail.altFor', 'page.trail.altVia',
     'page.trail.altOn', 'page.trail.walkFrom', 'page.trail.swapNote', 'page.trail.swapEnd', 'page.trail.profileOff',
-    'date.add', 'date.prevMonth', 'date.nextMonth', 'date.dayAria', 'date.nights', 'avail.full', 'page.trail.and']
+    'date.add', 'date.prevMonth', 'date.nextMonth', 'date.dayAria', 'date.nights', 'avail.full', 'page.trail.and', 'date.summerOnly']
   const tripConfig = {
     locale: L.locale,
     numLocale: NUMBER_LOCALES[L.lang] || L.locale,
@@ -2122,7 +2143,7 @@ function hikesPage(L, assets) {
       }),
     }
   })
-  const CLIENT = Object.keys(en).filter((k) => k.startsWith('page.hikes.')).concat(['page.trail.highest', 'date.add', 'date.dayAria', 'date.prevMonth', 'date.nextMonth', 'page.trail.and'])
+  const CLIENT = Object.keys(en).filter((k) => k.startsWith('page.hikes.')).concat(['page.trail.highest', 'date.add', 'date.dayAria', 'date.prevMonth', 'date.nextMonth', 'page.trail.and', 'date.summerOnly'])
   /* Plan a custom trail (A1): the huts it can start from, for the suggestions as you type
      and the huts with beds on the first night: the huts Plan a trip has walks from (the
      trails' huts and the huts with beds near them), each opening Plan a trip from there.
@@ -2194,7 +2215,10 @@ function hikesPage(L, assets) {
     )
   }).join('')
   const results =
-    `<section class="hp-section hp-hikes" aria-labelledby="pop-h"><div class="hp-hikes-head"><h2 class="hp-h2" id="pop-h" data-heading>${esc(L.t('page.hikes.popularIn', { where: L.t('page.hikes.where.austria') }))}</h2>` +
+    `<section class="hp-section hp-hikes" aria-labelledby="pop-h"><div class="hp-hikes-head">` +
+    // A first night outside the hiking season: a note above the heading (src/hikespage.js shows it).
+    `<p class="hp-hikes-season" data-season hidden><b>${esc(L.t('page.hikes.offSeasonT'))}</b> ${esc(L.t('page.hikes.offSeason'))}</p>` +
+    `<h2 class="hp-h2" id="pop-h" data-heading>${esc(L.t('page.hikes.popularIn', { where: L.t('page.hikes.where.austria') }))}</h2>` +
     `<p class="hp-hikes-line" data-line aria-live="polite"></p></div>` +
     `<div class="hp-hike-grid" data-grid>${cards}</div>` +
     `<button type="button" class="hp-btn-line hf-tap-min hp-hikes-more" data-more hidden></button>` +
@@ -2301,7 +2325,7 @@ function planPage(L, assets) {
     'page.trail.takeOut', 'page.trail.afterEnd', 'page.trail.noTrail', 'page.trail.undoPut', 'page.trail.fixClosed', 'page.trail.fixFull', 'page.trail.fixRooms',
     'page.trail.fixShort', 'page.trail.startInstead', 'page.trail.sameHuts', 'page.trail.sameHutsTight', 'page.trail.skipTo', 'page.trail.grade.blue',
     'page.trail.grade.red', 'page.trail.grade.black', 'page.trail.rope', 'page.trail.glacier', 'page.trail.sleepAt', 'page.trail.hutPage', 'page.trail.website', 'page.trail.call', 'page.trail.and',
-    'page.hikes.match', 'page.hikes.askHut', 'avail.renovation', 'date.prevMonth', 'date.nextMonth', 'date.dayAria', 'date.nights', 'avail.full'])
+    'page.hikes.match', 'page.hikes.askHut', 'avail.renovation', 'date.prevMonth', 'date.nextMonth', 'date.dayAria', 'date.nights', 'avail.full', 'date.summerOnly'])
   const cfg = {
     lang: L.lang,
     locale: L.locale,
@@ -2313,7 +2337,8 @@ function planPage(L, assets) {
     maxPeople: 12,
     // German names huts in full in the boxes, as the trail page does.
     fullNames: L.lang === 'de',
-    trails: Object.fromEntries(TRAILS.map((t) => [t.slug, t.name])),
+    // The trail's own name in German, its English name in English (Elly, 20 Dec: the pills in Plan a trip).
+    trails: Object.fromEntries(TRAILS.map((t) => [t.slug, L.lang === 'de' ? t.name : t.name_en || t.name])),
     strings: Object.fromEntries(PLAN_CLIENT.map((k) => [k, DICTS[L.lang][k] ?? en[k]])),
   }
   const roomPill = (v, label, on, short = label) =>
@@ -2522,7 +2547,11 @@ function siteHeader(L, other, otherPath, hike = null) {
   const nav =
     `<a class="hf-tap-min${now(!hike)}" href="${homePath(L.lang)}"><span class="hp-u hp-long">${esc(L.t('page.nav.allHuts'))}</span><span class="hp-u hp-short">${esc(L.t('page.allHutsShort'))}</span></a>` +
     `<a class="hf-tap-min${now(!!hike)}" href="${hikesPath(L.lang)}"><span class="hp-u">${esc(L.t('page.nav.planHike'))}</span></a>`
+  // Hüttenfinder is for summer hiking (src/season.js): outside the summer, a thin banner on top.
+  // Decided when the pages are built, which the free beds' refresh does about five times a day.
+  const banner = inSummer(TODAY) ? '' : `<p class="hf-season-banner">${esc(L.t('banner.summer', { month: openingMonth(L.locale) }))}</p>`
   return (
+    banner +
     `<header class="hp-head"><div class="hp-wrap">` +
     `<a class="hp-mark" href="${homePath(L.lang)}" aria-label="${esc(L.t('page.home'))}"><img src="/h-line-600-light.svg" alt="Hüttenfinder" width="172" height="26"></a>` +
     `<nav class="hp-head-links" aria-label="${esc(L.t('page.nav.aria'))}">` + nav +
@@ -2687,7 +2716,7 @@ function sitemap() {
       .join('\n')
     for (const c of PAGE_LANGS) urls.push(`  <url>\n    <loc>${pageUrl(c, h)}</loc>\n${alts}\n  </url>`)
   }
-  for (const where of [...REGIONS.map((r) => (c) => regionPath(c, r)), dogsPath, privPath, weekendPath, ...TRAILS.filter((t) => t.indexed).map((t) => (c) => trailPath(c, t))]) {
+  for (const where of [...REGIONS.map((r) => (c) => regionPath(c, r)), dogsPath, privPath, ...(WEEKEND_ON ? [weekendPath] : []), ...TRAILS.filter((t) => t.indexed).map((t) => (c) => trailPath(c, t))]) {
     const alts = [...PAGE_LANGS.map((c) => [c, SITE + where(c)]), ['x-default', SITE + where(DEFAULT_LANG)]]
       .map(([c, u]) => `    <xhtml:link rel="alternate" hreflang="${c}" href="${u}"/>`)
       .join('\n')
