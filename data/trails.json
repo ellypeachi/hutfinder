@@ -88,9 +88,10 @@
       "rope"
      ],
      "alpine_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/12857",
-      "checked": "2026-12-18"
+      "name": "tirol.at",
+      "url": "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/stubaier-hoehenweg-etappe-1-starkenburger-huette-franz-senn-huette",
+      "says": "teilweise Seilsicherung",
+      "checked": "2026-12-20"
      },
      "via": [
       {
@@ -171,9 +172,10 @@
       "rope"
      ],
      "alpine_source": {
-      "name": "almenrausch.at",
-      "url": "https://www.almenrausch.at/touren/detail/tag-5-dresdner-huette-sulzenauhuette/",
-      "checked": "2026-12-18"
+      "name": "stubai.at",
+      "url": "https://www.stubai.at/en/interactive-map/tour/stage-4-dresdner-hut-sulzenau-hut/",
+      "says": "well-secured by ropes",
+      "checked": "2026-12-20"
      },
      "via": [
       {
@@ -197,9 +199,10 @@
       "rope"
      ],
      "alpine_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/13257",
-      "checked": "2026-12-18"
+      "name": "tirol.at",
+      "url": "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/stubaier-hoehenweg-etappe-5",
+      "says": "Drahtseilversicherungen im Abstieg zur Nürnberger Hütte",
+      "checked": "2026-12-20"
      },
      "via": [
       {
@@ -227,7 +230,16 @@
         11.24453
        ]
       }
-     ]
+     ],
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "stubai.at",
+      "url": "https://www.stubai.at/en/interactive-map/tour/stage-2-bremer-hut-nuernberger-hut/",
+      "says": "a long, winding descent, with some secured sections",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 9.7,
@@ -648,9 +660,10 @@
       "rope"
      ],
      "alpine_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/a/berliner-hoehenweg-in-8-etappen-durch-die-zillertaler-alpen",
-      "checked": "2026-12-18"
+      "name": "Deutscher Alpenverein",
+      "url": "https://www.alpenverein.de/files/2303-zillertaler-runde-berliner-hoehenweg-broschuere_ol.pdf",
+      "says": "Seilsicherungen und eine Aluleiter",
+      "checked": "2026-12-20"
      },
      "grade_source": {
       "name": "alpenvereinaktiv.com",
@@ -717,9 +730,10 @@
       "rope"
      ],
      "alpine_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/a/berliner-hoehenweg-in-8-etappen-durch-die-zillertaler-alpen",
-      "checked": "2026-12-18"
+      "name": "Deutscher Alpenverein",
+      "url": "https://www.alpenverein.de/files/2303-zillertaler-runde-berliner-hoehenweg-broschuere_ol.pdf",
+      "says": "Drahtseilversicherungen über die Schlucht",
+      "checked": "2026-12-20"
      },
      "grade_source": {
       "name": "alpenvereinaktiv.com",
@@ -779,7 +793,16 @@
         11.89748
        ]
       }
-     ]
+     ],
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Deutscher Alpenverein",
+      "url": "https://www.alpenverein.de/files/2303-zillertaler-runde-berliner-hoehenweg-broschuere_ol.pdf",
+      "says": "Sammerschartl seilversichert",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 3.0,
@@ -805,20 +828,10 @@
     }
    ],
    "stages_source": {
-    "name": "Bergwelten",
-    "url": "https://www.bergwelten.com/a/berliner-hoehenweg-in-8-etappen-durch-die-zillertaler-alpen",
-    "checked": "2026-12-15",
-    "note": "Distances, times and heights from Bergwelten's eight stage pages. Stage 3 passes the Olpererhütte; stage 8 ends at the Ahornbahn top station, with the cable car down to Mayrhofen.",
-    "pages": [
-     "https://www.bergwelten.com/t/w/18865",
-     "https://www.bergwelten.com/t/w/18868",
-     "https://www.bergwelten.com/t/w/18883",
-     "https://www.bergwelten.com/t/w/18884",
-     "https://www.bergwelten.com/t/w/18886",
-     "https://www.bergwelten.com/t/w/18889",
-     "https://www.bergwelten.com/t/w/18890",
-     "https://www.bergwelten.com/t/w/18891"
-    ]
+    "name": "Deutscher Alpenverein",
+    "url": "https://www.alpenverein.de/files/2303-zillertaler-runde-berliner-hoehenweg-broschuere_ol.pdf",
+    "checked": "2026-12-20",
+    "note": "The Zillertaler Runde brochure (Zillertaler Arbeitskreis, Naturpark Zillertaler Alpen, March 2023): seven stages from the Gamshütte to the Karl-von-Edel-Hütte. We add the climb from Finkenberg and the way down to Mayrhofen, and walk its Friesenberghaus–Olpererhütte–Furtschaglhaus in one day."
    },
    "grades_source": {
     "name": "Bergwelten",
@@ -892,7 +905,13 @@
      "from_at": [
       47.38882,
       11.26576
-     ]
+     ],
+     "grade_source": {
+      "name": "seefeld.com",
+      "url": "https://www.seefeld.com/en/tours/stage-1-the-classic-karwendel-multi-day-hike.html",
+      "says": "medium",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 8.7,
@@ -902,7 +921,13 @@
      "from_hut": "w26959900",
      "to_hut": "w26960869",
      "grade": "red",
-     "via": []
+     "via": [],
+     "grade_source": {
+      "name": "karwendel.org",
+      "url": "https://www.karwendel.org/adlerweg/",
+      "says": "roter Bergweg",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 11.9,
@@ -934,7 +959,13 @@
         11.6015
        ]
       }
-     ]
+     ],
+     "grade_source": {
+      "name": "karwendel.org",
+      "url": "https://www.karwendel.org/adlerweg/",
+      "says": "roter Bergweg",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 12.3,
@@ -970,24 +1001,24 @@
      "to_at": [
       47.43943,
       11.69941
-     ]
+     ],
+     "grade_source": {
+      "name": "karwendel.org",
+      "url": "https://www.karwendel.org/adlerweg/",
+      "says": "roter Bergweg",
+      "checked": "2026-12-20"
+     }
     }
    ],
    "stages_source": {
-    "name": "Bergwelten",
-    "url": "https://www.bergwelten.com/a/karwendel-durchquerung-in-6-etappen",
-    "checked": "2026-12-16",
-    "note": "Stages 2 to 4 are Bergwelten's Karwendel crossing stages 4 to 6 (Karwendelhaus, Falkenhütte, Lamsenjochhütte, Pertisau). Bergwelten starts in Mittenwald, so stage 1 from Scharnitz is Tirol Werbung's, from its classic Karwendel crossing.",
-    "pages": [
-     "https://www.bergwelten.com/t/w/39305",
-     "https://www.bergwelten.com/t/w/39306",
-     "https://www.bergwelten.com/t/w/39307",
-     "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/etappe-1-von-scharnitz-zum-karwendelhaus-die-klassische-karwendeldurchquerung"
-    ],
+    "name": "tirol.at",
+    "url": "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/karwendeldurchquerung",
+    "checked": "2026-12-20",
+    "note": "Tirol Werbung, the classic Karwendel crossing; the night at the Lamsenjochhütte follows the Adlerweg stages of the Naturpark Karwendel.",
     "also": [
      {
-      "name": "tirol.at",
-      "url": "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/etappe-1-von-scharnitz-zum-karwendelhaus-die-klassische-karwendeldurchquerung"
+      "name": "karwendel.org",
+      "url": "https://www.karwendel.org/adlerweg/"
      }
     ]
    },
@@ -1228,17 +1259,10 @@
     }
    ],
    "stages_source": {
-    "name": "Bergwelten",
-    "url": "https://www.bergwelten.com/a/der-schladminger-tauern-hoehenweg",
-    "checked": "2026-12-16",
-    "note": "Bergwelten's 5 stages. Stage 1 ends at the Giglachseen, where Bergwelten names both the Ignaz-Mattis-Hütte and the Giglachseehütte; only the Ignaz-Mattis-Hütte books online. Stage 5 passes the Hans-Wödl-Hütte and ends at the Seewigtal car park, with the bus back to Schladming.",
-    "pages": [
-     "https://www.bergwelten.com/t/w/18592",
-     "https://www.bergwelten.com/t/w/18630",
-     "https://www.bergwelten.com/t/w/18666",
-     "https://www.bergwelten.com/t/w/18667",
-     "https://www.bergwelten.com/t/w/18705"
-    ]
+    "name": "schladming-dachstein.at",
+    "url": "https://www.schladming-dachstein.at/en/activities/tours/Schladminger-Tauern-High-Trail-7C-5-days-tour_tour_7483",
+    "checked": "2026-12-20",
+    "note": "TVB Schladming-Dachstein, 5-day tour: its stages are ours."
    },
    "grades_source": {
     "name": "Bergwelten",
@@ -1316,7 +1340,16 @@
      "from_at": [
       47.53285,
       13.49403
-     ]
+     ],
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "salzkammergut.at",
+      "url": "https://dachstein.salzkammergut.at/oesterreich-tour/detail/100371/rund-um-den-gosaukamm.html",
+      "says": "unter den Ausläufern der Bischofsmütze (Stahlseile)",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 7.8,
@@ -1330,9 +1363,10 @@
       "rope"
      ],
      "alpine_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/36324",
-      "checked": "2026-12-18"
+      "name": "salzkammergut.at",
+      "url": "https://dachstein.salzkammergut.at/oesterreich-tour/detail/430008477/bergeseen-trail-d3-hofpuerglhuette-adamekhuette.html",
+      "says": "stellenweise ausgesetzter und gesicherter Pfad",
+      "checked": "2026-12-20"
      },
      "grade_source": {
       "name": "Bergwelten",
@@ -1364,7 +1398,7 @@
      "down": 1310,
      "from_hut": "w84131545",
      "to_place": "Gosausee",
-     "grade": "red",
+     "grade": "black",
      "via": [
       {
        "name": "Hinterer Gosausee",
@@ -1384,19 +1418,20 @@
      "to_at": [
       47.53306,
       13.49725
-     ]
+     ],
+     "grade_source": {
+      "name": "salzkammergut.at",
+      "url": "https://www.salzkammergut.at/oesterreich-tour/detail/100352/weg-zur-adamekhuette.html",
+      "says": "schwer",
+      "checked": "2026-12-20"
+     }
     }
    ],
    "stages_source": {
-    "name": "Bergwelten",
-    "url": "https://www.bergwelten.com/a/rund-um-den-gosaukamm",
-    "checked": "2026-12-16",
-    "note": "Bergwelten's round of the Gosaukamm with its Adamekhütte variants: day 1, then variant 2A and variant 3A. Day 1 goes up past the Gablonzer Hütte and the Stuhlalm, by the Theodor-Körner-Hütte.",
-    "pages": [
-     "https://www.bergwelten.com/t/w/16885",
-     "https://www.bergwelten.com/t/w/36324",
-     "https://www.bergwelten.com/t/w/36325"
-    ]
+    "name": "salzkammergut.at",
+    "url": "https://dachstein.salzkammergut.at/oesterreich-tour/detail/100371/rund-um-den-gosaukamm.html",
+    "checked": "2026-12-20",
+    "note": "Salzkammergut Tourismus: Rund um den Gosaukamm from the Vorderer Gosausee, and BergeSeen Trail D3 Hofpürglhütte – Adamekhütte."
    },
    "grades_source": {
     "name": "Bergwelten",
@@ -1487,10 +1522,10 @@
      "to_hut": "w178691836",
      "grade": "red",
      "grade_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/42559",
-      "says": "T3 (no Austrian rating found)",
-      "checked": "2026-12-19"
+      "name": "montafon.at",
+      "url": "https://www.montafon.at/en/montafoner-huettenrunde-lindauer-huette-bis-tilisuna-huette_vc17535",
+      "says": "moderate",
+      "checked": "2026-12-20"
      },
      "via": [
       {
@@ -1507,7 +1542,16 @@
         9.85062
        ]
       }
-     ]
+     ],
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "montafon.at",
+      "url": "https://www.montafon.at/en/montafoner-huettenrunde-lindauer-huette-bis-tilisuna-huette_vc17535",
+      "says": "secured with a safety rope",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 10.4,
@@ -1608,24 +1652,10 @@
     }
    ],
    "stages_source": {
-    "name": "Bergwelten",
-    "url": "https://www.bergwelten.com/lp/die-montafoner-httenrunde-den-bergen-so-nah",
-    "checked": "2026-12-16",
-    "note": "The Rätikon half of the Montafoner Hüttenrunde: Bergwelten's stages 8 to 13, from Gargellen to Latschau. Stage 4 (Totalphütte to Douglasshütte) is Montafon Tourismus's figures: Bergwelten gives 417 m up and 420 m down for what is a 400 m walk down to the Lünersee.",
-    "pages": [
-     "https://www.bergwelten.com/t/w/42558",
-     "https://www.bergwelten.com/t/w/42559",
-     "https://www.bergwelten.com/t/w/42560",
-     "https://www.montafon.at/en/montafon-hut-round-totalphuette-to-douglass-hut_vc17523",
-     "https://www.bergwelten.com/t/w/42562",
-     "https://www.bergwelten.com/t/w/42563"
-    ],
-    "also": [
-     {
-      "name": "montafon.at",
-      "url": "https://www.montafon.at/en/montafon-hut-round-totalphuette-to-douglass-hut_vc17523"
-     }
-    ]
+    "name": "montafon.at",
+    "url": "https://www.montafon.at/en/montafoner-hut-circuit_vc4593",
+    "checked": "2026-12-20",
+    "note": "Montafon Tourismus, Montafoner Hüttenrunde in 13 stages: this trail is its stages 8 to 13."
    },
    "grades_source": {
     "name": "Bergwelten",
@@ -1774,9 +1804,10 @@
       "rope"
      ],
      "alpine_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-3-von-leutkircher-huette-zur-ansbacher-huette",
-      "checked": "2026-12-18"
+      "name": "tirol.at",
+      "url": "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/lechtaler-hoehenweg-etappe-3",
+      "says": "Seilversicherte Rinnen und Tobel",
+      "checked": "2026-12-20"
      },
      "grade_source": {
       "name": "tirol.at",
@@ -1880,9 +1911,10 @@
       "rope"
      ],
      "alpine_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-5-von-der-memminger-huette-zur-steinseehuette",
-      "checked": "2026-12-18"
+      "name": "tirol.at",
+      "url": "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/lechtaler-hoehenweg-etappe-6",
+      "says": "die seilversicherte Roßkarscharte",
+      "checked": "2026-12-20"
      },
      "grade_source": {
       "name": "tirol.at",
@@ -1947,9 +1979,10 @@
       "rope"
      ],
      "alpine_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-6-von-der-steinseehuette-zur-muttekopfhuette",
-      "checked": "2026-12-18"
+      "name": "tirol.at",
+      "url": "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/lechtaler-hoehenweg-etappe-7",
+      "says": "seilversicherte Passagen auf die Vordere Dremelscharte",
+      "checked": "2026-12-20"
      },
      "grade_source": {
       "name": "tirol.at",
@@ -2004,19 +2037,10 @@
     }
    ],
    "stages_source": {
-    "name": "Bergwelten",
-    "url": "https://www.bergwelten.com/a/lechtaler-hoehenweg-vom-arlberggebiet-bis-nach-hochimst",
-    "checked": "2026-12-16",
-    "note": "Bergwelten's 7 stages, from the Rüfikopf top station above Lech to the Ualmbahn top station on the Untermarkter Alm. Stage 3 passes the Kaiserjochhaus, stage 5 the Württemberger Haus, stage 6 the Hanauer Hütte.",
-    "pages": [
-     "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-1-von-lech-am-arlberg-zur-stuttgarter-huette",
-     "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-2-von-der-stuttgarter-huette-zur-leutkircher-huette",
-     "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-3-von-leutkircher-huette-zur-ansbacher-huette",
-     "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-4-von-der-ansbacher-huette-zur-memminger-huette",
-     "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-5-von-der-memminger-huette-zur-steinseehuette",
-     "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-6-von-der-steinseehuette-zur-muttekopfhuette",
-     "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-7-von-der-muttekopfhuette-bis-zur-untermarkter-alm"
-    ]
+    "name": "tirol.at",
+    "url": "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/lechtaler-hoehenweg-gesamtverlauf",
+    "checked": "2026-12-20",
+    "note": "Tirol Werbung, nine stages. We walk its stages 2+3 (past the Kaiserjochhaus), 5+6 (the Württemberger Haus is closed for rebuilding) and 7+8 (past the Hanauer Hütte) in one day each."
    },
    "grades_source": {
     "name": "Bergwelten",
@@ -2149,9 +2173,10 @@
       "rope"
      ],
      "alpine_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/35106",
-      "checked": "2026-12-18"
+      "name": "Deutscher Alpenverein",
+      "url": "https://www.alpenverein.de/artikel/karwendel-hoehenweg_dfc67d8f-3df4-47a6-8472-79727315596d",
+      "says": "seilversichert rauf zum Frau-Hitt-Sattel (Panorama 3/2025)",
+      "checked": "2026-12-20"
      },
      "grade_source": {
       "name": "alpenvereinaktiv.com",
@@ -2233,9 +2258,10 @@
       "rope"
      ],
      "alpine_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/35108",
-      "checked": "2026-12-18"
+      "name": "Deutscher Alpenverein",
+      "url": "https://www.alpenverein.de/artikel/karwendel-hoehenweg_dfc67d8f-3df4-47a6-8472-79727315596d",
+      "says": "Großer Bettelwurf: Felspassagen und ein leichter Klettersteig (Panorama 3/2025)",
+      "checked": "2026-12-20"
      },
      "grade_source": {
       "name": "alpenvereinaktiv.com",
@@ -2298,18 +2324,10 @@
     }
    ],
    "stages_source": {
-    "name": "Bergwelten",
-    "url": "https://www.bergwelten.com/a/6-tage-im-groessten-naturpark-oesterreichs",
-    "checked": "2026-12-16",
-    "note": "Bergwelten's 6 stages of the Karwendel Höhenweg, Reith bei Seefeld to Scharnitz. Stage 3 goes over the Frau Hitt Sattel, the Seegrube and the Hafelekar; stage 5's figures include the Großer Bettelwurf summit, which the map line leaves out.",
-    "pages": [
-     "https://www.bergwelten.com/t/w/35103",
-     "https://www.bergwelten.com/t/w/35105",
-     "https://www.bergwelten.com/t/w/35106",
-     "https://www.bergwelten.com/t/w/35107",
-     "https://www.bergwelten.com/t/w/35108",
-     "https://www.bergwelten.com/t/w/35109"
-    ]
+    "name": "ARGE Karwendel Höhenweg",
+    "url": "https://magazin.alpenverein.de/files/broschueren/2103-karwendel-hoehenweg-broschuere_ol_30979.pdf",
+    "checked": "2026-12-20",
+    "note": "The brochure of the ARGE Karwendel Höhenweg (Alpenverein): its six stages are ours."
    },
    "grades_source": {
     "name": "Bergwelten",
@@ -2472,7 +2490,13 @@
         13.92375
        ]
       }
-     ]
+     ],
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/welser-hoehenweg-totes-gebirge-in-5-tagen/44866235/",
+      "says": "mittel",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 13.2,
@@ -2510,7 +2534,16 @@
         13.79053
        ]
       }
-     ]
+     ],
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "oberoesterreich.at",
+      "url": "https://www.oberoesterreich.at/oesterreich-tour/detail/430010124/welser-hoehenweg-linzer-variante.html",
+      "says": "Schönberg-Ostgrat: Drahtseilversicherung, wenig schwierig",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 13.3,
@@ -2539,21 +2572,20 @@
      "to_at": [
       47.71154,
       13.62389
-     ]
+     ],
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/welser-hoehenweg-etappe-5.-von-der-ischler-huette-ueber-die/44798445/",
+      "says": "mittel",
+      "checked": "2026-12-20"
+     }
     }
    ],
    "stages_source": {
-    "name": "Bergwelten",
-    "url": "https://www.bergwelten.com/a/welser-hoehenweg-welser-variante-in-fuenf-tagen-ueber-das-tote-gebirge",
-    "checked": "2026-12-16",
-    "note": "Bergwelten's Welser Höhenweg, Welser variant, in 5 stages: from the Gasthof Jagersimmerl in the Almtal to Bad Ischl. Stage 4 passes the Wildenseehütte.",
-    "pages": [
-     "https://www.bergwelten.com/t/w/50560",
-     "https://www.bergwelten.com/t/w/50561",
-     "https://www.bergwelten.com/t/w/50563",
-     "https://www.bergwelten.com/t/w/50564",
-     "https://www.bergwelten.com/t/w/50565"
-    ]
+    "name": "oberoesterreich.at",
+    "url": "https://www.oberoesterreich.at/oesterreich-tour/detail/430010123/welser-hoehenweg-welser-variante.html",
+    "checked": "2026-12-20",
+    "note": "Oberösterreich Tourismus / TVB Traunsee-Almtal, Welser Variante: its stages are ours."
    },
    "grades_source": {
     "name": "Bergwelten",
@@ -2713,7 +2745,13 @@
         14.65714
        ]
       }
-     ]
+     ],
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/ennstaler-huette/6938058/",
+      "says": "mittel (TV Gesäuse)",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 13.2,
@@ -2755,7 +2793,13 @@
         14.6336
        ]
       }
-     ]
+     ],
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/haindlkar-huette/7025962/",
+      "says": "mittel (TV Gesäuse)",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 7.8,
@@ -2863,20 +2907,10 @@
     }
    ],
    "stages_source": {
-    "name": "Bergwelten",
-    "url": "https://www.bergwelten.com/a/die-gesaeuse-huettenrunde",
-    "checked": "2026-12-16",
-    "note": "Bergwelten's 8 stages of the Gesäuse Hüttenrunde, a round from Admont. Stage 1 passes the Oberst-Klinke-Hütte. Stage 6 walks down from the Haindlkarhütte to its car park on the Gesäuse road, takes the Gesäuse Sammeltaxi to the Buchauer Sattel, and walks up past the Grabneralm to the Admonter Haus; the map draws the taxi as a straight line.",
-    "pages": [
-     "https://www.bergwelten.com/t/w/6966",
-     "https://www.bergwelten.com/t/w/6967",
-     "https://www.bergwelten.com/t/w/6968",
-     "https://www.bergwelten.com/t/w/6969",
-     "https://www.bergwelten.com/t/w/51442",
-     "https://www.bergwelten.com/t/w/6970",
-     "https://www.bergwelten.com/t/w/6971",
-     "https://www.bergwelten.com/t/w/45412"
-    ]
+    "name": "steiermark.com",
+    "url": "https://www.steiermark.com/de/Gesaeuse/Urlaub-planen/Tourenportal/Gesaeuse-Huettenrunde_tour_47179100",
+    "checked": "2026-12-20",
+    "note": "Steiermark Tourismus / TV Gesäuse: its eight stages are ours."
    },
    "grades_source": {
     "name": "Bergwelten",
@@ -2994,7 +3028,14 @@
         15.13539
        ]
       }
-     ]
+     ],
+     "grade": "blue",
+     "grade_source": {
+      "name": "steiermark.com",
+      "url": "https://steiermark.com/en/styria/destinations-for-day-trips/bergzeitreise-etappe-2-im-steirischen-gamsgebirg-von-der-sonnschienalm-uber-den-hochschwabgipfel-bis-zum-schiestlhaus_p9365",
+      "says": "easy",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 13.5,
@@ -3031,25 +3072,20 @@
      "to_at": [
       47.62121,
       15.27051
-     ]
+     ],
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/voisthaler-huette/64778617/",
+      "says": "mittel (Steiermark Tourismus)",
+      "checked": "2026-12-20"
+     }
     }
    ],
    "stages_source": {
-    "name": "Bergwelten",
-    "url": "https://www.bergwelten.com/t/w/18062",
-    "checked": "2026-12-16",
-    "note": "Stage 1 is Bergwelten's BergZeitReise Hochsteiermark stage 2 (Etmißl, Tragöß and the Grüner See to the Sonnschienalm). Stage 2 is the BergZeitReise's Sonnschienalm to Schiestlhaus over the Hochschwab, from Tourismusverband Hochsteiermark's 'at a glance' text on steiermark.com (the same page's figures box gives 19 km and 6:30 h, which belong to the stage before). Stage 3 is Bergwelten's Schiestlhaus over the Hochschwab summit and past the Voisthaler Hütte to Seewiesen.",
-    "pages": [
-     "https://www.bergwelten.com/t/w/18062",
-     "https://www.steiermark.com/en/Hochsteiermark/Region/Outdoor-activities/Hiking%20and%20Pilgrimage/Bergzeitreise-trail/Etappe-02-BergZeitReise-Sonnschienalm-Hochschwab-Schiestlhaus_tour_324738",
-     "https://www.bergwelten.com/t/w/45321"
-    ],
-    "also": [
-     {
-      "name": "steiermark.com",
-      "url": "https://www.steiermark.com/en/Hochsteiermark/Region/Outdoor-activities/Hiking%20and%20Pilgrimage/Bergzeitreise-trail/Etappe-02-BergZeitReise-Sonnschienalm-Hochschwab-Schiestlhaus_tour_324738"
-     }
-    ]
+    "name": "steiermark.com",
+    "url": "https://www.steiermark.com/de/Magazin/Tourentipps-zwischen-Dachstein-und-Hochschwab_mad_14307698",
+    "checked": "2026-12-20",
+    "note": "Steiermark Tourismus, Hochschwab-Überschreitung in three days: Sonnschienalm, Schiestlhaus, Seewiesen. It starts in Eisenerz; we start in Etmißl."
    },
    "grades_source": {
     "name": "Bergwelten",
@@ -3230,15 +3266,10 @@
     }
    ],
    "stages_source": {
-    "name": "Bergwelten",
-    "url": "https://www.bergwelten.com/lp/totes-gebirge",
-    "checked": "2026-12-16",
-    "note": "Bergwelten's 3-stage hut hike across the Totes Gebirge's karst plateau, from the Loserhütte (by car from Altaussee) to Gößl on Lake Grundlsee.",
-    "pages": [
-     "https://www.bergwelten.com/t/w/36700",
-     "https://www.bergwelten.com/t/w/36701",
-     "https://www.bergwelten.com/t/w/36702"
-    ]
+    "name": "Österreichischer Alpenverein",
+    "url": "https://www.alpenverein.at/portal/news/aktuelle_news_kurz/2020/2020_10_14_koenigstour.php",
+    "checked": "2026-12-20",
+    "note": "Tourentipp Ausseer Königstour: Altaussee – Loserhütte – Albert-Appel-Haus – Pühringerhütte – Gößl."
    },
    "grades_source": {
     "name": "Bergwelten",
@@ -4003,18 +4034,10 @@
    ],
    "_note": "Rank 1 in Carinthia. The hut part of the trail: Bergwelten's stages 7 and 8, on to Thörl-Maglern, sleep at inns.",
    "stages_source": {
-    "name": "Bergwelten",
-    "url": "https://www.bergwelten.com/lp/karnischer-hoehenweg",
-    "checked": "2026-12-16",
-    "note": "Bergwelten's stages 1 to 6 of the Karnischer Höhenweg, its hut nights from the Leckfeldalm above Sillian to the Nassfeld. Stage 1 passes the Sillianer Hütte, stage 2 the Filmoor-Standschützenhütte; stage 4 crosses into Italy over the Giramondo pass; stage 5 passes the Untere Valentinalm and the Plöckenhaus. Stage 6's figures run to the Alpenhotel Plattner, a short walk up the road from the Nassfeld pass, where the map's line ends. Bergwelten's stages 7 and 8, on to Thörl-Maglern, sleep at inns, so they're left out.",
-    "pages": [
-     "https://www.bergwelten.com/t/w/7238",
-     "https://www.bergwelten.com/t/w/7240",
-     "https://www.bergwelten.com/t/w/7243",
-     "https://www.bergwelten.com/t/w/7244",
-     "https://www.bergwelten.com/t/w/7276",
-     "https://www.bergwelten.com/t/w/7277"
-    ]
+    "name": "nassfeld.at",
+    "url": "https://www.nassfeld.at/de/Tour/Karnischer-Hohenweg_t_35039",
+    "checked": "2026-12-20",
+    "note": "TVB Nassfeld-Pressegger See: its days 1 to 6 are ours."
    },
    "grades_source": {
     "name": "Bergwelten",
@@ -4102,9 +4125,10 @@
       "rope"
      ],
      "alpine_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/38599",
-      "checked": "2026-12-18"
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/huettentour-durchs-westliche-steinerne-meer/113955874/",
+      "says": "in vielen versicherten Kehren hinab zur Peter Wiechenthaler Hütte",
+      "checked": "2026-12-20"
      },
      "grade_source": {
       "name": "alpenvereinaktiv.com",
@@ -4171,16 +4195,10 @@
    ],
    "_note": "Rank 1 in Salzburg, its first trail. The Salzburg side of the Steinernes Meer, so every night is in Austria: the German Kärlingerhaus, which most longer rounds use, isn't in our hut list.",
    "stages_source": {
-    "name": "Bergwelten",
-    "url": "https://www.bergwelten.com/t/w/38599",
-    "checked": "2026-12-16",
-    "note": "Stage 1 is Bergwelten's walk up to the Peter-Wiechenthaler-Hütte from the Bachwinkl car park in Saalfelden; stage 2 Bergwelten's crossing over the Weißbachlscharte (some rope-protected passages) to the Ingolstädter Haus. Stage 3, the Eichstätter Weg to the Riemannhaus, is alpenvereinaktiv's. Stage 4, down the Ramseidersteig and the Griesbachwinkl to Maria Alm, is the Deutscher Alpenverein's Steinernes Meer brochure, which gives only the 1,350 m of descent.",
-    "pages": [
-     "https://www.bergwelten.com/t/w/28850",
-     "https://www.bergwelten.com/t/w/38599",
-     "https://www.outdooractive.com/de/route/bergtour/berchtesgadener-alpen/uebergang-ingolstaedter-haus-zum-riemannhaus/39071513/",
-     "https://magazin.alpenverein.de/files/1403-das-steinerne-meer-broschuere_ol.pdf"
-    ],
+    "name": "Österreichischer Alpenverein",
+    "url": "https://www.alpenverein.at/saalfelden/touren/Steinernes_Meer-2014-endgueltigeFassung-1.pdf",
+    "checked": "2026-12-20",
+    "note": "ÖAV Sektion Saalfelden / DAV Sektion Ingolstadt, Das Steinerne Meer – Von Hütte zu Hütte.",
     "also": [
      {
       "name": "alpenvereinaktiv",
@@ -4250,10 +4268,10 @@
      "to_hut": "w159456443",
      "grade": "black",
      "grade_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/46847",
-      "says": "T4 (no Austrian rating found)",
-      "checked": "2026-12-19"
+      "name": "niederoesterreich.at",
+      "url": "https://www.niederoesterreich.at/touren/haute-route-1-etappe-ternitz-oehlerschutzhaus",
+      "says": "schwer",
+      "checked": "2026-12-20"
      },
      "via": [
       {
@@ -4391,10 +4409,10 @@
       "checked": "2026-12-18"
      },
      "grade_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/46850",
-      "says": "T4 (no Austrian rating found)",
-      "checked": "2026-12-19"
+      "name": "mostviertel.at",
+      "url": "https://www.mostviertel.at/a-haute-route-niederoesterreich",
+      "says": "schwer (the whole route)",
+      "checked": "2026-12-20"
      },
      "via": [
       {
@@ -4522,16 +4540,10 @@
    ],
    "_note": "Rank 1 in Lower Austria, its first trail: the hut part of the Haute Route Niederösterreich. Its stages 5 to 12 sleep mostly at inns and in villages (Kernhofer Gscheid, Langau, Göstling, Hollenstein), and the Hochkarschutzhaus isn't in our hut list yet.",
    "stages_source": {
-    "name": "Bergwelten",
-    "url": "https://www.bergwelten.com/a/die-haute-route-niederoesterreich-in-12-etappen-ueber-die-hoechsten-gipfel",
-    "checked": "2026-12-16",
-    "note": "Bergwelten's stages 1 to 4 of the Haute Route Niederösterreich (12 stages from Ternitz to Altenmarkt): stage 1 by Puchberg am Schneeberg to the Öhlerschutzhaus; stage 2 up the Fadensteig over the Schneeberg past the Fischerhütte and down the Weichtalklamm; stage 3 up the Großes Höllental past the Ottohaus to the Habsburghaus; stage 4 down the Bärenloch (partly protected, exposed) and the Reißtalklamm, then over the Kreuzsattel to Frein an der Mürz. The map's line for stage 4 is about 2.5 km longer.",
-    "pages": [
-     "https://www.bergwelten.com/t/w/46847",
-     "https://www.bergwelten.com/t/w/46848",
-     "https://www.bergwelten.com/t/w/46849",
-     "https://www.bergwelten.com/t/w/46850"
-    ]
+    "name": "mostviertel.at",
+    "url": "https://www.mostviertel.at/a-haute-route-niederoesterreich",
+    "checked": "2026-12-20",
+    "note": "Mostviertel Tourismus / Niederösterreich Werbung: the Haute Route Niederösterreich in twelve stages; this trail is its stages 1 to 4."
    },
    "grades_source": {
     "name": "Bergwelten",
@@ -4632,10 +4644,10 @@
      "to_hut": "village:kernhofer-gscheid",
      "grade": "black",
      "grade_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/46851",
-      "says": "T4 (no Austrian rating found)",
-      "checked": "2026-12-19"
+      "name": "mostviertel.at",
+      "url": "https://www.mostviertel.at/a-haute-route-niederoesterreich",
+      "says": "schwer (the whole route)",
+      "checked": "2026-12-20"
      },
      "via": [
       {
@@ -4681,10 +4693,10 @@
      "to_hut": "w72490875",
      "grade": "black",
      "grade_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/46852",
-      "says": "T4 (no Austrian rating found)",
-      "checked": "2026-12-19"
+      "name": "mostviertel.at",
+      "url": "https://www.mostviertel.at/a-haute-route-niederoesterreich",
+      "says": "schwer (the whole route)",
+      "checked": "2026-12-20"
      },
      "via": [
       {
@@ -4740,10 +4752,10 @@
      "to_hut": "village:langau",
      "grade": "black",
      "grade_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/46853",
-      "says": "T4 (no Austrian rating found)",
-      "checked": "2026-12-19"
+      "name": "mostviertel.at",
+      "url": "https://www.mostviertel.at/a-haute-route-niederoesterreich",
+      "says": "schwer (the whole route)",
+      "checked": "2026-12-20"
      },
      "via": [
       {
@@ -4952,10 +4964,10 @@
      "to_hut": "village:goestling",
      "grade": "black",
      "grade_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/46856",
-      "says": "T4 (no Austrian rating found)",
-      "checked": "2026-12-19"
+      "name": "mostviertel.at",
+      "url": "https://www.mostviertel.at/a-haute-route-niederoesterreich",
+      "says": "schwer (the whole route)",
+      "checked": "2026-12-20"
      },
      "via": [
       {
@@ -5041,10 +5053,10 @@
      "to_hut": "village:hollenstein",
      "grade": "black",
      "grade_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/46857",
-      "says": "T4 (no Austrian rating found)",
-      "checked": "2026-12-19"
+      "name": "mostviertel.at",
+      "url": "https://www.mostviertel.at/a-haute-route-niederoesterreich",
+      "says": "schwer (the whole route)",
+      "checked": "2026-12-20"
      },
      "via": [
       {
@@ -5116,20 +5128,10 @@
    ],
    "_note": "Rank 2 in Lower Austria: the second half of the Haute Route Niederösterreich, after its Schneeberg and Rax part. Kernhofer Gscheid is a pass with two inns (Gschoadwirt, Wirtshaus Göllerblick), shown as a village night; it has no tourist board page of places to stay, so its card has no link. The other villages link to the Ybbstal Alps' places to stay. A village's height is EU-DEM's at the point where the line reaches it (Kernhofer Gscheid: OpenStreetMap's 970 m for the pass).",
    "stages_source": {
-    "name": "Bergwelten",
-    "url": "https://www.bergwelten.com/a/die-haute-route-niederoesterreich-in-12-etappen-ueber-die-hoechsten-gipfel",
-    "checked": "2026-12-16",
-    "note": "Bergwelten's stages 5 to 12 of the Haute Route Niederösterreich: over the Göller to Kernhofer Gscheid; past the Hubertussee and Mitterbach to the Schutzhaus Vorderötscher; through the Ötschergräben and over the Rauer Kamm and the Ötscher to Langau; over the Dürrenstein to the Ybbstaler Hütte; on over the Dürrenstein, Ringkogel and Schmalzmauer to the Hochkarschutzhaus; over the Hochkar to Göstling; over the Königsberg to Hollenstein; over the Voralpe and Stumpfmauer to Altenmarkt bei St. Gallen station. The map's lines for stages 6 and 7 run about 7 and 9 km longer than Bergwelten's: OpenStreetMap's paths there don't join up along the published route.",
-    "pages": [
-     "https://www.bergwelten.com/t/w/46851",
-     "https://www.bergwelten.com/t/w/46852",
-     "https://www.bergwelten.com/t/w/46853",
-     "https://www.bergwelten.com/t/w/46854",
-     "https://www.bergwelten.com/t/w/46855",
-     "https://www.bergwelten.com/t/w/46856",
-     "https://www.bergwelten.com/t/w/46857",
-     "https://www.bergwelten.com/t/w/46858"
-    ]
+    "name": "mostviertel.at",
+    "url": "https://www.mostviertel.at/a-haute-route-niederoesterreich",
+    "checked": "2026-12-20",
+    "note": "Mostviertel Tourismus / Niederösterreich Werbung: the Haute Route Niederösterreich in twelve stages; this trail is its stages 5 to 12."
    },
    "grades_source": {
     "name": "Bergwelten",
@@ -5205,7 +5207,7 @@
      "down": 210,
      "from_place": "Prein an der Rax",
      "to_hut": "w135297091",
-     "grade": "red",
+     "grade": "black",
      "via": [
       {
        "at": [
@@ -5268,7 +5270,13 @@
      "from_at": [
       47.67421,
       15.76491
-     ]
+     ],
+     "grade_source": {
+      "name": "wieneralpen.at",
+      "url": "https://wieneralpen.at/a-wab-etappe-11-prein-habsburghaus",
+      "says": "schwer",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 15.3,
@@ -5315,7 +5323,7 @@
      "down": 130,
      "from_hut": "village:reichenau",
      "to_hut": "w235955367",
-     "grade": "red",
+     "grade": "black",
      "via": [
       {
        "name": "Ski Lift Cabin",
@@ -5345,7 +5353,22 @@
         15.82498
        ]
       }
-     ]
+     ],
+     "grade_source": {
+      "name": "wieneralpen.at",
+      "url": "https://www.wieneralpen.at/en/tour/wab-stage-13-reichenaupayerbach-knofeleben",
+      "says": "difficult",
+      "checked": "2026-12-20"
+     },
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "wieneralpen.at",
+      "url": "https://www.wieneralpen.at/en/tour/wab-stage-13-reichenaupayerbach-knofeleben",
+      "says": "steel cables assist with the ascent",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 12.7,
@@ -5354,7 +5377,7 @@
      "down": 940,
      "from_hut": "w235955367",
      "to_hut": "w132613067",
-     "grade": "red",
+     "grade": "black",
      "via": [
       {
        "at": [
@@ -5418,7 +5441,13 @@
         15.80661
        ]
       }
-     ]
+     ],
+     "grade_source": {
+      "name": "wieneralpen.at",
+      "url": "https://wieneralpen.at/a-wab-etappe-14-knofeleben-edelweisshuette",
+      "says": "schwer",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 7.5,
@@ -5436,7 +5465,13 @@
         15.81619
        ]
       }
-     ]
+     ],
+     "grade_source": {
+      "name": "wieneralpen.at",
+      "url": "https://www.wieneralpen.at/en/tour/wab-stage-15-fadensattel-edelweisshuette-oehler-schutzhaus",
+      "says": "moderate",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 15.0,
@@ -5465,23 +5500,21 @@
      "to_at": [
       47.89865,
       15.95884
-     ]
+     ],
+     "grade_source": {
+      "name": "wieneralpen.at",
+      "url": "https://wieneralpen.at/a-wab-etappe-16-oehler-schutzhaus-pernitz",
+      "says": "mittel",
+      "checked": "2026-12-20"
+     }
     }
    ],
    "_note": "Rank 3 in Lower Austria: stages 11 to 16 of the Wiener Alpenbogen, the Vienna Alps' long-distance trail, over the Rax and the Schneeberg. Reichenau an der Rax is a village night; its card links to the Vienna Alps' places to stay in Reichenau. Its height is EU-DEM's at the point where the line reaches it.",
    "stages_source": {
-    "name": "Bergwelten",
-    "url": "https://www.bergwelten.com/t/w/9979",
-    "checked": "2026-12-16",
-    "note": "Bergwelten's stages 11 to 16 of the Wiener Alpenbogen, each \"Eine Tour von Wiener Alpen\": from the Raxalpenhof in Prein up past the Karl-Ludwig-Haus to the Habsburghaus; across the Rax plateau past the Ottohaus down to Reichenau; up to the Naturfreundehaus Knofeleben; over the Schneeberg to the Edelweißhütte; past the Mamauwiese and the Schober to the Öhlerschutzhaus; over the Dürre Wand to Pernitz. The map's lines for stages 13 and 14 run about 5 km shorter each, and stage 16's about 3 km longer, than Bergwelten's: they follow OpenStreetMap's waymarked paths, which don't take every turn of the published route.",
-    "pages": [
-     "https://www.bergwelten.com/t/w/9979",
-     "https://www.bergwelten.com/t/w/9980",
-     "https://www.bergwelten.com/t/w/10009",
-     "https://www.bergwelten.com/t/w/10010",
-     "https://www.bergwelten.com/t/w/10224",
-     "https://www.bergwelten.com/t/w/10250"
-    ]
+    "name": "wieneralpen.at",
+    "url": "https://wieneralpen.at/a-wab-etappe-11-prein-habsburghaus",
+    "checked": "2026-12-20",
+    "note": "Wiener Alpen in Niederösterreich: this trail is WAB stages 11 to 16."
    },
    "grades_source": {
     "name": "Bergwelten",
@@ -5554,7 +5587,13 @@
      "from_at": [
       47.10556,
       12.99097
-     ]
+     ],
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/rundtour-durch-das-raurisertal-im-nationalpark-hohe-tauern-1.-etappe-/12703184/",
+      "says": "leicht",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 2.2,
@@ -5564,7 +5603,13 @@
      "from_hut": "w126213398",
      "to_hut": "w126233467",
      "grade": "red",
-     "via": []
+     "via": [],
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/rundtour-durch-das-raurisertal-im-nationalpark-hohe-tauern/12485570/",
+      "says": "mittel",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 11.4,
@@ -5573,7 +5618,7 @@
      "down": 1100,
      "from_hut": "w126233467",
      "to_place": "Bodenhaus",
-     "grade": "blue",
+     "grade": "red",
      "via": [
       {
        "name": "Gainschniggalm",
@@ -5607,20 +5652,21 @@
      "to_at": [
       47.10556,
       12.99097
-     ]
+     ],
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/rundtour-durch-das-raurisertal-im-nationalpark-hohe-tauern-3.-etappe-/13193284/",
+      "says": "mittel",
+      "checked": "2026-12-20"
+     }
     }
    ],
    "_note": "Rank 2 in Salzburg: a short, family-friendly three-day hut tour in the Rauris Valley, in the Hohe Tauern National Park. It starts and ends at the toll station by the Gasthof Bodenhaus.",
    "stages_source": {
-    "name": "Bergwelten",
-    "url": "https://www.bergwelten.com/a/das-raurisertal",
-    "checked": "2026-12-16",
-    "note": "Bergwelten's three stages of \"Das Raurisertal: 3 Tage im Nationalpark Hohe Tauern\" by Birgit Eder (Wandaverlag): from the Bodenhaus toll station on path 29 past the Lenzanger car park to the Naturfreundehaus Kolm-Saigurn; past the Barbarafall and over the Melcherböden to the Naturfreundehaus Neubau; down to the Gainschniggalm, across below the Filzenalm to the Mitterastenalm and down path 25 to the Bodenhaus (the higher of the two ways back the page gives; the other takes the bus). Bergwelten gives stage 2 as 1.8 km; the map's line for it is about 2.4 km.",
-    "pages": [
-     "https://www.bergwelten.com/t/w/4287",
-     "https://www.bergwelten.com/t/w/6335",
-     "https://www.bergwelten.com/t/w/8896"
-    ]
+    "name": "alpenvereinaktiv.com",
+    "url": "https://www.alpenvereinaktiv.com/de/tour/rundtour-durch-das-raurisertal-im-nationalpark-hohe-tauern/12485570/",
+    "checked": "2026-12-20",
+    "note": "Rundtour durch das Raurisertal im Nationalpark Hohe Tauern: its three stages are ours."
    },
    "grades_source": {
     "name": "Bergwelten",
@@ -5901,7 +5947,16 @@
      "from_at": [
       47.16792,
       12.72032
-     ]
+     ],
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Alpenverein",
+      "url": "https://www.alpenverein.at/portal_wAssets/docs/berg-aktiv/wege_touren/trekkingrouten/1703-The-Glockner-Trail-EN_OL.pdf",
+      "says": "secured with a steel rope and ladder",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 13.6,
@@ -5932,7 +5987,16 @@
         12.62248
        ]
       }
-     ]
+     ],
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Alpenverein",
+      "url": "https://www.alpenverein.at/portal_wAssets/docs/berg-aktiv/wege_touren/trekkingrouten/1703-The-Glockner-Trail-EN_OL.pdf",
+      "says": "secured with a steel rope in the upper section",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 12.3,
@@ -5977,7 +6041,16 @@
         12.6397
        ]
       }
-     ]
+     ],
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "Alpenverein",
+      "url": "https://www.alpenverein.at/portal_wAssets/docs/berg-aktiv/wege_touren/trekkingrouten/1703-The-Glockner-Trail-EN_OL.pdf",
+      "says": "a via ferrata to the Dürrenfeldscharte",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 12.9,
@@ -5995,9 +6068,10 @@
       "de": "Seilversicherte Stellen auf dem kürzeren Weg"
      },
      "alpine_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/36613",
-      "checked": "2026-12-18"
+      "name": "Alpenverein",
+      "url": "https://www.alpenverein.at/portal_wAssets/docs/berg-aktiv/wege_touren/trekkingrouten/1703-The-Glockner-Trail-EN_OL.pdf",
+      "says": "the steep section is secured with ropes",
+      "checked": "2026-12-20"
      },
      "grade_source": {
       "name": "alpenvereinaktiv.com",
@@ -6131,19 +6205,10 @@
    ],
    "_note": "Rank 4 in Salzburg: the Glocknerrunde, round the Großglockner through Salzburg, East Tyrol and Carinthia. It starts and ends in Kaprun's valley (Mooserboden is reached by bus and lifts from Kaprun). Kals am Großglockner and Fusch an der Großglocknerstraße are village nights; no tourist board page of places to stay turned up for either, so their cards have no link. A village's height is EU-DEM's at the point where the line reaches it. The Berghotel Rudolfshütte was added to the hut list for this trail.",
    "stages_source": {
-    "name": "Bergwelten",
-    "url": "https://www.bergwelten.com/a/glocknerrunde",
-    "checked": "2026-12-16",
-    "note": "Bergwelten's seven stages of the Glocknerrunde, taking 5a and 6a (over the Glocknerhaus) rather than 5b and 6b (down to Heiligenblut): from the Mooserboden over the Kapruner Törl to the Rudolfshütte; past the Weißsee, over the Kalser Tauern and the Gradötzsattel to the Sudetendeutsche Hütte; over the Dürrenfeldscharte and the Hohes Tor down to Kals; past the Glorer Hütte to the Salmhütte; over the Stockerscharte and past the Margaritze reservoir to the Glocknerhaus; over the Untere Pfandlscharte, past the Trauneralm and through Ferleiten to Fusch; past the Hirzbachalm and the Gleiwitzer Hütte over the Brandlscharte down to the car park of Kaprun's glacier railways (the Gletscherjet valley station). The map's line for stage 3 is about 1.4 km longer and for stage 7 about 2.6 km longer than Bergwelten's. Bergwelten warns of old snow early in the season on stage 3 and recommends crampons or microspikes then.",
-    "pages": [
-     "https://www.bergwelten.com/t/w/36605",
-     "https://www.bergwelten.com/t/w/36607",
-     "https://www.bergwelten.com/t/w/36608",
-     "https://www.bergwelten.com/t/w/36613",
-     "https://www.bergwelten.com/t/w/36615",
-     "https://www.bergwelten.com/t/w/36620",
-     "https://www.bergwelten.com/t/w/36622"
-    ]
+    "name": "Alpenverein",
+    "url": "https://www.alpenverein.at/portal_wAssets/docs/berg-aktiv/wege_touren/trekkingrouten/1703-The-Glockner-Trail-EN_OL.pdf",
+    "checked": "2026-12-20",
+    "note": "The Glocknerrunde brochure (Deutscher Alpenverein, March 2017, on alpenverein.at): its seven days are ours."
    },
    "grades_source": {
     "name": "Bergwelten",
@@ -6343,11 +6408,20 @@
       "rope",
       "glacier"
      ],
-     "alpine_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/37021",
-      "checked": "2026-12-18"
-     },
+     "alpine_source": [
+      {
+       "name": "Deutscher Alpenverein",
+       "url": "https://www.alpenverein.de/files/broschueren/1505-duisburger-huette_ol_26623.pdf",
+       "says": "über abgesicherten, exponierten Grat (Duisburger Hütte brochure)",
+       "checked": "2026-12-20"
+      },
+      {
+       "name": "Bergwelten",
+       "url": "https://www.bergwelten.com/t/w/37021",
+       "checked": "2026-12-18",
+       "says": "glacier"
+      }
+     ],
      "grade_source": {
       "name": "alpenvereinaktiv.com",
       "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/duisburger-huette/6938549/",
@@ -6371,7 +6445,7 @@
      "down": 520,
      "from_hut": "w209732086",
      "to_hut": "w209723442",
-     "grade": "red",
+     "grade": "blue",
      "via": [
       {
        "name": "Dr.-Rudolf-Weißgerber-Biwak",
@@ -6380,7 +6454,13 @@
         13.07019
        ]
       }
-     ]
+     ],
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/tauernhoehenweg-etappe-3-duisburger-huette-hagener-huette/12904175/",
+      "says": "leicht",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 13.5,
@@ -6493,18 +6573,10 @@
    ],
    "_note": "Rank 2 in Carinthia: the Tauernhöhenweg from the Glocknerhaus over the Hocharn and the Sonnblick to the Ankogel group, mostly on the Carinthian side of the main ridge. The Berggasthof Wallackhaus on the Großglockner Hochalpenstraße was added to the hut list for this trail. Stages 2 and 3 are high alpine, over 3,000 m, with fixed ropes and glacier remnants.",
    "stages_source": {
-    "name": "Bergwelten",
-    "url": "https://www.bergwelten.com/lp/der-tauernhoehenweg",
-    "checked": "2026-12-16",
-    "note": "Bergwelten's six stages of the Tauernhöhenweg: from the Glocknerhaus on the Klagenfurter Jubiläumsweg over the Untere Pfandlscharte, the Spielmann and the Hochtor to the Wallackhaus; over the Weißenbachscharte, the Hinteres Modereck, the Hocharn and the Goldzechscharte to the Zittelhaus on the Sonnblick; down past the Rojacher Hütte and over the Niedere Scharte to the Duisburger Hütte; over the Feldseescharte to the Hagener Hütte; past the Mindener Hütte and over the Luggertörl to the Hannoverhaus; over the Großelendscharte past the Osnabrücker Hütte to the Kölnbrein dam car park. Bergwelten warns of ice at the Goldzechscharte and on the glacier below the Zittelhaus. The map's line for stage 1 is about 3 km longer and for stage 6 about 1.5 km longer than Bergwelten's.",
-    "pages": [
-     "https://www.bergwelten.com/t/w/37019",
-     "https://www.bergwelten.com/t/w/37020",
-     "https://www.bergwelten.com/t/w/37021",
-     "https://www.bergwelten.com/t/w/37022",
-     "https://www.bergwelten.com/t/w/37023",
-     "https://www.bergwelten.com/t/w/37024"
-    ]
+    "name": "kaernten.at",
+    "url": "https://www.kaernten.at/wandern/weitwandern/tauernhoehenweg/",
+    "checked": "2026-12-20",
+    "note": "Kärnten Werbung: its six stages are ours."
    },
    "grades_source": {
     "name": "Bergwelten",
@@ -6566,12 +6638,18 @@
      "down": 30,
      "from_place": "Iselsberg",
      "to_hut": "n389786541",
-     "grade": "red",
+     "grade": "blue",
      "via": [],
      "from_at": [
       46.85428,
       12.85828
-     ]
+     ],
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/wiener-hoehenweg/12155254/",
+      "says": "leicht",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 8.1,
@@ -6596,7 +6674,13 @@
         12.80037
        ]
       }
-     ]
+     ],
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/wiener-hoehenweg/12155254/",
+      "says": "mittel",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 6.1,
@@ -6610,9 +6694,10 @@
       "rope"
      ],
      "alpine_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/a/wiener-hoehenweg-in-6-etappen-durch-die-schobergruppe",
-      "checked": "2026-12-18"
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/wiener-hoehenweg/12155254/",
+      "says": "teils drahtseilversichert hinauf in die Niedere Gradenscharte",
+      "checked": "2026-12-20"
      },
      "grade_source": {
       "name": "alpenvereinaktiv.com",
@@ -6660,11 +6745,20 @@
       "en": "Rope-secured sections over the Hornscharte; the other way crosses the Gößnitzkees glacier",
       "de": "Seilversicherte Stellen über die Hornscharte; der andere Weg quert das Gößnitzkees"
      },
-     "alpine_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/a/wiener-hoehenweg-in-6-etappen-durch-die-schobergruppe",
-      "checked": "2026-12-18"
-     },
+     "alpine_source": [
+      {
+       "name": "alpenvereinaktiv.com",
+       "url": "https://www.alpenvereinaktiv.com/de/tour/wiener-hoehenweg/12155254/",
+       "says": "zuletzt ausgesetzt und mit Stahlseilen versichert",
+       "checked": "2026-12-20"
+      },
+      {
+       "name": "Bergwelten",
+       "url": "https://www.bergwelten.com/a/wiener-hoehenweg-in-6-etappen-durch-die-schobergruppe",
+       "checked": "2026-12-18",
+       "says": "glacier"
+      }
+     ],
      "grade_source": {
       "name": "alpenvereinaktiv.com",
       "url": "https://www.alpenvereinaktiv.com/de/tour/wiener-hoehenweg/12155254/",
@@ -6745,9 +6839,10 @@
       "rope"
      ],
      "alpine_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/a/wiener-hoehenweg-in-6-etappen-durch-die-schobergruppe",
-      "checked": "2026-12-18"
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/wiener-hoehenweg/12155254/",
+      "says": "abschnittsweise drahtseilversichert hinab in den Talboden",
+      "checked": "2026-12-20"
      },
      "grade_source": {
       "name": "alpenvereinaktiv.com",
@@ -6779,18 +6874,10 @@
    ],
    "_note": "Rank 3 in Carinthia: the Wiener Höhenweg through the Schober group in the Hohe Tauern National Park, from the Iselsberg pass on the Carinthia–East Tyrol border to the Glocknerhaus, where the Tauernhöhenweg starts. The Glorer Hütte stands just across the border in East Tyrol.",
    "stages_source": {
-    "name": "Bergwelten",
-    "url": "https://www.bergwelten.com/a/wiener-hoehenweg-in-6-etappen-durch-die-schobergruppe",
-    "checked": "2026-12-16",
-    "note": "Bergwelten's six stages of the Wiener Höhenweg by Christina Geyer: from the Iselsberg pass to the Winklerner Hütte; past the Roaner Alm over the Obere Seescharte to the Wangenitzseehütte; past the Kreuzsee over the Kreuzseeschartl and the Niedere Gradenscharte to the Adolf-Nossberger-Hütte; over the Hornscharte to the Elberfelder Hütte; over the Kesselkeessattel and the Peischlachtörl to the Glorer Hütte; past the Salmhütte, over the Stockerscharte and past the Margaritze reservoir to the Glocknerhaus. The Hornscharte and the Niedere Gradenscharte have fixed ropes. The map's line for stage 1 is about 1 km shorter than Bergwelten's.",
-    "pages": [
-     "https://www.bergwelten.com/t/w/37072",
-     "https://www.bergwelten.com/t/w/37073",
-     "https://www.bergwelten.com/t/w/37074",
-     "https://www.bergwelten.com/t/w/37075",
-     "https://www.bergwelten.com/t/w/37076",
-     "https://www.bergwelten.com/t/w/37077"
-    ]
+    "name": "alpenvereinaktiv.com",
+    "url": "https://www.alpenvereinaktiv.com/de/tour/wiener-hoehenweg/12155254/",
+    "checked": "2026-12-20",
+    "note": "Redaktion DAV-Panorama: its six stages are ours."
    },
    "grades_source": {
     "name": "Bergwelten",
@@ -6886,12 +6973,12 @@
      "down": 800,
      "from_hut": "w93710626",
      "to_hut": "w87676412",
-     "grade": "red",
+     "grade": "black",
      "grade_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/35859",
-      "says": "T3 (no Austrian rating found)",
-      "checked": "2026-12-19"
+      "name": "oberoesterreich.at",
+      "url": "https://www.oberoesterreich.at/oesterreich-angebot/detail/7305/zauberhafte-huettenwanderung-durch-das-hoellengebirge.html",
+      "says": "schwere Tour",
+      "checked": "2026-12-20"
      },
      "via": [
       {
@@ -6929,7 +7016,16 @@
         13.60587
        ]
       }
-     ]
+     ],
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "salzkammergut.at",
+      "url": "https://badischl.salzkammergut.at/oesterreich-tour/detail/430008483/bergeseen-trail-h2-rieder-huette-steinbach-am-attersee.html",
+      "says": "stellenweise auch ausgesetzte und gesicherte Pfade",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 12.3,
@@ -6991,14 +7087,15 @@
    ],
    "_note": "Rank 4 in Upper Austria: a three-day round over the Höllengebirge between the Traunsee and the Attersee, starting and ending at the Gasthaus in der Kreh in the Langbath valley above Ebensee.",
    "stages_source": {
-    "name": "Bergwelten",
-    "url": "https://www.bergwelten.com/a/die-hoellengebirgsueberschreitung",
-    "checked": "2026-12-16",
-    "note": "Bergwelten's three stages of the Höllengebirgsüberschreitung by Christina Schwann: from the Gasthaus in der Kreh on path 832 up to the Feuerkogel and across the plateau to the Rieder Hütte; past the Brunnkogel over the Grünalmkogel and the Pfaffengrabenhöhe, past the Jagerköpfl and the Grißalm to the Hochleckenhaus; down past the Aurach spring to the Taferlklause, past the Langbath lakes and back to the Kreh. Stage 2 has easy scrambling.",
-    "pages": [
-     "https://www.bergwelten.com/t/w/35858",
-     "https://www.bergwelten.com/t/w/35859",
-     "https://www.bergwelten.com/t/w/35860"
+    "name": "salzkammergut.at",
+    "url": "https://traunsee-almtal.salzkammergut.at/oesterreich-tour/detail/430008470/bergeseen-trail-h1-in-der-kreh-rieder-huette.html",
+    "checked": "2026-12-20",
+    "note": "Salzkammergut Tourismus, BergeSeen Trail H1 and H2; we turn back at the Hochleckenhaus instead of going on to Steinbach.",
+    "also": [
+     {
+      "name": "salzkammergut.at",
+      "url": "https://badischl.salzkammergut.at/oesterreich-tour/detail/430008483/bergeseen-trail-h2-rieder-huette-steinbach-am-attersee.html"
+     }
     ]
    },
    "grades_source": {
@@ -7076,7 +7173,13 @@
      "from_at": [
       47.06381,
       9.97455
-     ]
+     ],
+     "grade_source": {
+      "name": "Deutscher Alpenverein",
+      "url": "https://www.alpenverein.de/files/verwall-flyer-2021.pdf",
+      "says": "Mittelschwerer Bergweg",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 12.7,
@@ -7085,7 +7188,7 @@
      "down": 1230,
      "from_hut": "w85801026",
      "to_hut": "w163922893",
-     "grade": "red",
+     "grade": "black",
      "via": [
       {
        "name": "Wannensee",
@@ -7094,7 +7197,13 @@
         10.17316
        ]
       }
-     ]
+     ],
+     "grade_source": {
+      "name": "Deutscher Alpenverein",
+      "url": "https://www.alpenverein.de/files/verwall-flyer-2021.pdf",
+      "says": "Schwerer Bergweg",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 9.4,
@@ -7103,7 +7212,7 @@
      "down": 790,
      "from_hut": "w163922893",
      "to_hut": "w130176573",
-     "grade": "red",
+     "grade": "black",
      "time_source": {
       "name": "alpenvereinaktiv.com",
       "url": "https://www.alpenvereinaktiv.com/de/tour/uebergang-von-der-konstanzer-huette-zur-kaltenberghuette-ueber-das-gstanzjoch/20045206/",
@@ -7125,7 +7234,13 @@
         10.14588
        ]
       }
-     ]
+     ],
+     "grade_source": {
+      "name": "Deutscher Alpenverein",
+      "url": "https://www.alpenverein.de/files/verwall-flyer-2021.pdf",
+      "says": "Schwerer Bergweg",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 6.2,
@@ -7134,26 +7249,26 @@
      "down": 380,
      "from_hut": "w130176573",
      "to_place": "St. Christoph am Arlberg",
-     "grade": "red",
+     "grade": "blue",
      "via": [],
      "to_at": [
       47.12799,
       10.21331
-     ]
+     ],
+     "grade_source": {
+      "name": "Deutscher Alpenverein",
+      "url": "https://www.alpenverein.de/files/verwall-flyer-2021.pdf",
+      "says": "Einfacher Bergweg",
+      "checked": "2026-12-20"
+     }
     }
    ],
    "_note": "Rank 2 in Vorarlberg: the Verwall hut tour from the Montafon to the Arlberg. It starts at the Wormser Hütte, reached with the Hochjoch and Sennigrat lifts from Schruns, and ends at the bus stop on the Arlberg pass. The Konstanzer Hütte stands just across the border in Tyrol.",
    "stages_source": {
-    "name": "Bergwelten",
-    "url": "https://www.bergwelten.com/a/die-verwallrunde",
-    "checked": "2026-12-16",
-    "note": "Bergwelten's four stages of the Verwallrunde by Christina Schwann: from the Wormser Hütte over the Kreuzjoch, the Grasjoch, the Wormser Törl and along the Piziguter Grat, over the Roßberg, the Valschavieljöchle and the Madererjöchle to the Neue Heilbronner Hütte; on the Bruckmannweg over the Wannenjöchle into the Fasul valley to the Konstanzer Hütte; on the Reutlinger Weg over the Gstansjoch, past the Kaltenberg lake and over the Krachenjoch to the Kaltenberghütte; down to St. Christoph am Arlberg. Bergwelten titles stage 4 'Kaltenberghütte – Schruns' but describes the walk down to St. Christoph, where it ends. The map's line for stage 2 is about 1 km longer than Bergwelten's.",
-    "pages": [
-     "https://www.bergwelten.com/t/w/27223",
-     "https://www.bergwelten.com/t/w/27298",
-     "https://www.bergwelten.com/t/w/27299",
-     "https://www.bergwelten.com/t/w/27301"
-    ]
+    "name": "Deutscher Alpenverein",
+    "url": "https://www.alpenverein.de/files/verwall-flyer-2021.pdf",
+    "checked": "2026-12-20",
+    "note": "DAV Sektion Heilbronn, Verwall-Runde flyer: the five-day round from Schruns to St. Christoph is ours."
    },
    "grades_source": {
     "name": "Bergwelten",
@@ -7432,19 +7547,10 @@
    ],
    "_note": "Rank 3 in Vorarlberg: the Verwall and Silvretta half of the Montafoner Hüttenrunde, from Silbertal to Gargellen, where the Rätikon half (rank 1) starts. Stage 2 is the same walk as stage 1 of the Verwallrunde.",
    "stages_source": {
-    "name": "Bergwelten",
-    "url": "https://www.bergwelten.com/lp/die-montafoner-httenrunde-den-bergen-so-nah",
-    "checked": "2026-12-16",
-    "note": "Bergwelten's stages 1 to 7 of the Montafoner Hüttenrunde: from Silbertal past the Innerkapellalpe and the Schwarzsee to the Wormser Hütte; over the Kreuzjoch, the Furkla, the Wormser Törl and the Roßbergjoch to the Neue Heilbronner Hütte; past the Verbella Alpe, the Kops and Vallüla lakes to the Bielerhöhe and the Madlenerhaus; past the Silvretta reservoir and over the Radsattel to the Wiesbadener Hütte; through the Ochsental and the Klostertal over the Litzner Sattel to the Saarbrücker Hütte; over the Seelücke and the Plattenjoch, past the Schottensee in Switzerland, to the Tübinger Hütte; over the Mittelbergjoch and the Vergaldner Joch down to Gargellen. Bergwelten warns of old snow on stage 6 into early summer. The map's line for stage 2 is about 1.5 km shorter than Bergwelten's.",
-    "pages": [
-     "https://www.bergwelten.com/t/w/42549",
-     "https://www.bergwelten.com/t/w/42550",
-     "https://www.bergwelten.com/t/w/42551",
-     "https://www.bergwelten.com/t/w/42554",
-     "https://www.bergwelten.com/t/w/42555",
-     "https://www.bergwelten.com/t/w/42556",
-     "https://www.bergwelten.com/t/w/42557"
-    ]
+    "name": "montafon.at",
+    "url": "https://www.montafon.at/en/montafoner-hut-circuit_vc4593",
+    "checked": "2026-12-20",
+    "note": "Montafon Tourismus, Montafoner Hüttenrunde in 13 stages: this trail is its stages 1 to 7."
    },
    "grades_source": {
     "name": "Bergwelten",

@@ -28,7 +28,8 @@ basemap.at inside Austria and OpenStreetMap outside it.
 | `src/map.css` | Leaflet chrome in the house palette. Must load **after** Leaflet's CSS. |
 | `public/huts.json` | The hut dataset. |
 | `public/hut_texts.json` | The huts' own descriptions per language, written by `scripts/build_hut_texts.py`. Loaded when the first pop-up opens, not with the list. |
-| `data/note_translations.json` | Our Dutch and Czech of those descriptions, each with `src_sha`: the fingerprint of the text it was made from. |
+| `data/note_translations.json` | Our translations of those descriptions into every site language the hut didn't write itself (nl and cs for most, en, de and fr where missing; Elly, 20 Dec: an English page shows English), each with `src_sha`: the fingerprint of the text it was made from. Hut pages, pop-ups and list pages show ours labelled as ours. |
+| `data/hut_note_translations.json` + `scripts/untranslated_notes.py` | Our translations of the huts' booking-form notes ("Note from the hut"), keyed by the SHA-256 of the hut's own text. `fetch_availability.py` adds them to `availability.json` on every run and lists them in `note_ours`, so the heading says "our translation". A note the hut changes shows in its own words until `untranslated_notes.py` lists it and it is translated again. |
 | `public/availability.json` | Written by a bot (`scripts/fetch_availability.py`). Never edit by hand. Besides the free beds it holds each hut's `note`: its message in hut-reservation.org's booking form for its next open night, shown as "Note from the hut" (`noteOf()` in `src/avail.js`). A hut with nothing free in its 120 days gets `later` / `later_beds`: its first free night after them, when hut-reservation.org already shows one, so the pages say "Available from 12.06.2027" (de "Frei ab 12.06.2027") in place of "No open dates in the next months" (`laterOf()` in `src/avail.js`). Such a hut's nights around that date go in `public/availability_later.json` (also bot-written, never by hand; read only by the hut pages' build, never by the app), and its hut page shows the calendar from then, under "Available from 29.04.2027" (Elly, 19 Dec). A hut the booking form calls "not open to reservations" gets no free nights, and nights inside a hand-checked closure are dropped: `closed` ranges in `data/overrides.json`, a season's `closed` gap, or a hut-level `closed_days` (weekdays it takes no overnight guests, e.g. Julius-Seitner-Hütte's Tuesdays and Wednesdays). |
 | `src/avail.js` | How a night's free beds are read, shared by the app, the hut pages and `src/regionpage.js`: `[dorm, shared, private, winter room]`. Winter-room nights are nights a hut takes online bookings without a host (hut-reservation.org: "unserviced"); `fetch_availability.py` keeps them in `wr` / `wrcap`. They count as free beds, never as a room type. A hut set to `winter_room_online: false` in `data/overrides.json` (checked by hand: what's sold isn't a place to sleep, e.g. Freschenhaus's emergency shelter) gets none. |
 | `src/seasons.js` | A hut's opening season as words, for the card line, the pop-up and the hut page. The seasons themselves are hand-checked in `data/overrides.json` (`seasons`: summer/winter, from, to, and where the hut says so `nights_from`/`nights_to`, `closed_days`, `closed`). |
@@ -116,8 +117,9 @@ language, remembers a change, and sets `<html lang>`.
 - **Czech** avoids `{rooms}` in four sentences, because the word would need a
   different case in each; `src/strings/cs.js` says so at the top.
 - The huts' own descriptions are not UI strings: they come from
-  `public/hut_texts.json` in the hut's own languages (de, en, fr, it) plus our
-  nl and cs. A text of ours says so under the description, once it is open.
+  `public/hut_texts.json` in the hut's own languages (de, en, fr, it) plus ours
+  for every site language the hut didn't write. A text of ours says so under the
+  description. The booking-form notes work the same way (`note_ours`).
 
 ## Accessibility conventions (pass 9)
 
@@ -236,6 +238,10 @@ Before styling anything new there, find the nearest thing on those boards and co
   against the guide (the waypoints it used are in trail_geo.json), then merge. `{"job": "terrain"}` refreshes only
   the terrain of existing lines. The 26 trails of 19 Dec got their `via` from their checked lines (`vias`), and `check`
   redraws a trail through its `via` and compares the km without writing anything: run it after changing a `via`. Nothing in that action ever pushes to main.
+- Sources on trail pages (Elly, 20 Dec): official sources first for the stage plan (`stages_source`), the colours and
+  rope/glacier warnings — alpenvereinaktiv.com, Alpenverein brochures and articles, the regional tourist boards
+  (tirol.at, kaernten.at, steiermark.com, salzkammergut.at, wieneralpen.at, montafon.at …). Bergwelten only where none
+  of them covers it. `alpine_source` may be a list when the rope and the glacier come from different sources.
 - Stage colours (Elly, 19 Dec): Austria's own rating first — the regional tourist board or alpenvereinaktiv.com
   (leicht blue, mittel red, schwer black) — and only where none rates the stage, Bergwelten's T-scale: T1 blue, T2–T3 red,
   T4+ black. Bergwelten's "schwer" alone is T3, not black. Each stage keeps its `grade_source` (name, url, what it says);

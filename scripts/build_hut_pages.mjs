@@ -1780,7 +1780,8 @@ function trailPage(L, t, assets) {
   // A stage's difficulty in Austria's trail colours (data/trails.json, from tirol.at): a dot in
   // the colour and the word.
   const grade = (g) => (g ? `<span class="hp-grade is-${g}"><i aria-hidden="true"></i>${esc(L.t(`page.trail.grade.${g}`))}</span> · ` : '')
-  // What the guides say a stage has: rope-secured sections, a glacier (alpine_source in data/trails.json).
+  // What the guides say a stage has: rope-secured sections, a glacier (alpine_source in data/trails.json: one
+  // source, or a list when the rope and the glacier come from different guides).
   const alpine = (st) => alpineText(L, st)
 
   // What the hut's card opens to, besides that night's free spots by room type: the hut's
@@ -1870,7 +1871,7 @@ function trailPage(L, t, assets) {
         ? `${esc(L.t('page.trail.srcGrades'))} ${[...new Map([...t.stages.filter((st) => st.grade_source).map((st) => st.grade_source), ...(t.grades_source && t.stages.some((st) => st.grade && !st.grade_source) ? [t.grades_source] : [])].map((g) => [g.name, g.url])).entries()].map(([nm, u]) => src(nm, u)).join(', ')}`
         : '',
       t.stages.some((st) => st.alpine)
-        ? `${esc(L.t('page.trail.srcAlpine'))} ${[...new Map(t.stages.filter((st) => st.alpine).map((st) => [st.alpine_source.name, st.alpine_source.url])).entries()].map(([nm, u]) => src(nm, u)).join(', ')}`
+        ? `${esc(L.t('page.trail.srcAlpine'))} ${[...new Map(t.stages.filter((st) => st.alpine).flatMap((st) => [].concat(st.alpine_source)).map((a) => [a.name, a.url])).entries()].map(([nm, u]) => src(nm, u)).join(', ')}`
         : '',
       (t.alternatives || []).length
         ? `${esc(L.t('page.trail.srcAlts'))} ${[...new Map(t.alternatives.flatMap((a) => [a.in, a.out]).map((w) => [w.src, w.url])).entries()].map(([nm, u]) => src(nm, u)).join(', ')}`
