@@ -1077,7 +1077,7 @@
      "down": 680,
      "from_place": "Hochwurzen",
      "to_hut": "n417326836",
-     "grade": "red",
+     "grade": "black",
      "via": [
       {
        "name": "Guschen",
@@ -1097,7 +1097,13 @@
      "from_at": [
       47.35922,
       13.6399
-     ]
+     ],
+     "grade_source": {
+      "name": "steiermark.com",
+      "url": "https://www.steiermark.com/de/Erzberg-Leoben/Aktivitaeten/Aktiv-im-Sommer/Tourenportal/Hochwurzen-Hoehenweg-Giglachseen-Schladminger-Tauern-Hoehenweg-Etappe-01_tour_324378",
+      "says": "schwer",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 5.9,
@@ -1349,6 +1355,12 @@
       "url": "https://dachstein.salzkammergut.at/oesterreich-tour/detail/100371/rund-um-den-gosaukamm.html",
       "says": "unter den Ausläufern der Bischofsmütze (Stahlseile)",
       "checked": "2026-12-20"
+     },
+     "grade_source": {
+      "name": "Schladming-Dachstein",
+      "url": "https://www.schladming-dachstein.at/de/aktivitaeten/touren/Gosausee-Hofp-C3-BCrglh-C3-BCtte-7C-Dachstein-Rundwanderweg-3A-Etappe-01_tour_9818",
+      "says": "mittel",
+      "checked": "2026-12-20"
      }
     },
     {
@@ -1358,7 +1370,7 @@
      "down": 400,
      "from_hut": "w84131551",
      "to_hut": "w84131545",
-     "grade": "black",
+     "grade": "red",
      "alpine": [
       "rope"
      ],
@@ -1369,10 +1381,10 @@
       "checked": "2026-12-20"
      },
      "grade_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/36324",
-      "says": "T4 (no Austrian rating found)",
-      "checked": "2026-12-19"
+      "name": "salzkammergut.at",
+      "url": "https://dachstein.salzkammergut.at/oesterreich-tour/detail/430008477/bergeseen-trail-d3-hofpuerglhuette-adamekhuette.html",
+      "says": "mittel",
+      "checked": "2026-12-20"
      },
      "via": [
       {
@@ -1491,7 +1503,7 @@
      "down": 310,
      "from_place": "Gargellen",
      "to_hut": "w378887261",
-     "grade": "red",
+     "grade": "black",
      "via": [
       {
        "name": "Sarotla-Pass",
@@ -1511,7 +1523,22 @@
      "from_at": [
       46.97166,
       9.91736
-     ]
+     ],
+     "grade_source": {
+      "name": "montafon.at",
+      "url": "https://touren.montafon.at/de/tour/wanderung/montafoner-huettenrunde-gargellen-bis-tilisunahuette/8180020/",
+      "says": "schwer",
+      "checked": "2026-12-20"
+     },
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "montafon.at",
+      "url": "https://touren.montafon.at/de/tour/wanderung/montafoner-huettenrunde-gargellen-bis-tilisunahuette/8180020/",
+      "says": "am Sarotlajoch eine kurze seilgesicherte Passage",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 4.5,
@@ -1576,7 +1603,13 @@
         9.77359
        ]
       }
-     ]
+     ],
+     "grade_source": {
+      "name": "montafon.at",
+      "url": "https://www.montafon.at/en/montafoner-huettenrunde-heinrich-hueter-huette-bis-lindauer-huette_vc17614",
+      "says": "moderate",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 3.4,
@@ -1594,7 +1627,13 @@
         9.74937
        ]
       }
-     ]
+     ],
+     "grade_source": {
+      "name": "montafon.at",
+      "url": "https://touren.montafon.at/de/tour/bergtour/montafoner-huettenrunde-totalphuette-bis-douglass-huette/12943744/",
+      "says": "mittel",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 4.3,
@@ -1612,7 +1651,13 @@
         9.75726
        ]
       }
-     ]
+     ],
+     "grade_source": {
+      "name": "montafon.at",
+      "url": "https://touren.montafon.at/de/tour/wanderung/montafoner-huettenrunde-douglass-huette-bis-heinrich-hueter-huette/24775425/",
+      "says": "mittel",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 10.4,
@@ -1648,7 +1693,13 @@
      "to_at": [
       47.07572,
       9.87194
-     ]
+     ],
+     "grade_source": {
+      "name": "montafon.at",
+      "url": "https://touren.montafon.at/de/tour/wanderung/montafoner-huettenrunde-heinrich-hueter-huette-bis-latschau/15981609/",
+      "says": "mittel",
+      "checked": "2026-12-20"
+     }
     }
    ],
    "stages_source": {
@@ -1744,7 +1795,13 @@
      "from_at": [
       47.20198,
       10.16656
-     ]
+     ],
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/stuttgarter-huette-zustieg-von-lech/24204142/",
+      "says": "mittel",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 9.0,
@@ -2113,7 +2170,13 @@
      "from_at": [
       47.30087,
       11.20766
-     ]
+     ],
+     "grade_source": {
+      "name": "seefeld.com",
+      "url": "https://www.seefeld.com/en/karwendel-hoehenweg-trail.html",
+      "says": "medium",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 6.3,
@@ -2320,7 +2383,13 @@
      "to_at": [
       47.39025,
       11.26466
-     ]
+     ],
+     "grade_source": {
+      "name": "seefeld.com",
+      "url": "https://www.seefeld.com/en/karwendel-hoehenweg-trail.html",
+      "says": "medium",
+      "checked": "2026-12-20"
+     }
     }
    ],
    "stages_source": {
@@ -2674,7 +2743,13 @@
      "from_at": [
       47.57476,
       14.46079
-     ]
+     ],
+     "grade_source": {
+      "name": "steiermark.com",
+      "url": "https://www.steiermark.com/de/Gesaeuse/Urlaub-planen/Tourenportal/Gesaeuse-Huettenrunde_tour_47179100",
+      "says": "mittel, rot markierte Wege (the whole round)",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 13.5,
@@ -2706,7 +2781,13 @@
         14.65453
        ]
       }
-     ]
+     ],
+     "grade_source": {
+      "name": "steiermark.com",
+      "url": "https://www.steiermark.com/de/Gesaeuse/Urlaub-planen/Tourenportal/Gesaeuse-Huettenrunde_tour_47179100",
+      "says": "mittel, rot markierte Wege (the whole round)",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 15.9,
@@ -2828,7 +2909,13 @@
         14.49822
        ]
       }
-     ]
+     ],
+     "grade_source": {
+      "name": "steiermark.com",
+      "url": "https://www.steiermark.com/de/Gesaeuse/Urlaub-planen/Tourenportal/Gesaeuse-Huettenrunde_tour_47179100",
+      "says": "mittel, rot markierte Wege (the whole round)",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 12.2,
@@ -2846,7 +2933,13 @@
         14.48115
        ]
       }
-     ]
+     ],
+     "grade_source": {
+      "name": "steiermark.com",
+      "url": "https://www.steiermark.com/de/Gesaeuse/Urlaub-planen/Tourenportal/Gesaeuse-Huettenrunde_tour_47179100",
+      "says": "mittel, rot markierte Wege (the whole round)",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 20.3,
@@ -2903,7 +2996,13 @@
      "to_at": [
       47.57384,
       14.46155
-     ]
+     ],
+     "grade_source": {
+      "name": "steiermark.com",
+      "url": "https://www.steiermark.com/de/Gesaeuse/Urlaub-planen/Tourenportal/Gesaeuse-Huettenrunde_tour_47179100",
+      "says": "mittel, rot markierte Wege (the whole round)",
+      "checked": "2026-12-20"
+     }
     }
    ],
    "stages_source": {
@@ -3149,10 +3248,10 @@
       "checked": "2026-12-18"
      },
      "grade_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/36700",
-      "says": "T3 (no Austrian rating found)",
-      "checked": "2026-12-19"
+      "name": "salzkammergut.at",
+      "url": "https://www.salzkammergut.at/en/oesterreich-tour/detail/430008469/bergeseen-trail-l2-loserhuette-appelhaus.html",
+      "says": "mittel",
+      "checked": "2026-12-20"
      },
      "via": [
       {
@@ -3262,7 +3361,22 @@
      "to_at": [
       47.63984,
       13.90359
-     ]
+     ],
+     "grade_source": {
+      "name": "salzkammergut.at",
+      "url": "https://www.oberoesterreich.at/oesterreich-tour/detail/430008471/bergeseen-trail-p1-goessl-puehringerhuette.html",
+      "says": "mittel (Gößl – Pühringerhütte, the same path up)",
+      "checked": "2026-12-20"
+     },
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "salzkammergut.at",
+      "url": "https://www.oberoesterreich.at/oesterreich-tour/detail/430008471/bergeseen-trail-p1-goessl-puehringerhuette.html",
+      "says": "eine kurze Stelle ist gesichert",
+      "checked": "2026-12-20"
+     }
     }
    ],
    "stages_source": {
@@ -3749,7 +3863,7 @@
      "down": 520,
      "from_place": "Leckfeldalm",
      "to_hut": "w136869246",
-     "grade": "red",
+     "grade": "black",
      "via": [
       {
        "name": "Füllhornsee",
@@ -3783,7 +3897,13 @@
      "from_at": [
       46.72062,
       12.41341
-     ]
+     ],
+     "grade_source": {
+      "name": "nassfeld.at",
+      "url": "https://www.nassfeld.at/de/Tour/Karnischer-Hohenweg-Etappe-1-Leckfeldalm-Obstanersee-Hutte_t_27625",
+      "says": "schwer",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 11.2,
@@ -3792,7 +3912,7 @@
      "down": 1090,
      "from_hut": "w136869246",
      "to_hut": "w205397977",
-     "grade": "red",
+     "grade": "black",
      "via": [
       {
        "name": "Obstanser Sattel / Forcella Pala d'Orti",
@@ -3822,7 +3942,13 @@
         12.54857
        ]
       }
-     ]
+     ],
+     "grade_source": {
+      "name": "nassfeld.at",
+      "url": "https://www.nassfeld.at/de/Tour/Karnischer-Hohenweg-Etappe-2-Obstansersee-Hutte-Porzehutte_t_35195",
+      "says": "schwer",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 16.8,
@@ -3898,7 +4024,7 @@
      "down": 920,
      "from_hut": "w233647338",
      "to_hut": "w86101191",
-     "grade": "red",
+     "grade": "black",
      "via": [
       {
        "name": "Giogo Veranis / Öfner Joch",
@@ -3928,7 +4054,13 @@
         12.83101
        ]
       }
-     ]
+     ],
+     "grade_source": {
+      "name": "nassfeld.at",
+      "url": "https://www.nassfeld.at/en/Tour/Carnic-High-Route-Stage-4-Hochweissstein-house-Wolayersee-hut_t_27885",
+      "says": "schwer",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 23.6,
@@ -3988,7 +4120,7 @@
      "down": 1230,
      "from_hut": "w136126326",
      "to_place": "Nassfeld",
-     "grade": "red",
+     "grade": "black",
      "via": [
       {
        "name": "Höhenlager Straniger Alm (1915-1917)",
@@ -4029,7 +4161,13 @@
      "to_at": [
       46.55957,
       13.28031
-     ]
+     ],
+     "grade_source": {
+      "name": "nassfeld.at",
+      "url": "https://www.nassfeld.at/de/Tour/Karnischer-Hohenweg-Etappe-6-Zollnersee-Hutte-Nassfeld_t_35107",
+      "says": "schwer",
+      "checked": "2026-12-20"
+     }
     }
    ],
    "_note": "Rank 1 in Carinthia. The hut part of the trail: Bergwelten's stages 7 and 8, on to Thörl-Maglern, sleep at inns.",
@@ -4162,7 +4300,13 @@
         12.90152
        ]
       }
-     ]
+     ],
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/riemannhaus/6938689/",
+      "says": "mittel (Riemannhaus – Ingolstädter Haus)",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 7.8,
@@ -5920,7 +6064,7 @@
      "down": 720,
      "from_place": "Mooserboden",
      "to_hut": "w94208773",
-     "grade": "red",
+     "grade": "black",
      "via": [
       {
        "name": "Mooserboden",
@@ -5955,6 +6099,12 @@
       "name": "Alpenverein",
       "url": "https://www.alpenverein.at/portal_wAssets/docs/berg-aktiv/wege_touren/trekkingrouten/1703-The-Glockner-Trail-EN_OL.pdf",
       "says": "secured with a steel rope and ladder",
+      "checked": "2026-12-20"
+     },
+     "grade_source": {
+      "name": "zellamsee-kaprun.com",
+      "url": "https://www.zellamsee-kaprun.com/en/tour/716-austria-trail-mooserboden-kapruner-torl-rudolfshutte~10419",
+      "says": "difficult",
       "checked": "2026-12-20"
      }
     },
@@ -6007,10 +6157,10 @@
      "to_hut": "village:kals",
      "grade": "red",
      "grade_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/36608",
-      "says": "T3 (no Austrian rating found)",
-      "checked": "2026-12-19"
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/punkt/duerrenfeldscharte-2823m-/8505399/",
+      "says": "Osttirol 360° Etappe 26 Sudetendeutsche Hütte – Kals: T3 mittel",
+      "checked": "2026-12-20"
      },
      "via": [
       {
@@ -6128,7 +6278,7 @@
      "down": 1970,
      "from_hut": "w114133557",
      "to_hut": "village:fusch",
-     "grade": "red",
+     "grade": "black",
      "via": [
       {
        "name": "Untere Pfandlscharte",
@@ -6158,7 +6308,13 @@
         12.81281
        ]
       }
-     ]
+     ],
+     "grade_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/fuscher-tal-lienz-etappe-1-ferleiten-glocknerhaus/23063537/",
+      "says": "schwer",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 16.8,
@@ -6964,7 +7120,22 @@
      "from_at": [
       47.83978,
       13.71184
-     ]
+     ],
+     "grade_source": {
+      "name": "salzkammergut.at",
+      "url": "https://traunsee-almtal.salzkammergut.at/oesterreich-tour/detail/430008470/bergeseen-trail-h1-in-der-kreh-rieder-huette.html",
+      "says": "mittel",
+      "checked": "2026-12-20"
+     },
+     "alpine": [
+      "rope"
+     ],
+     "alpine_source": {
+      "name": "salzkammergut.at",
+      "url": "https://traunsee-almtal.salzkammergut.at/oesterreich-tour/detail/430008470/bergeseen-trail-h1-in-der-kreh-rieder-huette.html",
+      "says": "eine kurze gesicherte Stelle",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 8.5,
@@ -7349,7 +7520,13 @@
      "from_at": [
       47.09451,
       9.9806
-     ]
+     ],
+     "grade_source": {
+      "name": "montafon.at",
+      "url": "https://touren.montafon.at/de/tour/wanderung/montafoner-huettenrunde-silbertal-bis-wormser-huette/9410941/",
+      "says": "mittel",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 20.0,
@@ -7450,7 +7627,13 @@
         10.1165
        ]
       }
-     ]
+     ],
+     "grade_source": {
+      "name": "montafon.at",
+      "url": "https://www.montafon.at/en/hut-tour-silvretta-madlenerhaus-to-wiesbadener-hut_vc5100",
+      "says": "moderate",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 10.4,
@@ -7499,7 +7682,13 @@
         10.01489
        ]
       }
-     ]
+     ],
+     "grade_source": {
+      "name": "montafon.at",
+      "url": "https://touren.montafon.at/de/tour/wanderung/montafoner-huettenrunde-saarbruecker-huette-bis-tuebinger-huette/8180322/",
+      "says": "mittel",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 11.9,
@@ -7542,7 +7731,13 @@
      "to_at": [
       46.97212,
       9.91845
-     ]
+     ],
+     "grade_source": {
+      "name": "montafon.at",
+      "url": "https://touren.montafon.at/de/tour/wanderung/montafoner-huettenrunde-tuebinger-huette-bis-gargellen/12946507/",
+      "says": "mittel",
+      "checked": "2026-12-20"
+     }
     }
    ],
    "_note": "Rank 3 in Vorarlberg: the Verwall and Silvretta half of the Montafoner Hüttenrunde, from Silbertal to Gargellen, where the Rätikon half (rank 1) starts. Stage 2 is the same walk as stage 1 of the Verwallrunde.",
