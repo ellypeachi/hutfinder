@@ -471,6 +471,8 @@ export const de = {
   "page.trail.glacier": "Gletscherquerung",
   "page.trail.srcAlpine": "Seil- und Gletscherstellen",
   "page.trail.srcPasses": "Übergänge",
+  "page.trail.summerNote": "Gehzeiten und Route gelten für den Sommer, bei trockenen, schneefreien Wegen. Nasser Fels, Altschnee oder Eis machen jede Etappe schwerer, und im Winter braucht es Erfahrung und Ausrüstung fürs Winterbergsteigen.",
+  "page.trail.safetyLink": "Sicherheit und Haftung",
   "page.trail.srcNote": "Gehzeiten ohne Pausen. Wege ändern sich: Frag vor dem Aufbruch bei der Hütte nach.",
   "page.trail.afterEnd": "nach deinem Enddatum",
   "page.trail.noTrail": "Von {a} bis {b} ist es an einem Tag zu weit.",

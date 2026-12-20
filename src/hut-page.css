@@ -1692,4 +1692,7 @@ html.hp-locked { overflow: hidden; }
 .hp-hikef-row .hp-pills { min-height: 40px; }
 @media (max-width: 560px) { .hp-book-head .hp-name { font-size: 28px; line-height: 1.12; } }
 /* A trail's heads-up (data/trails.json "notices"): its own paragraph under the description. */
+/* Under a trail's figures, all year: they're for summer, with a link to the imprint's safety section (Elly, 21 Dec). */
+.hp-season-note { margin: 0; max-width: 440px; font-size: 13.5px; line-height: 1.45; color: var(--ink-soft); }
+.hp-season-note a { color: inherit; }
 .hp-summary.hp-trail-notice { margin-top: 10px; }

@@ -475,6 +475,8 @@ export const en = {
   "page.trail.glacier": "Glacier crossing",
   "page.trail.srcAlpine": "rope and glacier sections",
   "page.trail.srcPasses": "passes",
+  "page.trail.summerNote": "Walking times and the route are for summer, on dry, snow-free paths. Wet rock, old snow or ice make every stage harder, and in winter these routes need winter mountaineering skills and gear.",
+  "page.trail.safetyLink": "Safety and liability",
   "page.trail.srcNote": "Times are without breaks. Paths change: ask the hut before you set off.",
   "page.trail.afterEnd": "after your end date",
   "page.trail.noTrail": "No trail from {a} to {b} in a day.",

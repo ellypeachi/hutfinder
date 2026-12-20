@@ -256,6 +256,14 @@ Before styling anything new there, find the nearest thing on those boards and co
   against the guide (the waypoints it used are in trail_geo.json), then merge. `{"job": "terrain"}` refreshes only
   the terrain of existing lines. The 26 trails of 19 Dec got their `via` from their checked lines (`vias`), and `check`
   redraws a trail through its `via` and compares the km without writing anything: run it after changing a `via`. Nothing in that action ever pushes to main.
+- **Ratings and rope / glacier notes are OFF the site (Elly, 21 Dec: to be safe on liability).** `SHOW_GRADES = false`
+  in scripts/build_hut_pages.mjs hides them everywhere: the stage lines ("Intermediate · Rope-secured sections"), the
+  sources line, Plan a trip / B3 and the page scripts' strings. Keep collecting and keeping the data exactly as below
+  (`grade`, `grade_source`, `alpine`, `alpine_source`, `alpine_note`, hut_links `grade`) so they can come back by
+  flipping the switch, but show none of it until Elly says so. Hazard boxes (cables, snow, variants: the Wiener
+  Höhenweg 4 mockup of 20 Dec) wait for the same decision. Each trail page instead has, under its figures, all year:
+  "Walking times and the route are for summer, on dry, snow-free paths…" linking to the imprint's "Hiking routes and
+  safety" (#safety, German #sicherheit), which says Hüttenfinder doesn't rate difficulty. Change those together.
 - Sources on trail pages (Elly, 20 Dec): official sources first for the stage plan (`stages_source`), the colours and
   rope/glacier warnings — alpenvereinaktiv.com, Alpenverein brochures and articles, the regional tourist boards
   (tirol.at, kaernten.at, steiermark.com, salzkammergut.at, wieneralpen.at, montafon.at …). Bergwelten only where none

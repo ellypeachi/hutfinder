@@ -210,8 +210,15 @@ const esc = (s) =>
 const pct = (v) => `${+v.toFixed(2)}%`
 /* What the guides say a stage has, in words: "Rope-secured sections · Glacier crossing", or the stage's
    own alpine_note when the guide gives a choice of ways. Empty when no guide says either. */
+/* Difficulty ratings (blue, red, black) and the rope / glacier notes are off the site (Elly, 21 Dec: to be
+   safe on liability). Their data stays in data/trails.json (grade, grade_source, alpine, alpine_source,
+   alpine_note) and data/hut_links.json (grade), and all the code that shows them: set this to true to show
+   them again on the trail pages' stage lines and sources line and in the planners (Plan a trip, B3). */
+const SHOW_GRADES = false
+// The page scripts' strings for them, left out while they're off.
+const gradeKey = (k) => !SHOW_GRADES && /^page\.trail\.(grade\.|rope$|glacier$)/.test(k)
 const alpineText = (L, st) =>
-  !st || !st.alpine ? '' : st.alpine_note ? st.alpine_note[L.lang] || st.alpine_note.en : st.alpine.map((k) => L.t(`page.trail.${k}`)).join(' · ')
+  !SHOW_GRADES || !st || !st.alpine ? '' : st.alpine_note ? st.alpine_note[L.lang] || st.alpine_note.en : st.alpine.map((k) => L.t(`page.trail.${k}`)).join(' · ')
 
 const ICON = {
   phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
@@ -1610,12 +1617,12 @@ function planData() {
         km: s.km,
         f: [minutesOf(s.time), s.up, s.down, 0],
         r: back <= MAX_WALK_MIN ? [back, s.down, s.up, 1] : null,
-        g: s.grade || null,
+        g: SHOW_GRADES ? s.grade || null : null,
         t: t.slug,
         n: i + 1,
         line,
         hs,
-        ...(s.alpine ? { al: s.alpine, ...(s.alpine_note ? { an: s.alpine_note } : {}) } : {}),
+        ...(SHOW_GRADES && s.alpine ? { al: s.alpine, ...(s.alpine_note ? { an: s.alpine_note } : {}) } : {}),
       })
     })
   }
@@ -1637,7 +1644,7 @@ function planData() {
     const f = dir(l.a, l.b, l.up, l.down, l.time_ab)
     const r = dir(l.b, l.a, l.down, l.up, l.time_ba)
     if (!f && !r) continue
-    links.push({ a: l.a, b: l.b, km: l.km, f, r, g: l.grade || null, t: null, n: null, line: l.line, hs: l.heights, ...(l.alpine ? { al: l.alpine } : {}) })
+    links.push({ a: l.a, b: l.b, km: l.km, f, r, g: SHOW_GRADES ? l.grade || null : null, t: null, n: null, line: l.line, hs: l.heights, ...(SHOW_GRADES && l.alpine ? { al: l.alpine } : {}) })
   }
   const ids = new Set(links.flatMap((l) => [l.a, l.b]))
   const hutsOut = {}
@@ -1773,7 +1780,9 @@ function trailPage(L, t, assets) {
       ['page.trail.ascent', `↑ ${m(d.up)}`],
       ['page.trail.descent', `↓ ${m(d.down)}`],
     ].map(([k, v]) => `<div><dt>${esc(L.t(k))}</dt><dd>${esc(v)}</dd></div>`).join('') +
-    `</dl>`
+    `</dl>` +
+    // All year: the figures are for summer, with the imprint's safety section (Elly, 21 Dec).
+    `<p class="hp-season-note">${esc(L.t('page.trail.summerNote'))} <a href="/imprint/#${L.lang === 'de' ? 'sicherheit' : 'safety'}">${esc(L.t('page.trail.safetyLink'))}</a></p>`
 
   // Heads-ups from an official source (a closed section, a detour), each with its source.
   const notices = (t.notices || [])
@@ -1800,7 +1809,7 @@ function trailPage(L, t, assets) {
   const wayOf = new Map((t.ways_up || []).map((w) => [w.hut, w]))
   // A stage's difficulty in Austria's trail colours (data/trails.json, from tirol.at): a dot in
   // the colour and the word.
-  const grade = (g) => (g ? `<span class="hp-grade is-${g}"><i aria-hidden="true"></i>${esc(L.t(`page.trail.grade.${g}`))}</span> · ` : '')
+  const grade = (g) => (SHOW_GRADES && g ? `<span class="hp-grade is-${g}"><i aria-hidden="true"></i>${esc(L.t(`page.trail.grade.${g}`))}</span> · ` : '')
   // What the guides say a stage has: rope-secured sections, a glacier (alpine_source in data/trails.json: one
   // source, or a list when the rope and the glacier come from different guides).
   const alpine = (st) => alpineText(L, st)
@@ -1889,10 +1898,10 @@ function trailPage(L, t, assets) {
       waySources.length ? `${esc(L.t('page.trail.srcWays'))} ${waySources.map(([nm, u]) => src(nm, u)).join(', ')}` : '',
       // Difficulty: each stage's own grade_source where it has one, else the trail's (one link per source name).
       // A stage's grade_source may be a list when two official pages cover its parts (Elly, 20 Dec).
-      t.grades_source || t.stages.some((st) => st.grade_source)
+      SHOW_GRADES && (t.grades_source || t.stages.some((st) => st.grade_source))
         ? `${esc(L.t('page.trail.srcGrades'))} ${[...new Map([...t.stages.flatMap((st) => [].concat(st.grade_source || [])), ...(t.grades_source && t.stages.some((st) => st.grade && !st.grade_source) ? [t.grades_source] : [])].map((g) => [g.name, g.url])).entries()].map(([nm, u]) => src(nm, u)).join(', ')}`
         : '',
-      t.stages.some((st) => st.alpine)
+      SHOW_GRADES && t.stages.some((st) => st.alpine)
         ? `${esc(L.t('page.trail.srcAlpine'))} ${[...new Map(t.stages.filter((st) => st.alpine).flatMap((st) => [].concat(st.alpine_source)).map((a) => [a.name, a.url])).entries()].map(([nm, u]) => src(nm, u)).join(', ')}`
         : '',
       (t.alternatives || []).length
@@ -1919,7 +1928,7 @@ function trailPage(L, t, assets) {
         closed: closedOf(h),
         reno: h.closed_reason === 'renovation' && closedOf(h) ? { range: (h.closed || []).find(([, b]) => b >= TODAY) || null, text: renovationText(L, h, ((h.closed || []).find(([, b]) => b >= TODAY) || [])[0] || TODAY) } : null,
         way: w ? { km: km1(w.km), t: w.time, from: w.from[L.lang] } : null,
-        stage: { km: t.stages[i].km, t: t.stages[i].time, up: t.stages[i].up, down: t.stages[i].down, g: t.stages[i].grade || null, al: alpineText(L, t.stages[i]) || null },
+        stage: { km: t.stages[i].km, t: t.stages[i].time, up: t.stages[i].up, down: t.stages[i].down, g: SHOW_GRADES ? t.stages[i].grade || null : null, al: alpineText(L, t.stages[i]) || null },
       }
     }),
     // Huts off the trail to sleep at instead of a night (data/trails.json), suggested when that night is full.
@@ -1964,7 +1973,7 @@ function trailPage(L, t, assets) {
     people: 2,
     maxPeople: 12,
     trip,
-    strings: Object.fromEntries(TRAIL_CLIENT.map((k) => [k, DICTS[L.lang][k] ?? en[k]])),
+    strings: Object.fromEntries(TRAIL_CLIENT.filter((k) => !gradeKey(k)).map((k) => [k, DICTS[L.lang][k] ?? en[k]])),
   }
   // On a phone the room types are the hut pages' short names (Dorm, Shared, Private), so all four fit on one line.
   const roomPill = (v, label, on, short = label) =>
@@ -2339,7 +2348,7 @@ function planPage(L, assets) {
     fullNames: L.lang === 'de',
     // The trail's own name in German, its English name in English (Elly, 20 Dec: the pills in Plan a trip).
     trails: Object.fromEntries(TRAILS.map((t) => [t.slug, L.lang === 'de' ? t.name : t.name_en || t.name])),
-    strings: Object.fromEntries(PLAN_CLIENT.map((k) => [k, DICTS[L.lang][k] ?? en[k]])),
+    strings: Object.fromEntries(PLAN_CLIENT.filter((k) => !gradeKey(k)).map((k) => [k, DICTS[L.lang][k] ?? en[k]])),
   }
   const roomPill = (v, label, on, short = label) =>
     `<button type="button" class="hf-tap hf-pill hp-pill" data-room="${v}" aria-pressed="${on}">` +
