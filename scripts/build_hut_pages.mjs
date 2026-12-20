@@ -92,7 +92,7 @@ const only = !ALL && exists('data/hut_pages.json') ? new Set(readJSON('data/hut_
 const textOf = (h) => (h.hr_hut_id != null ? texts[String(h.hr_hut_id)] : null)
 const hasOwnText = (h) => {
   const e = textOf(h)
-  return !!e && HUT_TEXT_LANGS.some((c) => e[c])
+  return !!e && HUT_TEXT_LANGS.some((c) => e[c] && !(e.translated || []).includes(c))
 }
 // A hut's closures checked by hand (data/overrides.json: its own "closed" ranges and its
 // seasons' gaps), still to come, for the trail and Plan a hike pages: a night inside one
@@ -494,7 +494,7 @@ const seasonOf = (L, h) => (h.seasons ? seasonText(h.seasons, { t: L.t, locale: 
 // The hut's own message in the booking form, as a paragraph under "Free beds".
 const hutNoteHTML = (L, h) => {
   const n = noteOf(recOf(h), L.lang)
-  return n ? `<p class="hp-hut-note"><b>${esc(L.t('note.heading'))}:</b> <span lang="${n.lang}">${esc(n.text)}</span></p>` : ''
+  return n ? `<p class="hp-hut-note"><b>${esc(L.t(n.ours ? 'note.headingOurs' : 'note.heading'))}:</b> <span lang="${n.lang}">${esc(n.text)}</span></p>` : ''
 }
 const seasonHTML = (s) => `<b>${esc(`${s.title}.`.replace(/\.\.$/, '.'))}</b>${s.details ? ` ${esc(s.details)}` : ''}`
 const fmtISO = (s) => s.split('-').reverse().join('.')
@@ -665,8 +665,9 @@ function plainParas(html) {
     .filter(Boolean)
 }
 
-/* The hut's own text in this language, or else in the first language the hut
-   wrote one in, labelled as such. Our own translations (nl, cs) are not used. */
+/* The hut's own text in this language, or else our translation of it into this
+   language (Elly, 20 Dec: an English page shows English), labelled as ours; only
+   without either, the first language the hut wrote one in, labelled as such. */
 /* The hut's own text, folded into the intro behind "View more information".
    It opens above the button, so "Show less" ends up under the text. It is in
    the HTML either way, so search engines read it; without JavaScript it is
@@ -675,11 +676,14 @@ function moreInfo(L, h) {
   const e = textOf(h)
   if (!e) return ''
   const ours = e.translated || []
-  const code = e[L.lang] && !ours.includes(L.lang) ? L.lang : HUT_TEXT_LANGS.find((c) => e[c] && !ours.includes(c))
+  const own = HUT_TEXT_LANGS.find((c) => e[c] && !ours.includes(c))
+  const code = e[L.lang] ? L.lang : own
   if (!code) return ''
   const paras = plainParas(e[code])
   if (!paras.length) return ''
-  const note = code === L.lang ? L.t('page.descSource') : L.t('page.descSourceIn', { language: L.langName(code) })
+  const note = ours.includes(code)
+    ? L.t('page.descTranslated', { language: L.langName(own) })
+    : code === L.lang ? L.t('page.descSource') : L.t('page.descSourceIn', { language: L.langName(own) })
   const langAttr = code === L.lang ? '' : ` lang="${code}"`
   return (
     `<div class="hp-info"><div class="hp-info-body" id="hut-info"><div${langAttr}>${paras.map((p) => `<p>${esc(p)}</p>`).join('')}</div><p class="hp-source">${esc(note)}</p></div>` +
@@ -983,10 +987,10 @@ const CLIENT_STRINGS = [
   // the hut pop-up
   'avail.nextFree', 'avail.none', 'avail.noneUntil', 'book.online', 'book.aria', 'call.label', 'call.aria', 'band.notBookable',
   'contact.website', 'contact.websiteAria', 'contact.email', 'contact.emailAria',
-  'detail.closeAria', 'detail.hutPageAria', 'detail.description', 'detail.readMore', 'detail.showLess',
+  'detail.closeAria', 'detail.hutPageAria', 'detail.description', 'detail.readMore', 'detail.showLess', 'detail.translatedNote',
   'detail.priceList', 'detail.priceListAria', 'page.nextFree.priv',
   // the winter room and the opening season
-  'avail.nextFreeWinter', 'avail.winterNote', 'avail.winterSome', 'bucket.winter', 'season.heading', 'note.heading',
+  'avail.nextFreeWinter', 'avail.winterNote', 'avail.winterSome', 'bucket.winter', 'season.heading', 'note.heading', 'note.headingOurs',
 ]
 /* What the hut pop-up on a region page shows, as in the app's pop-up: the
    photo, the name (linking to the hut page), how to reach the hut, every tag
@@ -999,9 +1003,9 @@ function popData(L, h) {
   // The opening season, worded here so the page script needs no season rules.
   const season = seasonOf(L, h)
   if (season) o.s = [season.title, season.details]
-  // The hut's own message in the booking form: [text, its language].
+  // The hut's own message in the booking form: [text, its language, 1 when it's our translation].
   const hutNote = noteOf(recOf(h), L.lang)
-  if (hutNote) o.n = [hutNote.text, hutNote.lang]
+  if (hutNote) o.n = hutNote.ours ? [hutNote.text, hutNote.lang, 1] : [hutNote.text, hutNote.lang]
   // The credit as on the hut page: plain to look at, but the photographer links
   // to the photo on Commons and the licence to its terms. HTML, made here.
   if (ph && ph.full) {
@@ -1966,9 +1970,10 @@ function trailPage(L, t, assets) {
     roomPill('2', L.t('bucket.priv'), false, L.t('page.short.priv')) +
     `</div></div>` +
     `<button type="button" class="hp-linkbtn hp-barclear hf-tap-min" data-clear hidden>${esc(L.t('date.clear'))}</button></div>` +
-    (offline ? `<label class="hp-offline"><input type="checkbox" data-offline checked> ${esc(L.t('page.trail.inclOffline'))}</label>` : '') +
     `<div class="hp-pick" role="dialog" aria-label="${esc(L.t('page.trail.pickStart'))}" data-cal hidden></div>` +
-    `<script type="application/json">${JSON.stringify(tripConfig).replace(/</g, '\\u003c')}</script></section>`
+    `<script type="application/json">${JSON.stringify(tripConfig).replace(/</g, '\\u003c')}</script></section>` +
+    // Under the bar, not in it, so the bar stays one row (Elly, 20 Dec).
+    (offline ? `<label class="hp-offline"><input type="checkbox" data-offline checked> ${esc(L.t('page.trail.inclOffline'))}</label>` : '')
 
   // The huts in walking order on the hut pages' map (src/hutmap.js), numbered by stage,
   // with the trail's line where data/trail_geo.json has it.
@@ -2332,9 +2337,9 @@ function planPage(L, assets) {
     roomPill('2', L.t('bucket.priv'), false, L.t('page.short.priv')) +
     `</div></div>` +
     `<button type="button" class="hp-linkbtn hp-barclear hf-tap-min" data-clear hidden>${esc(L.t('date.clear'))}</button></div>` +
-    `<label class="hp-offline"><input type="checkbox" data-offline checked> ${esc(L.t('page.trail.inclOffline'))}</label>` +
     `<div class="hp-pick" role="dialog" aria-label="${esc(L.t('page.trail.pickStart'))}" data-cal hidden></div>` +
-    `<script type="application/json">${JSON.stringify(cfg).replace(/</g, '\\u003c')}</script></section>`
+    `<script type="application/json">${JSON.stringify(cfg).replace(/</g, '\\u003c')}</script></section>` +
+    `<label class="hp-offline"><input type="checkbox" data-offline checked> ${esc(L.t('page.trail.inclOffline'))}</label>`
   const mapCol =
     `<div class="hp-trailmap"><div class="hp-mapbox hp-planmap" data-planmap role="region" aria-label="${esc(L.t('page.plan.mapAria'))}">` +
     `<div class="hp-map"></div>` +

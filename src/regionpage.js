@@ -256,10 +256,10 @@ export function init(root) {
       el.setAttribute('aria-expanded', String(active))
     }
     dclear.hidden = !st.from && !st.to
+    // As the app: with both dates picked the fields show them, so no line repeats them (Elly, 20 Dec).
     const n = st.from && st.to ? nightsOf().length : 0
-    dstatus.innerHTML = n
-      ? `<strong>${escHTML(t('date.nights', { count: n, n }))}</strong> · ${fmt(st.from)}–${fmt(st.to)}`
-      : escHTML(st.from ? t('date.checkInPending', { date: fmt(st.from) }) : t('date.noDates'))
+    dstatus.hidden = !!n
+    dstatus.textContent = n ? '' : st.from ? t('date.checkInPending', { date: fmt(st.from) }) : t('date.noDates')
   }
 
   // The month grids, built when the calendar opens or changes month.
@@ -349,8 +349,10 @@ export function init(root) {
   dclear.addEventListener('click', () => {
     st.from = st.to = ''
     cal.mode = 'start'
-    closeCal('start')
-    update()
+    // The calendar is usually shut here (this weekend's page starts with its dates
+    // picked), and closeCal does nothing then: redraw the fields either way.
+    if (cal.open) closeCal('start')
+    else { drawFields(); fields.start.focus({ preventScroll: true }) }
   })
   calEl.addEventListener('click', (e) => {
     const step = e.target.closest('[data-step]')
@@ -513,9 +515,13 @@ export function init(root) {
     const code = e && [pageLang, 'en', ...TEXT_LANGS].find((c) => e[c])
     const text = code ? plain(e[code]) : ''
     if (!text) return ''
+    // Ours, not the hut's (build_hut_texts.py): said under it, as in the app.
+    const ours = (e.translated || []).includes(code)
     return (
       `<div><div class="hf-label">${escHTML(t('detail.description'))}</div><div class="hf-desc-wrap">` +
-      `<p class="hf-desc"${code !== pageLang ? ` lang="${code}"` : ''}><button type="button" class="hf-more" aria-expanded="false"><span>${escHTML(t('detail.readMore'))}</span></button>${escHTML(text)}</p></div></div>`
+      `<p class="hf-desc"${code !== pageLang ? ` lang="${code}"` : ''}><button type="button" class="hf-more" aria-expanded="false"><span>${escHTML(t('detail.readMore'))}</span></button>${escHTML(text)}</p></div>` +
+      (ours ? `<p class="hf-translated">${escHTML(t('detail.translatedNote'))}</p>` : '') +
+      `</div>`
     )
   }
   // Not bookable online: the phone number is the next step, so it is the button.
@@ -554,7 +560,7 @@ export function init(root) {
     if (o.s)
       body += `<div><div class="hf-label">${escHTML(t('season.heading'))}</div><div class="hf-season-title">${escHTML(o.s[0])}</div>${o.s[1] ? `<div class="hf-season-details">${escHTML(o.s[1])}</div>` : ''}</div>`
     // The hut's own message in the booking form: [text, language].
-    if (o.n) body += `<div><div class="hf-label">${escHTML(t('note.heading'))}</div><p class="hf-hut-note" lang="${o.n[1]}">${escHTML(o.n[0])}</p></div>`
+    if (o.n) body += `<div><div class="hf-label">${escHTML(t(o.n[2] ? 'note.headingOurs' : 'note.heading'))}</div><p class="hf-hut-note" lang="${o.n[1]}">${escHTML(o.n[0])}</p></div>`
     body += descHTML(o)
     if (o.book) {
       // The free beds of the picked nights, or else the next free date.

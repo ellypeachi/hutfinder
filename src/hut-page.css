@@ -1062,7 +1062,10 @@ html.hp-locked { overflow: hidden; }
 .hp-stepper button:disabled { color: var(--hair); cursor: default; }
 @media (pointer: coarse) { .hp-stepper button { width: 44px; height: 42px; } }
 .hp-stepper output { min-width: 44px; text-align: center; font-size: 14.5px; font-weight: 600; }
-.hp-offline { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; font-size: 14px; cursor: pointer; }
+/* Under the bar, outside it (Elly, 20 Dec): like the bar, only once the script runs. */
+.hp-offline { display: none; align-items: center; gap: 10px; align-self: flex-start; min-height: 24px; margin-top: -8px; font-size: 14px; cursor: pointer; }
+@media (pointer: coarse) { .hp-offline { min-height: 44px; margin-top: -10px; } }
+.hp-js .hp-offline { display: inline-flex; }
 .hp-offline input { width: 18px; height: 18px; margin: 0; flex-shrink: 0; accent-color: var(--blue); }
 
 /* The calendar, as A2's: white, two months, the range's ends rounded. */
@@ -1090,7 +1093,7 @@ html.hp-locked { overflow: hidden; }
   .hp-rooms { flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px; }
   .hp-rooms::-webkit-scrollbar { display: none; }
   .hp-tripbar .hp-pill { flex: none; }
-  .hp-offline { display: flex; min-height: 44px; }
+  .hp-js .hp-offline { display: flex; min-height: 44px; }
 }
 
 /* ---- the map on the left, staying in view; the trip on the right ---- */
@@ -1321,8 +1324,13 @@ html.hp-locked { overflow: hidden; }
 @media (pointer: coarse) { .hp-addnight { min-height: 44px; } }
 .hp-addnight:hover { border-color: var(--ink); }
 .hp .hp-bookall { align-self: flex-start; justify-content: center; text-align: center; white-space: normal; }
-/* Under the list, Add night, Review and book and the lines below them start where the cards do. */
-.hp-trip > .hp-addnight, .hp .hp-trip > .hp-bookall, .hp-trip > .hp-trip-asof, .hp-trip > .hp-trail-source { margin-left: 36px; }
+/* Under the list, Add night, Review and book and the lines below them start where the cards do.
+   Plan a trip keeps its trip in one more box ([data-plan-trip]), laid out the same way. */
+.hp-planpage [data-plan-trip] { display: flex; flex-direction: column; gap: 10px; }
+.hp-trip > .hp-addnight, .hp .hp-trip > .hp-bookall, .hp-trip > .hp-trip-asof, .hp-trip > .hp-trail-source,
+[data-plan-trip] > .hp-addnight, .hp [data-plan-trip] > .hp-bookall, [data-plan-trip] > .hp-trip-asof,
+.hp [data-plan-trip] > .hp-restart, [data-plan-trip] > .hp-trail-source { margin-left: 36px; }
+.hp [data-plan-trip] > .hp-restart { padding-left: 0; }
 
 /* ---- Plan a trip (/en/plan/, B3): the trail page's parts, plus the first hut and the next night's huts ---- */
 /* Its parts come and go with the trip: hidden means hidden, whatever their own display. */

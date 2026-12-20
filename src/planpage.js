@@ -124,7 +124,7 @@ export function init(root) {
   const more = root.querySelector('[data-people="1"]')
   const roomPills = [...root.querySelectorAll('[data-room]')]
   const calEl = root.querySelector('[data-cal]')
-  const offline = root.querySelector('[data-offline]')
+  const offline = document.querySelector('[data-offline]') // under the bar, outside it
   const clearAll = root.querySelector('[data-clear]')
   const page = document.querySelector('[data-planpage]')
   const startBox = page.querySelector('[data-plan-start]')

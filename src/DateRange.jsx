@@ -400,20 +400,13 @@ export default function DateRange({
         </div>
       )}
 
-      <p style={{ margin: "0.5rem 0 0", fontSize: "0.8rem", color: "var(--ink-soft)" }}>
-        {nights > 0 ? (
-          <>
-            <strong style={{ color: "var(--ink)" }}>
-              {t("date.nights", { count: nights, n: nights })}
-            </strong>
-            {` · ${fmt(start)}–${fmt(end)}`}
-          </>
-        ) : start ? (
-          t("date.checkInPending", { date: fmt(start) })
-        ) : (
-          t("date.noDates")
-        )}
-      </p>
+      {/* With both dates picked the fields already show them, so no line
+          repeats them (Elly, 20 Dec). */}
+      {nights > 0 ? null : (
+        <p style={{ margin: "0.5rem 0 0", fontSize: "0.8rem", color: "var(--ink-soft)" }}>
+          {start ? t("date.checkInPending", { date: fmt(start) }) : t("date.noDates")}
+        </p>
+      )}
     </div>
   );
 }

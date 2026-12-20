@@ -75,6 +75,7 @@ export const de = {
   "avail.renovation": "Wegen Renovierung geschlossen bis {month}",
   "season.heading": "Öffnungszeiten",
   "note.heading": "Hinweis der Hütte",
+  "note.headingOurs": "Hinweis der Hütte, unsere Übersetzung",
   "season.openUntil": "Geöffnet bis {date}",
   "season.next.summer": "Sommersaison {range}",
   "season.next.winter": "Wintersaison {range}",
@@ -98,7 +99,6 @@ export const de = {
   "page.short.winter": "Winterraum",
   "avail.notLoaded": "availability.json wurde nicht geladen — führe fetch_availability.py aus",
   "avail.asOf": "Verfügbarkeit vom {time}",
-  "avail.nightsPrefix": "{n} Nächte · ",
 
   // ---------- Buchen und Kontakt ----------
   "book.online": "Online buchen →",
@@ -176,6 +176,7 @@ export const de = {
   "count.huts": "{n} Hütten",
   "count.ofHuts": " von {n} Hütten",
   "count.unlistedTail": " · {n} ohne Angabe",
+  "count.rangeTail": " vom {range}",
   "count.roomFirst": " · {n} mit {rooms} zuerst",
   "count.noneKnown": " · keine bekannt mit {rooms}",
 
@@ -310,6 +311,7 @@ export const de = {
   "page.nextMonth": "Nächster Monat, {month}",
   "page.descSource": "Quelle: Text der Hütte auf hut-reservation.org",
   "page.descSourceIn": "Quelle: Text der Hütte auf hut-reservation.org, auf {language}",
+  "page.descTranslated": "Unsere Übersetzung des Texts der Hütte auf hut-reservation.org, im Original auf {language}",
   "page.moreInfo": "Mehr Informationen anzeigen",
   "page.lessInfo": "Weniger anzeigen",
   "page.roomType": "Zimmerart",
@@ -592,7 +594,7 @@ export const de = {
   "page.plan.mapNote": "Gestrichelt: eine Tagesetappe zur nächsten Nacht",
   "page.plan.showAll": "Ganze Tour zeigen",
   "page.plan.restart": "Bei einer anderen Hütte starten",
-  "page.plan.sources": "Wege: die veröffentlichten Etappen; die anderen berechnet entlang",
+  "page.plan.sources": "Wege gemessen entlang",
   "page.trail.addNight": "+ Nacht {n} hinzufügen: {hut}, {date}",
   "page.trail.bookN": { one: "{n} Nacht prüfen und buchen", other: "{n} Nächte prüfen und buchen" },
   "page.trail.maxNights": "Der Weg endet nach {n} Nächten",

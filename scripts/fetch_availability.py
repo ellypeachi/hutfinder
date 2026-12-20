@@ -49,6 +49,11 @@ you pick dates:
   - "note": the hut's message there, per language ({"de": ..., "en": ...}),
     e.g. "Winterpause 2026/27" or what its winter room has. The pop-ups and
     hut pages show it as "Note from the hut".
+    Our translations into the site's other languages are added from
+    data/hut_note_translations.json, matched on the exact text they were made
+    from (SHA-256 of the hut's German), and listed in "note_ours". A note the
+    hut changes shows in its own words until it is translated again:
+    scripts/untranslated_notes.py lists those (Elly, 20 Dec).
   - A hut the booking system says is "not open to reservations" (locked) gets
     no free nights at all, whatever the calendar feed says.
 
@@ -58,6 +63,7 @@ ranges in data/overrides.json and the "closed" gaps in its seasons, each
 ("mon".."sun") it takes no overnight guests, whatever the calendar says.
 """
 
+import hashlib
 import http.cookiejar
 import json
 import re
@@ -169,7 +175,25 @@ def no_nights_on(h):
     return {WEEKDAYS.index(d) for d in h.get("closed_days") or [] if d in WEEKDAYS}
 
 
+NOTE_TR = ROOT / "data" / "hut_note_translations.json"
+SITE_LANGS = ("en", "de", "fr", "nl", "cs")
+
+
+def note_key(note):
+    """The text a note's translations are made from: its German, else its first language."""
+    src = note.get("de") or next(iter(note.values()))
+    return hashlib.sha256(src.encode("utf-8")).hexdigest()
+
+
+def with_translations(note, tr):
+    """The note plus our translations into the languages the hut didn't write, and which those are."""
+    t = tr.get(note_key(note)) or {}
+    ours = [c for c in SITE_LANGS if c not in note and t.get(c)]
+    return {**note, **{c: t[c] for c in ours}}, ours
+
+
 def main():
+    note_tr = json.loads(NOTE_TR.read_text(encoding="utf-8")) if NOTE_TR.exists() else {}
     huts = json.loads(HUTS.read_text(encoding="utf-8"))
 
     # per-hut: category-id -> bucket index, and bucket capacities
@@ -283,7 +307,10 @@ def main():
             hi = (f + timedelta(days=LATER_SPAN_DAYS)).isoformat()
             out_later[str(hid)] = {"days": {d: v for d, v in sorted(beyond.items()) if lo <= d <= hi}}
         if note:
+            note, ours = with_translations(note, note_tr)
             out[str(hid)]["note"] = note
+            if ours:
+                out[str(hid)]["note_ours"] = ours
             notes += 1
         ok += 1
         print(f"  ✓ {hid}: {len(days)} open days" + (f", {len(wr)} winter-room nights" if wr else "") + (" + note" if note else ""))

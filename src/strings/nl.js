@@ -74,6 +74,7 @@ export const nl = {
   "avail.renovation": "Gesloten voor renovatie tot {month}",
   "season.heading": "Openingsseizoen",
   "note.heading": "Bericht van de hut",
+  "note.headingOurs": "Bericht van de hut, onze vertaling",
   "season.openUntil": "Open tot {date}",
   "season.next.summer": "Zomerseizoen {range}",
   "season.next.winter": "Winterseizoen {range}",
@@ -96,8 +97,7 @@ export const nl = {
   "bucket.winter": "Winterruimte",
   "page.short.winter": "Winterruimte",
   "avail.notLoaded": "availability.json is niet geladen — voer fetch_availability.py uit",
-  "avail.asOf": "beschikbaarheid van {time}",
-  "avail.nightsPrefix": "{n} nachten · ",
+  "avail.asOf": "Beschikbaarheid van {time}",
 
   // ---------- boeken en contact ----------
   "book.online": "Online boeken →",
@@ -174,6 +174,7 @@ export const nl = {
   "count.huts": "{n} hutten",
   "count.ofHuts": " van {n} hutten",
   "count.unlistedTail": " · {n} niet vermeld",
+  "count.rangeTail": " van {range}",
   "count.roomFirst": " · {n} met {rooms} eerst",
   "count.noneKnown": " · geen bekend met {rooms}",
 

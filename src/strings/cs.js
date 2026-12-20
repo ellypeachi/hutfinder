@@ -78,6 +78,7 @@ export const cs = {
   "avail.renovation": "Zavřeno kvůli rekonstrukci (otevření: {month})",
   "season.heading": "Otevírací sezóna",
   "note.heading": "Zpráva od chaty",
+  "note.headingOurs": "Zpráva od chaty, náš překlad",
   "season.openUntil": "Otevřeno do {date}",
   "season.next.summer": "Letní sezóna {range}",
   "season.next.winter": "Zimní sezóna {range}",
@@ -100,8 +101,7 @@ export const cs = {
   "bucket.winter": "Zimní místnost",
   "page.short.winter": "Zimní místnost",
   "avail.notLoaded": "availability.json se nenačetl — spusťte fetch_availability.py",
-  "avail.asOf": "dostupnost k {time}",
-  "avail.nightsPrefix": "{n} nocí · ",
+  "avail.asOf": "Dostupnost k {time}",
 
   // ---------- rezervace a kontakt ----------
   "book.online": "Rezervovat online →",
@@ -186,6 +186,7 @@ export const cs = {
   "count.huts": "{n} chat",
   "count.ofHuts": " z {n} chat",
   "count.unlistedTail": " · {n} bez údajů",
+  "count.rangeTail": ", {range}",
   "count.roomFirst": " · {n} v této kategorii nejdřív",
   "count.noneKnown": " · žádná známá v této kategorii",
 

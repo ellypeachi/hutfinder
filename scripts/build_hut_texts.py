@@ -6,6 +6,8 @@ in every language the site shows.
 Where each language comes from:
   de, en, fr, it   the hut itself, via hut-reservation.org (build_hrs_catalog.py)
   nl, cs           our translations, data/note_translations.json
+  de, en, fr       also ours where the hut wrote none in that language (Elly,
+                   20 Dec: a page in English shows English, not the hut's German)
 
 A translation is only used while the text it was made from is still the text
 the hut is showing: each entry carries src_sha, the SHA-256 of that source. If
@@ -30,6 +32,7 @@ Writes public/hut_texts.json  (and data/note_translations.json with --stamp)
 
 import hashlib
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -39,8 +42,9 @@ HRS = ROOT / "data" / "hrs_huts.json"
 TRANS = ROOT / "data" / "note_translations.json"
 OUT = ROOT / "public" / "hut_texts.json"
 
-# ours, in the order the site falls back through them
-OURS = ("nl", "cs")
+# ours, in the order the site falls back through them: every language the site
+# shows, used only where the hut didn't write one itself
+OURS = ("en", "de", "fr", "nl", "cs")
 # the hut's own, most complete first: German is usually the original
 THEIRS = ("de", "en", "fr", "it")
 
@@ -51,7 +55,7 @@ def sha(text):
 
 def source_of(langs):
     """The text a translation is made from, and its language."""
-    for code in ("de", "en"):
+    for code in ("de", "en", "fr", "it"):
         if langs.get(code):
             return code, langs[code]
     return None, None
@@ -65,7 +69,7 @@ def main():
     trans = json.loads(TRANS.read_text(encoding="utf-8")) if TRANS.exists() else {}
 
     texts, stale, missing, stamped = {}, [], [], 0
-    per_lang = dict.fromkeys(THEIRS + OURS, 0)
+    per_lang = dict.fromkeys(THEIRS + OURS, 0)  # each language once
 
     for rec in records:
         hid = rec.get("hr_hut_id")
@@ -75,7 +79,8 @@ def main():
         if isinstance(notes, str):
             # a record from before the catalog kept every language
             notes = {"en": notes}
-        langs = {k: v for k, v in notes.items() if k in THEIRS and v}
+        # a "-" or an empty paragraph isn't a description
+        langs = {k: v for k, v in notes.items() if k in THEIRS and v and re.search(r"[^\W\d_]", re.sub(r"<[^>]+>", "", v))}
         if not langs:
             continue
 
@@ -85,7 +90,7 @@ def main():
         t = trans.get(str(hid)) or {}
         for code in OURS:
             text = (t.get(code) or "").strip()
-            if not text:
+            if not text or langs.get(code):
                 continue
             if stamp and not t.get("src_sha"):
                 t["src_sha"] = sha(src_text)
@@ -99,7 +104,7 @@ def main():
             done.append(code)
         if done:
             entry["translated"] = done
-        else:
+        if any(not entry.get(code) for code in OURS):
             missing.append((hid, rec.get("name")))
 
         for code in entry:
@@ -108,7 +113,7 @@ def main():
         texts[str(hid)] = entry
 
     print(f"{len(texts)} huts with a description")
-    for code in THEIRS + OURS:
+    for code in per_lang:
         print(f"  {code}: {per_lang[code]}")
     if stale:
         print(f"\n{len(stale)} translations no longer match the hut's text — redo these:")

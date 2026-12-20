@@ -78,6 +78,7 @@ export const en = {
   "avail.renovation": "Closed for renovations till {month}",
   "season.heading": "Opening season",
   "note.heading": "Note from the hut",
+  "note.headingOurs": "Note from the hut, our translation",
   "season.openUntil": "Open until {date}",
   "season.next.summer": "Summer season {range}",
   "season.next.winter": "Winter season {range}",
@@ -100,8 +101,7 @@ export const en = {
   "bucket.winter": "Winter room",
   "page.short.winter": "Winter room",
   "avail.notLoaded": "availability.json didn’t load — run fetch_availability.py",
-  "avail.asOf": "availability as of {time}",
-  "avail.nightsPrefix": "{n} nights · ",
+  "avail.asOf": "Availability as of {time}",
 
   // ---------- booking and contact ----------
   "book.online": "Book online →",
@@ -180,6 +180,7 @@ export const en = {
   "count.huts": "{n} huts",
   "count.ofHuts": " of {n} huts",
   "count.unlistedTail": " · {n} unlisted",
+  "count.rangeTail": " from {range}",
   "count.roomFirst": " · {n} with {rooms} first",
   "count.noneKnown": " · none known to have {rooms}",
 
@@ -314,6 +315,7 @@ export const en = {
   "page.nextMonth": "Next month, {month}",
   "page.descSource": "Source: the hut’s own text on hut-reservation.org",
   "page.descSourceIn": "Source: the hut’s own text on hut-reservation.org, in {language}",
+  "page.descTranslated": "Our translation of the hut’s own text on hut-reservation.org, written in {language}",
   "page.moreInfo": "View more information",
   "page.lessInfo": "Show less",
   "page.roomType": "Room type",
@@ -596,7 +598,7 @@ export const en = {
   "page.plan.mapNote": "Dashed: a day’s walk to the next night",
   "page.plan.showAll": "Show whole trip",
   "page.plan.restart": "Start from another hut",
-  "page.plan.sources": "Walks: the trails’ published stages; the others worked out along",
+  "page.plan.sources": "Walks measured along",
   "page.trail.addNight": "+ Add night {n}: {hut}, {date}",
   "page.trail.bookN": { one: "Review and book {n} night", other: "Review and book {n} nights" },
   "page.trail.maxNights": "The trail ends after {n} nights",

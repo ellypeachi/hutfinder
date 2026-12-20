@@ -110,5 +110,6 @@ export function noteOf(rec, lang) {
   if (!n) return null
   const pick = [lang, 'en', 'de', 'fr', 'it'].find((l) => n[l])
   if (!pick || n[pick].split(/\s+/).filter(Boolean).length < 3) return null
-  return { text: n[pick], lang: pick }
+  // ours: our translation (fetch_availability.py adds them, listed in note_ours), said in the heading
+  return { text: n[pick], lang: pick, ours: (rec.note_ours || []).includes(pick) }
 }

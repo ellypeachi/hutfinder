@@ -75,6 +75,7 @@ export const fr = {
   "avail.renovation": "Fermé pour rénovation jusqu’en {month}",
   "season.heading": "Saison d'ouverture",
   "note.heading": "Message du refuge",
+  "note.headingOurs": "Message du refuge, notre traduction",
   "season.openUntil": "Ouvert jusqu'au {date}",
   "season.next.summer": "Saison d'été {range}",
   "season.next.winter": "Saison d'hiver {range}",
@@ -97,8 +98,7 @@ export const fr = {
   "bucket.winter": "Refuge d'hiver",
   "page.short.winter": "Refuge d'hiver",
   "avail.notLoaded": "availability.json n'a pas été chargé — lancez fetch_availability.py",
-  "avail.asOf": "disponibilité au {time}",
-  "avail.nightsPrefix": "{n} nuits · ",
+  "avail.asOf": "Disponibilité au {time}",
 
   // ---------- réserver et contacter ----------
   "book.online": "Réserver en ligne →",
@@ -175,6 +175,7 @@ export const fr = {
   "count.huts": "{n} refuges",
   "count.ofHuts": " sur {n} refuges",
   "count.unlistedTail": " · {n} non indiqués",
+  "count.rangeTail": " du {range}",
   "count.roomFirst": " · {n} avec des {rooms} d'abord",
   "count.noneKnown": " · aucun connu avec des {rooms}",
 

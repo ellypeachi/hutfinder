@@ -704,7 +704,7 @@ export default function App() {
     const code = [lang, "en", ...HUT_TEXT_LANGS].find((c) => entry[c]);
     if (!code) return null;
     const ours = (entry.translated || []).includes(code);
-    const srcCode = ours ? HUT_TEXT_LANGS.find((c) => c !== code && entry[c]) : null;
+    const srcCode = ours ? HUT_TEXT_LANGS.find((c) => entry[c] && !(entry.translated || []).includes(c)) : null;
     return {
       text: entry[code],
       source: srcCode ? { code: srcCode, text: entry[srcCode] } : null,
@@ -1057,7 +1057,7 @@ export default function App() {
           ) : null}
           {hutNote ? (
             <div>
-              <div className="hf-label">{t("note.heading")}</div>
+              <div className="hf-label">{t(hutNote.ours ? "note.headingOurs" : "note.heading")}</div>
               <p className="hf-hut-note" lang={hutNote.lang}>
                 {hutNote.text}
               </p>
@@ -1223,8 +1223,6 @@ export default function App() {
     allRegionKeys.filter((r) => !REGION_ORDER.includes(r)).sort()
   );
 
-  const anyFilter =
-    region.length || type.length || warden || elev.length || assoc || showerOnly || bookableOnly || from || roomType || query;
   const anyNonDate =
     region.length || type.length || warden || elev.length || assoc || showerOnly || bookableOnly || roomType || query;
   const toggle = (arr, setArr, v) =>
@@ -1359,9 +1357,6 @@ export default function App() {
   const generated = avail && avail.generated ? fmtGenerated(avail.generated, locale) : null;
 
   const rangeLabel = from && to ? `${fmtISO(from)}–${fmtISO(to)}` : "";
-  const nightsLabel = nights.length
-    ? t("date.nights", { count: nights.length, n: nights.length })
-    : "";
 
   /* rangeLabel is empty until check-out is chosen, and with the shared
      calendar that half-filled state is on screen for as long as it takes to
@@ -1370,7 +1365,10 @@ export default function App() {
      the weight, the rest (countRest) stays quiet. With nothing narrowing the
      list it reads "1,524 huts", not "1524 of 1524 huts". countLine joins the
      two for the screen-reader announcement below. */
-  const rangeTail = `${rangeLabel ? `, ${rangeLabel}` : ""} · ${nightsLabel}`;
+  /* "0 huts with space from 27.05.2027–29.05.2027": the dates once, no nights
+     and no unlisted count (Elly, 20 Dec); the unlisted huts have their own
+     heading in the list. */
+  const rangeTail = rangeLabel ? t("count.rangeTail", { range: rangeLabel }) : "";
   const allShown = filtered.length === huts.length;
   const [countLead, countRest] =
     status !== "ready"
@@ -1380,9 +1378,7 @@ export default function App() {
         ? [t("count.unlistedHuts", { n: fmtN(filtered.length) }), rangeTail]
         : [
             t("count.withSpace", { n: fmtN(matchCount) }),
-            `${rangeTail}${
-              unlistedCount > 0 ? t("count.unlistedTail", { n: fmtN(unlistedCount) }) : ""
-            }`,
+            rangeTail,
           ]
       : [
           allShown ? t("count.huts", { n: fmtN(huts.length) }) : fmtN(filtered.length),
@@ -1783,7 +1779,6 @@ export default function App() {
               )}
               {generated && (
                 <div style={{ color: "var(--ink-soft)", fontSize: "0.72rem", marginTop: "0.35rem", width: "100%" }}>
-                  {nights.length > 1 ? t("avail.nightsPrefix", { n: nights.length }) : ""}
                   {t("avail.asOf", { time: generated })}
                 </div>
               )}
@@ -2148,7 +2143,9 @@ export default function App() {
               </div>
             )}
 
-            {anyFilter && (
+            {/* Only once something in More filters is set: dates aren't
+                cleared here, so with dates alone it would do nothing. */}
+            {moreCount > 0 && (
               <button
                 onClick={clearAll}
                 className="hf-tap"

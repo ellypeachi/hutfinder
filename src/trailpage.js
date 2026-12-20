@@ -118,7 +118,7 @@ export function init(root) {
   const sum = document.querySelector('[data-tripsum]')
   const sumEmpty = sum.textContent
   const note = document.querySelector('[data-tripnote]')
-  const offline = root.querySelector('[data-offline]')
+  const offline = document.querySelector('[data-offline]') // under the bar, outside it
   const asof = document.querySelector('[data-asof]')
   const addNight = document.querySelector('[data-addnight]')
   const bookAll = document.querySelector('[data-bookall]')
