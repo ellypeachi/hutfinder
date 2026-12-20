@@ -242,11 +242,15 @@ Before styling anything new there, find the nearest thing on those boards and co
   rope/glacier warnings — alpenvereinaktiv.com, Alpenverein brochures and articles, the regional tourist boards
   (tirol.at, kaernten.at, steiermark.com, salzkammergut.at, wieneralpen.at, montafon.at …). Bergwelten only where none
   of them covers it. `alpine_source` may be a list when the rope and the glacier come from different sources.
+  Check the valley's own tourist office (gosautal.net, nassfeld.at …) and alpenvereinaktiv.com tours of the whole round
+  before Bergwelten: Elly wants Bergwelten quoted as little as possible (20 Dec). A whole-round official rating beats
+  Bergwelten's rating of the stage. `grade_source` may be a list when two official pages cover a stage's parts; the
+  stage takes the colour of its hardest part.
 - Stage colours (Elly, 19 Dec): Austria's own rating first — the regional tourist board or alpenvereinaktiv.com
   (leicht blue, mittel red, schwer black) — and only where none rates the stage, Bergwelten's T-scale: T1 blue, T2–T3 red,
   T4+ black. Bergwelten's "schwer" alone is T3, not black. Each stage keeps its `grade_source` (name, url, what it says);
-  the sources line lists them. Kept on purpose (Elly, 20 Dec): Gosaukamm 2 stays black on Bergwelten's T4, though
-  salzkammergut.at rates it mittel; Karnischer Höhenweg 1, 2, 4 and 6 black per nassfeld.at. Routed walks (data/hut_links.json): OSM sac_scale the same way, a guide's rating where known.
+  the sources line lists them. Kept on purpose (Elly, 20 Dec): Gosaukamm 2 black per gosautal.net and
+  alpenvereinaktiv.com, though salzkammergut.at's BergeSeen D3 rates it mittel; Karnischer Höhenweg 1, 2, 4 and 6 black per nassfeld.at. Routed walks (data/hut_links.json): OSM sac_scale the same way, a guide's rating where known.
 
 ## Plan a hike (`/en/hikes/`, src/hikespage.js) follows the A1 board (Treks.dc.html)
 

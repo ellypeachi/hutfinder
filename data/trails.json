@@ -253,9 +253,10 @@
       "rope"
      ],
      "alpine_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/13271",
-      "checked": "2026-12-18"
+      "name": "tirol.at",
+      "url": "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/stubaier-hoehenweg-etappe-7",
+      "says": "mit Seil und Steigbügel gesicherter Kamin; seilversicherter Aufstieg zur Pramarnspitze",
+      "checked": "2026-12-20"
      },
      "via": []
     },
@@ -553,7 +554,13 @@
      "from_at": [
       47.15393,
       11.82451
-     ]
+     ],
+     "grade_source": {
+      "name": "tyrol.com",
+      "url": "https://tyrol.com/activities/sport/hiking/hiking-tours/finkenberg-hermann-hecht-weg-gamshuette",
+      "says": "medium (Finkenberg – Hermann-Hecht-Weg – Gamshütte)",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 14.0,
@@ -811,7 +818,7 @@
      "down": 320,
      "from_hut": "w141323531",
      "to_place": "Ahornbahn",
-     "grade": "red",
+     "grade": "blue",
      "via": [
       {
        "name": "Ahornsee",
@@ -824,7 +831,13 @@
      "to_at": [
       47.13656,
       11.8705
-     ]
+     ],
+     "grade_source": {
+      "name": "Deutscher Alpenverein",
+      "url": "https://magazin.alpenverein.de/files/broschueren/edelhuette_2010_17117.pdf",
+      "says": "einfache Wanderung (Ahornbahn – Edelhütte, Weg 514; Edelhütte brochure)",
+      "checked": "2026-12-20"
+     }
     }
    ],
    "stages_source": {
@@ -1180,9 +1193,10 @@
       "rope"
      ],
      "alpine_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/18667",
-      "checked": "2026-12-18"
+      "name": "Schladming-Dachstein",
+      "url": "https://www.schladming-dachstein.at/de/aktivitaeten/touren/Das-Klafferkessel-Seen-Hochplateau-7C-Schladminger-Tauern-H-C3-B6henweg-3A-Etappe-04_tour_6302",
+      "says": "kurze Seilsicherung bei der Klafferschneide",
+      "checked": "2026-12-20"
      },
      "grade_source": {
       "name": "alpenvereinaktiv.com",
@@ -1380,12 +1394,20 @@
       "says": "stellenweise ausgesetzter und gesicherter Pfad",
       "checked": "2026-12-20"
      },
-     "grade_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/36324",
-      "says": "T4 (no Austrian rating found)",
-      "checked": "2026-12-19"
-     },
+     "grade_source": [
+      {
+       "name": "gosautal.net",
+       "url": "https://www.gosautal.net/gosau/aktiv-urlaub-wandern-biken-and-co/wanderzeit/wanderrouten-auf-einen-blick/gosau/wandern-gosaukamm/",
+       "says": "Schwierigkeitsgrad: schwer, für Bergerfahrene (the round, with the Linzerweg from the Adamekhütte)",
+       "checked": "2026-12-20"
+      },
+      {
+       "name": "alpenvereinaktiv.com",
+       "url": "https://www.alpenvereinaktiv.com/de/tour/gosaukamm-umrundung/23775528/",
+       "says": "schwer (Gosaukamm-Umrundung)",
+       "checked": "2026-12-20"
+      }
+     ],
      "via": [
       {
        "name": "Reißgangsattel",
@@ -1929,9 +1951,10 @@
       "rope"
      ],
      "alpine_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/lechtaler-hoehenweg-etappe-4-von-der-ansbacher-huette-zur-memminger-huette",
-      "checked": "2026-12-18"
+      "name": "tirol.at",
+      "url": "https://www.tirol.at/reisefuehrer/sport/wandern/wandertouren/a-adlerweg-etappe-22-memminger-huette-ansbacher-huette",
+      "says": "Grießlscharte: steiler Kamin (seilversichert)",
+      "checked": "2026-12-20"
      },
      "grade_source": {
       "name": "tirol.at",
@@ -2090,7 +2113,13 @@
      "to_at": [
       47.24898,
       10.6934
-     ]
+     ],
+     "grade_source": {
+      "name": "tirol.at",
+      "url": "https://www.tirol.at/aktivitaeten/sport/wandern/wandertouren/drei-huetten-tour",
+      "says": "mittelschwierig (3-Hütten-Wanderung: Muttekopfhütte – Latschenhütte – Jägersteig – Untermarkter Alm)",
+      "checked": "2026-12-20"
+     }
     }
    ],
    "stages_source": {
@@ -2190,9 +2219,10 @@
       "rope"
      ],
      "alpine_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/lp/6-tage-im-groessten-naturpark-oesterreichs",
-      "checked": "2026-12-18"
+      "name": "Region Seefeld",
+      "url": "https://www.wanderdoerfer.at/tirol/wanderangebot/karwendel-hoehenweg/",
+      "says": "Freiunger Höhenweg: die Felsabschnitte sind mit Seilen versichert",
+      "checked": "2026-12-20"
      },
      "grade_source": {
       "name": "alpenvereinaktiv.com",
@@ -3070,12 +3100,12 @@
      "down": 570,
      "from_place": "Etmißl",
      "to_hut": "w86141335",
-     "grade": "red",
+     "grade": "blue",
      "grade_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/18062",
-      "says": "T3 (no Austrian rating found)",
-      "checked": "2026-12-19"
+      "name": "steiermark.com",
+      "url": "https://www.steiermark.com/de/Hochsteiermark/Urlaub-planen/Tourenportal/Etappe-02-BergZeitReise-Etmissl-Tragoess/Gruener-See-Sonnschienalm_tour_324738",
+      "says": "leicht (BergZeitReise Etappe 02: Etmißl – Sonnschienalm)",
+      "checked": "2026-12-20"
      },
      "via": [
       {
@@ -3324,6 +3354,20 @@
         47.68584,
         13.96254
        ]
+      }
+     ],
+     "grade_source": [
+      {
+       "name": "salzkammergut.at",
+       "url": "https://www.salzkammergut.at/oesterreich-tour/detail/430007774/bergeseen-trail-20-goessl-appelhaus.html",
+       "says": "mittel (BergeSeen Trail 20: the same path from the Elmgrube over the Abblaser to the Appelhaus)",
+       "checked": "2026-12-20"
+      },
+      {
+       "name": "salzkammergut.at",
+       "url": "https://www.salzkammergut.at/oesterreich-tour/detail/430008471/bergeseen-trail-p1-goessl-puehringerhuette.html",
+       "says": "mittel (BergeSeen Trail P1: Elmgrube – Pühringerhütte)",
+       "checked": "2026-12-20"
       }
      ]
     },
@@ -4236,7 +4280,7 @@
      "down": 0,
      "from_place": "Saalfelden",
      "to_hut": "n389786192",
-     "grade": "red",
+     "grade": "blue",
      "via": [
       {
        "name": "Wastl - Bründl",
@@ -4249,7 +4293,13 @@
      "from_at": [
       47.44835,
       12.85347
-     ]
+     ],
+     "grade_source": {
+      "name": "Deutscher Alpenverein",
+      "url": "https://www.alpenverein-muenchen-oberland.de/uploads/images/Wmqfy0xRI0eK9nsiOLdHiw/peter-wiechenthaler-huette.pdf",
+      "says": "Schwierigkeit leicht (from Bachwinkl; Sektion München & Oberland)",
+      "checked": "2026-12-20"
+     }
     },
     {
      "km": 6.9,
@@ -4548,9 +4598,10 @@
       "rope"
      ],
      "alpine_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/46850",
-      "checked": "2026-12-18"
+      "name": "mostviertel.at",
+      "url": "https://www.mostviertel.at/en/a-haute-route-4-etappe-habsburghaus-frein",
+      "says": "Bärenloch: Klettersteig oder Kaisersteig",
+      "checked": "2026-12-20"
      },
      "grade_source": {
       "name": "mostviertel.at",
@@ -6432,9 +6483,10 @@
       "rope"
      ],
      "alpine_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/37019",
-      "checked": "2026-12-18"
+      "name": "Nationalpark-Region Hohe Tauern Kärnten",
+      "url": "https://www.wanderdoerfer.at/kaernten/wanderweg/tauernhoehenweg/",
+      "says": "kurze seilversicherte Passage kurz vor dem Gipfel des Spielmanns",
+      "checked": "2026-12-20"
      },
      "grade_source": {
       "name": "alpenvereinaktiv.com",
@@ -6482,11 +6534,20 @@
       "rope",
       "glacier"
      ],
-     "alpine_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/37020",
-      "checked": "2026-12-18"
-     },
+     "alpine_source": [
+      {
+       "name": "Deutscher Alpenverein",
+       "url": "https://magazin.alpenverein.de/files/2207-tauernhoehenweg_ol.pdf",
+       "says": "mit dem Hocharn ein vergletscherter 3000er (Tauernhöhenweg brochure)",
+       "checked": "2026-12-20"
+      },
+      {
+       "name": "Bergwelten",
+       "url": "https://www.bergwelten.com/t/w/37020",
+       "checked": "2026-12-18",
+       "says": "rope"
+      }
+     ],
      "grade_source": {
       "name": "alpenvereinaktiv.com",
       "url": "https://www.alpenvereinaktiv.com/de/bewirtschaftete-huette/zittel-haus/6938487/",
@@ -6572,10 +6633,10 @@
        "checked": "2026-12-20"
       },
       {
-       "name": "Bergwelten",
-       "url": "https://www.bergwelten.com/t/w/37021",
-       "checked": "2026-12-18",
-       "says": "glacier"
+       "name": "Nationalpark-Region Hohe Tauern Kärnten",
+       "url": "https://www.wanderdoerfer.at/kaernten/wanderweg/tauernhoehenweg/",
+       "says": "kurze Gletscherüberschreitung",
+       "checked": "2026-12-20"
       }
      ],
      "grade_source": {
@@ -6894,27 +6955,18 @@
      "to_hut": "n301262877",
      "grade": "red",
      "alpine": [
-      "rope",
-      "glacier"
+      "rope"
      ],
      "alpine_note": {
       "en": "Rope-secured sections over the Hornscharte; the other way crosses the Gößnitzkees glacier",
       "de": "Seilversicherte Stellen über die Hornscharte; der andere Weg quert das Gößnitzkees"
      },
-     "alpine_source": [
-      {
-       "name": "alpenvereinaktiv.com",
-       "url": "https://www.alpenvereinaktiv.com/de/tour/wiener-hoehenweg/12155254/",
-       "says": "zuletzt ausgesetzt und mit Stahlseilen versichert",
-       "checked": "2026-12-20"
-      },
-      {
-       "name": "Bergwelten",
-       "url": "https://www.bergwelten.com/a/wiener-hoehenweg-in-6-etappen-durch-die-schobergruppe",
-       "checked": "2026-12-18",
-       "says": "glacier"
-      }
-     ],
+     "alpine_source": {
+      "name": "alpenvereinaktiv.com",
+      "url": "https://www.alpenvereinaktiv.com/de/tour/wiener-hoehenweg/12155254/",
+      "says": "zuletzt ausgesetzt und mit Stahlseilen versichert",
+      "checked": "2026-12-20"
+     },
      "grade_source": {
       "name": "alpenvereinaktiv.com",
       "url": "https://www.alpenvereinaktiv.com/de/tour/wiener-hoehenweg/12155254/",
@@ -6949,9 +7001,10 @@
       "rope"
      ],
      "alpine_source": {
-      "name": "Bergwelten",
-      "url": "https://www.bergwelten.com/t/w/37076",
-      "checked": "2026-12-18"
+      "name": "Nationalpark-Region Hohe Tauern Kärnten",
+      "url": "https://www.wanderdoerfer.at/kaernten/wanderweg/fernwanderweg-wiener-hoehenweg/",
+      "says": "zuletzt seilgesichert hinauf in den Kesselkeessattel",
+      "checked": "2026-12-20"
      },
      "grade_source": {
       "name": "alpenvereinaktiv.com",
@@ -7205,7 +7258,7 @@
      "down": 1160,
      "from_hut": "w87676412",
      "to_place": "Kreh",
-     "grade": "red",
+     "grade": "black",
      "via": [
       {
        "name": "Hochlecken",
@@ -7253,6 +7306,20 @@
      "to_at": [
       47.83978,
       13.71184
+     ],
+     "grade_source": [
+      {
+       "name": "salzkammergut.at",
+       "url": "https://www.salzkammergut.at/en/oesterreich-tour/detail/100038/hochlecken-from-lake-taferklause.html",
+       "says": "difficult (Hochlecken from the Taferlklaussee, the same path down)",
+       "checked": "2026-12-20"
+      },
+      {
+       "name": "oberoesterreich.at",
+       "url": "https://www.oberoesterreich.at/oesterreich-tour/detail/430007785/bergeseen-trail-02-windlegern-hochsteinalm-steinbach.html",
+       "says": "mittel (BergeSeen Trail 02: Taferlklause – Langbathseen – Kreh)",
+       "checked": "2026-12-20"
+      }
      ]
     }
    ],
