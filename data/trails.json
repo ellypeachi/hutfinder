@@ -1370,7 +1370,7 @@
      "down": 400,
      "from_hut": "w84131551",
      "to_hut": "w84131545",
-     "grade": "red",
+     "grade": "black",
      "alpine": [
       "rope"
      ],
@@ -1381,10 +1381,10 @@
       "checked": "2026-12-20"
      },
      "grade_source": {
-      "name": "salzkammergut.at",
-      "url": "https://dachstein.salzkammergut.at/oesterreich-tour/detail/430008477/bergeseen-trail-d3-hofpuerglhuette-adamekhuette.html",
-      "says": "mittel",
-      "checked": "2026-12-20"
+      "name": "Bergwelten",
+      "url": "https://www.bergwelten.com/t/w/36324",
+      "says": "T4 (no Austrian rating found)",
+      "checked": "2026-12-19"
      },
      "via": [
       {
