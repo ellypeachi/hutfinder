@@ -9,6 +9,7 @@
    section. Only huts known not to match drop out. */
 import { bedColor, gauge } from './gauge.js'
 import { bedsOn, fewestOn, freeEvery, laterOf, nextFreeOf, WINTER } from './avail.js'
+import { firstSummerNight, inSummer, summerCheckOut, summerDates } from './season.js'
 
 const BUCKETS = ['dorm', 'shared', 'priv']
 const MULTI = ['region', 'type', 'band'] // any mix can be picked; the other groups take one
@@ -242,7 +243,9 @@ export function init(root) {
     const n = new Date()
     return new Date(n.getFullYear(), n.getMonth(), n.getDate())
   })()
-  const cal = { open: false, mode: 'start', hover: '', cursor: firstOfMonth(today) }
+  // Summer nights only (src/season.js): the calendar opens on the first one.
+  const firstNight = parseISO(firstSummerNight(toISO(today)))
+  const cal = { open: false, mode: 'start', hover: '', cursor: firstOfMonth(firstNight) }
   const narrow = () => root.clientWidth < 600
 
   function drawFields() {
@@ -283,7 +286,8 @@ export function init(root) {
     calEl.innerHTML =
       `<div class="hp-calnav"><button type="button" class="hp-calstep hf-tap" data-step="-1" aria-label="${escAttr(t('date.prevMonth'))}">‹</button>` +
       `<button type="button" class="hp-calstep hf-tap" data-step="1" aria-label="${escAttr(t('date.nextMonth'))}">›</button></div>` +
-      `<div class="hp-calmonths">${firsts.map(grid).join('')}</div><p class="hp-calhint" role="status"></p>`
+      `<div class="hp-calmonths">${firsts.map(grid).join('')}</div><p class="hp-calhint" role="status"></p>` +
+      `<p class="hp-calsummer">${escHTML(t('date.summerOnly', summerDates(cfg.locale)))}</p>`
     paintCal()
   }
 
@@ -297,7 +301,7 @@ export function init(root) {
     for (const b of calEl.querySelectorAll('.hp-pday')) {
       const iso = b.dataset.iso
       const d = parseISO(iso)
-      b.disabled = d < today || (cal.mode === 'end' && !!start && (iso < start || iso > limit))
+      b.disabled = d < today || (cal.mode === 'end' && !!start ? iso < start || iso > limit || !summerCheckOut(iso) : !inSummer(iso))
       const edge = iso === start || iso === tail
       b.classList.toggle('is-edge', edge)
       b.classList.toggle('is-in', !!start && !!tail && iso > start && iso < tail)
@@ -306,7 +310,7 @@ export function init(root) {
       b.setAttribute('aria-pressed', String(edge))
       b.setAttribute('aria-label', t('date.dayAria', { mode, day: d.getDate(), month: monthName(d), year: d.getFullYear() }))
     }
-    calEl.querySelector('[data-step="-1"]').disabled = cal.cursor <= firstOfMonth(today)
+    calEl.querySelector('[data-step="-1"]').disabled = cal.cursor <= firstOfMonth(firstNight)
     calEl.querySelector('.hp-calhint').textContent =
       cal.mode === 'start' ? t('date.pickCheckIn') : t('date.pickCheckOut', { n: cfg.maxNights })
   }

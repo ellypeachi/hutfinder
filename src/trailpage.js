@@ -22,6 +22,7 @@
    (?start=2027-07-12&end=2027-07-17&people=2&rooms=0&out=4), so a link opens
    it again. Loaded by src/hutpage.js. */
 import { gauge } from './gauge.js'
+import { firstSummerNight, inSummer, summerCheckOut, summerDates } from './season.js'
 import { bedsOn, inClosure, isWinterNight, totalOf } from './avail.js'
 import { profileHTML, profileAt } from './profile.js'
 
@@ -72,7 +73,7 @@ export function init(root) {
   // alts: night → the hut off the trail picked for it instead (trip.alts, data/trails.json).
   const st = { start: '', end: '', people: cfg.people, rooms: new Set(), out: new Set(), alts: new Map() }
   const isISO = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v || '')
-  if (isISO(q.get('start')) && parseISO(q.get('start')) >= today) st.start = q.get('start')
+  if (isISO(q.get('start')) && parseISO(q.get('start')) >= today && inSummer(q.get('start'))) st.start = q.get('start')
   if (st.start && isISO(q.get('end'))) st.end = q.get('end')
   const qp = Number(q.get('people'))
   if (Number.isInteger(qp) && qp >= 1 && qp <= cfg.maxPeople) st.people = qp
@@ -613,6 +614,8 @@ export function init(root) {
      you walk out, from the day after the start to the end of the trip; an
      earlier end marks the nights after it, as A2 does. */
   const cal = { open: false, mode: 'start', cursor: today }
+  // Summer nights only (src/season.js): the calendar opens on the first one.
+  const firstNight = parseISO(firstSummerNight(toISO(today)))
   const maxNights = () => kept().length
   function buildCal() {
     const months = narrow() ? 1 : 2
@@ -626,7 +629,7 @@ export function init(root) {
       for (let n = 1; n <= lastDay; n++) {
         const d = new Date(first.getFullYear(), first.getMonth(), n)
         const iso = toISO(d)
-        const off = cal.mode === 'end' ? d <= start || d > lastEnd : d < today
+        const off = cal.mode === 'end' ? d <= start || d > lastEnd || !summerCheckOut(iso) : d < today || !inSummer(iso)
         const isStart = start && +d === +start
         const isEnd = end && +d === +end
         const edge = isStart || isEnd
@@ -645,10 +648,10 @@ export function init(root) {
     const hint = cal.mode === 'end' ? `${t('page.trail.pickEnd')} · ${t('page.trail.maxNights', { n: nf(maxNights()) })}` : t('page.trail.pickStart')
     calEl.setAttribute('aria-label', cal.mode === 'end' ? t('page.trail.pickEnd') : t('page.trail.pickStart'))
     calEl.innerHTML =
-      `<div class="hp-calnav"><button type="button" class="hp-calstep hf-tap" data-step="-1" aria-label="${escAttr(t('date.prevMonth'))}"${cal.cursor <= firstOfMonth(today) ? ' disabled' : ''}>‹</button>` +
+      `<div class="hp-calnav"><button type="button" class="hp-calstep hf-tap" data-step="-1" aria-label="${escAttr(t('date.prevMonth'))}"${cal.cursor <= firstOfMonth(firstNight) ? ' disabled' : ''}>‹</button>` +
       `<button type="button" class="hp-calstep hf-tap" data-step="1" aria-label="${escAttr(t('date.nextMonth'))}">›</button></div>` +
       `<div class="hp-calmonths">${firsts.map(grid).join('')}</div>` +
-      `<div class="hp-calfoot"><p class="hp-calhint" role="status">${escHTML(hint)}</p></div>`
+      `<div class="hp-calfoot"><p class="hp-calhint" role="status">${escHTML(hint)}</p><p class="hp-calsummer">${escHTML(t('date.summerOnly', summerDates(cfg.locale)))}</p></div>`
   }
   const fieldOf = (mode) => (mode === 'end' ? fEnd : fStart)
   function openCal(mode) {
@@ -662,7 +665,7 @@ export function init(root) {
     const f = fieldOf(mode)
     f.setAttribute('aria-expanded', 'true')
     f.classList.add('is-active')
-    const base = mode === 'end' ? addDays(parseISO(st.start), nightsIn()) : st.start ? parseISO(st.start) : today
+    const base = mode === 'end' ? addDays(parseISO(st.start), nightsIn()) : st.start ? parseISO(st.start) : firstNight
     cal.cursor = firstOfMonth(base)
     buildCal()
   }

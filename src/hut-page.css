@@ -573,6 +573,8 @@ svg.hp-tape { clip-path: none; }
 }
 .hp-pday.is-edge.is-today::after { background: #fff; }
 .hp-calhint { margin: 10px 0 0; font-size: 12px; color: var(--ink-soft); text-align: center; }
+/* Why winter days can't be picked (Elly, 20 Dec; src/season.js). */
+.hp-calsummer { margin: 8px 0 0; flex: 1 1 100%; font-size: 12px; line-height: 1.45; color: var(--ink-soft); text-align: center; }
 
 /* More filters, the picked filters as chips, Clear filters */
 .hp-fbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -1076,7 +1078,7 @@ html.hp-locked { overflow: hidden; }
 .hp-tripbar .hp-pday:disabled { color: #C5BAA9; }
 .hp-tripbar .hp-pday.is-edge.is-first:not(.is-last) { border-radius: 6px 0 0 6px; }
 .hp-tripbar .hp-pday.is-edge.is-last:not(.is-first) { border-radius: 0 6px 6px 0; }
-.hp-calfoot { display: flex; align-items: center; justify-content: center; gap: 4px 12px; margin-top: 10px; }
+.hp-calfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; margin-top: 10px; }
 .hp-calfoot .hp-calhint { margin: 0; }
 
 /* On a phone, as A2's phone page: Start and End side by side, People with its
@@ -1578,6 +1580,9 @@ html.hp-locked { overflow: hidden; }
 .hp-hikes-head .hp-h2 { margin: 0; }
 .hp-hikes-line, .hp-hikes-hidden { margin: 0; font-size: 14px; color: var(--ink-soft); }
 .hp-hikes-line:empty { display: none; }
+/* A first night outside the hiking season (Elly, 20 Dec): a note above the heading, in A2's rust-edged box. */
+.hp-hikes-season { margin: 0 0 14px; padding: 10px 12px; background: #fff; border: 2px solid var(--rust); border-radius: 8px; font-size: 14px; line-height: 1.45; color: var(--ink); }
+.hp-hikes-season[hidden] { display: none; }
 .hp-hike-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); gap: 20px; }
 .hp-hike {
   position: relative;

@@ -225,6 +225,8 @@ export const fr = {
   "date.checkOut": "Départ",
   "date.add": "Choisir une date",
   "date.clear": "Effacer",
+  "date.summerOnly": "Hüttenfinder est conçu pour la randonnée d'été : vous pouvez choisir des dates du {from} au {to}. En hiver, la plupart des refuges sont fermés et les itinéraires demandent une expérience de l'alpinisme hivernal.",
+  "banner.summer": "Hüttenfinder est conçu pour la randonnée d'été. Les refuges rouvrent à partir de {month} : préparez dès maintenant votre été en montagne.",
   "date.dialogAria": "Choisissez vos dates",
   "date.prevMonth": "Mois précédent",
   "date.nextMonth": "Mois suivant",

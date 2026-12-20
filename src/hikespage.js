@@ -26,6 +26,7 @@
    (/en/plan/, B3) from there, with the first night, group and room types
    picked here. Loaded by src/hutpage.js. */
 import { bedsOn, inClosure, totalOf } from './avail.js'
+import { firstSummerNight, inMain, inSummer, summerDates } from './season.js'
 
 const pad = (n) => String(n).padStart(2, '0')
 const toISO = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
@@ -71,7 +72,7 @@ export function init(root) {
 
   const q = new URLSearchParams(location.search)
   const st = { start: '', flex: 1, people: cfg.people, nights: 0, regions: new Set(), rooms: new Set(), more: false }
-  if (/^\d{4}-\d{2}-\d{2}$/.test(q.get('start') || '') && parseISO(q.get('start')) >= today) st.start = q.get('start')
+  if (/^\d{4}-\d{2}-\d{2}$/.test(q.get('start') || '') && parseISO(q.get('start')) >= today && inSummer(q.get('start'))) st.start = q.get('start')
   if (['0', '1', '2'].includes(q.get('flex'))) st.flex = Number(q.get('flex'))
   const qp = Number(q.get('people'))
   if (Number.isInteger(qp) && qp >= 1 && qp <= cfg.maxPeople) st.people = qp
@@ -106,6 +107,7 @@ export function init(root) {
   const grid = $('[data-grid]')
   const line = $('[data-line]')
   const heading = $('[data-heading]')
+  const season = $('[data-season]')
   const moreBtn = $('[data-more]')
   const empty = $('[data-empty]')
   const cards = new Map(
@@ -125,6 +127,9 @@ export function init(root) {
       })
       .catch(() => {})
   }
+  /* The main season (src/season.js): a first night outside it gets a note above the heading, no line
+     about beds under it and no "check with the huts" on the cards (Elly, 20 Dec). */
+  const inSeason = inMain
   const lastNight = () => (avail && avail.generated && avail.window_days ? toISO(addDays(parseISO(avail.generated.slice(0, 10)), avail.window_days - 1)) : '')
 
   /* One hut's night for the group: 'no' when it's known not to work, 'later' when the
@@ -146,13 +151,16 @@ export function init(root) {
   const check = (huts, start, last) => {
     let min = Infinity
     let later = false
+    let ask = false
     for (let i = 0; i < huts.length; i++) {
       const v = nightOf(huts[i], toISO(addDays(start, i)), last)
       if (v.k === 'no') return null
       if (v.k === 'later') later = true
+      // A hut that doesn't publish its beds: we can't say there's room (a village night can).
+      if (v.k === 'ask' && !huts[i].v) ask = true
       if (v.k === 'ok') min = Math.min(min, v.n)
     }
-    return { min, later }
+    return { min, later, ask }
   }
   /* How a trail does for the choices: the stretch (from, len), the first night that works
      best (closest to the one picked), the first nights that work, and its tightest night.
@@ -178,7 +186,7 @@ export function init(root) {
       const [best, res] = ok[0]
       // Closest to the first night picked, then the most room, then earliest along the trail.
       const score = Math.abs(best - s) / 864e5 * 1000 - Math.min(res.min, 99) + p * 0.01
-      if (!pick || score < pick.score) pick = { from: p, len, best, works: ok.length, min: res.min, later: res.later, all, score }
+      if (!pick || score < pick.score) pick = { from: p, len, best, works: ok.length, min: res.min, later: res.later, known: !res.ask && !res.later, all, score }
     }
     return pick
   }
@@ -226,8 +234,15 @@ export function init(root) {
     // The note: another first night, huts to ask, nights not published yet.
     const notes = []
     if (st.start && j.best && toISO(j.best) !== st.start) notes.push(t('page.hikes.from', { date: day(j.best) }))
-    const asks = huts.filter((h) => !h.hr && !h.v).length
-    if (asks) notes.push(t('page.hikes.askOthers', { count: asks, n: nf(asks) }))
+    // Huts that don't book online: check with them, in the season only (Elly, 20 Dec). "These huts"
+    // when none of the stretch's huts books online, never "the other" huts.
+    const hutNights = huts.filter((h) => !h.v)
+    const asks = hutNights.filter((h) => !h.hr).length
+    if (asks && !(st.start && !inSeason(st.start))) {
+      notes.push(asks === hutNights.length
+        ? t('page.hikes.askAll', { count: asks, n: nf(asks) })
+        : t('page.hikes.askSome', { count: asks, n: nf(asks), total: nf(hutNights.length) }))
+    }
     c.note.hidden = !notes.length
     c.note.textContent = notes.join(' ')
     // See the trail: the trail page with the stretch and the first night that works.
@@ -282,16 +297,20 @@ export function init(root) {
     moreBtn.textContent = st.more ? t('page.hikes.showFewer') : t('page.hikes.showAll', { count: order.length, n: nf(order.length) })
 
     /* The line under the heading, once the first night's free beds are published: how many
-       trails have beds every night from it, or else that the trails shown have huts with
-       free beds that night. Otherwise none. */
+       trails are known to have beds every night from it (a hut that doesn't publish its beds
+       leaves a trail out: Elly, 20 Dec), or else that the trails shown have huts with free beds
+       that night. Otherwise none. Outside the hiking season, a note above the heading instead. */
     const people = nf(st.people)
     const last = lastNight()
-    const published = BY_DATES && s && avail && last && st.start <= last
+    const off = !!s && !inSeason(st.start)
+    season.hidden = !off
+    const published = BY_DATES && s && avail && last && st.start <= last && !off
+    const known = works.filter(({ j }) => j.known)
     heading.textContent = t('page.hikes.popularIn', { where: st.regions.size ? joinNames(cfg.regions.filter((r) => st.regions.has(r)).map((r) => cfg.where[r])) : cfg.where[''] })
     line.textContent = !published || !visible.length
       ? ''
-      : works.length
-        ? t('page.hikes.resultDates', { count: works.length, n: nf(works.length), people, rooms: roomWords(), date: day(s) })
+      : known.length
+        ? t('page.hikes.resultDates', { count: known.length, n: nf(known.length), people, rooms: roomWords(), date: day(s) })
         : visible.every(({ j }) => j.free)
           ? t('page.hikes.resultSome', { date: day(s) })
           : ''
@@ -522,6 +541,8 @@ export function init(root) {
   /* The first night: one calendar, any day from today, with how flexible at its
      foot (Exact, ± 1 day, ± 2 days). A click outside or Escape closes it. */
   const cal = { open: false, cursor: today }
+  // Summer nights only (src/season.js): the calendar opens on the first one.
+  const firstNight = parseISO(firstSummerNight(toISO(today)))
   function buildCal() {
     const months = narrow() ? 1 : 2
     const s = st.start ? parseISO(st.start) : null
@@ -535,7 +556,7 @@ export function init(root) {
         const near = s && st.flex && !on && Math.abs(d - s) <= st.flex * 864e5 + 36e5
         cells +=
           `<button type="button" class="hp-pday hf-tap${+d === +today ? ' is-today' : ''}${on ? ' is-edge is-first is-last' : ''}${near ? ' is-in' : ''}" data-iso="${toISO(d)}"` +
-          ` aria-pressed="${!!on}" aria-label="${esc(t('date.dayAria', { mode: t('page.hikes.firstNight'), day: n, month: monthName(d), year: d.getFullYear() }))}"${d < today ? ' disabled' : ''}>${n}</button>`
+          ` aria-pressed="${!!on}" aria-label="${esc(t('date.dayAria', { mode: t('page.hikes.firstNight'), day: n, month: monthName(d), year: d.getFullYear() }))}"${d < today || !inSummer(toISO(d)) ? ' disabled' : ''}>${n}</button>`
       }
       return (
         `<div class="hp-calmonth"><div class="hp-calname">${esc(monthName(m1))} ${m1.getFullYear()}</div>` +
@@ -546,10 +567,11 @@ export function init(root) {
     const firsts = Array.from({ length: months }, (_, i) => new Date(cal.cursor.getFullYear(), cal.cursor.getMonth() + i, 1))
     const flexPill = (v, label) => `<button type="button" class="hf-tap hf-pill hp-pill" data-flex="${v}" aria-pressed="${st.flex === v}">${esc(label)}</button>`
     calEl.innerHTML =
-      `<div class="hp-calnav"><button type="button" class="hp-calstep hf-tap" data-step="-1" aria-label="${esc(t('date.prevMonth'))}"${cal.cursor <= firstOfMonth(today) ? ' disabled' : ''}>‹</button>` +
+      `<div class="hp-calnav"><button type="button" class="hp-calstep hf-tap" data-step="-1" aria-label="${esc(t('date.prevMonth'))}"${cal.cursor <= firstOfMonth(firstNight) ? ' disabled' : ''}>‹</button>` +
       `<button type="button" class="hp-calstep hf-tap" data-step="1" aria-label="${esc(t('date.nextMonth'))}">›</button></div>` +
       `<div class="hp-calmonths">${firsts.map(monthGrid).join('')}</div>` +
-      `<div class="hp-calfoot"><div class="hp-pills hp-flexpills" role="group">${flexPill(0, t('page.hikes.exact'))}${flexPill(1, t('page.hikes.flex', { count: 1, n: nf(1) }))}${flexPill(2, t('page.hikes.flex', { count: 2, n: nf(2) }))}</div></div>`
+      `<div class="hp-calfoot"><div class="hp-pills hp-flexpills" role="group">${flexPill(0, t('page.hikes.exact'))}${flexPill(1, t('page.hikes.flex', { count: 1, n: nf(1) }))}${flexPill(2, t('page.hikes.flex', { count: 2, n: nf(2) }))}</div>` +
+      `<p class="hp-calsummer">${esc(t('date.summerOnly', summerDates(cfg.locale)))}</p></div>`
   }
   function openCal() {
     if (cal.open) return closeCal()
@@ -557,7 +579,7 @@ export function init(root) {
     calEl.hidden = false
     first.setAttribute('aria-expanded', 'true')
     first.classList.add('is-active')
-    cal.cursor = firstOfMonth(st.start ? parseISO(st.start) : today)
+    cal.cursor = firstOfMonth(st.start ? parseISO(st.start) : firstNight)
     buildCal()
   }
   function closeCal(focus) {

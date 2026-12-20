@@ -6,6 +6,7 @@ import NightLandscape from "./NightLandscape";
 import LanguageMenu from "./LanguageMenu";
 import { bedsOn, fewestOn, freeEvery, laterOf, nextFreeOf, noteOf, renovationOf, WINTER } from "./avail";
 import { seasonText } from "./seasons";
+import { inSummer, openingMonth } from "./season";
 /* The data's own values on the left, a strings key on the right. Anything
    the strings file doesn't cover falls back to the raw value rather than
    vanishing. */
@@ -629,7 +630,8 @@ export default function App() {
   /* The free-beds-this-weekend page (German or English), beside Bookable
      online: a link that looks like the pills, with an arrow because it opens
      a page instead of filtering this one. */
-  const weekendLink = (
+  // Only in the summer (src/season.js): in winter what's free online is mostly winter rooms.
+  const weekendLink = inSummer(weekendNights()[0]) && (
     <a
       className="hf-tap hf-pill hf-pill-link"
       href={`${import.meta.env.BASE_URL}${lang === "de" ? "de" : "en"}/free-beds-this-weekend/`}
@@ -963,7 +965,7 @@ export default function App() {
       dogsPage: `${list}/huts-with-dogs/`,
       privPage: hut.hr_booking_url && rec && rec.caps && rec.caps[BUCKET_IDX.priv] > 0 ? `${list}/huts-with-private-rooms/` : null,
       weekendPage:
-        hut.hr_booking_url && rec && freeEvery(rec, weekendNights())
+        hut.hr_booking_url && rec && inSummer(weekendNights()[0]) && freeEvery(rec, weekendNights())
           ? `${list}/free-beds-this-weekend/`
           : null,
     });
@@ -1673,6 +1675,8 @@ export default function App() {
       <a className="hf-skip" href={showList ? "#results" : "#hut-map"}>
         {showList ? t("skip.results") : t("skip.map")}
       </a>
+      {/* Hüttenfinder is for summer hiking (src/season.js): outside the summer, a thin banner on top. */}
+      {!inSummer(todayISO()) && <p className="hf-season-banner">{t("banner.summer", { month: openingMonth(locale) })}</p>}
       <NightLandscape wide={wide} hidden={!showList} />
       <div style={{ ...shellStyle, position: "relative", zIndex: 1 }}>
         <header style={leftCol(1)}>

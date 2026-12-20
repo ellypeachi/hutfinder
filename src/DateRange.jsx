@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "./i18n";
+import { firstSummerNight, inSummer, summerCheckOut, summerDates } from "./season";
 
 /* ==========================================================================
    DateRange
@@ -52,12 +53,15 @@ export default function DateRange({
   maxNights = 31,
   isNarrow = false,
 }) {
-  const { t, monthName, dowShort } = useI18n();
+  const { t, monthName, dowShort, locale } = useI18n();
   const dow = dowShort();
   const today = useMemo(() => {
     const n = new Date();
     return new Date(n.getFullYear(), n.getMonth(), n.getDate());
   }, []);
+  /* Summer hiking only (src/season.js): the calendar opens on the first night that can be
+     picked, and nothing before it can be reached with ‹. */
+  const firstNight = useMemo(() => parseISO(firstSummerNight(toISO(today))), [today]);
 
   const start = parseISO(from);
   const end = parseISO(to);
@@ -65,7 +69,7 @@ export default function DateRange({
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState("start");
   const [hover, setHover] = useState(null);
-  const [cursor, setCursor] = useState(() => firstOfMonth(parseISO(from) || new Date()));
+  const [cursor, setCursor] = useState(() => firstOfMonth(parseISO(from) || firstNight));
   const wrapRef = useRef(null);
   const startBtnRef = useRef(null);
   const endBtnRef = useRef(null);
@@ -109,6 +113,8 @@ export default function DateRange({
 
   const isDisabled = (d) => {
     if (d < today) return true;
+    /* Summer nights only: a check-in in the summer, a check-out after a summer night. */
+    if (mode === "end" && start ? !summerCheckOut(toISO(d)) : !inSummer(toISO(d))) return true;
     if (mode === "end" && start) {
       if (d < start) return true;          /* same day is allowed: one night */
       if (limit && d > limit) return true; /* the app's own nights cap */
@@ -377,7 +383,7 @@ export default function DateRange({
           }}
         >
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "0.5rem" }}>
-            {navBtn(t("date.prevMonth"), -1, cursor <= firstOfMonth(today))}
+            {navBtn(t("date.prevMonth"), -1, cursor <= firstOfMonth(firstNight))}
             <span style={{ flex: "1 1 auto" }} />
             {navBtn(t("date.nextMonth"), 1, false)}
           </div>
@@ -396,6 +402,10 @@ export default function DateRange({
             {mode === "start"
               ? t("date.pickCheckIn")
               : t("date.pickCheckOut", { n: maxNights })}
+          </p>
+          {/* Why winter days can't be picked (Elly, 20 Dec). */}
+          <p style={{ margin: "0.4rem 0 0", fontSize: "0.75rem", lineHeight: 1.45, color: "var(--ink-soft)", textAlign: "center" }}>
+            {t("date.summerOnly", summerDates(locale))}
           </p>
         </div>
       )}

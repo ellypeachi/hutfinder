@@ -224,6 +224,8 @@ export const nl = {
   "date.checkOut": "Vertrek",
   "date.add": "Datum kiezen",
   "date.clear": "Wissen",
+  "date.summerOnly": "Hüttenfinder is er voor zomerwandelingen: je kunt data kiezen van {from} tot {to}. In de winter zijn de meeste hutten dicht en vragen de routes ervaring met winteralpinisme.",
+  "banner.summer": "Hüttenfinder is gemaakt voor zomerwandelingen. Vanaf {month} gaan de hutten weer open: plan nu alvast je zomer in de bergen.",
   "date.dialogAria": "Kies je datums",
   "date.prevMonth": "Vorige maand",
   "date.nextMonth": "Volgende maand",

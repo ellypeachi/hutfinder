@@ -244,6 +244,8 @@ export const cs = {
   "date.checkOut": "Odjezd",
   "date.add": "Vybrat datum",
   "date.clear": "Vymazat",
+  "date.summerOnly": "Hüttenfinder je určený pro letní turistiku, termíny si můžete vybrat od {from} do {to}. V zimě je většina chat zavřená a trasy vyžadují zkušenosti se zimním horolezectvím.",
+  "banner.summer": "Hüttenfinder je určený pro letní turistiku. Chaty se znovu otevírají od {month}: naplánujte si už teď léto v horách.",
   "date.dialogAria": "Vyberte termín",
   "date.prevMonth": "Předchozí měsíc",
   "date.nextMonth": "Další měsíc",

@@ -149,6 +149,20 @@ language, remembers a change, and sets `<html lang>`.
 - Leaflet caches the container size. `AutoResize` in `MapPanel.jsx` handles
   height changes that don't come with a window resize.
 
+## Summer hiking only (Elly, 20 Dec; `src/season.js`)
+
+Our routes, grades and rope notes are summer ones: in winter the same trails need winter mountaineering, most
+huts are closed, and what's free online is mostly the winter room, which we don't promote.
+- Every calendar (homepage `DateRange.jsx`, Plan a hike, trail pages, Plan a trip, the list pages) offers only
+  summer nights, `SUMMER` = the first summer opening to the last closing among the hand-checked seasons in
+  data/overrides.json (1 May to 30 October in 2026). It opens on the first one and says why under the grid
+  (`date.summerOnly`). A winter `start` in a link is ignored.
+- Outside `SUMMER` (by today's date): a thin banner on top of every page (`banner.summer`, `.hf-season-banner`;
+  the app decides in the browser, the static pages when they're built), and "Free beds this weekend" is off:
+  no pill on the homepage, no tag on huts, the page says when it's back, noindex and out of the sitemap.
+- `MAIN` (mid-June to the end of September) is when most huts are open: Plan a hike shows a rust-edged note above
+  its heading for a first night outside it, and no line about beds under it.
+
 ## Data rules
 
 - Never default "unknown" to a confident value. It silently corrupts hundreds of
@@ -262,9 +276,15 @@ Before styling anything new there, find the nearest thing on those boards and co
   with beds for the group every night first, then the others, most nights with beds first. A night only counts
   against a trail when it's known to be full or closed (unknown isn't no).
 - The heading reads "Popular trails in Austria" (or the regions picked: "in Tyrol", "in der Steiermark"). Under it,
-  once the first night's beds are published: "2 trails have mountain huts with beds for 2 every night from Mon 12
+  once the first night's beds are published (and only in the main season, see Summer hiking only), counting only
+  trails known to have beds every night: a hut that doesn't publish its beds leaves the trail out (Elly, 20 Dec): "2 trails have mountain huts with beds for 2 every night from Mon 12
   Jul.", or, when none does, "These trails have huts with free beds on Mon 12 Jul." Otherwise no line, and no
   "free beds show from …" text anywhere (not under the heading, not on the cards).
+- A card with huts that don't book online says "2 of the 3 huts don't book online: check availability with them
+  directly", or "These huts don't book online: …" when none does (never "the other" huts); not at all for a first
+  night outside the main season (Elly, 20 Dec).
+- Trail names on pills and tags (Plan a trip's "Around the Gosaukamm, stage 2") are English on English pages
+  (`name_en`); titles and the H1 keep the trail's German name (Elly, 20 Dec).
 - Filters: First night, People, Nights and Room type in one row; Region under them.
 - Plan a custom trail is A1's blue panel (on a phone: heading, framed photo, search). Picking a suggested hut
   fills the field with its name; "Start trail from here" then starts from it. The search shows no count

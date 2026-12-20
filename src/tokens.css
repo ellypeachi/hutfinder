@@ -599,3 +599,21 @@ h3 { font-size: var(--t-name);    line-height: var(--lh-name);    font-variation
   .hf-navlong { display: none; }
   .hf-navshort { display: inline; }
 }
+
+/* Hüttenfinder is for summer hiking (Elly, 20 Dec; src/season.js): outside the summer, a thin
+   banner on top of every page, the app's and the static ones. */
+.hf-season-banner {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 8px 16px;
+  background: var(--powder-lt);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  line-height: 1.4;
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .hf-season-banner { padding: 6px 12px; font-size: 12.5px; }
+}
