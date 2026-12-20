@@ -25,7 +25,7 @@
    huts with beds for the group on the first night. A hut opens Plan a trip
    (/en/plan/, B3) from there, with the first night, group and room types
    picked here. Loaded by src/hutpage.js. */
-import { bedsOn, inClosure, servicedOnly, totalOf } from './avail.js'
+import { bedsOn, inClosure, knownUntil, servicedOnly, totalOf, windowEnd } from './avail.js'
 import { firstSummerNight, inMain, inSummer, summerDates } from './season.js'
 
 const pad = (n) => String(n).padStart(2, '0')
@@ -130,7 +130,10 @@ export function init(root) {
   /* The main season (src/season.js): a first night outside it gets a note above the heading, no line
      about beds under it and no "check with the huts" on the cards (Elly, 20 Dec). */
   const inSeason = inMain
-  const lastNight = () => (avail && avail.generated && avail.window_days ? toISO(addDays(parseISO(avail.generated.slice(0, 10)), avail.window_days - 1)) : '')
+  /* The furthest night any hut publishes (src/avail.js knownUntil): past it nothing is known yet. Each
+     hut's own range is checked in nightOf (Elly, 20 Dec: Hofpürglhütte books from 27 May). */
+  const lastNight = () =>
+    avail && avail.huts ? Object.values(avail.huts).reduce((m, r) => { const u = knownUntil(avail, r); return u > m ? u : m }, windowEnd(avail)) : ''
 
   /* One hut's night for the group: 'no' when it's known not to work, 'later' when the
      night isn't published yet, 'ask' when the hut doesn't publish its beds, else the
@@ -142,7 +145,8 @@ export function init(root) {
     // Serviced nights only: the winter room isn't counted as beds (src/avail.js).
     const rec = avail && avail.huts ? servicedOnly(avail.huts[h.hr]) || null : null
     if (!rec) return { k: 'ask' }
-    if (!last || iso > last) return { k: 'later' }
+    const until = knownUntil(avail, rec)
+    if (!last || !until || iso > until) return { k: 'later' }
     const a = bedsOn(rec, iso)
     if (!a || totalOf(a) <= 0) return { k: 'no' }
     const n = st.rooms.size ? [...st.rooms].reduce((s, r) => s + a[Number(r)], 0) : totalOf(a)

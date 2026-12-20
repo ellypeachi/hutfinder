@@ -28,6 +28,22 @@ export function bedsOn(rec, d) {
    summer hiking (Elly, 20 Dec), so the lists don't count it as free beds. The hut's own page still shows it. */
 export const servicedOnly = (rec) => (rec && rec.wr ? { ...rec, wr: undefined, wrcap: 0 } : rec)
 
+/* The last night of the bot's window, which every hut's nights reach ("generated" + "window_days"). */
+export function windowEnd(avail) {
+  if (!avail || !avail.generated || !avail.window_days) return ''
+  const d = new Date(`${avail.generated.slice(0, 10)}T00:00:00Z`)
+  d.setUTCDate(d.getUTCDate() + avail.window_days - 1)
+  return d.toISOString().slice(0, 10)
+}
+
+/* The last night we know for a hut: the window, or its "until" when hut-reservation.org already shows
+   its summer further on (scripts/fetch_availability.py). Past it a night isn't published yet: unknown,
+   never full or closed (Elly, 20 Dec). '' when there's no snapshot. */
+export const knownUntil = (avail, rec) => {
+  const w = windowEnd(avail)
+  return rec && rec.until && rec.until > w ? rec.until : w
+}
+
 export const isWinterNight = (rec, d) => !!rec && !(rec.days && rec.days[d]) && !!rec.wr && d in rec.wr
 
 export const totalOf = (a) => (a ? a[0] + a[1] + a[2] + a[3] : 0)

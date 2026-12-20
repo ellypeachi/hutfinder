@@ -4,7 +4,7 @@ import DateRange from "./DateRange";
 import { useI18n } from "./i18n";
 import NightLandscape from "./NightLandscape";
 import LanguageMenu from "./LanguageMenu";
-import { bedsOn, fewestOn, freeEvery, laterOf, nextFreeOf, noteOf, renovationOf, servicedOnly, WINTER } from "./avail";
+import { bedsOn, fewestOn, freeEvery, knownUntil, laterOf, nextFreeOf, noteOf, renovationOf, servicedOnly, WINTER } from "./avail";
 import { seasonText } from "./seasons";
 import { inSummer, openingMonth } from "./season";
 /* The data's own values on the left, a strings key on the right. Anything
@@ -717,6 +717,14 @@ export default function App() {
 
   // Serviced nights only: the list never counts the winter room as free beds (src/avail.js).
   const recOf = (h) => (h.hr_hut_id && avail && avail.huts ? servicedOnly(avail.huts[h.hr_hut_id]) : null);
+  /* With dates picked, a hut whose published nights don't reach the last of them is unknown for them,
+     never full: it's listed with the unlisted huts and says "Availability not published yet"
+     (src/avail.js knownUntil; Elly, 20 Dec). recFor is its record for the dates, else null. */
+  const notYet = (rec) => !!rec && nights.length > 0 && nights[nights.length - 1] > knownUntil(avail, rec);
+  const recFor = (h) => {
+    const r = recOf(h);
+    return notYet(r) ? null : r;
+  };
   // A night's free beds as [dorm, shared, private, winter room], or null when
   // closed. Winter-room nights are bookable nights without a host (src/avail.js).
   const nightArr = bedsOn;
@@ -726,7 +734,8 @@ export default function App() {
      The winter room is a row of its own, with a line on what it means. */
   const availBlock = (hut) => {
     if (!avail || !hut.hr_hut_id) return null;
-    const rec = recOf(hut);
+    if (notYet(recOf(hut))) return <span style={{ color: "var(--ink-soft)" }}>{t("avail.notYet")}</span>;
+    const rec = recFor(hut);
     const nf = !nights.length && rec ? nextFreeOf(rec, todayISO()) : null;
     const few = nights.length ? fewestOn(rec, nights) : null;
     if (few && few.rows.length) {
@@ -1149,7 +1158,7 @@ export default function App() {
     // they stay (listed after the huts with space) unless they're known to
     // have no beds at all.
     if (nights.length) {
-      const rec = recOf(h);
+      const rec = recFor(h);
       if (!rec) {
         if (!avail || noBeds(h)) return false;
       } else if (!freeEvery(rec, nights)) return false;
@@ -1180,11 +1189,11 @@ export default function App() {
   const unlistedRank = (h) => (h.phone || h.website || h.email ? 0 : 2) + (hasBeds(h) ? 0 : 1);
   let filtered = huts.filter((h) => passes(h));
   if (splitUnlisted) {
-    const listed = filtered.filter((h) => recOf(h));
-    const unlisted = filtered.filter((h) => !recOf(h));
+    const listed = filtered.filter((h) => recFor(h));
+    const unlisted = filtered.filter((h) => !recFor(h));
     filtered = [...listed, ...unlisted.sort((a, b) => unlistedRank(a) - unlistedRank(b))];
   }
-  const matchCount = splitUnlisted ? filtered.filter((h) => recOf(h)).length : 0;
+  const matchCount = splitUnlisted ? filtered.filter((h) => recFor(h)).length : 0;
   const unlistedCount = splitUnlisted ? filtered.length - matchCount : 0;
 
   const facet = (skip, keyFn) => {

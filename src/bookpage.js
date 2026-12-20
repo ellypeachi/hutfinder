@@ -7,7 +7,7 @@
    availability.json; a night past its end is "not published yet", never full.
    Loaded by src/hutpage.js. */
 import { gauge } from './gauge.js'
-import { bedsOn, isWinterNight, totalOf } from './avail.js'
+import { bedsOn, isWinterNight, knownUntil, totalOf } from './avail.js'
 
 const pad = (n) => String(n).padStart(2, '0')
 const toISO = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
@@ -100,22 +100,21 @@ export function init(root) {
       draw()
     })
     .catch(() => {})
-  const lastNight = () => (avail && avail.generated && avail.window_days ? toISO(addDays(parseISO(avail.generated.slice(0, 10)), avail.window_days - 1)) : '')
+  // The last night availability.json covers for a hut: the window, or further where it publishes its summer.
+  const lastNight = (rec) => (avail ? knownUntil(avail, rec) : '')
 
   /* Free beds that night for the group, as C on the canvas: "8 beds free now" with the
      gauge; a night that doesn't work is a problem to sort out (burgundy edge). */
-  // A night past the free beds we have: the day it goes live ("Free beds go live on 14 Mar").
-  const goesLive = (iso) =>
-    avail && avail.window_days
-      ? t('page.trail.liveFrom', { date: new Intl.DateTimeFormat(cfg.locale, { day: 'numeric', month: 'short' }).format(addDays(parseISO(iso), -(avail.window_days - 1))) })
-      : t('page.trail.notYet')
+  /* A night past what the hut publishes (src/avail.js knownUntil): not published yet. No date: each hut
+     opens its summer bookings at its own time (Elly, 20 Dec). */
+  const goesLive = () => t('page.trail.notYet')
   const DASHED = '<span class="hp-bdot" aria-hidden="true"></span>'
   const WARN = '<span class="hp-warn" aria-hidden="true">!</span>'
   function freeLine(n, rec, iso, trip) {
     if (n.village) return { html: '' }
     if (!n.hr || (avail && !rec)) return { html: `${DASHED}${esc(t('page.book.notOnlineBeds'))}`, offline: true }
     if (!avail) return { html: '' }
-    const last = lastNight()
+    const last = lastNight(rec)
     if (!last || iso > last) return { html: `${DASHED}${esc(goesLive(iso))}` }
     const a = bedsOn(rec, iso)
     if (!a) return { html: `${WARN}${esc(t('page.trail.closed'))}`, problem: t('page.book.closedMsg') }

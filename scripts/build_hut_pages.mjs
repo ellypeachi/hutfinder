@@ -981,7 +981,7 @@ function regionData(r) {
 const CLIENT_STRINGS = [
   'date.checkIn', 'date.checkOut', 'date.add', 'date.prevMonth', 'date.nextMonth', 'date.pickCheckIn', 'date.pickCheckOut', 'date.summerOnly',
   'date.dayAria', 'date.nights', 'date.checkInPending', 'date.noDates',
-  'avail.free', 'avail.fewest', 'avail.full', 'avail.beds', 'avail.asOf',
+  'avail.free', 'avail.fewest', 'avail.full', 'avail.notYet', 'avail.beds', 'avail.asOf',
   'bucket.dorm', 'bucket.shared', 'bucket.priv', 'bucketPlural.dorm', 'bucketPlural.shared', 'bucketPlural.priv',
   'unlisted.noteDatesRoom', 'unlisted.noteDates', 'unlisted.noteRoom',
   'empty.nothingFreeNights', 'empty.nothingFreeNight', 'empty.noMatch',
@@ -1947,7 +1947,7 @@ function trailPage(L, t, assets) {
   // The first and last night, the group and the room types: each night then shows its
   // hut's free spots that night (src/trailpage.js). Needs JavaScript, so it only shows with it.
   const TRAIL_CLIENT = ['page.trail.start', 'page.trail.end', 'page.trail.pickStart', 'page.trail.pickEnd', 'page.trail.spots', 'page.trail.only',
-    'page.trail.winterSpots', 'page.trail.noneInRooms', 'page.trail.closed', 'page.trail.notYet', 'page.trail.liveFrom', 'page.trail.notOnline', 'page.trail.notYetNote',
+    'page.trail.winterSpots', 'page.trail.noneInRooms', 'page.trail.closed', 'page.trail.notYet', 'page.trail.notOnline', 'page.trail.notYetNote',
     'page.trail.checked', 'page.trail.sum', 'page.trail.stage', 'page.trail.stagesN', 'page.trail.fromTo', 'page.trail.upFrom', 'page.trail.startAt',
     'page.trail.stageFacts', 'page.trail.wayFacts', 'page.trail.leftOut', 'page.trail.addNight', 'page.trail.hours', 'page.trail.profileNotShown',
     'page.trail.inDorms', 'page.trail.inShared', 'page.trail.inPriv', 'page.trail.bookN', 'page.trail.maxNights', 'page.trail.kmPoint', 'page.trail.metres',
@@ -2319,7 +2319,7 @@ const planStart = (lang, id) => `${planPath(lang)}#huts=${id}`
 function planPage(L, assets) {
   const other = PAGE_LANGS.find((c) => c !== L.lang)
   const PLAN_CLIENT = Object.keys(en).filter((k) => k.startsWith('page.plan.')).concat(['page.trail.start', 'page.trail.end', 'page.trail.pickStart', 'page.trail.pickEnd',
-    'page.trail.spots', 'page.trail.only', 'page.trail.winterSpots', 'page.trail.noneInRooms', 'page.trail.closed', 'page.trail.notYet', 'page.trail.liveFrom', 'page.trail.notOnline',
+    'page.trail.spots', 'page.trail.only', 'page.trail.winterSpots', 'page.trail.noneInRooms', 'page.trail.closed', 'page.trail.notYet', 'page.trail.notOnline',
     'page.trail.notYetNote', 'page.trail.checked', 'page.trail.sum', 'page.trail.fromTo', 'page.trail.startAt', 'page.trail.stageFacts', 'page.trail.hours',
     'page.trail.inDorms', 'page.trail.inShared', 'page.trail.inPriv', 'page.trail.bookN', 'page.trail.kmPoint', 'page.trail.metres', 'page.trail.km',
     'page.trail.takeOut', 'page.trail.afterEnd', 'page.trail.noTrail', 'page.trail.undoPut', 'page.trail.fixClosed', 'page.trail.fixFull', 'page.trail.fixRooms',
@@ -2484,7 +2484,7 @@ function bookPage(L, assets) {
     }),
   )
   const BOOK_CLIENT = Object.keys(en).filter((k) => k.startsWith('page.book.')).concat(['page.trail.spots', 'page.trail.only', 'page.trail.winterSpots',
-    'page.trail.noneInRooms', 'page.trail.closed', 'page.trail.notYet', 'page.trail.liveFrom', 'page.trail.notOnline', 'avail.full', 'date.nights', 'bucket.dorm', 'bucket.shared',
+    'page.trail.noneInRooms', 'page.trail.closed', 'page.trail.notYet', 'page.trail.notOnline', 'avail.full', 'date.nights', 'bucket.dorm', 'bucket.shared',
     'bucket.priv', 'page.trail.and', 'page.trail.checked', 'page.trail.fromTo'])
   const cfg = {
     locale: L.locale,

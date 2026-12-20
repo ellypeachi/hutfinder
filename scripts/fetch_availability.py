@@ -32,6 +32,13 @@ because what the booking system sells on those nights isn't a place to sleep
 email).
 src/avail.js reads both for the app and the pages.
 
+Past the window, the summer nights hut-reservation.org already shows are kept
+too (1 May to 30 October, as in src/season.js: the calendars offer no others),
+and "until" is the last of them, e.g. "2027-09-30". A hut's nights up to its
+"until" are known (absent = closed); past it they aren't published yet, and the
+pages say so rather than guess a date (Elly, 20 Dec: Hofpürglhütte took
+bookings from 27 May while the planner said "published on 29 Jan").
+
 A hut with no free bed in the window gets "later": its first night after the
 window with free beds ("2027-06-12"), and "later_beds", that night's [dorm,
 shared, private], when the calendar feed already shows one (hut-reservation.org
@@ -84,6 +91,9 @@ BASE = "https://www.hut-reservation.org/api/v1/reservation/getHutAvailability"
 API = "https://www.hut-reservation.org/api/v1"
 HEADERS = {"User-Agent": "hutfinder/0.1 (mountain-hut finder)", "Accept": "application/json"}
 WINDOW_DAYS = 120
+# The summer nights the calendars offer (src/season.js SUMMER): the only nights kept past the window.
+SUMMER = ("05-01", "10-30")
+in_summer = lambda ds: SUMMER[0] <= ds[5:10] <= SUMMER[1]
 PAUSE = 0.4
 # If more than this share of huts fail, the run is broken (hut-reservation.org
 # down, its certificate expired, the API changed): keep the last good file and
@@ -224,6 +234,7 @@ def main():
 
     today = date.today()
     cutoff = today.toordinal() + WINDOW_DAYS
+    cutoff_iso = date.fromordinal(cutoff).isoformat()
     out = {}
     out_later = {}  # huts with nothing free in the window: their nights after it
     ok = fail = 0
@@ -253,7 +264,7 @@ def main():
                 # The winter room: one number, whatever category the hut files it under.
                 free = sum(v or 0 for v in (d.get("freeBedsPerCategory") or {}).values())
                 wrcap = max(wrcap, free)
-                if today <= dd and dd.toordinal() <= cutoff:
+                if today <= dd and (dd.toordinal() <= cutoff or in_summer(ds)):
                     wr[ds] = free
                 continue
             if dd < today:
@@ -264,7 +275,8 @@ def main():
                 buckets[idx] += free or 0
             if dd.toordinal() > cutoff:
                 beyond[ds] = buckets
-                continue
+                if not in_summer(ds):
+                    continue
             days[ds] = buckets
             cap = cap or d.get("totalSleepingPlaces")
 
@@ -296,10 +308,14 @@ def main():
         out[str(hid)] = {"cap": cap, "caps": capmap.get(hid, [0, 0, 0]), "days": days}
         if wr:
             out[str(hid)].update(wr=wr, wrcap=wrcap)
+        # How far its published nights go, when that's past the window: the last summer night it shows.
+        past = [d for d in (*days, *wr) if d > cutoff_iso]
+        if past:
+            out[str(hid)]["until"] = max(past)
         # Nothing free in the window but the winter room: the first free night after it, if the feed shows
         # one. The lists don't count the winter room (src/avail.js servicedOnly; Elly, 20 Dec), so a hut with
         # only winter-room nights free still says when its season starts ("Available from 12.06.2027").
-        if later and not any(sum(v) > 0 for v in days.values()):
+        if later and not any(sum(v) > 0 for d, v in days.items() if d <= cutoff_iso):
             first = min(later)
             out[str(hid)].update(later=first, later_beds=later[first])
             # Its nights around then, for the hut page's calendar: from the start of that month (or

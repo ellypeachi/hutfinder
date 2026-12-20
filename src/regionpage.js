@@ -8,7 +8,7 @@
    or a room type are picked, and those huts are the "Ask the hut directly"
    section. Only huts known not to match drop out. */
 import { bedColor, gauge } from './gauge.js'
-import { bedsOn, fewestOn, freeEvery, laterOf, nextFreeOf, servicedOnly, WINTER } from './avail.js'
+import { bedsOn, fewestOn, freeEvery, knownUntil, laterOf, nextFreeOf, servicedOnly, WINTER } from './avail.js'
 import { firstSummerNight, inSummer, summerCheckOut, summerDates } from './season.js'
 
 const BUCKETS = ['dorm', 'shared', 'priv']
@@ -85,6 +85,9 @@ export function init(root) {
   }
   // Serviced nights only, as in the app: the winter room isn't counted as free beds (src/avail.js).
   const recOf = (h) => (h.hr && avail && avail.huts ? servicedOnly(avail.huts[h.hr]) || null : null)
+  /* A hut whose published nights don't reach the last night picked: unknown for those dates, never
+     full (src/avail.js knownUntil; Elly, 20 Dec). It stays, with "Availability not published yet". */
+  const notYet = (rec, nights) => !!rec && nights.length > 0 && nights[nights.length - 1] > knownUntil(avail, rec)
   // [dorm, shared, private, winter room] free that night, or null when closed (src/avail.js).
   const night = bedsOn
   const roomOk = (rec, i, nights) => {
@@ -104,21 +107,21 @@ export function init(root) {
     // Dates filter once the free beds are in; until then every hut stays.
     if (nights.length && avail) {
       const rec = recOf(h)
-      if (!rec) {
+      if (!rec || notYet(rec, nights)) {
         // Unknown stays, unless the hut is known to have no beds at all.
         if (h.beds === 0) return false
       } else if (!freeEvery(rec, nights)) return false
     }
     if (skip !== 'room' && st.room) {
       const rec = recOf(h)
-      if (rec && !roomOk(rec, BUCKETS.indexOf(st.room), nights)) return false
+      if (rec && !roomOk(rec, BUCKETS.indexOf(st.room), notYet(rec, nights) ? [] : nights)) return false
     }
     return true
   }
   const matches = (h, g, v, nights) => {
     if (g === 'room') {
       const rec = recOf(h)
-      return !!rec && roomOk(rec, BUCKETS.indexOf(v), nights)
+      return !!rec && roomOk(rec, BUCKETS.indexOf(v), notYet(rec, nights) ? [] : nights)
     }
     if (g === 'shower') return h.shower
     return h[g] === v
@@ -150,7 +153,8 @@ export function init(root) {
   // A card keeps the line the page was built with (the next free date) until dates are picked.
   const drawLine = (h, nights) => {
     if (!h.line) return
-    const html = bedsHTML(recOf(h), nights) ?? h.lineHTML
+    const rec = recOf(h)
+    const html = (notYet(rec, nights) ? escHTML(t('avail.notYet')) : bedsHTML(rec, nights)) ?? h.lineHTML
     if (h.line.innerHTML !== html) h.line.innerHTML = html
   }
 

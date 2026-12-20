@@ -20,7 +20,7 @@
    nothing is stored and a link opens it again. Loaded by src/hutpage.js. */
 import { gauge } from './gauge.js'
 import { firstSummerNight, inSummer, summerCheckOut, summerDates } from './season.js'
-import { bedsOn, inClosure, isWinterNight, renovationOf, totalOf } from './avail.js'
+import { bedsOn, inClosure, isWinterNight, knownUntil, renovationOf, totalOf } from './avail.js'
 import { profileHTML, profileAt } from './profile.js'
 
 const pad = (n) => String(n).padStart(2, '0')
@@ -72,7 +72,6 @@ export function init(root) {
   const nf = (n, o) => Number(n).toLocaleString(cfg.numLocale, o)
   const km1 = (v) => nf(v, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
   const day = (d) => new Intl.DateTimeFormat(cfg.locale, { weekday: 'short', day: 'numeric', month: 'short' }).format(d)
-  const longDay = (d) => new Intl.DateTimeFormat(cfg.locale, { day: 'numeric', month: 'long' }).format(d)
   const monthName = (d) => new Intl.DateTimeFormat(cfg.locale, { month: 'long' }).format(d)
   const monthYear = (iso) => new Intl.DateTimeFormat(cfg.locale, { month: 'long', year: 'numeric' }).format(parseISO(iso))
   const dows = (() => {
@@ -202,21 +201,16 @@ export function init(root) {
 
   // ---------------------------------------------------------------- free spots
 
-  const lastNight = () => {
-    if (!avail || !avail.generated || !avail.window_days) return ''
-    return toISO(addDays(parseISO(avail.generated.slice(0, 10)), avail.window_days - 1))
-  }
+  // The last night availability.json covers for a hut: the window, or further where it publishes its summer.
+  const lastNight = (rec) => (avail ? knownUntil(avail, rec) : '')
   const WARN = '<span class="hp-warn" aria-hidden="true">!</span>'
   // One hut's night for the group and the room types, as on the trail page.
-  // A night past the free beds we have: the day it goes live ("Free beds go live on 14 Mar").
-  const goesLive = (iso) =>
-    avail && avail.window_days
-      ? t('page.trail.liveFrom', { date: new Intl.DateTimeFormat(cfg.locale, { day: 'numeric', month: 'short' }).format(addDays(parseISO(iso), -(avail.window_days - 1))) })
-      : t('page.trail.notYet')
+  /* A night past what the hut publishes (src/avail.js knownUntil): not published yet. No date: each hut
+     opens its summer bookings at its own time (Elly, 20 Dec). */
+  const goesLive = () => t('page.trail.notYet')
   function nightOf(id, date) {
     const h = H(id)
     const iso = toISO(date)
-    const last = lastNight()
     if (h.reno && inClosure(h.cl, iso)) {
       const back = renovationOf({ closed_reason: 'renovation', closed: h.reno }, iso)
       if (back) return { html: `${WARN} ${escHTML(t('avail.renovation', { month: monthYear(back) }))}`, text: t('avail.renovation', { month: monthYear(back) }), bad: true, kind: 'closed', n: 0 }
@@ -225,6 +219,7 @@ export function init(root) {
     if (!h.hr) return { html: escHTML(t('page.plan.ask')), text: t('page.plan.ask'), n: null, ask: true }
     const rec = avail && avail.huts ? avail.huts[h.hr] || null : null
     if (!rec) return { html: escHTML(t('page.trail.notOnline')), text: t('page.trail.notOnline'), n: null }
+    const last = lastNight(rec)
     if (!last || iso > last) return { html: escHTML(goesLive(iso)), text: goesLive(iso), n: null, later: true }
     const a = bedsOn(rec, iso)
     if (!a) return { html: `${WARN} ${escHTML(t('page.trail.closed'))}`, text: t('page.trail.closed'), bad: true, kind: 'closed', n: 0 }
@@ -487,7 +482,7 @@ export function init(root) {
     // The summary, the note on unpublished nights, the hand-off to booking.
     sum.textContent = tg != null && n < tg ? t('page.plan.planned', { k: nf(n), n: nf(tg) }) : start ? t('page.trail.sum', { nights: t('date.nights', { count: n, n: nf(n) }), from: day(start), to: day(addDays(start, n)) }) : t('date.nights', { count: n, n: nf(n) })
     note.hidden = !unpublished
-    if (unpublished) note.textContent = t('page.trail.notYetNote', { days: nf(avail.window_days), date: longDay(unpublished), when: longDay(addDays(unpublished, -(avail.window_days - 1))) })
+    if (unpublished) note.textContent = t('page.trail.notYetNote')
     const bp = params()
     bookAll.href = start ? `${cfg.book}#${qsOf(bp)}` : '#'
     bookAll.textContent = t('page.trail.bookN', { count: n, n: nf(n) })

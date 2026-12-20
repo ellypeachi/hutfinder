@@ -23,7 +23,7 @@
    it again. Loaded by src/hutpage.js. */
 import { gauge } from './gauge.js'
 import { firstSummerNight, inSummer, summerCheckOut, summerDates } from './season.js'
-import { bedsOn, inClosure, isWinterNight, totalOf } from './avail.js'
+import { bedsOn, inClosure, isWinterNight, knownUntil, totalOf } from './avail.js'
 import { profileHTML, profileAt } from './profile.js'
 
 const pad = (n) => String(n).padStart(2, '0')
@@ -57,7 +57,6 @@ export function init(root) {
   const nf = (n, o) => Number(n).toLocaleString(cfg.numLocale, o)
   const km1 = (v) => nf(v, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
   const day = (d) => new Intl.DateTimeFormat(cfg.locale, { weekday: 'short', day: 'numeric', month: 'short' }).format(d)
-  const longDay = (d) => new Intl.DateTimeFormat(cfg.locale, { day: 'numeric', month: 'long' }).format(d)
   const monthName = (d) => new Intl.DateTimeFormat(cfg.locale, { month: 'long' }).format(d)
   const dows = (() => {
     const f = new Intl.DateTimeFormat(cfg.locale, { weekday: 'short' })
@@ -154,22 +153,17 @@ export function init(root) {
     })
     .catch(() => {})
 
-  // The last night availability.json covers.
-  const lastNight = () => {
-    if (!avail || !avail.generated || !avail.window_days) return ''
-    return toISO(addDays(parseISO(avail.generated.slice(0, 10)), avail.window_days - 1))
-  }
+  // The last night availability.json covers for a hut: the window, or further where it publishes its summer.
+  const lastNight = (rec) => (avail ? knownUntil(avail, rec) : '')
 
   /* One night's free spots for the group and the room types, with the app's gauge;
      `bad` when the night is known not to work for the group (A2 marks it "!", in
      burgundy), and the free spots by room type for the opened card. Unknown is
      never bad. A winter-room night counts as free beds, never as a room type. */
   // A night that doesn't work for the group: a burgundy "!" in front of its words on the card.
-  // A night past the free beds we have: the day it goes live ("Free beds go live on 14 Mar").
-  const goesLive = (iso) =>
-    avail && avail.window_days
-      ? t('page.trail.liveFrom', { date: new Intl.DateTimeFormat(cfg.locale, { day: 'numeric', month: 'short' }).format(addDays(parseISO(iso), -(avail.window_days - 1))) })
-      : t('page.trail.notYet')
+  /* A night past what the hut publishes (src/avail.js knownUntil): not published yet. No date: each hut
+     opens its summer bookings at its own time (Elly, 20 Dec). */
+  const goesLive = () => t('page.trail.notYet')
   const WARN = '<span class="hp-warn" aria-hidden="true">!</span>'
   const night = (rec, iso, last, closed, reno) => {
     // A closure checked by hand (a renovation, a holiday) is closed, published or not;
@@ -177,7 +171,8 @@ export function init(root) {
     if (reno && reno.range && reno.text && reno.range[0] <= iso && iso <= reno.range[1]) return { html: `${WARN} ${escHTML(reno.text)}`, bad: true, kind: 'closed', n: 0 }
     if (inClosure(closed, iso)) return { html: `${WARN} ${escHTML(t('page.trail.closed'))}`, bad: true, kind: 'closed', n: 0 }
     if (!rec) return { html: escHTML(t('page.trail.notOnline')), n: null }
-    if (!last || iso > last) return { html: escHTML(goesLive(iso)), n: null }
+    const until = lastNight(rec) || last
+    if (!until || iso > until) return { html: escHTML(goesLive(iso)), n: null, later: true }
     const a = bedsOn(rec, iso)
     if (!a) return { html: `${WARN} ${escHTML(t('page.trail.closed'))}`, bad: true, kind: 'closed', n: 0 }
     const all = totalOf(a)
@@ -404,7 +399,7 @@ export function init(root) {
       // Until the free beds are in, the next free date stays.
       if (!avail) return
       const v = nightAt(i, date)
-      if (hut.hr && v.n == null && !unpublished && (!last || toISO(date) > last)) unpublished = date
+      if (v.later && !unpublished) unpublished = date
       r.free.innerHTML = v.html
 
       // A2's box under a night that doesn't work: what's wrong, then the ways out.
@@ -484,7 +479,7 @@ export function init(root) {
     sum.textContent = start ? t('page.trail.sum', { nights: nightsText, from: day(start), to: day(end) }) : k.length === N ? sumEmpty : nightsText
     note.hidden = !unpublished
     if (unpublished) {
-      note.textContent = t('page.trail.notYetNote', { days: nf(avail.window_days), date: longDay(unpublished), when: longDay(addDays(unpublished, -(avail.window_days - 1))) })
+      note.textContent = t('page.trail.notYetNote')
     }
     // As A2, always there. Without dates it opens the calendar first.
     const bp = params()

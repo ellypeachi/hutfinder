@@ -71,6 +71,7 @@ export const cs = {
   "avail.free": "Volno {range}",
   "avail.fewest": " · nejméně ze všech vašich nocí",
   "avail.full": "Obsazeno",
+  "avail.notYet": "Dostupnost zatím nebyla zveřejněna",
   "avail.beds": { one: "{n} lůžko", few: "{n} lůžka", other: "{n} lůžek" },
   "avail.nextFree": "Nejbližší volná noc: {date} ({n} lůžek)",
   "avail.none": "V nejbližších měsících nic volného",
