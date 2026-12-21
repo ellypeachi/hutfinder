@@ -317,8 +317,8 @@ svg.hp-tape { clip-path: none; }
   line-height: 1.2;
   color: var(--ink-soft);
 }
-.hp-day-open,
-.hp-day-closed { border: 1px solid var(--hair); border-radius: var(--radius); }
+/* Every day of the month has its box (Elly, 21 Dec); only the blank days of the next or last month don't. */
+.hp-day:not(:empty) { border: 1px solid var(--hair); border-radius: var(--radius); }
 .hp-day-open { background: var(--cream); }
 .hp-day-closed { justify-content: space-between; }
 .hp-num { font-size: 18px; line-height: 1; font-weight: 600; }
@@ -355,7 +355,10 @@ svg.hp-tape { clip-path: none; }
   justify-content: space-between;
   margin: -6px -6px 6px;
 }
-.hp-month-name { margin: 0; font-size: 14px; font-weight: 600; }
+.hp-month-name { margin: 0; font-family: var(--font-display); font-size: 24px; font-weight: 450; line-height: 1.2; color: var(--ink); }
+/* Wide screens: one month at a time too, under the note on the right. */
+.hp-weeks-view .hp-cal-top { justify-content: flex-end; }
+.hp-months-wide { margin-top: 4px; }
 .hp-month-head .hp-step { visibility: hidden; }
 .hp-js .hp-month-head .hp-step { visibility: visible; }
 .hp-step {
@@ -970,7 +973,7 @@ html.hp-locked { overflow: hidden; }
 .hp-months .hp-day { min-height: 54px; padding: 6px 5px; gap: 6px; font-size: 13px; }
 /* Days already past, and blanks outside the month, take no more room than
    their number: a week that is over shrinks to one line. */
-.hp-months .hp-day-past, .hp-months .hp-day:empty { min-height: 0; }
+.hp-months .hp-day:empty { min-height: 0; }
 .hp-months .hp-num { font-size: 13.5px; font-weight: 700; }
 .hp-months .hp-day-past .hp-num,
 .hp-months .hp-day-closed .hp-num { font-weight: 600; }

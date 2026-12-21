@@ -8,7 +8,7 @@
    or a room type are picked, and those huts are the "Ask the hut directly"
    section. Only huts known not to match drop out. */
 import { bedColor, gauge } from './gauge.js'
-import { bedsOn, fewestOn, freeEvery, knownUntil, laterOf, nextFreeOf, servicedOnly, WINTER } from './avail.js'
+import { bedsOn, fewestOn, freeEvery, knownUntil, nextFreeOf, servicedOnly, windowEnd, WINTER } from './avail.js'
 import { firstSummerNight, inSummer, summerCheckOut, summerDates } from './season.js'
 
 const BUCKETS = ['dorm', 'shared', 'priv']
@@ -510,11 +510,9 @@ export function init(root) {
     if (o && o.reno) return `<span>${escHTML(o.reno)}</span>`
     if (!rec) return ''
     const i = BUCKETS.indexOf(fixedRoom)
-    const f = nextFreeOf(rec, toISO(new Date()), i >= 0 ? i : undefined)
-    if (!f) {
-      const later = laterOf(rec, i >= 0 ? i : undefined)
-      return `<span>${escHTML(later ? t('avail.noneUntil', { date: fmt(later.date) }) : t('avail.none'))}</span>`
-    }
+    // Within the bot's window, and no "Available from <date>" past it (Elly, 21 Dec: we don't know that).
+    const f = nextFreeOf(rec, toISO(new Date()), i >= 0 ? i : undefined, windowEnd(avail))
+    if (!f) return `<span>${escHTML(t('avail.none'))}</span>`
     const key = i >= 0 ? `page.nextFree.${fixedRoom}` : f.winter ? 'avail.nextFreeWinter' : 'avail.nextFree'
     return `<span>${gauge(f.free, 11)} ${escHTML(t(key, { date: fmt(f.date), n: nf(f.free) }))}</span>`
   }

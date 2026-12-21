@@ -87,9 +87,13 @@ export function fewestOn(rec, nights) {
 
 /* The first night from `from` on with a free bed: of any kind, or of room
    type `i` (0 dorm, 1 shared, 2 private) for a page about that type. */
-export function nextFreeOf(rec, from, i) {
+/* The first night from `from` with a free bed (of room type i, or any), up to `to` when given: the lists
+   pass the bot's window (windowEnd), so "Next free" never names a far-off date we can't vouch for (Elly,
+   21 Dec: Adamekhütte showed "Available from 24.09.2027" behind a summer of placeholder "full" nights). */
+export function nextFreeOf(rec, from, i, to) {
   for (const d of openNights(rec)) {
     if (d < from) continue
+    if (to && d > to) break
     const a = bedsOn(rec, d)
     const n = i == null ? totalOf(a) : a[i]
     if (n > 0) return { date: d, free: n, winter: isWinterNight(rec, d) }

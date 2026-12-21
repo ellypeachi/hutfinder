@@ -75,7 +75,7 @@ basemap.at inside Austria and OpenStreetMap outside it.
   their own. The gauge shape (full / half / empty) and the number do the work.
 - Elly has rejected: large hero treatments ("vibe-coded and generic"), tabular
   figures, coloured tile backgrounds, and architecture beyond what's needed.
-- The menu, top right on every page: All huts · Plan a hike (hidden while `SHOW_TRAILS` is off) as links, then the language as a **squarish white pill**
+- The menu, top right on every page: Plan a hike as a link (no "All huts", Elly 21 Dec: the logo goes home), then the language as a **squarish white pill**
   (white fill, no border, 4px corners, drawn 32px tall whatever the tap area; globe + code; light blue on hover).
   Elly, 18 Dec: it should look different from the links, and a bordered box was too much. App: `.hf-langbtn` (LanguageMenu.jsx); static pages: `.hp-lang`.
   The open list's rows line up on the left, under the pill's right edge.
@@ -170,8 +170,18 @@ huts are closed, and what's free online is mostly the winter room, which we don'
   above its heading for a first night outside it, and no line about beds under it.
 - The lists never count the winter room as free beds (Elly, 20 Dec: it's a bare room for winter mountaineers):
   the app, the list pages, the weekend page, Plan a hike and their cards read `servicedOnly(rec)` (src/avail.js). A hut whose only free nights in
-  the window are winter-room nights gets `later` all the same ("Available from 12.06.2027"). The hut's own page
-  still shows its winter-room nights, labelled.
+  the window are winter-room nights gets `later` all the same. The hut's own page still shows its winter-room
+  nights, labelled.
+- **Never "Available from <date>"** anywhere, and "Next free" only within the bot's 120-night window
+  (`nextFreeOf(…, to)` with `windowEnd()`), on cards, pop-ups and list pages (Elly, 21 Dec: we don't know that;
+  Adamekhütte shows its whole summer as "full" on hut-reservation.org before its bookings open). The bot keeps
+  the coming summer only, never the one after.
+- **The hut page's Free beds** (`bedsSection()`, Elly 21 Dec): a calendar month by month (the month's name large
+  on top, arrows, one month at a time on every screen) with every day boxed. Nights open in the window: from this
+  month, under the season line. None, but hut-reservation.org shows the coming summer: "Summer 2027 season
+  begins from 10 June." (its first night there) and the calendar from that month. Neither: no calendar, only the
+  hut website's dates for the coming season (the season line), else "Closed until next summer; the 2027 dates
+  aren't out yet." A night we have no word on shows only its number, never "Closed".
 
 ## Data rules
 

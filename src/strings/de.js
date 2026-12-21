@@ -91,6 +91,7 @@ export const de = {
   "season.closedRange": "geschlossen {range}",
   "season.closedRangeS": "Geschlossen {range}.",
   "season.nights": "Übernachten möglich {range}.",
+  "season.beginsFrom": "Die Sommersaison {year} beginnt am {date}.",
   "season.untilNext.summer": "Bis zum nächsten Sommer geschlossen, die Termine für {year} gibt es noch nicht.",
   "season.untilNext.winter": "Bis zum nächsten Winter geschlossen, die Termine für {year} gibt es noch nicht.",
   "avail.nextFreeWinter": "Nächste freie Nacht: {date} ({n} Betten im Winterraum)",

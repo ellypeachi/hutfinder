@@ -94,6 +94,11 @@ WINDOW_DAYS = 120
 # The summer nights the calendars offer (src/season.js SUMMER): the only nights kept past the window.
 SUMMER = ("05-01", "10-30")
 in_summer = lambda ds: SUMMER[0] <= ds[5:10] <= SUMMER[1]
+# Only the coming summer: the feed reaches into the summer after it too (Adamekhütte: October 2028), which no
+# calendar offers yet.
+def last_summer_night(today):
+    y = today.year if today.isoformat()[5:10] <= SUMMER[1] else today.year + 1
+    return f"{y}-{SUMMER[1]}"
 PAUSE = 0.4
 # If more than this share of huts fail, the run is broken (hut-reservation.org
 # down, its certificate expired, the API changed): keep the last good file and
@@ -235,6 +240,7 @@ def main():
     today = date.today()
     cutoff = today.toordinal() + WINDOW_DAYS
     cutoff_iso = date.fromordinal(cutoff).isoformat()
+    summer_end = last_summer_night(today)
     out = {}
     out_later = {}  # huts with nothing free in the window: their nights after it
     ok = fail = 0
@@ -264,7 +270,7 @@ def main():
                 # The winter room: one number, whatever category the hut files it under.
                 free = sum(v or 0 for v in (d.get("freeBedsPerCategory") or {}).values())
                 wrcap = max(wrcap, free)
-                if today <= dd and (dd.toordinal() <= cutoff or in_summer(ds)):
+                if today <= dd and (dd.toordinal() <= cutoff or (in_summer(ds) and ds <= summer_end)):
                     wr[ds] = free
                 continue
             if dd < today:
@@ -275,7 +281,7 @@ def main():
                 buckets[idx] += free or 0
             if dd.toordinal() > cutoff:
                 beyond[ds] = buckets
-                if not in_summer(ds):
+                if not in_summer(ds) or ds > summer_end:
                     continue
             days[ds] = buckets
             cap = cap or d.get("totalSleepingPlaces")

@@ -4,7 +4,7 @@ import DateRange from "./DateRange";
 import { useI18n } from "./i18n";
 import NightLandscape from "./NightLandscape";
 import LanguageMenu from "./LanguageMenu";
-import { bedsOn, fewestOn, freeEvery, knownUntil, laterOf, nextFreeOf, noteOf, renovationOf, servicedOnly, WINTER } from "./avail";
+import { bedsOn, fewestOn, freeEvery, knownUntil, nextFreeOf, noteOf, renovationOf, servicedOnly, windowEnd, WINTER } from "./avail";
 import { seasonText } from "./seasons";
 import { SHOW_TRAILS } from "./features";
 import { inSummer, openingMonth } from "./season";
@@ -737,7 +737,8 @@ export default function App() {
     if (!avail || !hut.hr_hut_id) return null;
     if (notYet(recOf(hut))) return <span style={{ color: "var(--ink-soft)" }}>{t("avail.notYet")}</span>;
     const rec = recFor(hut);
-    const nf = !nights.length && rec ? nextFreeOf(rec, todayISO()) : null;
+    // Within the bot's window only (src/avail.js): never a far-off date (Elly, 21 Dec).
+    const nf = !nights.length && rec ? nextFreeOf(rec, todayISO(), undefined, windowEnd(avail)) : null;
     const few = nights.length ? fewestOn(rec, nights) : null;
     if (few && few.rows.length) {
       return (
@@ -792,9 +793,7 @@ export default function App() {
       const month = new Date(`${back}T00:00:00Z`).toLocaleDateString(locale, { month: "long", year: "numeric", timeZone: "UTC" });
       return <span style={{ color: "var(--ink-soft)" }}>{t("avail.renovation", { month })}</span>;
     }
-    // Nothing free in the next months, but hut-reservation.org already shows a later night.
-    const later = laterOf(rec);
-    if (later) return <span style={{ color: "var(--ink-soft)" }}>{t("avail.noneUntil", { date: fmtISO(later.date) })}</span>;
+    // No "Available from <date>" for a later night (Elly, 21 Dec: we don't know that).
     if (rec) return <span style={{ color: "var(--ink-soft)" }}>{t("avail.none")}</span>;
     return null;
   };
@@ -1711,14 +1710,9 @@ export default function App() {
             alt="Hüttenfinder"
             style={{ display: "block" }}
           />
-          {/* The menu every page has: All huts (here) · Plan a hike · language.
-              Plan a hike has English and German pages; the other languages get
-              the English one. */}
+          {/* The menu every page has: Plan a hike · language. No "All huts" (Elly, 21 Dec):
+              the logo goes home. */}
           <nav className="hf-headnav" aria-label={t("nav.aria")}>
-            <a className="hf-tap-min hf-navnow" aria-current="page" href={`${import.meta.env.BASE_URL}${lang === "en" ? "" : `${lang}/`}`}>
-              <span className="hf-navlong">{t("nav.allHuts")}</span>
-              <span className="hf-navshort">{t("nav.allHutsShort")}</span>
-            </a>
             {/* The trails are in English and German; while they're off (src/features.js), Plan a hike
                 is a "Coming soon" page in every language. */}
             <a className="hf-tap-min" href={`${import.meta.env.BASE_URL}${SHOW_TRAILS ? (lang === "de" ? "de" : "en") : lang}/hikes/`}>
