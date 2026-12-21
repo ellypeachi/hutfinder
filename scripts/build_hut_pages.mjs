@@ -2323,6 +2323,10 @@ function hikesPage(L, assets) {
    hut-to-hut hike :)", in Elly's own font (Hutfinder Hand, public/fonts/hutfinder-hand.woff2), at /<lang>/hikes/
    in all five languages, so the menu's Plan a hike always lands in the visitor's language (Elly, 21 Dec).
    noindex and out of the sitemap: there's nothing to find yet. */
+function soonLines(text) {
+  const m = text.match(/^(.*?:)\s+(.*)$/)
+  return m ? `<span>${esc(m[1])}</span> <span>${esc(m[2])}</span>` : esc(text)
+}
 function comingSoonPage(L, assets) {
   const other = L.lang === 'en' ? 'de' : 'en'
   const title = `${L.t('page.nav.planHike')} · Hüttenfinder`
@@ -2341,7 +2345,8 @@ function comingSoonPage(L, assets) {
   return (
     `<!doctype html>\n<html lang="${L.lang}">\n<head>\n${head}\n</head>\n<body>\n<div class="hp hp-soonpage">` +
     siteHeader(L, other, hikesPath(other), hikesPath(L.lang)) +
-    `<main class="hp-wrap hp-main hp-soon"><h1 class="hp-soon-text">${esc(L.t('page.soon.text'))}</h1></main>` +
+    // "Coming soon:" on one line, "plan your hut-to-hut hike :)" on the next (Elly, 21 Dec).
+    `<main class="hp-wrap hp-main hp-soon"><h1 class="hp-soon-text">${soonLines(L.t('page.soon.text'))}</h1></main>` +
     siteFooter(L, L.t('page.nav.planHike'), 'page.footer.wrongPage') +
     `</div>\n</body>\n</html>\n`
   )

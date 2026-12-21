@@ -1704,4 +1704,5 @@ html.hp-locked { overflow: hidden; }
   font-display: swap;
 }
 .hp-soon { display: flex; align-items: center; justify-content: center; min-height: 52vh; padding-top: 48px; padding-bottom: 64px; }
-.hp-soon-text { margin: 0; max-width: 18ch; font-family: "Hutfinder Hand", var(--font-display); font-weight: 400; font-size: clamp(36px, 6vw, 64px); line-height: 1.2; color: var(--ink); text-align: center; text-wrap: balance; }
+.hp-soon-text { margin: 0; font-family: "Hutfinder Hand", var(--font-display); font-weight: 400; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.3; color: var(--ink); text-align: center; text-wrap: balance; }
+.hp-soon-text span { display: block; }
