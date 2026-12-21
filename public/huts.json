@@ -153,8 +153,8 @@
     "seasons": [
       {
         "season": "summer",
-        "from": "2026-06-13",
-        "to": "2026-09-26"
+        "from": "2027-06-11",
+        "to": "2027-09-25"
       }
     ],
     "seasons_source": "verified"
@@ -6553,8 +6553,8 @@
     "seasons": [
       {
         "season": "summer",
-        "from": "2026-05-31",
-        "to": "2026-09-20"
+        "from": "2027-06-01",
+        "to": "2027-09-20"
       }
     ],
     "seasons_source": "verified"
@@ -13624,8 +13624,8 @@
     "seasons": [
       {
         "season": "summer",
-        "from": "2026-05-01",
-        "to": "2026-09-13"
+        "from": "2027-04-30",
+        "to": "2027-09-12"
       }
     ],
     "seasons_source": "verified"
@@ -27156,8 +27156,8 @@
     "seasons": [
       {
         "season": "summer",
-        "from": "2026-05-31",
-        "to": "2026-09-06"
+        "from": "2027-05-31",
+        "to": "2027-09-08"
       }
     ],
     "seasons_source": "verified"
@@ -27295,8 +27295,8 @@
     "seasons": [
       {
         "season": "summer",
-        "from": "2026-06-20",
-        "to": "2026-09-30"
+        "from": "2027-06-20",
+        "to": "2027-09-30"
       }
     ],
     "seasons_source": "verified"
@@ -39401,8 +39401,8 @@
     "seasons": [
       {
         "season": "summer",
-        "from": "2026-05-01",
-        "to": "2026-10-26"
+        "from": "2027-05-01",
+        "to": "2027-10-26"
       }
     ],
     "seasons_source": "verified"
@@ -41964,10 +41964,10 @@
     "seasons": [
       {
         "season": "summer",
-        "from": "2026-06-04",
-        "to": "2026-10-11",
-        "nights_from": "2026-06-12",
-        "nights_to": "2026-10-04"
+        "from": "2027-06-05",
+        "to": "2027-10-10",
+        "nights_from": "2027-06-12",
+        "nights_to": "2027-10-02"
       }
     ],
     "seasons_source": "verified"
