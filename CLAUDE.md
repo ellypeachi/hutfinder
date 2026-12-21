@@ -146,6 +146,12 @@ language, remembers a change, and sets `<html lang>`.
   contained under overlays.
 - `position: sticky` inside a `column-reverse` flex container is unreliable. Use
   `column` with `order: -1`.
+- Sharp map tiles (src/AustriaTiles.js, every map on a high-DPI screen): a tile wholly inside Austria is basemap.at's
+  512px JPEG; a border tile is that JPEG cut to the map the standard PNG draws, **keeping every label whole where it
+  runs over the border** (Elly, 21 Dec: no white ghosts, no cut-off text, and keep the sharpness). The cut is
+  `cutBorderTile()` in src/tileMask.js, run on a worker (src/tileMaskWorker.js) so zooming stays smooth; it reads the
+  tiles' pixels, so they load with CORS (basemap.at allows it). If the pixels can't be read, the tile falls back to
+  the standard PNG.
 - Leaflet caches the container size. `AutoResize` in `MapPanel.jsx` handles
   height changes that don't come with a window resize.
 

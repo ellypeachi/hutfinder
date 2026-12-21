@@ -1,5 +1,6 @@
 import L from "leaflet";
 import outline from "./austriaOutline.json";
+import { cutBorderTile } from "./tileMask.js";
 
 /* --------------------------------------------------------------------------
    Sharp basemap.at tiles for high-DPI screens.
@@ -9,8 +10,10 @@ import outline from "./austriaOutline.json";
    cuts them to the border, in one of two ways:
 
      inside   the tile is wholly inside Austria: the sharp tile is used as it is.
-     any other  the sharp tile is drawn on a canvas and cut with the standard
-              256px tile, whose transparent PNG follows the real border exactly.
+     any other  the sharp tile is drawn on a canvas and cut to the map that the
+              standard 256px tile draws (its transparent PNG follows the real
+              border), keeping the sharp tile's labels whole where they run over
+              the border: tileMask.js.
 
    austriaOutline.json only decides which tiles are safely "inside". It is
    Austria's border from OpenStreetMap, simplified to within 0.01 degrees
@@ -80,6 +83,39 @@ function isWellInside({ x, y, z }) {
   return insideAustria((w + e) / 2, (s + nn) / 2);
 }
 
+/* Border tiles are cut on a worker (tileMaskWorker.js); without one, here. */
+let worker;
+const jobs = new Map();
+let nextJob = 0;
+function getWorker() {
+  if (worker === undefined) {
+    try {
+      worker = new Worker(new URL("./tileMaskWorker.js", import.meta.url), { type: "module" });
+      worker.onmessage = (e) => {
+        const job = jobs.get(e.data.id);
+        jobs.delete(e.data.id);
+        if (job) job(new Uint8ClampedArray(e.data.rgba));
+      };
+      worker.onerror = () => {
+        worker = null;
+        for (const [id, job] of jobs) { jobs.delete(id); job(null); }
+      };
+    } catch {
+      worker = null;
+    }
+  }
+  return worker;
+}
+function cut(rgba, stencil, size) {
+  const w = getWorker();
+  if (!w) return Promise.resolve(cutBorderTile(rgba, stencil, size));
+  return new Promise((resolve) => {
+    const id = nextJob++;
+    jobs.set(id, (out) => resolve(out || cutBorderTile(rgba, stencil, size)));
+    w.postMessage({ id, rgba: rgba.buffer, stencil: stencil.buffer, size }, [rgba.buffer, stencil.buffer]);
+  });
+}
+
 /* sharpUrl: the 512px JPEG tiles. stencilUrl: the standard transparent PNGs.
    Both use the same {z}/{y}/{x}, so the same coordinates fetch both. */
 export const AustriaTiles = L.TileLayer.extend({
@@ -96,25 +132,50 @@ export const AustriaTiles = L.TileLayer.extend({
     tile.width = size;
     tile.height = size;
     tile.setAttribute("role", "presentation");
+    const ctx = tile.getContext("2d", { willReadFrequently: true });
 
+    // Read with CORS (basemap.at allows it), so the pixels can be cut.
     const sharp = new Image();
     const stencil = new Image();
+    sharp.crossOrigin = "anonymous";
+    stencil.crossOrigin = "anonymous";
     let waiting = 2;
-    let failed = false;
-    const settle = (ok) => () => {
-      if (!ok) failed = true;
+    const ok = { sharp: false, stencil: false };
+    const settle = (which, loaded) => () => {
+      ok[which] = loaded;
       if (--waiting) return;
-      if (failed) return done(new Error("tile failed"), tile);
-      const ctx = tile.getContext("2d");
-      ctx.drawImage(sharp, 0, 0, size, size);
-      ctx.globalCompositeOperation = "destination-in";
-      ctx.drawImage(stencil, 0, 0, size, size);
-      done(null, tile);
+      if (!ok.sharp && !ok.stencil) return done(new Error("tile failed"), tile);
+      // Without the sharp tile, or if its pixels can't be read: the standard tile, as it is.
+      const plain = () => {
+        ctx.clearRect(0, 0, size, size);
+        if (ok.stencil) ctx.drawImage(stencil, 0, 0, size, size);
+        done(null, tile);
+      };
+      if (!ok.sharp) return plain();
+      let rgba;
+      // No standard tile: no Austria here, only labels running on from the next tile.
+      const mask = new Uint8Array(size * size);
+      try {
+        if (ok.stencil) {
+          ctx.drawImage(stencil, 0, 0, size, size);
+          const st = ctx.getImageData(0, 0, size, size).data;
+          for (let i = 0; i < mask.length; i++) mask[i] = st[i * 4 + 3];
+          ctx.clearRect(0, 0, size, size);
+        }
+        ctx.drawImage(sharp, 0, 0, size, size);
+        rgba = ctx.getImageData(0, 0, size, size).data;
+      } catch {
+        return plain();
+      }
+      cut(rgba, mask, size).then((out) => {
+        ctx.putImageData(new ImageData(out, size, size), 0, 0);
+        done(null, tile);
+      });
     };
-    sharp.onload = settle(true);
-    sharp.onerror = settle(false);
-    stencil.onload = settle(true);
-    stencil.onerror = settle(false);
+    sharp.onload = settle("sharp", true);
+    sharp.onerror = settle("sharp", false);
+    stencil.onload = settle("stencil", true);
+    stencil.onerror = settle("stencil", false);
     sharp.src = this.getTileUrl(coords);
     stencil.src = L.Util.template(this._stencilUrl, coords);
     return tile;
