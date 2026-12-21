@@ -176,10 +176,9 @@ huts are closed, and what's free online is mostly the winter room, which we don'
   (`nextFreeOf(…, to)` with `windowEnd()`), on cards, pop-ups and list pages (Elly, 21 Dec: we don't know that;
   Adamekhütte shows its whole summer as "full" on hut-reservation.org before its bookings open). The bot keeps
   the coming summer only, never the one after.
-- **The hut page's Free beds** (`bedsSection()`, Elly 21 Dec): a calendar month by month (the month's name large
-  on top, arrows, one month at a time on every screen) with every day boxed. Nights open in the window: from this
-  month, under the season line. None, but hut-reservation.org shows the coming summer: "Summer 2027 season
-  begins from 10 June." (its first night there) and the calendar from that month. Neither: no calendar, only the
+- **The hut page's Free beds** (`bedsSection()`, Elly 21 Dec), in its usual design (wide: five weeks under their
+  dates; phone: a month at a time): nights open in the window: from this week, under the season line. None, but hut-reservation.org shows the coming summer: "Summer 2027 season
+  begins from 10 June." in blue (`--blue-deep`: Elly's exception to the two text colours; its first night there) and the calendar from that week. Neither: no calendar, only the
   hut website's dates for the coming season (the season line), else "Closed until next summer; the 2027 dates
   aren't out yet." A night we have no word on shows only its number, never "Closed".
 
