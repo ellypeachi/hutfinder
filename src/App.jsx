@@ -4,7 +4,7 @@ import DateRange from "./DateRange";
 import { useI18n } from "./i18n";
 import NightLandscape from "./NightLandscape";
 import LanguageMenu from "./LanguageMenu";
-import { bedsOn, fewestOn, freeEvery, knownUntil, nextFreeOf, noteOf, renovationOf, servicedOnly, windowEnd, WINTER } from "./avail";
+import { bedsOn, fewestOn, freeEvery, nextFreeOf, noteOf, renovationOf, servicedOnly, unknownWhy, windowEnd, WINTER } from "./avail";
 import { seasonText } from "./seasons";
 import { SHOW_TRAILS } from "./features";
 import { inSummer, openingMonth } from "./season";
@@ -720,8 +720,10 @@ export default function App() {
   const recOf = (h) => (h.hr_hut_id && avail && avail.huts ? servicedOnly(avail.huts[h.hr_hut_id]) : null);
   /* With dates picked, a hut whose published nights don't reach the last of them is unknown for them,
      never full: it's listed with the unlisted huts and says "Availability not published yet"
-     (src/avail.js knownUntil; Elly, 20 Dec). recFor is its record for the dates, else null. */
-  const notYet = (rec) => !!rec && nights.length > 0 && nights[nights.length - 1] > knownUntil(avail, rec);
+     (src/avail.js knownUntil; Elly, 20 Dec). So is a hut with a night not offered online among them: "Not
+     bookable online for these dates" (src/avail.js notOnline; Elly, 21 Dec). recFor is its record for the
+     dates, else null. */
+  const notYet = (rec) => !!unknownWhy(avail, rec, nights);
   const recFor = (h) => {
     const r = recOf(h);
     return notYet(r) ? null : r;
@@ -735,7 +737,8 @@ export default function App() {
      The winter room is a row of its own, with a line on what it means. */
   const availBlock = (hut) => {
     if (!avail || !hut.hr_hut_id) return null;
-    if (notYet(recOf(hut))) return <span style={{ color: "var(--ink-soft)" }}>{t("avail.notYet")}</span>;
+    const why = unknownWhy(avail, recOf(hut), nights);
+    if (why) return <span style={{ color: "var(--ink-soft)" }}>{t(why === "notOnline" ? "avail.notOnline" : "avail.notYet")}</span>;
     const rec = recFor(hut);
     // Within the bot's window only (src/avail.js): never a far-off date (Elly, 21 Dec).
     const nf = !nights.length && rec ? nextFreeOf(rec, todayISO(), undefined, windowEnd(avail)) : null;

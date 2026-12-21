@@ -69,6 +69,7 @@ export const fr = {
   "avail.fewest": " · minimum sur vos nuits",
   "avail.full": "Complet",
   "avail.notYet": "Disponibilités pas encore publiées",
+  "avail.notOnline": "Pas de réservation en ligne pour ces dates",
   "avail.beds": { one: "{n} lit", other: "{n} lits" },
   "avail.nextFree": "Prochaine nuit libre : {date} ({n} lits)",
   "avail.none": "Rien de libre dans les prochains mois",

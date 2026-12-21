@@ -8,7 +8,7 @@
    or a room type are picked, and those huts are the "Ask the hut directly"
    section. Only huts known not to match drop out. */
 import { bedColor, gauge } from './gauge.js'
-import { bedsOn, fewestOn, freeEvery, knownUntil, nextFreeOf, servicedOnly, windowEnd, WINTER } from './avail.js'
+import { bedsOn, fewestOn, freeEvery, nextFreeOf, servicedOnly, unknownWhy, windowEnd, WINTER } from './avail.js'
 import { firstSummerNight, inSummer, summerCheckOut, summerDates } from './season.js'
 
 const BUCKETS = ['dorm', 'shared', 'priv']
@@ -86,8 +86,9 @@ export function init(root) {
   // Serviced nights only, as in the app: the winter room isn't counted as free beds (src/avail.js).
   const recOf = (h) => (h.hr && avail && avail.huts ? servicedOnly(avail.huts[h.hr]) || null : null)
   /* A hut whose published nights don't reach the last night picked: unknown for those dates, never
-     full (src/avail.js knownUntil; Elly, 20 Dec). It stays, with "Availability not published yet". */
-  const notYet = (rec, nights) => !!rec && nights.length > 0 && nights[nights.length - 1] > knownUntil(avail, rec)
+     full (src/avail.js knownUntil; Elly, 20 Dec). It stays, with "Availability not published yet"; so does a
+     hut with a night not offered online among them, with "Not bookable online for these dates" (Elly, 21 Dec). */
+  const notYet = (rec, nights) => !!unknownWhy(avail, rec, nights)
   // [dorm, shared, private, winter room] free that night, or null when closed (src/avail.js).
   const night = bedsOn
   const roomOk = (rec, i, nights) => {
@@ -154,7 +155,8 @@ export function init(root) {
   const drawLine = (h, nights) => {
     if (!h.line) return
     const rec = recOf(h)
-    const html = (notYet(rec, nights) ? escHTML(t('avail.notYet')) : bedsHTML(rec, nights)) ?? h.lineHTML
+    const why = unknownWhy(avail, rec, nights)
+    const html = (why ? escHTML(t(why === 'notOnline' ? 'avail.notOnline' : 'avail.notYet')) : bedsHTML(rec, nights)) ?? h.lineHTML
     if (h.line.innerHTML !== html) h.line.innerHTML = html
   }
 

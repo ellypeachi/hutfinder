@@ -68,6 +68,7 @@ export const nl = {
   "avail.fewest": " · minimum over je nachten",
   "avail.full": "Vol",
   "avail.notYet": "Beschikbaarheid nog niet gepubliceerd",
+  "avail.notOnline": "Niet online te boeken op deze data",
   "avail.beds": { one: "{n} bed", other: "{n} bedden" },
   "avail.nextFree": "Eerstvolgende vrije nacht: {date} ({n} bedden)",
   "avail.none": "De komende maanden niets vrij",

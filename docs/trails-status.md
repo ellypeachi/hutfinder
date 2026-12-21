@@ -78,6 +78,11 @@ Still live and not trail-specific:
    `indexed: false`).
 8. **Liability:** before Hüttenfinder earns money (ads, affiliate links), have a lawyer read the
    imprint.
+9. **"Not online" nights** (added 21 Dec, after the trails came down): availability.json now keeps
+   serviced nights with no beds online in `offline`, not in `days`. Plan a hike, Plan a trip and the
+   booking page (src/hikespage.js, planpage.js, bookpage.js, trailpage.js) still read only `days` and
+   `knownUntil`, so they'd treat those nights as closed. Use `notOnline` / `unknownWhy` from src/avail.js
+   there before bringing them back.
 
 ## How ratings and hazards were done (kept for a rebuild)
 

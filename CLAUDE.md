@@ -186,6 +186,11 @@ huts are closed, and what's free online is mostly the winter room, which we don'
 
 - Never default "unknown" to a confident value. It silently corrupts hundreds of
   huts. Every inferred field is labelled as inferred.
+- "Not online" is not "Full" (Elly, 21 Dec). hut-reservation.org lists some serviced nights with 0 beds
+  offered (`totalSleepingPlaces` 0): bookings not open yet, a rest day, a blocked week. The bot keeps them
+  in `offline` ranges, never in `days`; hut pages say "not online" (a dash on a phone, with a note), the
+  lists "Not bookable online for these dates" and keep the hut, as for unknown huts (src/avail.js
+  notOnline, unknownWhy). Full means beds were offered and all are taken.
 - Data changes go through targeted scripts: run `--check` / `--dry-run` first,
   and match on content, not line numbers.
 - Don't trust grep counts when comments contain the search term. Check the actual output.

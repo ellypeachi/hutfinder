@@ -44,6 +44,21 @@ export const knownUntil = (avail, rec) => {
   return rec && rec.until && rec.until > w ? rec.until : w
 }
 
+/* Nights hut-reservation.org lists as serviced but with no beds offered online ("offline": [from, to] ranges,
+   scripts/fetch_availability.py): bookings not open yet (Adamekhütte, 11 June to 23 September 2027), a
+   weekly rest day, a blocked week. Not full and not closed: "not online" (Elly, 21 Dec). */
+export const notOnline = (rec, d) => !!rec && !!rec.offline && rec.offline.some(([a, b]) => a <= d && d <= b)
+
+/* Why picked nights are unknown for a hut: 'notOnline' (one of them isn't offered online), 'notYet' (they
+   reach past what it publishes, knownUntil), else null. The lists keep such a hut, as they keep the huts
+   with no availability online. */
+export function unknownWhy(avail, rec, nights) {
+  if (!rec || !nights.length) return null
+  if (nights.some((d) => notOnline(rec, d))) return 'notOnline'
+  if (nights[nights.length - 1] > knownUntil(avail, rec)) return 'notYet'
+  return null
+}
+
 export const isWinterNight = (rec, d) => !!rec && !(rec.days && rec.days[d]) && !!rec.wr && d in rec.wr
 
 export const totalOf = (a) => (a ? a[0] + a[1] + a[2] + a[3] : 0)

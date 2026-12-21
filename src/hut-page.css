@@ -362,6 +362,9 @@ svg.hp-tape { clip-path: none; }
    its numbers, as on a phone. */
 .hp-weeks-view .hp-cal-top { justify-content: flex-end; }
 .hp-months-wide .hp-day-past, .hp-months-wide .hp-day:empty { min-height: 0; }
+/* What "not online" means: in words on wide screens, a dash on a phone (scripts/build_hut_pages.mjs dayCell). */
+.hp-off-phone { display: none; }
+@media (max-width: 720px) { .hp-off-wide { display: none; } .hp-off-phone { display: block; } }
 /* "Summer 2027 season begins from 10 June." in blue (Elly, 21 Dec): an exception to the two text colours. */
 .hp-season-begins, .hp-season-begins b { color: var(--blue-deep); }
 .hp-month-head .hp-step { visibility: hidden; }

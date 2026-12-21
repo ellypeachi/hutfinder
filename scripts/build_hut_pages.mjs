@@ -43,7 +43,7 @@ import { de } from '../src/strings/de.js'
 import { nl } from '../src/strings/nl.js'
 import { fr } from '../src/strings/fr.js'
 import { cs } from '../src/strings/cs.js'
-import { bedsOn, capsOf, isWinterNight, nextFreeOf, noteOf, openNights, renovationOf, servicedOnly, totalOf, WINTER } from '../src/avail.js'
+import { bedsOn, capsOf, isWinterNight, nextFreeOf, notOnline, noteOf, openNights, renovationOf, servicedOnly, totalOf, WINTER } from '../src/avail.js'
 import { seasonText } from '../src/seasons.js'
 import { SHOW_TRAILS } from '../src/features.js'
 import { firstSummerNight, inSummer, openingMonth, SUMMER } from '../src/season.js'
@@ -550,7 +550,12 @@ function dayCell(L, rec, iso, { phone = false, inMonth = true, dated = !phone, k
   if (!inMonth) return '<div class="hp-day" aria-hidden="true"></div>'
   const dnum = Number(iso.slice(8))
   const num = dated && dnum === 1 ? L.date(iso, { day: 'numeric', month: 'short' }) : String(dnum)
-  if (iso < TODAY || !known(iso)) return `<div class="hp-day hp-day-past"><span class="hp-num">${esc(num)}</span></div>`
+  if (iso < TODAY) return `<div class="hp-day hp-day-past"><span class="hp-num">${esc(num)}</span></div>`
+  // Serviced but no beds offered online (src/avail.js notOnline): the closed night's box, "not online" (a
+  // dash on a phone, where the words don't fit).
+  if (notOnline(rec, iso))
+    return `<div class="hp-day hp-day-closed"><span class="hp-num">${esc(num)}</span>${phone ? `<span aria-hidden="true">–</span><span class="hf-vh">${esc(L.t('page.notOnline'))}</span>` : `<span>${esc(L.t('page.notOnline'))}</span>`}</div>`
+  if (!known(iso)) return `<div class="hp-day hp-day-past"><span class="hp-num">${esc(num)}</span></div>`
   if (bedsOn(rec, iso)) return `<div class="hp-day hp-day-open"><span class="hp-num">${esc(num)}</span>${cellRows(L, rec, iso, phone)}</div>`
   return `<div class="hp-day hp-day-closed"><span class="hp-num">${esc(num)}</span>${phone ? `<span class="hf-vh">${esc(L.t('page.closed'))}</span>` : `<span>${esc(L.t('page.closed'))}</span>`}</div>`
 }
@@ -622,6 +627,11 @@ function bedsSection(L, h) {
   const shown = open.filter((d) => d >= from)
   // Winter-room nights have no host: say what that means under the calendar.
   const winterNote = shown.some((d) => isWinterNight(rec, d)) ? `<p class="hp-note hp-wr-note">${esc(L.t('avail.winterNote'))}</p>` : ''
+  // Nights not offered online among the months shown: what "not online" means, once.
+  const lastShown = shown[shown.length - 1].slice(0, 7) + '-31'
+  const offNote = ((rec && rec.offline) || []).some(([a, b]) => b >= from.slice(0, 7) + '-01' && a <= lastShown)
+    ? `<p class="hp-note hp-wr-note hp-off-wide">${esc(L.t('page.notOnlineNote'))}</p><p class="hp-note hp-wr-note hp-off-phone">${esc(L.t('page.notOnlineNotePhone'))}</p>`
+    : ''
 
   // One month at a time on every screen (Elly, 21 Dec: the month's name on top makes it easier to read), from the
   // first month shown to the last with an open night.
@@ -665,7 +675,7 @@ function bedsSection(L, h) {
       : `<p class="hp-types-one">${esc(L.t(`bucket.${types[0][0]}`))}</p>`
   const phone = `<div class="hp-months" data-months data-full="${esc(L.t('avail.full'))}" data-locale="${NUMBER_LOCALES[L.lang] || L.locale}">${keys}${monthsHTML(true)}</div>`
 
-  return box(`${line}${hutNoteHTML(L, h)}<div class="hp-cal">${wide}${phone}${winterNote}<div class="hp-cal-foot">${legend(L)}${bookButton(L, h)}</div></div>`)
+  return box(`${line}${hutNoteHTML(L, h)}<div class="hp-cal">${wide}${phone}${winterNote}${offNote}<div class="hp-cal-foot">${legend(L)}${bookButton(L, h)}</div></div>`)
 }
 
 // ---------------------------------------------------------------- description
@@ -999,7 +1009,7 @@ function regionData(r) {
 const CLIENT_STRINGS = [
   'date.checkIn', 'date.checkOut', 'date.add', 'date.prevMonth', 'date.nextMonth', 'date.pickCheckIn', 'date.pickCheckOut', 'date.summerOnly',
   'date.dayAria', 'date.nights', 'date.checkInPending', 'date.noDates',
-  'avail.free', 'avail.fewest', 'avail.full', 'avail.notYet', 'avail.beds', 'avail.asOf',
+  'avail.free', 'avail.fewest', 'avail.full', 'avail.notYet', 'avail.notOnline', 'avail.beds', 'avail.asOf',
   'bucket.dorm', 'bucket.shared', 'bucket.priv', 'bucketPlural.dorm', 'bucketPlural.shared', 'bucketPlural.priv',
   'unlisted.noteDatesRoom', 'unlisted.noteDates', 'unlisted.noteRoom',
   'empty.nothingFreeNights', 'empty.nothingFreeNight', 'empty.noMatch',

@@ -32,6 +32,15 @@ because what the booking system sells on those nights isn't a place to sleep
 email).
 src/avail.js reads both for the app and the pages.
 
+Some serviced nights offer no beds online: hut-reservation.org lists them as
+"SERVICED" with totalSleepingPlaces 0 (its calendar says "CLOSED", or "FULL"
+with no places). Bookings not open yet (Adamekhütte, 11 June to 23 September
+2027), a weekly rest day, a blocked week. They are neither full nor closed, so
+they go in "offline": [[from, to], ...], both nights included, and never in
+"days" (Elly, 21 Dec: whole summers showed as "Full"). src/avail.js notOnline
+reads them: "not online" on the hut pages, "Not bookable online for these
+dates" in the lists.
+
 Past the window, the summer nights hut-reservation.org already shows are kept
 too (1 May to 30 October, as in src/season.js: the calendars offer no others),
 and "until" is the last of them, e.g. "2027-09-30". A hut's nights up to its
@@ -123,6 +132,17 @@ def bucket_of(label):
     ):
         return PRIV
     return SHARED  # Mehrbettzimmer / generic Zimmer / room / unknown
+
+
+def ranges_of(nights):
+    """Nights as [from, to] runs of consecutive nights, both included."""
+    out = []
+    for ds in sorted(nights):
+        if out and date.fromisoformat(out[-1][1]).toordinal() + 1 == date.fromisoformat(ds).toordinal():
+            out[-1][1] = ds
+        else:
+            out.append([ds, ds])
+    return out
 
 
 def fetch(hid):
@@ -256,6 +276,7 @@ def main():
 
         cm = catmap.get(hid, {})
         days, cap, wr, wrcap = {}, None, {}, 0
+        offline = set()  # serviced nights with no beds offered online
         beyond = {}  # serviced nights after the window, full ones included
         for d in data if isinstance(data, list) else []:
             status = d.get("hutStatus")
@@ -275,6 +296,11 @@ def main():
                 continue
             if dd < today:
                 continue
+            if not d.get("totalSleepingPlaces"):
+                # Serviced, but no beds offered online: not full (see above).
+                if dd.toordinal() <= cutoff or (in_summer(ds) and ds <= summer_end):
+                    offline.add(ds)
+                continue
             buckets = [0, 0, 0]
             for cid, free in (d.get("freeBedsPerCategory") or {}).items():
                 idx = cm.get(str(cid), SHARED)  # unknown category -> shared
@@ -293,6 +319,7 @@ def main():
         inside = lambda d: any(a <= d <= b for a, b in shut) or date.fromisoformat(d).weekday() in rest
         days = {d: v for d, v in days.items() if not inside(d)}
         wr = {d: v for d, v in wr.items() if not inside(d)}
+        offline = {d for d in offline if not inside(d)}
         beyond = {d: v for d, v in beyond.items() if not inside(d)}
         later = {d: v for d, v in beyond.items() if sum(v) > 0}
 
@@ -304,7 +331,7 @@ def main():
                 answer, refused = form.status(hid, nights[0] if nights else date.fromordinal(today.toordinal() + 1).isoformat())
                 note = note_of(answer)
                 if refused == 113:  # "The hut is not open to reservations"
-                    days, wr, later, beyond = {}, {}, {}, {}
+                    days, wr, later, beyond, offline = {}, {}, {}, {}, set()
                     locked += 1
                     print(f"  - {hid}: not open to reservations")
             except Exception as e:
@@ -314,8 +341,10 @@ def main():
         out[str(hid)] = {"cap": cap, "caps": capmap.get(hid, [0, 0, 0]), "days": days}
         if wr:
             out[str(hid)].update(wr=wr, wrcap=wrcap)
+        if offline:
+            out[str(hid)]["offline"] = ranges_of(offline)
         # How far its published nights go, when that's past the window: the last summer night it shows.
-        past = [d for d in (*days, *wr) if d > cutoff_iso]
+        past = [d for d in (*days, *wr, *offline) if d > cutoff_iso]
         if past:
             out[str(hid)]["until"] = max(past)
         # Nothing free in the window but the winter room: the first free night after it, if the feed shows
