@@ -7,7 +7,7 @@
    availability.json; a night past its end is "not published yet", never full.
    Loaded by src/hutpage.js. */
 import { gauge } from './gauge.js'
-import { bedsOn, isWinterNight, knownUntil, totalOf } from './avail.js'
+import { bedsOn, isWinterNight, knownUntil, totalOf, unpack } from './avail.js'
 
 const pad = (n) => String(n).padStart(2, '0')
 const toISO = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
@@ -96,7 +96,7 @@ export function init(root) {
   fetch(cfg.avail)
     .then((r) => (r.ok ? r.json() : null))
     .then((d) => {
-      avail = d
+      avail = unpack(d)
       draw()
     })
     .catch(() => {})

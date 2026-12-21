@@ -133,11 +133,23 @@ def quote(s):
     return "> " + bold(s).replace("\n", "\n> ")
 
 
+def unpacked(avail):
+    """availability.json with each hut's "days" as {date: [dorm, shared, private]}: format 2 packs them into a
+    list from "from" (scripts/fetch_availability.py); the older shape already is that."""
+    if avail.get("format") != 2:
+        return avail
+    o = date.fromisoformat(avail["from"]).toordinal()
+    for rec in avail["huts"].values():
+        if isinstance(rec.get("days"), list):
+            rec["days"] = {date.fromordinal(o + i).isoformat(): v for i, v in enumerate(rec["days"]) if v}
+    return avail
+
+
 def main():
     check = "--check" in sys.argv
     out_path = sys.argv[sys.argv.index("--report") + 1] if "--report" in sys.argv else None
     huts = json.loads(HUTS.read_text(encoding="utf-8"))
-    avail = json.loads(AVAIL.read_text(encoding="utf-8"))["huts"]
+    avail = unpacked(json.loads(AVAIL.read_text(encoding="utf-8")))["huts"]
     slugs = json.loads(SLUGS.read_text(encoding="utf-8")).get("slugs", {})
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
     seen = state.get("seen", {})

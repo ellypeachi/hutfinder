@@ -25,7 +25,7 @@
    huts with beds for the group on the first night. A hut opens Plan a trip
    (/en/plan/, B3) from there, with the first night, group and room types
    picked here. Loaded by src/hutpage.js. */
-import { bedsOn, inClosure, knownUntil, servicedOnly, totalOf, windowEnd } from './avail.js'
+import { bedsOn, inClosure, knownUntil, servicedOnly, totalOf, unpack, windowEnd } from './avail.js'
 import { firstSummerNight, inMain, inSummer, summerDates } from './season.js'
 
 const pad = (n) => String(n).padStart(2, '0')
@@ -122,7 +122,7 @@ export function init(root) {
     fetch(cfg.avail)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
-        avail = d
+        avail = unpack(d)
         draw()
       })
       .catch(() => {})

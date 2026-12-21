@@ -43,7 +43,7 @@ import { de } from '../src/strings/de.js'
 import { nl } from '../src/strings/nl.js'
 import { fr } from '../src/strings/fr.js'
 import { cs } from '../src/strings/cs.js'
-import { bedsOn, capsOf, isWinterNight, nextFreeOf, notOnline, noteOf, openNights, renovationOf, servicedOnly, totalOf, WINTER } from '../src/avail.js'
+import { bedsOn, capsOf, isWinterNight, nextFreeOf, notOnline, noteOf, openNights, renovationOf, servicedOnly, totalOf, unpack, WINTER } from '../src/avail.js'
 import { seasonText } from '../src/seasons.js'
 import { SHOW_TRAILS } from '../src/features.js'
 import { firstSummerNight, inSummer, openingMonth, SUMMER } from '../src/season.js'
@@ -82,7 +82,7 @@ const exists = (p) => fs.existsSync(path.join(ROOT, p))
 // ---------------------------------------------------------------- data
 
 const huts = readJSON('public/huts.json')
-const avail = readJSON('public/availability.json')
+const avail = unpack(readJSON('public/availability.json'))
 // Huts with nothing free in the window: their nights after it (scripts/fetch_availability.py), for the hut page calendar only.
 const photos = readJSON('public/photos.json').photos
 const texts = readJSON('public/hut_texts.json').texts

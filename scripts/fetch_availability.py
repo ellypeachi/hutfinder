@@ -14,12 +14,15 @@ huts.json — the app just reads the numbers.
 
 Run from the project root:  python3 scripts/fetch_availability.py
 
-Format:
-  { "generated": "...Z", "window_days": 120,
+Format (2, packed to keep the file small: Elly, 21 Dec):
+  { "generated": "...Z", "window_days": 120, "format": 2, "from": "2026-09-01",
     "huts": { "491": { "cap": 89, "caps": [50,16,6],
-                       "days": { "2026-09-01": [15,4,2], ... } } } }
-  days value is [dorm, shared, private] free beds on that (open) night.
-  caps is the same three buckets' total capacity. A date absent = closed.
+                       "days": [[15,4,2], 0, [12,4,0], ...] } } }
+  days is one entry a night from "from" (the day the bot ran): [dorm, shared,
+  private] free beds on an open night, 0 for a closed one, up to the hut's last
+  open night. caps is the same three buckets' total capacity. src/avail.js
+  unpack turns days back into { "2026-09-01": [15,4,2], ... } (absent = closed)
+  when the file is read, and also takes the older shape, which is already that.
 
 Some huts also take online bookings on nights without a host, when only the
 winter room is open (hut-reservation.org: hutStatus "UNSERVICED"). Those
@@ -132,6 +135,17 @@ def bucket_of(label):
     ):
         return PRIV
     return SHARED  # Mehrbettzimmer / generic Zimmer / room / unknown
+
+
+def packed(days, start):
+    """A hut's open nights as a list from `start` (format 2): [dorm, shared, private], or 0 for a closed night."""
+    if not days:
+        return []
+    o = start.toordinal()
+    out = [0] * (date.fromisoformat(max(days)).toordinal() - o + 1)
+    for ds, v in days.items():
+        out[date.fromisoformat(ds).toordinal() - o] = v
+    return out
 
 
 def ranges_of(nights):
@@ -375,12 +389,16 @@ def main():
             "and stopping, so the site keeps its last good data."
         )
 
+    for rec in out.values():
+        rec["days"] = packed(rec["days"], today)
     snap = {
         "generated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "window_days": WINDOW_DAYS,
+        "format": 2,
+        "from": today.isoformat(),
         "huts": out,
     }
-    OUT.write_text(json.dumps(snap, ensure_ascii=False), encoding="utf-8")
+    OUT.write_text(json.dumps(snap, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     OUT_LATER.write_text(json.dumps({"generated": snap["generated"], "span_days": LATER_SPAN_DAYS, "huts": out_later}, ensure_ascii=False), encoding="utf-8")
     print(f"\nfetched {ok}, failed {fail}; {notes} notes from the huts, {locked} not open to reservations. Wrote {OUT} ({OUT.stat().st_size // 1024} KB)")
 

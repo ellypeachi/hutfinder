@@ -20,7 +20,7 @@
    nothing is stored and a link opens it again. Loaded by src/hutpage.js. */
 import { gauge } from './gauge.js'
 import { firstSummerNight, inSummer, summerCheckOut, summerDates } from './season.js'
-import { bedsOn, inClosure, isWinterNight, knownUntil, renovationOf, totalOf } from './avail.js'
+import { bedsOn, inClosure, isWinterNight, knownUntil, renovationOf, totalOf, unpack } from './avail.js'
 import { profileHTML, profileAt } from './profile.js'
 
 const pad = (n) => String(n).padStart(2, '0')
@@ -148,7 +148,7 @@ export function init(root) {
   ])
     .then(([p, a]) => {
       P = p
-      avail = a
+      avail = unpack(a)
       if (P) build()
       draw()
     })

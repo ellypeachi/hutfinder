@@ -23,7 +23,7 @@
    it again. Loaded by src/hutpage.js. */
 import { gauge } from './gauge.js'
 import { firstSummerNight, inSummer, summerCheckOut, summerDates } from './season.js'
-import { bedsOn, inClosure, isWinterNight, knownUntil, totalOf } from './avail.js'
+import { bedsOn, inClosure, isWinterNight, knownUntil, totalOf, unpack } from './avail.js'
 import { profileHTML, profileAt } from './profile.js'
 
 const pad = (n) => String(n).padStart(2, '0')
@@ -148,7 +148,7 @@ export function init(root) {
   fetch(cfg.avail)
     .then((r) => (r.ok ? r.json() : null))
     .then((d) => {
-      avail = d
+      avail = unpack(d)
       draw()
     })
     .catch(() => {})

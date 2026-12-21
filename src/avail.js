@@ -15,6 +15,25 @@
 
 export const WINTER = 3
 
+/* availability.json comes packed (format 2, scripts/fetch_availability.py): a hut's `days` is a list from
+   `from`, one entry a night, 0 for a closed one. Every reader passes the file through here once, right
+   after loading it, and gets `days` as { "2027-07-15": [dorm, shared, private] } again. A file in the older
+   shape (a browser's cached copy, or before the bot's first run in the new one) passes as it is. */
+export function unpack(avail) {
+  if (!avail || avail.format !== 2 || !avail.huts || !avail.from) return avail
+  const recs = Object.values(avail.huts)
+  const len = recs.reduce((m, r) => (Array.isArray(r.days) && r.days.length > m ? r.days.length : m), 0)
+  const t0 = Date.parse(`${avail.from}T00:00:00Z`)
+  const iso = Array.from({ length: len }, (_, i) => new Date(t0 + i * 86400000).toISOString().slice(0, 10))
+  for (const r of recs) {
+    if (!Array.isArray(r.days)) continue
+    const days = {}
+    for (let i = 0; i < r.days.length; i++) if (r.days[i]) days[iso[i]] = r.days[i]
+    r.days = days
+  }
+  return avail
+}
+
 export function bedsOn(rec, d) {
   if (!rec) return null
   const a = rec.days && rec.days[d]

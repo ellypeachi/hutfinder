@@ -8,7 +8,7 @@
    or a room type are picked, and those huts are the "Ask the hut directly"
    section. Only huts known not to match drop out. */
 import { bedColor, gauge } from './gauge.js'
-import { bedsOn, fewestOn, freeEvery, nextFreeOf, servicedOnly, unknownWhy, windowEnd, WINTER } from './avail.js'
+import { bedsOn, fewestOn, freeEvery, nextFreeOf, servicedOnly, unknownWhy, unpack, windowEnd, WINTER } from './avail.js'
 import { firstSummerNight, inSummer, summerCheckOut, summerDates } from './season.js'
 
 const BUCKETS = ['dorm', 'shared', 'priv']
@@ -674,7 +674,7 @@ export function init(root) {
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {
       if (!data || !data.huts) throw new Error('no availability')
-      avail = data
+      avail = unpack(data)
       const asof = root.querySelector('[data-asof]')
       if (data.generated) {
         const time = new Date(data.generated).toLocaleString(cfg.locale, {

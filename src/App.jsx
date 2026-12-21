@@ -4,7 +4,7 @@ import DateRange from "./DateRange";
 import { useI18n } from "./i18n";
 import NightLandscape from "./NightLandscape";
 import LanguageMenu from "./LanguageMenu";
-import { bedsOn, fewestOn, freeEvery, nextFreeOf, noteOf, renovationOf, servicedOnly, unknownWhy, windowEnd, WINTER } from "./avail";
+import { bedsOn, fewestOn, freeEvery, nextFreeOf, noteOf, renovationOf, servicedOnly, unknownWhy, unpack, windowEnd, WINTER } from "./avail";
 import { seasonText } from "./seasons";
 import { SHOW_TRAILS } from "./features";
 import { inSummer, openingMonth } from "./season";
@@ -662,7 +662,7 @@ export default function App() {
       .catch(() => setStatus("error"));
     fetch(`${import.meta.env.BASE_URL}availability.json`)
       .then((res) => (res.ok ? res.json() : null))
-      .then((data) => setAvail(data))
+      .then((data) => setAvail(unpack(data)))
       .catch(() => setAvail(null));
     // Photos are a nice-to-have: if the file is missing the cards just have none.
     // Only photos stored on our own server count; one that didn't download is
