@@ -75,7 +75,7 @@ basemap.at inside Austria and OpenStreetMap outside it.
   their own. The gauge shape (full / half / empty) and the number do the work.
 - Elly has rejected: large hero treatments ("vibe-coded and generic"), tabular
   figures, coloured tile backgrounds, and architecture beyond what's needed.
-- The menu, top right on every page: All huts · Plan a hike as links, then the language as a **squarish white pill**
+- The menu, top right on every page: All huts · Plan a hike (hidden while `SHOW_TRAILS` is off) as links, then the language as a **squarish white pill**
   (white fill, no border, 4px corners, drawn 32px tall whatever the tap area; globe + code; light blue on hover).
   Elly, 18 Dec: it should look different from the links, and a bordered box was too much. App: `.hf-langbtn` (LanguageMenu.jsx); static pages: `.hp-lang`.
   The open list's rows line up on the left, under the pill's right edge.
@@ -188,6 +188,16 @@ huts are closed, and what's free online is mostly the winter room, which we don'
 - Keep changes small and surgical. Don't over-engineer.
 - She gives direct feedback when something is wrong. Take it at face value.
 - When she asks for a design rule to be kept, add it to this file in the same change, so it survives a new or summarised session.
+
+## Trails: taken down (Elly, 21 Dec 2026)
+
+Plan a hike, the 26 trail pages, Plan a trip, the booking page, the "Plan a hike" menu item and the trail cards /
+"Plan a custom trail" on hut pages are **off the site**: `SHOW_TRAILS = false` in `src/features.js` (the build
+reads it through TRAILS and PLAN, the app's menu directly). Their addresses return 404. Nothing was deleted: the
+rules below still describe them for when they come back. **docs/trails-status.md** is the record: what went live
+and when, how to bring them back (the switch, the imprint's "Hiking routes and safety" section from b46400d, the
+sitemap), what's open before relaunch, the ratings / hazards model, the Wiener Höhenweg research and the paused
+Lechquellenrunde. Read it before any trail work, and keep it up to date in the same change.
 
 ## Trail pages follow the A2 mockup (don't deviate)
 

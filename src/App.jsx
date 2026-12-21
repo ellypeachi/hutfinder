@@ -6,6 +6,7 @@ import NightLandscape from "./NightLandscape";
 import LanguageMenu from "./LanguageMenu";
 import { bedsOn, fewestOn, freeEvery, knownUntil, laterOf, nextFreeOf, noteOf, renovationOf, servicedOnly, WINTER } from "./avail";
 import { seasonText } from "./seasons";
+import { SHOW_TRAILS } from "./features";
 import { inSummer, openingMonth } from "./season";
 /* The data's own values on the left, a strings key on the right. Anything
    the strings file doesn't cover falls back to the raw value rather than
@@ -1718,9 +1719,11 @@ export default function App() {
               <span className="hf-navlong">{t("nav.allHuts")}</span>
               <span className="hf-navshort">{t("nav.allHutsShort")}</span>
             </a>
-            <a className="hf-tap-min" href={`${import.meta.env.BASE_URL}${lang === "de" ? "de" : "en"}/hikes/`}>
-              <span>{t("nav.planHike")}</span>
-            </a>
+            {SHOW_TRAILS && (
+              <a className="hf-tap-min" href={`${import.meta.env.BASE_URL}${lang === "de" ? "de" : "en"}/hikes/`}>
+                <span>{t("nav.planHike")}</span>
+              </a>
+            )}
             <LanguageMenu />
           </nav>
         </div>

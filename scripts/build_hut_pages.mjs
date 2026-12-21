@@ -45,6 +45,7 @@ import { fr } from '../src/strings/fr.js'
 import { cs } from '../src/strings/cs.js'
 import { bedsOn, capsOf, isWinterNight, laterOf, nextFreeOf, noteOf, openNights, renovationOf, servicedOnly, totalOf, WINTER } from '../src/avail.js'
 import { seasonText } from '../src/seasons.js'
+import { SHOW_TRAILS } from '../src/features.js'
 import { inSummer, openingMonth } from '../src/season.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -1377,7 +1378,9 @@ function weekendPage(L, assets) {
    the ways up from the valley, every figure with its source. Static, like the
    hut pages, so search engines and AI crawlers read all of it without running
    JavaScript. Addresses are English in every language. */
-const TRAILS = exists('data/trails.json') ? readJSON('data/trails.json').trails : []
+// Off the site while SHOW_TRAILS is false (src/features.js): no trail, Plan a hike, Plan a trip or booking page,
+// and no link to them, since everything below follows TRAILS (and PLAN, built from it).
+const TRAILS = SHOW_TRAILS && exists('data/trails.json') ? readJSON('data/trails.json').trails : []
 const hutById = new Map(huts.map((h) => [h.id, h]))
 /* A night in a village rather than a hut (data/trails.json "villages", e.g. the Dachstein
    Rundwanderweg's Bad Mitterndorf): a night stop like a hut, as "village:<key>" in the trail's
@@ -2555,7 +2558,7 @@ function siteHeader(L, other, otherPath, hike = null) {
   const now = (on) => (on ? ' hp-navnow" aria-current="true' : '')
   const nav =
     `<a class="hf-tap-min${now(!hike)}" href="${homePath(L.lang)}"><span class="hp-u hp-long">${esc(L.t('page.nav.allHuts'))}</span><span class="hp-u hp-short">${esc(L.t('page.allHutsShort'))}</span></a>` +
-    `<a class="hf-tap-min${now(!!hike)}" href="${hikesPath(L.lang)}"><span class="hp-u">${esc(L.t('page.nav.planHike'))}</span></a>`
+    (SHOW_TRAILS ? `<a class="hf-tap-min${now(!!hike)}" href="${hikesPath(L.lang)}"><span class="hp-u">${esc(L.t('page.nav.planHike'))}</span></a>` : '')
   // Hüttenfinder is for summer hiking (src/season.js): outside the summer, a thin banner on top.
   // Decided when the pages are built, which the free beds' refresh does about five times a day.
   const banner = inSummer(TODAY) ? '' : `<p class="hf-season-banner">${esc(L.t('banner.summer', { month: openingMonth(L.locale) }))}</p>`
@@ -2790,5 +2793,5 @@ if (CHECK) {
   // Plan a trip's huts and walks (src/planpage.js).
   if (PLAN) fs.writeFileSync(path.join(DIST, 'plan.json'), JSON.stringify(PLAN))
   fs.rmSync(path.join(DIST, 'hut-template'), { recursive: true, force: true })
-  console.log(`Wrote ${pages} hut pages (${built.length} huts × ${PAGE_LANGS.length} languages), ${REGIONS.length * PAGE_LANGS.length} region pages, 3 list pages (dogs, private rooms, this weekend), ${TRAILS.length} trail page${TRAILS.length === 1 ? '' : 's'} and the booking page in ${PAGE_LANGS.length} languages, the homepage in ${HOME_LANGS.length} and sitemap.xml.`)
+  console.log(`Wrote ${pages} hut pages (${built.length} huts × ${PAGE_LANGS.length} languages), ${REGIONS.length * PAGE_LANGS.length} region pages, 3 list pages (dogs, private rooms, this weekend), ${TRAILS.length ? `${TRAILS.length} trail page${TRAILS.length === 1 ? '' : 's'}, Plan a hike, Plan a trip and the booking page` : 'no trail pages (SHOW_TRAILS is off)'} in ${PAGE_LANGS.length} languages, the homepage in ${HOME_LANGS.length} and sitemap.xml.`)
 }
