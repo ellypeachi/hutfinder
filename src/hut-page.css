@@ -170,12 +170,14 @@ a:hover > .hp-u { border-bottom-color: currentColor; }
    works out from data/collages.json, and sized in cqw (a percent of the
    frame's width), so the whole collage scales as one picture. */
 
+/* On desktop the photo is the trail page's size (Elly, 21 Dec: a bigger one left the text beside it short). */
 .hp-figure {
-  flex: 1 1 560px;
+  flex: 0 1 440px;
   min-width: 0;
-  max-width: 640px;
+  max-width: 440px;
   margin: 0;
 }
+@media (min-width: 721px) { .hp-figure .hp-credit { font-size: 11px; } }
 .hp-collage {
   position: relative;
   container-type: inline-size;
@@ -933,7 +935,7 @@ html.hp-locked { overflow: hidden; }
   .hp-main { gap: 34px; padding-top: 0; padding-bottom: 40px; }
   .hp-crumbs { margin: 0; padding: 10px 0; font-size: 13px; }
   .hp-top { gap: 14px; }
-  .hp-figure { order: -1; flex-basis: 100%; max-width: none; margin: 4px -4px 0; }
+  .hp-figure { order: -1; flex: 1 1 100%; max-width: none; margin: 4px -4px 0; }
   .hp-facts { flex-basis: 100%; gap: 14px; }
   .hp-name { font-size: var(--t-name); line-height: var(--lh-name); font-variation-settings: var(--fr-name); }
   .hp-meta { margin-top: 4px; font-size: 14.5px; }
