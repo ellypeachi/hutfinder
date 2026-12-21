@@ -546,10 +546,10 @@ function cellRows(L, rec, iso, phone) {
 
 /* A day of the calendar. A night we have no word on (past, or `known` says its beds aren't published) shows only
    its number, never "Closed". */
-function dayCell(L, rec, iso, { phone = false, inMonth = true, known = (d) => d < WINDOW_END } = {}) {
+function dayCell(L, rec, iso, { phone = false, inMonth = true, dated = !phone, known = (d) => d < WINDOW_END } = {}) {
   if (!inMonth) return '<div class="hp-day" aria-hidden="true"></div>'
   const dnum = Number(iso.slice(8))
-  const num = !phone && dnum === 1 ? L.date(iso, { day: 'numeric', month: 'short' }) : String(dnum)
+  const num = dated && dnum === 1 ? L.date(iso, { day: 'numeric', month: 'short' }) : String(dnum)
   if (iso < TODAY || !known(iso)) return `<div class="hp-day hp-day-past"><span class="hp-num">${esc(num)}</span></div>`
   if (bedsOn(rec, iso)) return `<div class="hp-day hp-day-open"><span class="hp-num">${esc(num)}</span>${cellRows(L, rec, iso, phone)}</div>`
   return `<div class="hp-day hp-day-closed"><span class="hp-num">${esc(num)}</span>${phone ? `<span class="hf-vh">${esc(L.t('page.closed'))}</span>` : `<span>${esc(L.t('page.closed'))}</span>`}</div>`
@@ -623,19 +623,8 @@ function bedsSection(L, h) {
   // Winter-room nights have no host: say what that means under the calendar.
   const winterNote = shown.some((d) => isWinterNight(rec, d)) ? `<p class="hp-note hp-wr-note">${esc(L.t('avail.winterNote'))}</p>` : ''
 
-  // Wide screens, as always: five weeks from this week's Monday (or the season's first week), under their dates.
-  const start = mondayOf(from)
-  const end = addDays(start, 34)
-  const range = new Intl.DateTimeFormat(L.locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).formatRange(utc(start), utc(end))
-  let weeks = ''
-  for (let w = 0; w < 5; w++) {
-    let row = ''
-    for (let i = 0; i < 7; i++) row += dayCell(L, rec, addDays(start, w * 7 + i), { known })
-    weeks += `<div class="hp-week">${row}</div>`
-  }
-  const wide = `<div class="hp-weeks-view"><div class="hp-cal-top"><p class="hp-cal-range">${esc(range)}</p><p class="hp-note">${esc(L.t('page.perNight'))}</p></div><div style="margin-top:12px">${dowRow(L)}<div class="hp-weeks">${weeks}</div></div></div>`
-
-  // Phones, as always: one month at a time, from the first month shown to the last with an open night.
+  // One month at a time on every screen (Elly, 21 Dec: the month's name on top makes it easier to read), from the
+  // first month shown to the last with an open night.
   const monthKeys = []
   for (let m = from.slice(0, 7); m <= shown[shown.length - 1].slice(0, 7); ) {
     monthKeys.push(m)
@@ -652,7 +641,7 @@ function bedsSection(L, h) {
         let rows = ''
         for (let d = gridStart; d <= lastDay; ) {
           let row = ''
-          for (let i = 0; i < 7; i++, d = addDays(d, 1)) row += dayCell(L, rec, d, { phone, inMonth: d.slice(0, 7) === m, known })
+          for (let i = 0; i < 7; i++, d = addDays(d, 1)) row += dayCell(L, rec, d, { phone, inMonth: d.slice(0, 7) === m, dated: false, known })
           rows += `<div class="hp-week">${row}</div>`
         }
         const prev = idx > 0 ? monthName(monthKeys[idx - 1]) : null
@@ -663,7 +652,10 @@ function bedsSection(L, h) {
       })
       .join('')
 
-  // Room type pills, all picked to start with; each day shows the picked types added up.
+  // Wide screens: each day shows its room types.
+  const wide = `<div class="hp-weeks-view"><div class="hp-cal-top"><p class="hp-note">${esc(L.t('page.perNight'))}</p></div><div class="hp-months-wide" data-months>${monthsHTML(false)}</div></div>`
+
+  // Phones: room type pills, all picked to start with; each day shows the picked types added up.
   const types = typesOf(rec)
   const pill = (k, j) =>
     `<button type="button" class="hf-chip hf-pill hp-type" data-i="${j}" aria-pressed="true">${esc(L.t(`page.short.${k}`))}</button>`

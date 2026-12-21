@@ -356,6 +356,10 @@ svg.hp-tape { clip-path: none; }
   margin: -6px -6px 6px;
 }
 .hp-month-name { margin: 0; font-size: 14px; font-weight: 600; }
+/* Wide screens page by month too (Elly, 21 Dec), the note on the right above; a week already past shrinks to
+   its numbers, as on a phone. */
+.hp-weeks-view .hp-cal-top { justify-content: flex-end; }
+.hp-months-wide .hp-day-past, .hp-months-wide .hp-day:empty { min-height: 0; }
 /* "Summer 2027 season begins from 10 June." in blue (Elly, 21 Dec): an exception to the two text colours. */
 .hp-season-begins, .hp-season-begins b { color: var(--blue-deep); }
 .hp-month-head .hp-step { visibility: hidden; }
