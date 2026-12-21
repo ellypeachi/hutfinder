@@ -50,7 +50,7 @@ went live and when, what was decided, and what is still open.
 | 18 Dec | Plan a trip (B3) at `/en/plan/`, with walks to huts near the trails; booking page (C/C2); hut pages: popular trails or Plan a custom trail (B1); the menu on every page; rope and glacier notes; Dachstein detour notice |
 | 19 Dec | Our own figures: km and heights on the OSM line with EU-DEM; terrain-aware DIN 33466 times tuned on 23 alpenvereinaktiv stage times; trail lines pipeline; Austria's own ratings in place of the T-scale |
 | 20 Dec | Stage plans and ratings from official sources, with no stage rated by Bergwelten any more. Kept black: Gosaukamm 2 (gosautal.net, alpenvereinaktiv) and Karnischer 1, 2, 4, 6 (nassfeld.at). Also: summer-only calendars and banner; Free beds this weekend off in winter; Plan a hike main-season note; English trail names on pills; winter rooms not counted as free beds; main season from mid-May; summer nights kept past the 120-night window, with each hut's `until` |
-| 21 Dec | Ratings and rope/glacier notes off (`SHOW_GRADES`); a summer note under each trail's figures; imprint "Hiking routes and safety". Then the takedown (`SHOW_TRAILS`), with that imprint section removed again |
+| 21 Dec | Ratings and rope/glacier notes off (`SHOW_GRADES`); a summer note under each trail's figures; imprint "Hiking routes and safety". Then the takedown (`SHOW_TRAILS`), with that imprint section removed again; Plan a hike became "Coming soon" in five languages, in Elly's font |
 
 Still live and not trail-specific:
 - calendars that only offer 1 May to 30 October
@@ -181,5 +181,5 @@ Ratings found (official):
 - **Official sources before Bergwelten,** always (Elly, 20 Dec).
 - **Map border tiles (21 Dec):** labels just over the border showed as white ghosts.
   - Elly chose "push but sharp": sharp tiles everywhere, with labels that run over the border kept whole,
-    with their outline. Being built.
+    with their outline. Live since 21 Dec (src/tileMask.js on a worker); the retina fix of 21 Nov stays.
   - The plain fix (standard tiles at the border, softer) is on branch `map-border-tiles`, not used.
