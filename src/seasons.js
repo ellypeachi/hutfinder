@@ -10,7 +10,13 @@
    Which season shows: the one running today, else the next one, else the
    last one, labelled with its year so nobody reads it as next year's. A past
    season shows for a year from its start, until the next one would have
-   begun; after that it is too old to help and nothing shows. */
+   begun; after that it is too old to help and nothing shows. On a card a past
+   season says only that next season's dates aren't out yet ("Summer 2027:
+   dates not out yet"): last summer's dates there read as this year's (Elly,
+   21 Dec); the pop-up and hut page still give them, with their year. When
+   hut-reservation.org already shows the coming summer (`coming`, its first
+   night: src/avail.js summerStart), card and pop-up say so instead, as the
+   hut page does: "Summer 2027 from 10 June". */
 
 const DAY_CODES = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']
 const WEEKDAYS = DAY_CODES.slice(0, 5)
@@ -43,7 +49,7 @@ function yearLabel(s, shift = 0) {
      card:    one line for the hut card ("Winter season 12 Jan – 29 Mar · closed Mon & Tue")
      title:   the season with its years, for the pop-up and the hut page
      details: the rest as sentences, or '' */
-export function seasonText(seasons, { t, locale, today }) {
+export function seasonText(seasons, { t, locale, today, coming = null }) {
   const got = pick(seasons, today)
   if (!got) return null
   const { s, when } = got
@@ -65,9 +71,14 @@ export function seasonText(seasons, { t, locale, today }) {
     return new Intl.ListFormat(locale, { type: 'conjunction', style: style === 'long' ? 'long' : 'short' }).format(names)
   }
 
+  if (when === 'past' && kind === 'summer' && coming) {
+    const day = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(utc(coming))
+    const line = t('season.comingFrom.summer', { year: coming.slice(0, 4), date: day })
+    return { card: line, title: line, details: '' }
+  }
   if (when === 'past') {
     const title = t(`season.past.${kind}`, { year: yearLabel(s), range: range(short, s.from, s.to) })
-    return { card: title, title, details: t(`season.untilNext.${kind}`, { year: yearLabel(s, 1) }) }
+    return { card: t(`season.notOut.${kind}`, { year: yearLabel(s, 1) }), title, details: t(`season.untilNext.${kind}`, { year: yearLabel(s, 1) }) }
   }
 
   const days = s.closed_days || []

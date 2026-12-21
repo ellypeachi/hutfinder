@@ -181,6 +181,11 @@ huts are closed, and what's free online is mostly the winter room, which we don'
   begins from 10 June." in blue (`--blue-deep`: Elly's exception to the two text colours; its first night there) and the calendar from that month. Neither: no calendar, only the
   hut website's dates for the coming season (the season line), else "Closed until next summer; the 2027 dates
   aren't out yet." A night we have no word on shows only its number, never "Closed".
+- **A card never shows last summer's dates** (Elly, 21 Dec: "Summer 2026: 13 Jun – 26 Sept" read as this year's).
+  When a hut's hand-checked season is over (src/seasons.js, `when === 'past'`), card and pop-up say "Summer 2027 from
+  10 June" when hut-reservation.org already shows the coming summer (its first night with beds, free or full:
+  `summerStart()` in src/avail.js, the same night as the hut page's blue line), else the card says "Summer 2027:
+  dates not out yet" and the pop-up keeps last summer's dates with their year and "Closed until next summer".
 
 ## Data rules
 

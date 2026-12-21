@@ -43,7 +43,7 @@ import { de } from '../src/strings/de.js'
 import { nl } from '../src/strings/nl.js'
 import { fr } from '../src/strings/fr.js'
 import { cs } from '../src/strings/cs.js'
-import { bedsOn, capsOf, isWinterNight, nextFreeOf, notOnline, noteOf, openNights, renovationOf, servicedOnly, totalOf, unpack, WINTER } from '../src/avail.js'
+import { bedsOn, capsOf, isWinterNight, nextFreeOf, notOnline, noteOf, openNights, renovationOf, servicedOnly, summerStart, totalOf, unpack, WINTER } from '../src/avail.js'
 import { seasonText } from '../src/seasons.js'
 import { SHOW_TRAILS } from '../src/features.js'
 import { firstSummerNight, inSummer, openingMonth, SUMMER } from '../src/season.js'
@@ -496,7 +496,8 @@ const nextFreeText = (L, nf) => L.t(nf.winter ? 'avail.nextFreeWinter' : 'avail.
 /* The hut's opening season as words (src/seasons.js), or null. As a sentence
    for the hut page and the pop-up: "Winter: 12 Jan – 29 Mar 2027. Rest days:
    Monday and Tuesday." */
-const seasonOf = (L, h) => (h.seasons ? seasonText(h.seasons, { t: L.t, locale: L.locale, today: TODAY }) : null)
+const seasonOf = (L, h) =>
+  h.seasons ? seasonText(h.seasons, { t: L.t, locale: L.locale, today: TODAY, coming: summerStart(avail, recOf(h), TODAY) }) : null
 // The hut's own message in the booking form, as a paragraph under "Free beds".
 const hutNoteHTML = (L, h) => {
   const n = noteOf(recOf(h), L.lang)
@@ -1033,9 +1034,10 @@ function popData(L, h) {
   // The opening season, worded here so the page script needs no season rules.
   const season = seasonOf(L, h)
   if (season) o.s = [season.title, season.details]
-  // The hut's own message in the booking form: [text, its language, 1 when it's our translation].
+  // The hut's own message in the booking form: [text, its language, 1 when it's our translation]. Its own key:
+  // `n` is the name (until 21 Dec they shared it, and pop-ups showed "Note from the hut: A").
   const hutNote = noteOf(recOf(h), L.lang)
-  if (hutNote) o.n = hutNote.ours ? [hutNote.text, hutNote.lang, 1] : [hutNote.text, hutNote.lang]
+  if (hutNote) o.nt = hutNote.ours ? [hutNote.text, hutNote.lang, 1] : [hutNote.text, hutNote.lang]
   // The credit as on the hut page: plain to look at, but the photographer links
   // to the photo on Commons and the licence to its terms. HTML, made here.
   if (ph && ph.full) {

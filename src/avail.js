@@ -13,6 +13,8 @@
    looks at its own index, so the winter room never counts as a dormitory or a
    private room. */
 
+import { firstSummerNight, SUMMER } from './season.js'
+
 export const WINTER = 3
 
 /* availability.json comes packed (format 2, scripts/fetch_availability.py): a hut's `days` is a list from
@@ -76,6 +78,19 @@ export function unknownWhy(avail, rec, nights) {
   if (nights.some((d) => notOnline(rec, d))) return 'notOnline'
   if (nights[nights.length - 1] > knownUntil(avail, rec)) return 'notYet'
   return null
+}
+
+/* The coming summer's first night hut-reservation.org shows for a hut, free or full (`days` only, so never a
+   "not online" night), up to what it publishes; null if none. The hut page says "Summer 2027 season begins
+   from 10 June" from it, and a card whose hand-checked season is last year's uses it (src/seasons.js). */
+export function summerStart(avail, rec, today) {
+  if (!rec || !rec.days) return null
+  const from = firstSummerNight(today)
+  const to = `${from.slice(0, 4)}-${SUMMER.to}`
+  const k = knownUntil(avail, rec)
+  let first = null
+  for (const d of Object.keys(rec.days)) if (d >= from && d <= to && d <= k && (!first || d < first)) first = d
+  return first
 }
 
 export const isWinterNight = (rec, d) => !!rec && !(rec.days && rec.days[d]) && !!rec.wr && d in rec.wr

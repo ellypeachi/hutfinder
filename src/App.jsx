@@ -4,7 +4,7 @@ import DateRange from "./DateRange";
 import { useI18n } from "./i18n";
 import NightLandscape from "./NightLandscape";
 import LanguageMenu from "./LanguageMenu";
-import { bedsOn, fewestOn, freeEvery, nextFreeOf, noteOf, renovationOf, servicedOnly, unknownWhy, unpack, windowEnd, WINTER } from "./avail";
+import { bedsOn, fewestOn, freeEvery, nextFreeOf, noteOf, renovationOf, servicedOnly, summerStart, unknownWhy, unpack, windowEnd, WINTER } from "./avail";
 import { seasonText } from "./seasons";
 import { SHOW_TRAILS } from "./features";
 import { inSummer, openingMonth } from "./season";
@@ -804,7 +804,8 @@ export default function App() {
   /* The opening season, where we have one (data/overrides.json): a line on
      the card, a title and details in the pop-up. src/seasons.js picks which
      season and writes the words; the hut pages use the same. */
-  const seasonOf = (hut) => (hut.seasons ? seasonText(hut.seasons, { t, locale, today: todayISO() }) : null);
+  const seasonOf = (hut) =>
+    hut.seasons ? seasonText(hut.seasons, { t, locale, today: todayISO(), coming: summerStart(avail, recOf(hut), todayISO()) }) : null;
 
   // No booking button while a hut is shut for renovation: its "Closed for renovations till …" line says why.
   const bookButton = (hut) => renovationOf(hut, todayISO()) ? null : (
