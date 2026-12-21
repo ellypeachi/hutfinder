@@ -2319,6 +2319,34 @@ function hikesPage(L, assets) {
   )
 }
 
+/* Plan a hike while the trails are off (SHOW_TRAILS, src/features.js): one line, "Coming soon: plan your
+   hut-to-hut hike :)", in Elly's own font (Hutfinder Hand, public/fonts/hutfinder-hand.woff2), at /<lang>/hikes/
+   in all five languages, so the menu's Plan a hike always lands in the visitor's language (Elly, 21 Dec).
+   noindex and out of the sitemap: there's nothing to find yet. */
+function comingSoonPage(L, assets) {
+  const other = L.lang === 'en' ? 'de' : 'en'
+  const title = `${L.t('page.nav.planHike')} · Hüttenfinder`
+  const head = [
+    '<meta charset="utf-8">',
+    "<script>document.documentElement.classList.add('hp-js')</script>",
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    `<title>${esc(title)}</title>`,
+    `<meta name="description" content="${esc(L.t('page.soon.text'))}">`,
+    '<meta name="theme-color" content="#3A2A20">',
+    '<link rel="icon" type="image/svg+xml" href="/favicon.svg">',
+    '<meta name="robots" content="noindex, follow">',
+    '<link rel="preload" href="/fonts/hutfinder-hand.woff2" as="font" type="font/woff2" crossorigin>',
+    ...assets,
+  ].join('\n')
+  return (
+    `<!doctype html>\n<html lang="${L.lang}">\n<head>\n${head}\n</head>\n<body>\n<div class="hp hp-soonpage">` +
+    siteHeader(L, other, hikesPath(other), hikesPath(L.lang)) +
+    `<main class="hp-wrap hp-main hp-soon"><h1 class="hp-soon-text">${esc(L.t('page.soon.text'))}</h1></main>` +
+    siteFooter(L, L.t('page.nav.planHike'), 'page.footer.wrongPage') +
+    `</div>\n</body>\n</html>\n`
+  )
+}
+
 /* Plan a trip (/en/plan/), as B3 on the design canvas: start at a hut, then pick where
    to sleep each night from the huts a day's walk away (dist/plan.json, from planData()).
    The trip lives in the address (#huts=…&start=…), so the page is the same for every trip
@@ -2558,7 +2586,7 @@ function siteHeader(L, other, otherPath, hike = null) {
   const now = (on) => (on ? ' hp-navnow" aria-current="true' : '')
   const nav =
     `<a class="hf-tap-min${now(!hike)}" href="${homePath(L.lang)}"><span class="hp-u hp-long">${esc(L.t('page.nav.allHuts'))}</span><span class="hp-u hp-short">${esc(L.t('page.allHutsShort'))}</span></a>` +
-    (SHOW_TRAILS ? `<a class="hf-tap-min${now(!!hike)}" href="${hikesPath(L.lang)}"><span class="hp-u">${esc(L.t('page.nav.planHike'))}</span></a>` : '')
+    `<a class="hf-tap-min${now(!!hike)}" href="${hikesPath(L.lang)}"><span class="hp-u">${esc(L.t('page.nav.planHike'))}</span></a>`
   // Hüttenfinder is for summer hiking (src/season.js): outside the summer, a thin banner on top.
   // Decided when the pages are built, which the free beds' refresh does about five times a day.
   const banner = inSummer(TODAY) ? '' : `<p class="hf-season-banner">${esc(L.t('banner.summer', { month: openingMonth(L.locale) }))}</p>`
@@ -2789,9 +2817,16 @@ if (CHECK) {
       fs.writeFileSync(path.join(dir, 'index.html'), make(i18n(c)))
     }
   }
+  if (!SHOW_TRAILS) {
+    for (const c of HOME_LANGS) {
+      const dir = path.join(DIST, hikesPath(c))
+      fs.mkdirSync(dir, { recursive: true })
+      fs.writeFileSync(path.join(dir, 'index.html'), comingSoonPage(i18n(c), assets))
+    }
+  }
   fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap())
   // Plan a trip's huts and walks (src/planpage.js).
   if (PLAN) fs.writeFileSync(path.join(DIST, 'plan.json'), JSON.stringify(PLAN))
   fs.rmSync(path.join(DIST, 'hut-template'), { recursive: true, force: true })
-  console.log(`Wrote ${pages} hut pages (${built.length} huts × ${PAGE_LANGS.length} languages), ${REGIONS.length * PAGE_LANGS.length} region pages, 3 list pages (dogs, private rooms, this weekend), ${TRAILS.length ? `${TRAILS.length} trail page${TRAILS.length === 1 ? '' : 's'}, Plan a hike, Plan a trip and the booking page` : 'no trail pages (SHOW_TRAILS is off)'} in ${PAGE_LANGS.length} languages, the homepage in ${HOME_LANGS.length} and sitemap.xml.`)
+  console.log(`Wrote ${pages} hut pages (${built.length} huts × ${PAGE_LANGS.length} languages), ${REGIONS.length * PAGE_LANGS.length} region pages, 3 list pages (dogs, private rooms, this weekend), ${TRAILS.length ? `${TRAILS.length} trail page${TRAILS.length === 1 ? '' : 's'}, Plan a hike, Plan a trip and the booking page in ${PAGE_LANGS.length} languages` : `Plan a hike's "Coming soon" in ${HOME_LANGS.length} languages (SHOW_TRAILS is off)`}, the homepage in ${HOME_LANGS.length} and sitemap.xml.`)
 }

@@ -6,10 +6,11 @@ went live and when, what was decided, and what is still open.
 
 ## What's off the site, and how to bring it back
 
+- **Plan a hike stays** in the menu. Its page (`/<lang>/hikes/`, now in all five languages) says only "Coming
+  soon: plan your hut-to-hut hike :)" in Elly's font Hutfinder Hand (Elly, 21 Dec).
 - **`SHOW_TRAILS = false`** in `src/features.js` takes down:
-  - Plan a hike (`/en/hikes/`, `/de/hikes/`) and the 26 trail pages (`/en/hikes/<slug>/`, 52 pages)
+  - Plan a hike's trail list and filters, and the 26 trail pages (`/en/hikes/<slug>/`, 52 pages)
   - Plan a trip (`/en/plan/`), its booking page (`/en/plan/book/`) and `plan.json`
-  - the "Plan a hike" menu item (homepage, hut, region and list pages)
   - the trail cards and "Plan a custom trail" box on hut pages
   - the trails in sitemap.xml
   These addresses now return 404.

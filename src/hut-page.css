@@ -1696,3 +1696,12 @@ html.hp-locked { overflow: hidden; }
 .hp-season-note { margin: 0; max-width: 440px; font-size: 13.5px; line-height: 1.45; color: var(--ink-soft); }
 .hp-season-note a { color: inherit; }
 .hp-summary.hp-trail-notice { margin-top: 10px; }
+
+/* Plan a hike while the trails are off: one line in Elly's own font (scripts/build_hut_pages.mjs comingSoonPage). */
+@font-face {
+  font-family: "Hutfinder Hand";
+  src: url("/fonts/hutfinder-hand.woff2") format("woff2");
+  font-display: swap;
+}
+.hp-soon { display: flex; align-items: center; justify-content: center; min-height: 52vh; padding-top: 48px; padding-bottom: 64px; }
+.hp-soon-text { margin: 0; max-width: 18ch; font-family: "Hutfinder Hand", var(--font-display); font-weight: 400; font-size: clamp(36px, 6vw, 64px); line-height: 1.2; color: var(--ink); text-align: center; text-wrap: balance; }

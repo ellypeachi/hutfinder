@@ -231,6 +231,7 @@ export const en = {
   "date.checkOut": "Check out",
   "date.add": "Add date",
   "date.clear": "Clear",
+  "page.soon.text": "Coming soon: plan your hut-to-hut hike :)",
   "date.summerOnly": "Hüttenfinder is for summer hiking, so you can pick dates from {from} to {to}. In winter most huts are closed and the trails need winter mountaineering skills.",
   "banner.summer": "Hüttenfinder is made for summer hiking. The huts open again from {month}: start planning your summer in the mountains.",
   "date.dialogAria": "Choose your dates",

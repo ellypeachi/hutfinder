@@ -228,6 +228,7 @@ export const de = {
   "date.checkOut": "Abreise",
   "date.add": "Datum wählen",
   "date.clear": "Zurücksetzen",
+  "page.soon.text": "Demnächst: Plane deine Hüttentour :)",
   "date.summerOnly": "Hüttenfinder ist für Sommerwanderungen gemacht: Du kannst Daten vom {from} bis {to} wählen. Im Winter haben die meisten Hütten geschlossen, und die Wege verlangen Erfahrung im Winterbergsteigen.",
   "banner.summer": "Hüttenfinder ist für Sommerwanderungen gemacht. Ab {month} öffnen die Hütten wieder: Plan schon jetzt deinen Bergsommer.",
   "date.dialogAria": "Zeitraum wählen",

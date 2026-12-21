@@ -191,9 +191,13 @@ huts are closed, and what's free online is mostly the winter room, which we don'
 
 ## Trails: taken down (Elly, 21 Dec 2026)
 
-Plan a hike, the 26 trail pages, Plan a trip, the booking page, the "Plan a hike" menu item and the trail cards /
-"Plan a custom trail" on hut pages are **off the site**: `SHOW_TRAILS = false` in `src/features.js` (the build
-reads it through TRAILS and PLAN, the app's menu directly). Their addresses return 404. Nothing was deleted: the
+The 26 trail pages, Plan a trip, the booking page and the trail cards / "Plan a custom trail" on hut pages are **off
+the site**: `SHOW_TRAILS = false` in `src/features.js` (the build reads it through TRAILS and PLAN, the app's menu
+directly). Their addresses return 404. **Plan a hike stays in the menu** and its page (`/<lang>/hikes/`, in all five
+languages) says only "Coming soon: plan your hut-to-hut hike :)" in Elly's own font, Hutfinder Hand
+(`public/fonts/hutfinder-hand.woff2`; `comingSoonPage()` in the build, `page.soon.text`; noindex, not in the
+sitemap). The font has English, German and Dutch letters; "á" was added from her own "a" and the accent of her
+"é" (21 Dec). Before using it for other text, check every letter is in it (French "ô", Czech "í", "ž" … aren't). Nothing was deleted: the
 rules below still describe them for when they come back. **docs/trails-status.md** is the record: what went live
 and when, how to bring them back (the switch, the imprint's "Hiking routes and safety" section from b46400d, the
 sitemap), what's open before relaunch, the ratings / hazards model, the Wiener Höhenweg research and the paused

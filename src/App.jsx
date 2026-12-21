@@ -1719,11 +1719,11 @@ export default function App() {
               <span className="hf-navlong">{t("nav.allHuts")}</span>
               <span className="hf-navshort">{t("nav.allHutsShort")}</span>
             </a>
-            {SHOW_TRAILS && (
-              <a className="hf-tap-min" href={`${import.meta.env.BASE_URL}${lang === "de" ? "de" : "en"}/hikes/`}>
-                <span>{t("nav.planHike")}</span>
-              </a>
-            )}
+            {/* The trails are in English and German; while they're off (src/features.js), Plan a hike
+                is a "Coming soon" page in every language. */}
+            <a className="hf-tap-min" href={`${import.meta.env.BASE_URL}${SHOW_TRAILS ? (lang === "de" ? "de" : "en") : lang}/hikes/`}>
+              <span>{t("nav.planHike")}</span>
+            </a>
             <LanguageMenu />
           </nav>
         </div>
